@@ -43,6 +43,10 @@ _REGEN = _RC / "scripts" / "oficina-cavas" / "gerar-recortes-2m-rotulados.py"
 _MANIFESTO_LOCAL = _RC / "scripts" / "dados" / "cavas-2m" / "checkpoint-2m.jsonl"
 _GIT = ["git", "-C", str(_RC)]
 
+# Roda em pythonw (sem console). Sem CREATE_NO_WINDOW, cada subprocesso abre
+# uma janela do Windows Terminal na tela e rouba o foco.
+_SEM_JANELA = 0x08000000 if sys.platform == "win32" else 0
+
 # O ÚNICO gatilho: um commit que mexe no manifesto dos recortes 2m (a lista de
 # hashes cortados que o home-pc sobe). Código, doc e CI NÃO disparam treino —
 # lição do teste pequeno (15/10): regra ampla demais esquentava a GPU à toa.
@@ -91,7 +95,8 @@ def _liberar() -> None:
 
 
 def _git(args: list[str]) -> str:
-    r = subprocess.run(_GIT + args, capture_output=True, text=True)
+    r = subprocess.run(_GIT + args, capture_output=True, text=True,
+                       creationflags=_SEM_JANELA)
     return r.stdout.strip()
 
 
@@ -152,13 +157,13 @@ def _regenerar() -> None:
     subprocess.run(
         [sys.executable, str(_REGEN), "--fonte", "manifesto",
          "--limite", "40", "--workers", "1"],
-        cwd=_RC)
+        cwd=_RC, creationflags=_SEM_JANELA)
 
 
 def _treinar(min_entradas: int) -> None:
     print(f"  roda treino 2m (min={min_entradas}, recorte 224)...", flush=True)
     subprocess.run([sys.executable, str(_TREINO), "--min", str(min_entradas),
-                    "--recorte", "224"], cwd=_RC)
+                    "--recorte", "224"], cwd=_RC, creationflags=_SEM_JANELA)
 
 
 def _commits_desde(atual: str, n: int) -> list[str]:

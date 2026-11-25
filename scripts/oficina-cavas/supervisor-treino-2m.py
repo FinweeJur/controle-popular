@@ -42,6 +42,10 @@ _CALIB = _RC / "scripts" / "oficina-cavas" / "calibrar-2m.py"
 _SAIDA = Path.home() / "AppData" / "Local" / "Temp" / "opencode" / "cavas" / "treino-2m"
 NUVEM_MAX = 0.30
 
+# Roda em pythonw (sem console). Sem CREATE_NO_WINDOW, cada subprocesso abre
+# uma janela do Windows Terminal na tela e rouba o foco.
+_SEM_JANELA = 0x08000000 if sys.platform == "win32" else 0
+
 
 def _pid_vivo(pid: int) -> bool:
     if pid <= 0:
@@ -141,7 +145,7 @@ def _treino_ocupado() -> bool:
 
 
 def _rodar(args: list[str]) -> int:
-    r = subprocess.run(args, cwd=_RC)
+    r = subprocess.run(args, cwd=_RC, creationflags=_SEM_JANELA)
     return r.returncode
 
 
@@ -191,7 +195,7 @@ def _telegram(resumo: dict, carimbo: str) -> None:
              "--titulo", "Cavas 2m - retreino automatico",
              "--resumo", resumo_txt, "--status", "concluido",
              "--emoji", "🤖"],
-            cwd=_RC, timeout=180)
+            cwd=_RC, timeout=180, creationflags=_SEM_JANELA)
     except (OSError, subprocess.SubprocessError):
         pass
 
