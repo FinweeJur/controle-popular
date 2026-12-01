@@ -91,6 +91,11 @@ npx tsx scripts/agent-tools/publicar-tunel.mts
   `Rename-Item apps\web\.next.bak apps\web\.next` e rode `publicar-tunel.mts`.
 - Publicar pelo túnel derruba o site durante o build (~10 min). Fazer fora do
   horário de pico e conferir `curl -I https://www.controlepopular.com.br`.
+- **Publicar por SSH mata o servidor:** o `next start` sobe como filho da
+  sessão e morre quando o SSH fecha (log de 0 byte, 502 logo depois do smoke
+  "200"). O build por SSH é seguro; para subir o servidor, rode
+  `publicar-tunel.mts` numa sessão local ou destacado com
+  `Invoke-CimMethod Win32_Process Create`.
 
 ## Deploy na Guara Cloud (PaaS Brasil)
 
