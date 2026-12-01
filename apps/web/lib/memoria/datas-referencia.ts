@@ -8,8 +8,8 @@
  * dias do Cerrado, da Amazônia e da Caatinga.
  *
  * A HOME TAMBÉM LÊ ESTA LISTA (dono, 04/10/2026): o título do cartão
- * "Mística do Dia" passa a trazer a data local e, quando a data casa com um
- * dia de referência, acrescenta " - <nome do dia>" (ex.: "Mística do Dia 7 de
+ * "História do Dia" passa a trazer a data local e, quando a data casa com um
+ * dia de referência, acrescenta " - <nome do dia>" (ex.: "História do Dia 7 de
  * setembro - Dia da Independência do Brasil"). Fonte ÚNICA: o mapa de
  * efemérides não é duplicado em outro arquivo — quem acrescenta um dia o faz
  * aqui. As funções `referenciaDoDia` e `tituloMisticaDoDia`, no fim do
@@ -949,13 +949,13 @@ export function diaMesPorExtenso(data: Date = new Date()): string {
  * Título do cartão da home. Sempre traz a data do visitante; quando a data
  * é um dia de referência, acrescenta o nome depois de " - ".
  *
- * Ex.: "Mística do Dia 4 de outubro" e
- * "Mística do Dia 7 de setembro - Dia da Independência do Brasil".
+ * Ex.: "História do Dia 4 de outubro" e
+ * "História do Dia 7 de setembro - Dia da Independência do Brasil".
  */
 export function tituloMisticaDoDia(
   data: Date,
   referencia: DataReferencia | null,
 ): string {
-  const base = `Mística do Dia ${diaMesPorExtenso(data)}`;
+  const base = `História do Dia ${diaMesPorExtenso(data)}`;
   return referencia ? `${base} - ${referencia.titulo}` : base;
 }

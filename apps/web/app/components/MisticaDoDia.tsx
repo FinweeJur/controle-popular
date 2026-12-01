@@ -11,10 +11,11 @@
  * perder o resto sem ocupar a tela. Citação CURTA da fonte no formato do
  * dev `(Obra, Autor, Data)`, com link quando houver.
  *
- * TÍTULO COM DATA E DIA MARCADO (dono, 04/10/2026): o rótulo fixo "Mística
- * do Dia" ganha a data local do visitante — "Mística do Dia 4 de outubro" —
- * e, quando a data é um dia de referência, o nome dele: "Mística do Dia 7 de
- * setembro - Dia da Independência do Brasil". O mapa de dias é o MESMO da
+ * TÍTULO COM DATA E DIA MARCADO (dono, 04/10/2026; rótulo trocado para
+ * "História do Dia" em 01/12/2026): o rótulo fixo ganha a data local do
+ * visitante — "História do Dia 4 de outubro" — e, quando a data é um dia de
+ * referência, o nome dele: "História do Dia 7 de setembro - Dia da
+ * Independência do Brasil". O mapa de dias é o MESMO da
  * `/memoria` (`lib/memoria/datas-referencia`), sem duplicata.
  *
  * UNIFICAÇÃO DAS DATAS (dev, 30/09/2026): o selo de ano só aparece
@@ -58,8 +59,8 @@ interface MisticaCarregada {
   outros: ItemMistica[];
   /**
    * Título com a data local do visitante e, quando houver, o dia marcante:
-   * "Mística do Dia 4 de outubro" ou
-   * "Mística do Dia 7 de setembro - Dia da Independência do Brasil".
+   * "História do Dia 4 de outubro" ou
+   * "História do Dia 7 de setembro - Dia da Independência do Brasil".
    * Montado em `tituloMisticaDoDia` (`lib/memoria/datas-referencia`).
    */
   titulo: string;
@@ -191,7 +192,7 @@ export default function MisticaDoDia() {
 
   return (
     <aside
-      aria-label="Mística do Dia"
+      aria-label="História do Dia"
       className="mistica-asile mb-3 rounded-2xl border border-border bg-surface px-4 py-2 sm:px-6 sm:py-3 flex items-start gap-2 sm:gap-3"
     >
       {/* Fogueira decorativa à esquerda, encostada na borda interna
