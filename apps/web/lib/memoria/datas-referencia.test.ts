@@ -114,19 +114,19 @@ describe("dias marcantes da home", () => {
 
   it("tituloMisticaDoDia traz a data e, com dia marcante, o nome", () => {
     const semDia = tituloMisticaDoDia(new Date(2026, 9, 4), null);
-    expect(semDia).toBe("Mística do Dia 4 de outubro");
+    expect(semDia).toBe("História do Dia 4 de outubro");
 
     const independencia = referenciaDoDia("09-07");
     const comDia = tituloMisticaDoDia(new Date(2026, 8, 7), independencia);
     expect(comDia).toBe(
-      "Mística do Dia 7 de setembro - Dia da Independência do Brasil",
+      "História do Dia 7 de setembro - Dia da Independência do Brasil",
     );
   });
 
   it("tituloMisticaDoDia usa o rótulo de uma data nova", () => {
     const agua = referenciaDoDia("03-22");
     expect(tituloMisticaDoDia(new Date(2026, 2, 22), agua)).toBe(
-      "Mística do Dia 22 de março - Dia Mundial da Água",
+      "História do Dia 22 de março - Dia Mundial da Água",
     );
   });
 });

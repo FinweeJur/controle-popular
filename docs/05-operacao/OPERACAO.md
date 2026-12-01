@@ -2,7 +2,7 @@
 
 > **Tipo:** OPERACAO
 > **Domínio:** global
-> **Última medição:** 2026-10-07 (troca de casas dos domínios: `.com.br` no Azure e `.tech` no Guara; seção nova de domínios por CLI)
+> **Última medição:** 2026-12-01 (Azure fora por créditos; `www` no túnel do `home-pc`; Guara novo em conta de teste; cartão da home virou "História do Dia")
 > **Leitura estimada:** longa (> 15 min)
 > **Relacionados:** [ARQUITETURA.md](../04-arquitetura/ARQUITETURA.md), [GATILHO-REMOTO.md](GATILHO-REMOTO.md), [AGENTS.md](/AGENTS.md)
 > **Palavras-chave:** operacao, coleta, build, deploy, credenciais, rotina, home-pc, guara, docker, duplo deploy
@@ -11,6 +11,7 @@
 
 - [Propósito](#propósito)
 - [Quem publica, e de onde](#quem-publica-e-de-onde)
+- [01/12/2026 — Azure fora, Guara novo e domínio no túnel](#01122026--azure-fora-guara-novo-e-domínio-no-túnel)
 - [Deploy na Guara Cloud (PaaS Brasil)](#deploy-na-guara-cloud-paas-brasil)
 - [Ciclo de coleta](#ciclo-de-coleta)
 - [Coleta ambiental agendada](#coleta-ambiental-agendada)
@@ -28,18 +29,73 @@ Este arquivo é o procedimento de operação do portal: quem publica, como colet
 
 | | |
 |---|---|
-| Publica | **home-pc** (Postgres local/rotina) e **Guara Cloud** (PaaS Brasil / container Docker) |
-| Servidor de produção | `next start -p 3000` no home-pc via **Cloudflare Tunnel** ou container na **Guara Cloud** (`controle-popular-web-0b4895`, região `br-gru`) |
-| Domínio | `controlepopular.com.br` e `www.controlepopular.com.br` |
+| Publica | **home-pc** — `next start` na porta 3000 via **Cloudflare Tunnel** desde 01/12/2026 |
+| Servidor de produção | `next start -p 3000` no home-pc (túnel `e0d8ef85-…`). O Azure Container Apps parou em 01/12/2026 (créditos esgotados, 522 na origem) |
+| Domínio | `www.controlepopular.com.br` (CNAME → `e0d8ef85-e1c2-4958-b503-d7cc71556876.cfargotunnel.com`, proxy laranja); apex → 301 para `www` |
 | Worker Cloudflare | continua deployado como **fallback técnico** internacional |
-| Guara Cloud | Alvo de soberania nacional em Reais (São Paulo, `br-gru`) com deploy via GitHub Actions e Guara CLI |
-| Banco | Postgres local em `127.0.0.1:5432` / Neon Postgres / Guara Managed Postgres |
+| Guara Cloud | deploy novo em **conta de teste** (`colito2023`): projeto `meu-projeto-f177`, serviço `web-768801`, `br-gru`. A conta paga (`arturcolito`) está restrita e segura o domínio — ver seção de 01/12/2026 |
+| Banco | **Heroku Postgres**, `cluster-czrs8kj4isg7.us-east-1` (vivo em 01/12/2026; 19.713 licenças). Neon e Guara Managed Postgres sem uso |
 | D1 / Escritas | binding Worker nativo ou PostgreSQL direto via `lib/db/d1-compat.ts` |
 | Tarefa do Windows | `Controle Popular - rotina diaria`, 06:00, `StartWhenAvailable`, teto 4 h |
 | Log | `logs/rotina-<carimbo>-<pid>.log` — a última linha diz `publicado.` ou `ABORTADO:` |
 | Conferir | `Get-ScheduledTaskInfo -TaskName 'Controle Popular - rotina diaria'` (resultado 0 = publicou) |
 
 Nesta máquina de desenvolvimento **não dá para buildar nem medir `.cache`**: não há banco, e a medida de tamanho de rota acontece no build. Se a tarefa depender disso, diga em vez de estimar.
+
+## 01/12/2026 — Azure fora, Guara novo e domínio no túnel
+
+**O que mudou.** Os créditos do Azure acabaram e o Container Apps parou: o
+`www.controlepopular.com.br` passou a responder **522** (origem morta). O
+`www.controlepopular.tech` já estava **503** (serviço antigo do Guara parado
+desde outubro). Com o domínio fora, o `home-pc` voltou a servir o `.com.br`
+pelo túnel — é o estado atual.
+
+**Guara: conta de teste, não a paga.** O projeto `controle-popular` não existe
+mais na conta `colito2023`; o deploy novo foi criado em `meu-projeto-f177` →
+serviço `web-768801` (Dockerfile, `main`, `--no-auto-deploy`, 1 réplica,
+**1 GiB**). Ele funciona (200 na home, no `/ambiental/licenciamento` com
+19.713 licenças e no `/api/saude`), mas a conta está em **teste de 3 dias**.
+A conta paga (`arturcolito@gmail.com`, Starter até 19/01/2027) responde
+`This account cannot currently modify PaaS resources` e mantém o domínio preso
+no serviço parado `controle-popular-web-0b4895`. Ticket aberto no suporte em
+01/12/2026.
+
+**Armadilha nova — `NODE_OPTIONS` é reservado.** A plataforma injeta
+`NODE_OPTIONS=--perf-basic-prof-only-functions --interpreted-frames-native-stack`
+e **descarta** o `ENV NODE_OPTIONS` do Dockerfile. O teto de heap de 192 MB não
+vale no Guara: o app sobe até ~900 MB e o kernel mata o pod (`restarts`
+subindo, `Pods 0/1 ready`, log sem erro). Medido em 01/12/2026: 256 MiB e
+384 MiB falham; **1 GiB** estabiliza (282 MB em uso). Para voltar a 512 MiB, o
+caminho é fixar o heap no `CMD` da imagem
+(`node --max-old-space-size=… apps/web/server.js`) — variável de ambiente não
+resolve, porque `NODE_OPTIONS` está na lista de nomes reservados.
+
+**Build no home-pc sem a rotina.** `scripts/rotina-local.mts` exige o bash do
+Git for Windows e a máquina **não tem git instalado** (aborta em
+`acharBashDoGit`). Publicar à mão:
+
+```powershell
+# 1. liberar a pasta: o `next start` em execução trava `.next`
+Get-NetTCPConnection -LocalPort 3000 -State Listen |
+  ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+# 2. guardar o build bom (rollback barato)
+Rename-Item apps\web\.next apps\web\.next.bak
+# 3. buildar e publicar
+npm run build -w @cp/web
+npx tsx scripts/agent-tools/publicar-tunel.mts
+```
+
+- Sem o passo 1 o build morre com `ENOTEMPTY: directory not empty` ao apagar
+  `.next/server/...` (medido 01/12/2026).
+- Se o build falhar: `Remove-Item apps\web\.next -Recurse -Force`,
+  `Rename-Item apps\web\.next.bak apps\web\.next` e rode `publicar-tunel.mts`.
+- Publicar pelo túnel derruba o site durante o build (~10 min). Fazer fora do
+  horário de pico e conferir `curl -I https://www.controlepopular.com.br`.
+- **Publicar por SSH mata o servidor:** o `next start` sobe como filho da
+  sessão e morre quando o SSH fecha (log de 0 byte, 502 logo depois do smoke
+  "200"). O build por SSH é seguro; para subir o servidor, rode
+  `publicar-tunel.mts` numa sessão local ou destacado com
+  `Invoke-CimMethod Win32_Process Create`.
 
 ## Deploy na Guara Cloud (PaaS Brasil)
 
