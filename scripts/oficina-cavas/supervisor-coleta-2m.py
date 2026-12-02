@@ -1,20 +1,20 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Supervisor da coleta 2 m: roda no logon e para no G1.
 
-Por que existe (medido 20/10): a coleta de positivos 2 m dependia de alguém
+Por que existe (medido 20/10): a coleta de positivos 2 m dependia de alguÃ©m
 lembrar de rodar. As tarefas de 4 h existentes eram de negativos 8 m e uma
-apontava para um .cmd que não existe. Este supervisor:
-  1. toma um lock próprio (um supervisor por máquina);
+apontava para um .cmd que nÃ£o existe. Este supervisor:
+  1. toma um lock prÃ³prio (um supervisor por mÃ¡quina);
   2. conta os positivos limpos (status ok, nuvem <= 0.30) no checkpoint;
   3. enquanto estiver abaixo da meta (G1 = 300), roda o gerador em lotes de
-     24 com 1 worker — o ritmo de 1-2 s por host;
-  4. para quando a meta é atingida, quando não há mais pendente ou quando
-     três ciclos seguidos não acrescentam nem uma linha (rede/INPE parado).
+     24 com 1 worker â€” o ritmo de 1-2 s por host;
+  4. para quando a meta Ã© atingida, quando nÃ£o hÃ¡ mais pendente ou quando
+     trÃªs ciclos seguidos nÃ£o acrescentam nem uma linha (rede/INPE parado).
 
-O gerador tem lock próprio, então uma execução manual simultânea não duplica
-hash nem trunca PNG. O checkpoint é a fonte da retomada: reiniciar o PC não
-perde o que já foi cortado.
+O gerador tem lock prÃ³prio, entÃ£o uma execuÃ§Ã£o manual simultÃ¢nea nÃ£o duplica
+hash nem trunca PNG. O checkpoint Ã© a fonte da retomada: reiniciar o PC nÃ£o
+perde o que jÃ¡ foi cortado.
 
 Uso:
   python scripts/oficina-cavas/supervisor-coleta-2m.py
@@ -37,6 +37,10 @@ _LOCK = _SAIDA / "supervisor.lock"
 _GERADOR = _RC / "scripts" / "oficina-cavas" / "gerar-recortes-2m-rotulados.py"
 NUVEM_MAX = 0.30
 
+# Roda em pythonw (sem console). Sem CREATE_NO_WINDOW, cada lote de recortes
+# abre uma janela de console na tela.
+_SEM_JANELA = 0x08000000 if sys.platform == "win32" else 0
+
 
 def _pid_vivo(pid: int) -> bool:
     if pid <= 0:
@@ -49,12 +53,12 @@ def _pid_vivo(pid: int) -> bool:
 
 
 def _trava_estrangeira(pid: int) -> bool:
-    """True se o PID do lock é de outro processo vivo."""
+    """True se o PID do lock Ã© de outro processo vivo."""
     return bool(pid) and pid != os.getpid() and _pid_vivo(pid)
 
 
 def _adquirir() -> bool:
-    """Um supervisor por cache; trava órfã (PID morto) é reciclada."""
+    """Um supervisor por cache; trava Ã³rfÃ£ (PID morto) Ã© reciclada."""
     if _LOCK.exists():
         try:
             pid = int(json.loads(_LOCK.read_text(encoding="utf-8")).get("pid", 0))
@@ -98,7 +102,7 @@ def _limpa_positiva(o: dict) -> bool:
 
 
 def _limpos(linhas: list[dict]) -> int:
-    """Positivos limpos por HASH único (linhas duplicadas não contam)."""
+    """Positivos limpos por HASH Ãºnico (linhas duplicadas nÃ£o contam)."""
     return len({o["hash"] for o in linhas if _limpa_positiva(o)})
 
 
@@ -108,7 +112,7 @@ def _um_lote(lote: int, workers: int) -> int:
         [sys.executable, str(_GERADOR), "--fonte", "calib",
          "--tipo", "positivo", "--limite", str(lote),
          "--workers", str(workers)],
-        cwd=_RC)
+        cwd=_RC, creationflags=_SEM_JANELA)
     return r.returncode
 
 
@@ -144,7 +148,7 @@ def main() -> int:
     args = ap.parse_args()
 
     if not _adquirir():
-        print("outro supervisor 2m está rodando; saindo", flush=True)
+        print("outro supervisor 2m estÃ¡ rodando; saindo", flush=True)
         return 0
     try:
         parado = 0
@@ -165,7 +169,7 @@ def main() -> int:
                 print(f"sem linha nova ({parado}/{args.max_parado})",
                       flush=True)
             if rc != 0:
-                print(f"lote saiu rc={rc}; tento de novo após {args.intervalo}s",
+                print(f"lote saiu rc={rc}; tento de novo apÃ³s {args.intervalo}s",
                       flush=True)
             time.sleep(args.intervalo)
     finally:
