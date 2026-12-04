@@ -30,7 +30,6 @@ import LogoRadio from "@/app/components/LogoRadio";
 import TranscricaoRadio from "@/app/components/TranscricaoRadio";
 import MedidorLiquido from "@/app/components/react-bits/SloshGauge";
 import { useProximidadeLinha } from "@/app/components/react-bits/useProximidadeLinha";
-import { useArrastavel } from "@/lib/usarArrastavel";
 import PilhaBotao from "@/app/components/pilha/PilhaBotao";
 import { classesPilha, useSlotPilha } from "@/app/components/pilha/estadoPilha";
 import {
@@ -78,11 +77,13 @@ import {
  * também ganhou o efeito de proximidade LineSidebar: barra de acento no
  * item mais perto do ponteiro (`useProximidadeLinha`).
  *
- * ARRASTO DE VOLTA (conserto, 03/10/2026): a posição fixa tinha tirado o
- * arrasto do rádio. O dono pediu os TRÊS arrastáveis e com posição lembrada
- * — o rádio voltou a usar `useArrastavel` (chave `cp_radio_pos`). O clique
- * de play/pause continua: o gesto só é arrasto depois de 5 px e o `onClick`
- * consulta `foiArrasto()` para não tocar a estação ao mover.
+ * RÁDIO FIXO NA PILHA (conserto, 04/12/2026): o botão saiu do arrasto. Ele
+ * usava o hook `useArrastavel` e guardava o deslocamento
+ * em `cp_radio_pos`; quando a pilha de 08/11/2026 passou a posicionar o rádio
+ * por degrau (`data-cp-slot`), o `translate` antigo vencia o `bottom` e jogava
+ * o botão para a direita do Seu Nonô (dono: "tá à direita e não acima"). Um
+ * esbarrão de dedo no celular já bastava para gravar o desvio. Agora a posição
+ * é só a do slot: o rádio fica sempre no eixo da pilha, acima do Seu Nonô.
  *
  * MEDIA SESSION (dono, 18/11/2026): no celular, no tablet e no painel de mídia
  * do navegador a estação agora tem nome e controle. `navigator.mediaSession`
@@ -154,23 +155,16 @@ export default function PlayerRadio() {
   // Pilha da esquerda (dono, 08/11/2026): a rádio só aparece com o ponteiro
   // no Seu Nonô (ou em tela sem hover). Tocando ou com o índice aberto,
   // fica visível e DESCE para encostar no Seu Nonô (ver `useSlotPilha`).
+  // Sem arrasto desde 04/12/2026: o slot é a única fonte da posição.
   const radio = useSlotPilha("radio", tocando, indiceAberto);
-
-  // Arrasto com posição lembrada (pedido do dono, 03/10/2026): o botão é o
-  // quarto item da pilha (o de cima desde 08/11/2026), mas pode ser movido
-  // como o FAB do Seu Nonô.
-  // A posição persiste em `cp_radio_pos` e o clique continua separado do
-  // gesto pelo limiar de 5 px (`foiArrasto`).
-  const { estilo, arrastando, foiArrasto, handlers, resetar } =
-    useArrastavel("cp_radio_pos");
 
   // Posicionamento do índice (pedido do dono, 03/10/2026): o painel abria
   // ACIMA com `bottom-full` e, em tela baixa, o topo (com o volume) saía pela
   // borda de cima. Agora a caixa do conjunto é a âncora e o utilitário decide
   // abrir para cima ou para baixo, mantendo o volume visível e o painel
   // inteiro na tela. O índice é `position: absolute` dentro do conjunto
-  // (que é `fixed` e tem `transform` do arrasto) — por isso as coordenadas de
-  // viewport viram deslocamento relativo subtraindo a caixa da âncora.
+  // (que é `fixed`) — por isso as coordenadas de viewport viram deslocamento
+  // relativo subtraindo a caixa da âncora.
   const grupoRef = useRef<HTMLDivElement | null>(null);
   const indiceRef = useRef<HTMLDivElement | null>(null);
   // Contêiner da lista para o efeito de proximidade (LineSidebar): os itens
@@ -434,8 +428,10 @@ export default function PlayerRadio() {
         // com 8 px de emenda (dono, 07/10/2026, pediu sobreposição pequena).
         // VISÍVEL SÓ NA PILHA (dono, 08/11/2026): com o ponteiro no Seu Nonô
         // o botão entra; tocando ou com o índice aberto, fica visível.
+        // `data-cp-slot` é a ÚNICA fonte do `bottom` (globals.css, degraus da
+        // pilha). Sem `transform` de arrasto: a posição antiga em
+        // `cp_radio_pos` jogava o botão para fora do eixo (04/12/2026).
         ref={grupoRef}
-        style={estilo}
         // `left` pelo eixo comum da pilha (`--cp-pilha-centro`, globals.css):
         // o centro do botão cai na mesma linha da pata e do Seu Nonô. Com
         // `left-5` fixo isso só valia porque 20 + 48/2 = 44 por coincidência.
@@ -443,7 +439,6 @@ export default function PlayerRadio() {
         // em vez de encostar na borda esquerda da coluna.
         className={`group fixed left-[calc(var(--cp-pilha-centro)-1.375rem)] z-[44] flex flex-col items-center print:hidden ${classesPilha(radio.visivel)}`}
         data-cp-slot={radio.indice}
-        data-arrastavel-caixa
         data-nao-plataforma
         data-cp-pilha
         inert={!radio.visivel}
@@ -472,21 +467,13 @@ export default function PlayerRadio() {
             Desde 08/11/2026 o nome "Rádio" abre ao lado no hover — junto com
             a pata e o rastro, o botão só aparece com o ponteiro no Seu Nonô. */}
         <PilhaBotao
-          {...handlers}
           rotulo="Rádio"
           ativo={tocando}
           estado={estadoDoRadio(tocando)}
-          onDoubleClick={resetar}
-          onClick={() => {
-            // Gesto foi mover: não tocar a estação por acidente (limiar de
-            // 5 px no hook). Sem isto, arrastar o rádio daria play/pause.
-            if (foiArrasto()) return;
-            void tocar(idAtual ?? ESTACAO_PADRAO_RADIO);
-          }}
+          onClick={() => void tocar(idAtual ?? ESTACAO_PADRAO_RADIO)}
           aria-label={rotulo}
           aria-expanded={indiceAberto}
           aria-controls="cp-radio-indice"
-          className={arrastando ? "cursor-grabbing" : "cursor-grab"}
           icone={<IconeRadio tocando={tocando} jaTocou={jaTocou} />}
         />
 

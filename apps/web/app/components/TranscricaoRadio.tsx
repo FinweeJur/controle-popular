@@ -251,7 +251,12 @@ export default function TranscricaoRadio({ estacao }: TranscricaoRadioProps) {
       <BotaoIcone aberto={painelFixo} aoAlternar={() => setFixado((v) => !v)} />
 
       <div
-        className={`${painelFixo ? "block" : "hidden group-hover/transcricao:block group-focus-within/transcricao:block"} absolute bottom-full left-0 mb-1 w-[min(calc(100vw-2rem),22rem)] overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl`}
+        // `z-[60]`: a bolha vive DENTRO do grupo do rádio, no mesmo contexto
+        // de camadas do índice de estações (`z-50`). Sem número próprio ela
+        // pintava atrás da lista e o texto saía cortado ("Tra…") — dono,
+        // 04/12/2026. Acima do índice: enquanto a bolha está aberta, é ela
+        // que se lê; fechá-la devolve a lista.
+        className={`${painelFixo ? "block" : "hidden group-hover/transcricao:block group-focus-within/transcricao:block"} absolute bottom-full left-0 z-[60] mb-1 w-[min(calc(100vw-2rem),22rem)] overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl`}
       >
         <Cabecalho
           rotulo={rotuloStatus}
