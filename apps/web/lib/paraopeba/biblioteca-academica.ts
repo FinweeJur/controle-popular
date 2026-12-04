@@ -142,6 +142,42 @@ function normalizarTexto(texto: string): string {
   return semAcento(texto).replace(/[^a-z0-9]+/g, " ").trim();
 }
 
+/** Entidades HTML que aparecem nos resumos copiados do repositório. */
+const ENTIDADES: Record<string, string> = {
+  quot: '"',
+  amp: "&",
+  apos: "'",
+  lt: "<",
+  gt: ">",
+  nbsp: " ",
+};
+
+/** Converte `#39` ou `#x27` em caractere; `null` quando fora da faixa. */
+function codigoNumerico(codigo: string): string | null {
+  const hex = /^#[xX]/.test(codigo);
+  const n = hex ? parseInt(codigo.slice(2), 16) : parseInt(codigo.slice(1), 10);
+  if (!Number.isFinite(n)) return null;
+  if (n < 1) return null;
+  if (n > 0x10ffff) return null;
+  return String.fromCodePoint(n);
+}
+
+/**
+ * Desfaz entidades HTML do resumo da fonte (`&quot;`, `&amp;`, `&#39;`…).
+ *
+ * Cinco teses do levantamento trazem o resumo com entidade crua. Sem isto, o
+ * cartão exibiria literalmente `&quot;finos, poeirentos…&quot;` no meio da
+ * frase. Só decodifica entidade conhecida; o resto fica como veio, para não
+ * transformar texto em markup por acidente.
+ */
+export function decodificarEntidades(texto: string): string {
+  return texto.replace(/&(#[xX]?[0-9a-fA-F]+|[a-zA-Z]+);/g, (todo, codigo: string) =>
+    codigo.startsWith("#")
+      ? (codigoNumerico(codigo) ?? todo)
+      : (ENTIDADES[codigo.toLowerCase()] ?? todo),
+  );
+}
+
 function temTermo(textoNormalizado: string, termo: string): boolean {
   const alvo = normalizarTexto(termo);
   if (!alvo) return false;
@@ -162,6 +198,19 @@ function tagsDoArtigo(tags: string[]): string[] {
     .map((tag) => TAGS_ARTIGO[tag] ?? normalizarTexto(tag))
     .filter(Boolean);
   return [...new Set(["pesquisa academica", ...convertidas])];
+}
+
+/**
+ * Autoria legível: o levantamento separa autores por `|` e uma ficha termina
+ * com `||` (artefato da planilha). Sem limpar, o cartão exibe "…Piovezan||".
+ */
+function limparAutoria(autor: string | null): string | null {
+  const limpo = (autor ?? "")
+    .replace(/\s*\|\s*/g, "; ")
+    .replace(/\s*;\s*(?:;\s*)*/g, "; ")
+    .replace(/[;\s]+$/, "")
+    .trim();
+  return limpo || null;
 }
 
 function artigoParaItem(artigo: ArtigoBruto): ItemBiblioteca {
@@ -200,8 +249,8 @@ function teseParaItem(tese: Tese): ItemBiblioteca {
     origem: null,
     colecoes: ["Teses e dissertações do caso"],
     url: tese.links[0] ?? "",
-    autoria: tese.autor || null,
-    resumo: tese.resumo,
+    autoria: limparAutoria(tese.autor),
+    resumo: tese.resumo ? decodificarEntidades(tese.resumo) : tese.resumo,
     resumo_origem: "fonte",
   };
 }

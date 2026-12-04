@@ -63,8 +63,8 @@ function SecaoTesesBrumadinho() {
         Teses e dissertações do caso
       </h3>
       <p className="mt-1 text-sm text-text-soft">
-        Fatia acadêmica do levantamento BibELO marcada `destino: brumadinho`; resumo
-        abre inline e a TAG <strong>MAB</strong> marca quem cita o Movimento.
+        Fatia acadêmica do levantamento BibELO marcada <code>destino: brumadinho</code>;
+        resumo abre inline e a TAG <strong>MAB</strong> marca quem cita o Movimento.
       </p>
       <div className="mt-4">
         <TesesSanfona
@@ -152,7 +152,7 @@ function AvisoDeMetodoBiblioteca({
         guardamos título, data, tipo, tema, qual assessoria produziu e o link — o material abre no
         site da própria ATI, que é quem responde por ele e pode corrigi-lo. Nenhuma das fontes
         declara licença de uso, e sem declaração expressa a obra é de direitos reservados (Lei
-        9.610/98, art. 7º): link e título são citação, cópia não seria.
+        9.610/98, art. 7º): o link e o título são citação; copiar o arquivo não seria.
       </p>
       <p className="mt-3">
         As publicações das ATIs não têm resumo porque{" "}
@@ -164,7 +164,7 @@ function AvisoDeMetodoBiblioteca({
         A régua de dado pessoal de{" "}
         <code className="rounded bg-surface px-1.5 py-0.5">lib/paraopeba/triagem.ts</code> rodou
         sobre os {formatNumberBR(publicados + barrados)} itens das ATIs e os{" "}
-        {formatNumberBR(academicos)} trabalhos acadêmicos, e barrou{" "}
+        {formatNumberBR(academicos)} trabalhos acadêmicos; barrou{" "}
         <strong className="text-text">{formatNumberBR(barrados)}</strong>. Item barrado não é
         publicado nem em título.
       </p>
@@ -210,11 +210,11 @@ export default async function BibliotecaPage() {
         <NextLink href="/paraopeba" className="hover:text-primary">
           Paraopeba
         </NextLink>{" "}
-        · <span className="text-text">Biblioteca das assessorias</span>
+        · <span className="text-text">Biblioteca do Paraopeba</span>
       </nav>
 
       <h1 className="font-display text-[clamp(1.7em,4vw,2.4em)] leading-tight font-bold tracking-tight">
-        O que as assessorias publicaram
+        O que a biblioteca reúne
       </h1>
 
         <ResumoRealidadeBox rota="/paraopeba/biblioteca" />
@@ -244,8 +244,8 @@ export default async function BibliotecaPage() {
             <strong className="text-text">
               {formatNumberBR(itensAcademicos.length)} trabalhos acadêmicos
             </strong>{" "}
-            sobre o caso — {formatNumberBR(artigos)} artigos científicos e{" "}
-            {formatNumberBR(teses)} teses e dissertações —, no mesmo filtro.
+            sobre o caso ({formatNumberBR(artigos)} artigos científicos e{" "}
+            {formatNumberBR(teses)} teses e dissertações), no mesmo filtro.
           </p>
 
           <AvisoDeMetodoBiblioteca
@@ -269,7 +269,7 @@ export default async function BibliotecaPage() {
               id="titulo-fontes"
               className="font-display text-[clamp(1.15em,2.4vw,1.45em)] font-bold tracking-tight"
             >
-              De onde veio, e o que ficou de fora
+              De onde veio e o que ficou de fora
             </h2>
             <ul className="mt-4 flex flex-col gap-3">
               {fontes.map((f) => (
@@ -341,8 +341,8 @@ export default async function BibliotecaPage() {
 
           <div className="mt-5 rounded-2xl border border-border bg-surface-2 p-5 text-sm text-text-soft">
             <p>
-              <strong className="text-text">Autoria diferente.</strong> O acervo acima é das
-              assessorias técnicas independentes; este é do{" "}
+              <strong className="text-text">Autoria diferente.</strong> O acervo acima é o das
+              assessorias técnicas independentes; este é o do{" "}
               <strong className="text-text">Governo de MG e dos órgãos compromitentes</strong> do
               Acordo Judicial. Autoria, finalidade e destinatário são diferentes — por isso aparecem
               em seções separadas.

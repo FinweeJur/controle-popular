@@ -38,6 +38,81 @@ function formatarPct(pct: number): string {
   return `${arredondado.toFixed(1).replace(".", ",")}%`;
 }
 
+/**
+ * Rótulos com acento para valores que o dado guarda sem acento.
+ *
+ * O classificador das ATIs e o montador do Pró-Brumadinho gravam
+ * `macro_categoria` e `tags` em ASCII (`participacao`, `saude`,
+ * `Publicacoes e produtos diversos`). O valor cru continua sendo a chave do
+ * filtro; aqui só se corrige o que aparece na tela — acento e hífen.
+ */
+const ROTULO_MACRO: Record<string, string> = {
+  "Publicacoes e produtos diversos": "Publicações e produtos diversos",
+  "Videos, audio e imagens": "Vídeos, áudio e imagens",
+  "Jornais e materias": "Jornais e matérias",
+  "Estudos e relatorios tecnicos": "Estudos e relatórios técnicos",
+  "Sem classificacao": "Sem classificação",
+  "Pesquisa academica": "Pesquisa acadêmica",
+  Deliberacao: "Deliberação",
+  Legislacao: "Legislação",
+  "Manual e comunicacao": "Manual e comunicação",
+  "Prestacao de contas": "Prestação de contas",
+  "Relatorio ambiental": "Relatório ambiental",
+};
+
+const ROTULO_TAG: Record<string, string> = {
+  participacao: "participação",
+  reparacao: "reparação",
+  saude: "saúde",
+  educacao: "educação",
+  indenizacao: "indenização",
+  agua: "água",
+  "seguranca das estruturas": "segurança das estruturas",
+  "regularizacao fundiaria": "regularização fundiária",
+  criancas: "crianças",
+  "populacao negra": "população negra",
+  "pesquisa academica": "pesquisa acadêmica",
+  "evidencia cientifica": "evidência científica",
+  "direito e reparacao": "direito e reparação",
+  "agua e sedimento": "água e sedimento",
+  "saude humana": "saúde humana",
+  "governanca e participacao": "governança e participação",
+  "territorio e uso do solo": "território e uso do solo",
+  "valoracao economica": "valoração econômica",
+  "pessoas com deficiencia": "pessoas com deficiência",
+  "acordo-judicial": "acordo judicial",
+  "fortalecimento-servico-publico": "fortalecimento do serviço público",
+  "governanca-comites": "governança e comitês",
+  "historico-rompimento": "histórico do rompimento",
+  legislacao: "legislação",
+  "participacao-popular": "participação popular",
+  "pesquisa-academica": "pesquisa acadêmica",
+  "prestacao-de-contas": "prestação de contas",
+  "qualidade-da-agua": "qualidade da água",
+  "reparacao-socioambiental": "reparação socioambiental",
+  "reparacao-socioeconomica": "reparação socioeconômica",
+  "seguranca-hidrica": "segurança hídrica",
+  "valores-e-financas": "valores e finanças",
+};
+
+/** Correções pontuais de tema declarado pela fonte (typo ou caixa). */
+const ROTULO_TEMA: Record<string, string> = {
+  "Marcadores Socias da Diferença": "Marcadores Sociais da Diferença",
+  "Pessoas Com Deficiência": "Pessoas com Deficiência",
+};
+
+function rotuloMacro(valor: string): string {
+  return ROTULO_MACRO[valor] ?? valor;
+}
+
+function rotuloTag(valor: string): string {
+  return ROTULO_TAG[valor] ?? valor.replace(/-/g, " ");
+}
+
+function rotuloTema(valor: string): string {
+  return ROTULO_TEMA[valor] ?? valor;
+}
+
 /** Filtro e ordenação do acervo — puro, para o compilador preservar a memoização. */
 function filtrarBiblioteca(
   itens: ItemBiblioteca[],
@@ -165,7 +240,7 @@ function GraficoBarrasMacro({ dados }: { dados: { valor: string; count: number }
       {dados.map((d) => (
         <li key={d.valor}>
           <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs font-medium text-text">{d.valor}</span>
+            <span className="text-xs font-medium text-text">{rotuloMacro(d.valor)}</span>
             <span className="shrink-0 text-xs tabular-nums text-text-soft">
               {formatNumberBR(d.count)} · {formatarPct((d.count / total) * 100)}
             </span>
@@ -214,7 +289,7 @@ function ResumoDoAcervo({
         <div className="rounded-2xl border border-border bg-surface p-4">
           <p className="text-xs font-medium text-text-soft">Maior categoria</p>
           <p className="mt-1 font-display text-lg font-bold leading-tight text-text">
-            {contagemMacro[0]?.valor ?? "—"}
+            {contagemMacro[0] ? rotuloMacro(contagemMacro[0].valor) : "—"}
           </p>
           <p className="mt-0.5 text-xs text-text-soft">
             {contagemMacro[0] ? `${formatNumberBR(contagemMacro[0].count)} itens` : ""}
@@ -230,7 +305,7 @@ function ResumoDoAcervo({
         <div className="rounded-2xl border border-border bg-surface p-4">
           <p className="text-xs font-medium text-text-soft">Tag mais frequente</p>
           <p className="mt-1 font-display text-lg font-bold leading-tight text-text">
-            {contagemTag[0]?.valor ?? "—"}
+            {contagemTag[0] ? rotuloTag(contagemTag[0].valor) : "—"}
           </p>
           <p className="mt-0.5 text-xs text-text-soft">
             {contagemTag[0] ? `${formatNumberBR(contagemTag[0].count)} ocorrências` : ""}
@@ -247,7 +322,7 @@ function ResumoDoAcervo({
         <dl className="mt-3 grid grid-cols-1 gap-1 text-xs text-text-soft sm:grid-cols-2">
           {contagemMacro.map((d) => (
             <div key={d.valor} className="flex justify-between gap-2">
-              <dt>{d.valor}</dt>
+              <dt>{rotuloMacro(d.valor)}</dt>
               <dd className="font-medium text-text">{formatNumberBR(d.count)}</dd>
             </div>
           ))}
@@ -474,7 +549,7 @@ export default function BibliotecaClient({
               <option value="todos">Todos os temas</option>
               {temas.map((t) => (
                 <option key={t} value={t}>
-                  {t}
+                  {rotuloTema(t)}
                 </option>
               ))}
             </select>
@@ -495,7 +570,7 @@ export default function BibliotecaClient({
               <option value="todos">Todas as categorias</option>
               {macros.map((m) => (
                 <option key={m} value={m}>
-                  {m}
+                  {rotuloMacro(m)}
                 </option>
               ))}
             </select>
@@ -516,7 +591,7 @@ export default function BibliotecaClient({
               <option value="todos">Todas as tags</option>
               {tags.map((t) => (
                 <option key={t} value={t}>
-                  {t}
+                  {rotuloTag(t)}
                 </option>
               ))}
             </select>
@@ -562,7 +637,7 @@ export default function BibliotecaClient({
               disabled={lista.length === 0}
               className="cp-btn-anim rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text-soft transition-colors hover:text-text disabled:cursor-not-allowed disabled:opacity-45"
             >
-              Baixar CSV do filtrado ({formatNumberBR(lista.length)})
+              Baixar CSV dos resultados ({formatNumberBR(lista.length)})
             </button>
             <button
               type="button"
@@ -588,8 +663,8 @@ export default function BibliotecaClient({
           onClick={() => setVisiveis((v) => v + LOTE)}
           className="cp-btn-anim mt-5 w-full rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-medium text-text-soft transition-colors hover:text-text"
         >
-          Ver mais {formatNumberBR(Math.min(LOTE, lista.length - visiveis))} de{" "}
-          {formatNumberBR(lista.length - visiveis)} restantes
+          Ver mais {formatNumberBR(Math.min(LOTE, lista.length - visiveis))} (
+          {formatNumberBR(lista.length - visiveis)} restantes)
         </button>
       )}
 
@@ -610,6 +685,162 @@ export default function BibliotecaClient({
   );
 }
 
+/**
+ * Resumo do cartão com corte em três linhas.
+ *
+ * Os resumos das teses/dissertações vêm inteiros do repositório e chegam a
+ * milhares de caracteres — sozinhos, faziam um cartão ocupar a tela toda. O
+ * texto continua acessível: o corte é visual e o botão revela o restante.
+ */
+function ResumoDoCartao({
+  texto,
+  origem,
+}: {
+  texto: string;
+  origem?: "fonte" | "modelo";
+}) {
+  const [aberto, setAberto] = useState(false);
+  const longo = texto.length > 280;
+  return (
+    <div className="mt-1.5">
+      <p
+        className={`text-sm leading-snug text-text-soft ${
+          longo && !aberto ? "line-clamp-3" : ""
+        }`}
+      >
+        {texto}
+        {origem === "modelo" && (
+          <span className="ml-2 inline-block rounded bg-surface-2 px-1.5 py-0.5 text-[12px] font-medium text-text-soft">
+            resumo gerado por IA
+          </span>
+        )}
+      </p>
+      {longo && (
+        <button
+          type="button"
+          onClick={() => setAberto((v) => !v)}
+          aria-expanded={aberto}
+          className="mt-1 text-[12px] font-medium text-primary underline underline-offset-2 hover:text-accent"
+        >
+          {aberto ? "Ver menos" : "Ver resumo completo"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Linha de metadado do cartão: tipo/selo, data, categoria, origem e autoria.
+ *
+ * Separada do cartão para o componente principal não passar do teto de
+ * complexidade do CodeScene — e porque esta é a única parte que decide o que
+ * mostrar em cada tipo de acervo.
+ */
+function MetaDoItem({
+  item,
+  atiLabel,
+}: {
+  item: ItemBiblioteca;
+  atiLabel: Record<AtiBiblioteca, string>;
+}) {
+  /* Artigos e teses só têm ANO na fonte; o dado guarda 1º de janeiro como
+     marcador. Mostrar "01/01/2025" inventaria um dia que ninguém publicou. */
+  const dataTexto =
+    item.ati === "academico" && item.data?.endsWith("-01-01")
+      ? item.data.slice(0, 4)
+      : item.data
+        ? formatDateBR(item.data)
+        : "sem data na fonte";
+  return (
+    <p className="mt-1 text-xs leading-snug text-text-soft">
+      {item.ati === "academico" ? (
+        <>
+          <span className="font-medium text-text">{item.tipo}</span> ·{" "}
+        </>
+      ) : (
+        <span className="mr-1.5 inline-block rounded-full bg-surface-2 px-2 py-0.5 align-middle text-[12px] font-medium text-text-soft">
+          {atiLabel[item.ati]}
+        </span>
+      )}
+      {" "}
+      {dataTexto} · {rotuloMacro(item.macro_categoria)}
+      {item.origem ? ` · ${item.origem}` : ""}
+      {item.autoria ? ` · ${item.autoria}` : ""}
+    </p>
+  );
+}
+
+/**
+ * Etiquetas clicáveis e o link da fonte.
+ *
+ * Origem e autoria NÃO entram aqui: as etiquetas filtram por ASSUNTO, e
+ * "Produção de parceiros" é uma afirmação sobre quem escreveu.
+ */
+function EtiquetasDoItem({
+  item,
+  onTermo,
+}: {
+  item: ItemBiblioteca;
+  onTermo: (t: string) => void;
+}) {
+  const tags = item.tags ?? [];
+  const temas = item.temas ?? [];
+  const colecoes = item.colecoes ?? [];
+  const temEtiquetas = tags.length + temas.length + colecoes.length > 0;
+  if (!temEtiquetas && !item.url) return null;
+  return (
+    <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+      {temEtiquetas && (
+        <div className="flex flex-wrap gap-1">
+          {tags.map((t) => (
+            <button
+              key={`tag-${t}`}
+              type="button"
+              onClick={() => onTermo(t)}
+              aria-label={`Filtrar por tag: ${rotuloTag(t)}`}
+              className="cp-btn-anim rounded-full border border-border bg-surface px-2 py-0 text-[12px] leading-5 text-text-soft transition-colors hover:border-primary hover:text-primary"
+            >
+              {rotuloTag(t)}
+            </button>
+          ))}
+          {temas.map((t) => (
+            <button
+              key={`tema-${t}`}
+              type="button"
+              onClick={() => onTermo(t)}
+              aria-label={`Filtrar por: ${rotuloTema(t)}`}
+              className="cp-btn-anim rounded-full bg-surface-2 px-2 py-0 text-[12px] leading-5 text-text-soft transition-colors hover:bg-primary hover:text-primary-ink"
+            >
+              {rotuloTema(t)}
+            </button>
+          ))}
+          {colecoes.map((c) => (
+            <button
+              key={`colecao-${c}`}
+              type="button"
+              onClick={() => onTermo(c)}
+              aria-label={`Filtrar por: ${c}`}
+              className="cp-btn-anim rounded-full bg-surface-2 px-2 py-0 text-[12px] leading-5 text-text-soft transition-colors hover:bg-primary hover:text-primary-ink"
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      )}
+      {item.url && (
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-medium text-primary underline underline-offset-2 hover:text-accent"
+        >
+          Abrir na fonte ↗
+        </a>
+      )}
+    </div>
+  );
+}
+
 function ItemDaBiblioteca({
   item,
   atiLabel,
@@ -620,65 +851,17 @@ function ItemDaBiblioteca({
   onTermo: (t: string) => void;
 }) {
   return (
-    <li className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <p className="font-display font-semibold text-text">{item.titulo}</p>
-        <span className="shrink-0 rounded-full bg-surface-2 px-2.5 py-1 text-xs font-medium text-text-soft">
-          {atiLabel[item.ati]}
-        </span>
-      </div>
-      {/* Origem e autoria entram na linha de metadado, não entre as etiquetas
-          clicáveis: as etiquetas filtram por ASSUNTO, e "Produção de parceiros"
-          é uma afirmação sobre quem escreveu. */}
-      <p className="mt-1 text-xs text-text-soft">
-        {item.data ? formatDateBR(item.data) : "sem data na fonte"} · {item.macro_categoria}
-        {item.origem ? ` · ${item.origem}` : ""}
-        {item.autoria ? ` · ${item.autoria}` : ""}
-      </p>
+    <li className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
+      {/* O título ocupa a largura inteira. Antes o selo da fonte ficava ao
+          lado dele: no celular sobravam ~200 px para um título de 250
+          caracteres, que virava 14 linhas. O selo desceu para a linha de
+          metadado, onde cabe sem roubar largura do título. */}
+      <p className="font-display font-semibold leading-snug text-text">{item.titulo}</p>
+      <MetaDoItem item={item} atiLabel={atiLabel} />
       {item.resumo && item.resumo.trim().length > 0 && (
-        <p className="mt-2 text-sm text-text-soft">
-          {item.resumo}
-          {item.resumo_origem === "modelo" && (
-            <span className="ml-2 inline-block rounded bg-surface-2 px-1.5 py-0.5 text-[12px] font-medium text-text-soft">
-              resumo gerado por IA
-            </span>
-          )}
-        </p>
+        <ResumoDoCartao texto={item.resumo} origem={item.resumo_origem} />
       )}
-      {((item.temas?.length ?? 0) > 0 || (item.colecoes?.length ?? 0) > 0 || (item.tags?.length ?? 0) > 0) && (
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {(item.tags ?? []).map((t) => (
-            <button
-              key={`tag-${t}`}
-              type="button"
-              onClick={() => onTermo(t)}
-              aria-label={`Filtrar por tag: ${t}`}
-              className="cp-btn-anim rounded-full border border-border bg-surface px-2 py-0.5 text-[12px] text-text-soft transition-colors hover:border-primary hover:text-primary"
-            >
-              {t}
-            </button>
-          ))}
-          {[...(item.temas ?? []), ...(item.colecoes ?? [])].map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => onTermo(t)}
-              aria-label={`Filtrar por: ${t}`}
-              className="cp-btn-anim rounded-full bg-surface-2 px-2 py-0.5 text-[12px] text-text-soft transition-colors hover:bg-primary hover:text-primary-ink"
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      )}
-      <a
-        href={item.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 inline-block text-xs font-medium text-primary underline underline-offset-2 hover:text-accent"
-      >
-        Abrir na fonte original ↗
-      </a>
+      <EtiquetasDoItem item={item} onTermo={onTermo} />
     </li>
   );
 }
