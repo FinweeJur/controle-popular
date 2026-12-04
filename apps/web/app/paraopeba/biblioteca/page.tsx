@@ -19,6 +19,7 @@ import {
   coberturaProBrumadinho,
   fontesProBrumadinho,
 } from "@/lib/paraopeba/biblioteca-probrumadinho";
+import { bibliotecaAcademica } from "@/lib/paraopeba/biblioteca-academica";
 import BibliotecaClient from "./BibliotecaClient";
 import TesesSanfona from "@/app/components/TesesSanfona";
 import { tesesPorDestino } from "@/lib/biblioteca/teses";
@@ -132,8 +133,47 @@ function SecaoFonteEeMetodoPB({
   );
 }
 
+/** Aviso de método, não rodapé jurídico: quem chega aqui procurando um PDF
+    precisa saber, ANTES de clicar, que o arquivo abre no site da assessoria.
+    Extraído da página para ela ficar sob o teto de método grande do CodeScene. */
+function AvisoDeMetodoBiblioteca({
+  publicados,
+  barrados,
+  academicos,
+}: {
+  publicados: number;
+  barrados: number;
+  academicos: number;
+}) {
+  return (
+    <div className="mt-5 rounded-2xl border border-border bg-surface-2 p-5 text-sm text-text-soft">
+      <p>
+        <strong className="text-text">Este portal não hospeda os arquivos.</strong> De cada item
+        guardamos título, data, tipo, tema, qual assessoria produziu e o link — o material abre no
+        site da própria ATI, que é quem responde por ele e pode corrigi-lo. Nenhuma das fontes
+        declara licença de uso, e sem declaração expressa a obra é de direitos reservados (Lei
+        9.610/98, art. 7º): link e título são citação, cópia não seria.
+      </p>
+      <p className="mt-3">
+        As publicações das ATIs não têm resumo porque{" "}
+        <strong className="text-text">nenhuma das fontes publica um</strong>. Escrever um aqui seria
+        este portal resumindo obra de terceiro e assinando embaixo. Nos trabalhos acadêmicos, o
+        resumo exibido é o do repositório oficial, quando existe.
+      </p>
+      <p className="mt-3">
+        A régua de dado pessoal de{" "}
+        <code className="rounded bg-surface px-1.5 py-0.5">lib/paraopeba/triagem.ts</code> rodou
+        sobre os {formatNumberBR(publicados + barrados)} itens das ATIs e os{" "}
+        {formatNumberBR(academicos)} trabalhos acadêmicos, e barrou{" "}
+        <strong className="text-text">{formatNumberBR(barrados)}</strong>. Item barrado não é
+        publicado nem em título.
+      </p>
+    </div>
+  );
+}
+
 export default async function BibliotecaPage() {
-  const [itens, cobertura, fontes, itensPB, coberturaPB, fontesPB] = await Promise.all([
+  const [itensAti, cobertura, fontes, itensPB, coberturaPB, fontesPB] = await Promise.all([
     bibliotecaAti(),
     coberturaBiblioteca(),
     fontesBiblioteca(),
@@ -141,6 +181,14 @@ export default async function BibliotecaPage() {
     coberturaProBrumadinho(),
     fontesProBrumadinho(),
   ]);
+  // Artigos e teses/dissertações do caso entram na MESMA lista filtrável: o
+  // dono pediu os tipos "Artigo" e "Dissertação" dentro da biblioteca, não
+  // numa seção separada (04/12/2026). A sanfona acadêmica continua abaixo,
+  // como leitura curada com resumo inline.
+  const itensAcademicos = bibliotecaAcademica();
+  const itens = [...itensAti, ...itensAcademicos];
+  const artigos = itensAcademicos.filter((i) => i.tipo === "Artigo").length;
+  const teses = itensAcademicos.length - artigos;
   const tipos = tiposDaBiblioteca(itens);
   const temas = temasDaBiblioteca(itens);
   const macros = macrosDaBiblioteca(itens);
@@ -192,38 +240,19 @@ export default async function BibliotecaPage() {
             {formatDateBR(cobertura.periodo.de)} a{" "}
             {formatDateBR(cobertura.periodo.ate)} — cartilhas, boletins, jornais,
             programas de rádio, vídeos, documentos técnicos e os produtos que cada ATI entrega no
-            plano de trabalho.
+            plano de trabalho. A elas se somam{" "}
+            <strong className="text-text">
+              {formatNumberBR(itensAcademicos.length)} trabalhos acadêmicos
+            </strong>{" "}
+            sobre o caso — {formatNumberBR(artigos)} artigos científicos e{" "}
+            {formatNumberBR(teses)} teses e dissertações —, no mesmo filtro.
           </p>
 
-          {/* Aviso de método, não rodapé jurídico: quem chega aqui procurando um
-              PDF precisa saber, ANTES de clicar, que o arquivo abre no site da
-              assessoria. Esconder isso no fim da página faria a tela parecer um
-              repositório que ela não é. */}
-          <div className="mt-5 rounded-2xl border border-border bg-surface-2 p-5 text-sm text-text-soft">
-            <p>
-              <strong className="text-text">Este portal não hospeda os arquivos.</strong> De cada
-              item guardamos título, data, tipo, tema, qual assessoria produziu e o link — o
-              material abre no site da própria ATI, que é quem responde por ele e pode corrigi-lo.
-              Nenhuma das fontes declara licença de uso, e sem declaração expressa a obra é de
-              direitos reservados (Lei 9.610/98, art. 7º): link e título são citação, cópia não
-              seria.
-            </p>
-            <p className="mt-3">
-              Não há resumo em nenhum item porque{" "}
-              <strong className="text-text">nenhuma das fontes publica um</strong>. Escrever um aqui
-              seria este portal resumindo obra de terceiro e assinando embaixo.
-            </p>
-            <p className="mt-3">
-              A régua de dado pessoal de{" "}
-              <code className="rounded bg-surface px-1.5 py-0.5">lib/paraopeba/triagem.ts</code>{" "}
-              rodou sobre os {formatNumberBR(cobertura.publicados + cobertura.barradosPelaTriagem)}{" "}
-              itens coletados e barrou{" "}
-              <strong className="text-text">
-                {formatNumberBR(cobertura.barradosPelaTriagem)}
-              </strong>
-              . Item barrado não é publicado nem em título.
-            </p>
-          </div>
+          <AvisoDeMetodoBiblioteca
+            publicados={cobertura.publicados}
+            barrados={cobertura.barradosPelaTriagem}
+            academicos={itensAcademicos.length}
+          />
 
           <BibliotecaClient
             itens={itens}
@@ -340,6 +369,7 @@ export default async function BibliotecaPage() {
             tags={tagsPB}
             atis={atisPB}
             atiLabel={ATI_BIBLIOTECA_LABEL}
+            idPrefix="bib-pb"
           />
 
           <SecaoTesesBrumadinho />

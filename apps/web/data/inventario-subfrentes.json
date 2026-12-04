@@ -2873,9 +2873,12 @@
    "arquivo": "apps/web/app/paraopeba/biblioteca/page.tsx",
    "dinamica": false,
    "fontes": [
+    "biblioteca-ati.json",
+    "biblioteca-pro-brumadinho.json",
+    "biblioteca-evidencias-cientificas.json",
     "biblioteca-teses-atingidos.json"
    ],
-   "registros": 424,
+   "registros": 841,
    "classe": "tem-dado"
   },
   {

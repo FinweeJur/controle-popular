@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 
 import { formatDateBR, formatNumberBR } from "@/lib/betim/format";
 import { semAcento } from "@/lib/busca/normalizar";
+import BarraAnimada from "@/app/components/dados/BarraAnimada";
 import type { AtiBiblioteca, ItemBiblioteca } from "@/lib/paraopeba/biblioteca";
 
 /**
@@ -31,14 +32,11 @@ type Ordem = "recente" | "antigo" | "az";
 /** Quantos itens a lista mostra antes do primeiro "ver mais". */
 const LOTE = 60;
 
-const CORES_MACRO: Record<string, string> = {
-  "Jornais e materias": "var(--color-chart-1)",
-  "Estudos e relatorios tecnicos": "var(--color-chart-2)",
-  "Videos, audio e imagens": "var(--color-chart-3)",
-  "Cartilhas e materiais educativos": "var(--color-chart-4)",
-  "Publicacoes e produtos diversos": "var(--color-chart-5)",
-  "Sem classificacao": "var(--color-chart-6)",
-};
+/** Percentual com uma casa, no padrão brasileiro (vírgula). */
+function formatarPct(pct: number): string {
+  const arredondado = Math.round(pct * 10) / 10;
+  return `${arredondado.toFixed(1).replace(".", ",")}%`;
+}
 
 /** Filtro e ordenação do acervo — puro, para o compilador preservar a memoização. */
 function filtrarBiblioteca(
@@ -147,44 +145,115 @@ function baixarCsv(conteudo: string, nomeArquivo: string) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Distribuição por macro-categoria em barras HTML.
+ *
+ * Antes era um SVG de 320 px com rótulo de 10 px colado na barra: fora do
+ * padrão (fonte mínima 12 px, regra 5.16), espremido e sem respiro entre as
+ * linhas. Agora cada categoria ocupa uma linha com rótulo e número na mesma
+ * base, barra de 10 px de altura logo abaixo e 16 px entre linhas. A cor é
+ * única (`primary`) porque a identidade vem do rótulo, não da cor — e as
+ * antigas variáveis `--color-chart-1..6` nunca existiram no tema, então as
+ * barras do SVG renderizavam sem preenchimento.
+ */
 function GraficoBarrasMacro({ dados }: { dados: { valor: string; count: number }[] }) {
   const total = dados.reduce((s, d) => s + d.count, 0);
   if (total === 0) return null;
-  const alturaBarra = 24;
-  const espaco = 8;
-  const largura = 320;
-  const altura = dados.length * (alturaBarra + espaco) + espaco;
+  const maior = Math.max(...dados.map((d) => d.count));
   return (
-    <svg
-      viewBox={`0 0 ${largura} ${altura}`}
-      role="img"
-      aria-label="Distribuicao do acervo por macro-categoria"
-      className="w-full max-w-sm"
-    >
-      <title>Distribuicao do acervo por macro-categoria</title>
-      {dados.map((d, i) => {
-        const y = i * (alturaBarra + espaco) + espaco;
-        const w = (d.count / total) * (largura - 80);
-        return (
-          <g key={d.valor}>
-            <rect
-              x={0}
-              y={y}
-              width={w}
-              height={alturaBarra}
-              rx={4}
-              fill={CORES_MACRO[d.valor] ?? "var(--color-chart-6)"}
+    <ul className="flex flex-col gap-4">
+      {dados.map((d) => (
+        <li key={d.valor}>
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-xs font-medium text-text">{d.valor}</span>
+            <span className="shrink-0 text-xs tabular-nums text-text-soft">
+              {formatNumberBR(d.count)} · {formatarPct((d.count / total) * 100)}
+            </span>
+          </div>
+          <div
+            aria-hidden="true"
+            className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-chart-track"
+          >
+            <BarraAnimada
+              valor={d.count}
+              maximo={maior}
+              className="h-full rounded-full bg-primary"
             />
-            <text x={w + 6} y={y + alturaBarra / 2 + 4} fontSize={10} className="fill-text-soft">
-              {d.count}
-            </text>
-            <text x={0} y={y - 3} fontSize={10} className="fill-text-soft">
-              {d.valor}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Cartões de topo e distribuição por categoria.
+ *
+ * Extraído do componente principal para ele não passar do teto de método
+ * grande do CodeScene — e porque este bloco só LÊ números já calculados.
+ */
+function ResumoDoAcervo({
+  itens,
+  contagemMacro,
+  contagemTag,
+  comTag,
+}: {
+  itens: ItemBiblioteca[];
+  contagemMacro: { valor: string; count: number }[];
+  contagemTag: { valor: string; count: number }[];
+  comTag: number;
+}) {
+  return (
+    <>
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-2xl border border-border bg-surface p-4">
+          <p className="text-xs font-medium text-text-soft">Itens no acervo</p>
+          <p className="mt-1 font-display text-2xl font-bold text-text">{formatNumberBR(itens.length)}</p>
+          <p className="mt-0.5 text-xs text-text-soft">publicações e pesquisa</p>
+        </div>
+        <div className="rounded-2xl border border-border bg-surface p-4">
+          <p className="text-xs font-medium text-text-soft">Maior categoria</p>
+          <p className="mt-1 font-display text-lg font-bold leading-tight text-text">
+            {contagemMacro[0]?.valor ?? "—"}
+          </p>
+          <p className="mt-0.5 text-xs text-text-soft">
+            {contagemMacro[0] ? `${formatNumberBR(contagemMacro[0].count)} itens` : ""}
+          </p>
+        </div>
+        <div className="rounded-2xl border border-border bg-surface p-4">
+          <p className="text-xs font-medium text-text-soft">Com tag de assunto</p>
+          <p className="mt-1 font-display text-2xl font-bold text-text">{formatNumberBR(comTag)}</p>
+          <p className="mt-0.5 text-xs text-text-soft">
+            {formatNumberBR(itens.length - comTag)} sem tag
+          </p>
+        </div>
+        <div className="rounded-2xl border border-border bg-surface p-4">
+          <p className="text-xs font-medium text-text-soft">Tag mais frequente</p>
+          <p className="mt-1 font-display text-lg font-bold leading-tight text-text">
+            {contagemTag[0]?.valor ?? "—"}
+          </p>
+          <p className="mt-0.5 text-xs text-text-soft">
+            {contagemTag[0] ? `${formatNumberBR(contagemTag[0].count)} ocorrências` : ""}
+          </p>
+        </div>
+      </div>
+
+      <div className="mb-6 rounded-2xl border border-border bg-surface p-4">
+        <p className="text-xs font-medium text-text-soft">Distribuição por categoria</p>
+        <div className="mt-3">
+          <GraficoBarrasMacro dados={contagemMacro} />
+        </div>
+        {/* Alternativa em texto para acessibilidade e para quem não vê as barras */}
+        <dl className="mt-3 grid grid-cols-1 gap-1 text-xs text-text-soft sm:grid-cols-2">
+          {contagemMacro.map((d) => (
+            <div key={d.valor} className="flex justify-between gap-2">
+              <dt>{d.valor}</dt>
+              <dd className="font-medium text-text">{formatNumberBR(d.count)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </>
   );
 }
 
@@ -196,9 +265,26 @@ interface Props {
   tags: string[];
   atis: AtiBiblioteca[];
   atiLabel: Record<AtiBiblioteca, string>;
+  /**
+   * Prefixo dos `id` do formulário. A página renderiza este componente duas
+   * vezes (acervo das ATIs e acervo do Acordo); sem prefixo, os dois conjuntos
+   * repetiriam `bib-tipo`, `titulo-acervo` etc. e o `htmlFor` do segundo
+   * apontaria para o primeiro.
+   */
+  idPrefix?: string;
 }
 
-export default function BibliotecaClient({ itens, tipos, temas, macros, tags, atis, atiLabel }: Props) {
+export default function BibliotecaClient({
+  itens,
+  tipos,
+  temas,
+  macros,
+  tags,
+  atis,
+  atiLabel,
+  idPrefix = "bib",
+}: Props) {
+  const id = (nome: string) => `${idPrefix}-${nome}`;
   const [busca, setBusca] = useState("");
   const [de, setDe] = useState("");
   const [ate, setAte] = useState("");
@@ -268,60 +354,17 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
     "rounded-lg border border-border bg-bg px-3 py-1.5 text-sm text-text focus:border-primary focus:outline-none";
 
   return (
-    <section className="mt-8" aria-labelledby="titulo-acervo">
-      <h2 id="titulo-acervo" className="sr-only">
+    <section className="mt-8" aria-labelledby={id("titulo-acervo")}>
+      <h2 id={id("titulo-acervo")} className="sr-only">
         Acervo filtrável
       </h2>
 
-      {/* ═══ CARTÕES DE TOPO + GRÁFICO ═══ */}
-      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-border bg-surface p-4">
-          <p className="text-xs font-medium text-text-soft">Publicações</p>
-          <p className="mt-1 font-display text-2xl font-bold text-text">{formatNumberBR(itens.length)}</p>
-          <p className="mt-0.5 text-xs text-text-soft">itens no acervo</p>
-        </div>
-        <div className="rounded-2xl border border-border bg-surface p-4">
-          <p className="text-xs font-medium text-text-soft">Maior categoria</p>
-          <p className="mt-1 font-display text-lg font-bold leading-tight text-text">
-            {contagemMacro[0]?.valor ?? "—"}
-          </p>
-          <p className="mt-0.5 text-xs text-text-soft">
-            {contagemMacro[0] ? `${formatNumberBR(contagemMacro[0].count)} itens` : ""}
-          </p>
-        </div>
-        <div className="rounded-2xl border border-border bg-surface p-4">
-          <p className="text-xs font-medium text-text-soft">Com tag de assunto</p>
-          <p className="mt-1 font-display text-2xl font-bold text-text">{formatNumberBR(comTag)}</p>
-          <p className="mt-0.5 text-xs text-text-soft">
-            {formatNumberBR(itens.length - comTag)} sem tag
-          </p>
-        </div>
-        <div className="rounded-2xl border border-border bg-surface p-4">
-          <p className="text-xs font-medium text-text-soft">Tag mais frequente</p>
-          <p className="mt-1 font-display text-lg font-bold leading-tight text-text">
-            {contagemTag[0]?.valor ?? "—"}
-          </p>
-          <p className="mt-0.5 text-xs text-text-soft">
-            {contagemTag[0] ? `${formatNumberBR(contagemTag[0].count)} ocorrências` : ""}
-          </p>
-        </div>
-      </div>
-
-      <div className="mb-6 rounded-2xl border border-border bg-surface p-4">
-        <p className="text-xs font-medium text-text-soft">Distribuição por categoria</p>
-        <div className="mt-3">
-          <GraficoBarrasMacro dados={contagemMacro} />
-        </div>
-        {/* Alternativa em texto para acessibilidade e para quem não carrega SVG */}
-        <dl className="mt-3 grid grid-cols-1 gap-1 text-xs text-text-soft sm:grid-cols-2">
-          {contagemMacro.map((d) => (
-            <div key={d.valor} className="flex justify-between gap-2">
-              <dt>{d.valor}</dt>
-              <dd className="font-medium text-text">{formatNumberBR(d.count)}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      <ResumoDoAcervo
+        itens={itens}
+        contagemMacro={contagemMacro}
+        contagemTag={contagemTag}
+        comTag={comTag}
+      />
 
       <div
         role="search"
@@ -330,11 +373,11 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
       >
         <div className="flex flex-wrap items-end gap-3">
           <div className="flex min-w-[200px] flex-[2] flex-col">
-            <label htmlFor="bib-busca" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("busca")} className="mb-1 text-xs font-medium text-text-soft">
               Buscar
             </label>
             <input
-              id="bib-busca"
+              id={id("busca")}
               type="search"
               value={busca}
               onChange={(e) => {
@@ -346,11 +389,11 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
             />
           </div>
           <div className="flex flex-col">
-            <label htmlFor="bib-de" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("de")} className="mb-1 text-xs font-medium text-text-soft">
               De
             </label>
             <input
-              id="bib-de"
+              id={id("de")}
               type="date"
               value={de}
               min={faixa.min}
@@ -360,11 +403,11 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
             />
           </div>
           <div className="flex flex-col">
-            <label htmlFor="bib-ate" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("ate")} className="mb-1 text-xs font-medium text-text-soft">
               Até
             </label>
             <input
-              id="bib-ate"
+              id={id("ate")}
               type="date"
               value={ate}
               min={faixa.min}
@@ -374,11 +417,11 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
             />
           </div>
           <div className="flex flex-col">
-            <label htmlFor="bib-ordem" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("ordem")} className="mb-1 text-xs font-medium text-text-soft">
               Ordenar
             </label>
             <select
-              id="bib-ordem"
+              id={id("ordem")}
               value={ordem}
               onChange={(e) => setOrdem(e.target.value as Ordem)}
               className={campo}
@@ -392,11 +435,11 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
 
         <div className="mt-3 flex flex-wrap items-end gap-3">
           <div className="flex min-w-[180px] flex-1 flex-col">
-            <label htmlFor="bib-tipo" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("tipo")} className="mb-1 text-xs font-medium text-text-soft">
               Tipo de material
             </label>
             <select
-              id="bib-tipo"
+              id={id("tipo")}
               value={tipo}
               onChange={(e) => {
                 setTipo(e.target.value);
@@ -413,14 +456,14 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
             </select>
           </div>
           <div className="flex min-w-[180px] flex-1 flex-col">
-            <label htmlFor="bib-tema" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("tema")} className="mb-1 text-xs font-medium text-text-soft">
               Tema{" "}
               <span className="font-normal">
                 ({formatNumberBR(comTema)} dos {formatNumberBR(itens.length)} itens têm)
               </span>
             </label>
             <select
-              id="bib-tema"
+              id={id("tema")}
               value={tema}
               onChange={(e) => {
                 setTema(e.target.value);
@@ -437,11 +480,11 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
             </select>
           </div>
           <div className="flex min-w-[180px] flex-1 flex-col">
-            <label htmlFor="bib-macro" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("macro")} className="mb-1 text-xs font-medium text-text-soft">
               Categoria
             </label>
             <select
-              id="bib-macro"
+              id={id("macro")}
               value={macro}
               onChange={(e) => {
                 setMacro(e.target.value);
@@ -458,11 +501,11 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
             </select>
           </div>
           <div className="flex min-w-[180px] flex-1 flex-col">
-            <label htmlFor="bib-tag" className="mb-1 text-xs font-medium text-text-soft">
+            <label htmlFor={id("tag")} className="mb-1 text-xs font-medium text-text-soft">
               Tag
             </label>
             <select
-              id="bib-tag"
+              id={id("tag")}
               value={tag}
               onChange={(e) => {
                 setTag(e.target.value);
@@ -480,7 +523,7 @@ export default function BibliotecaClient({ itens, tipos, temas, macros, tags, at
           </div>
         </div>
 
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filtrar por assessoria">
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filtrar por fonte">
           {atis.map((sigla) => (
             <button
               key={sigla}

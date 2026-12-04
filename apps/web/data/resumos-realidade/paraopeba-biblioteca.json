@@ -1,10 +1,13 @@
 {
  "rota": "/paraopeba/biblioteca",
- "geradoEm": "2026-11-08",
+ "geradoEm": "2026-12-04",
  "verificado": true,
- "markdown": "# O que os dados de Paraopeba · Biblioteca mostram\n\nA página reúne 424 registros de um acervo ligado à rota Paraopeba. São trabalhos acadêmicos, e o número dá para ler direto: 273 dissertações e 127 teses. [medido — dados da página]\n\nQuase tudo está em português: 395 registros marcados como \"por\". Há 4 em inglês e 1 marcado como \"por||pt\". Isso mostra a língua predominante do conjunto, não a língua de cada trabalho individual. [medido — dados da página]\n\nSobre o acesso, 399 registros aparecem como \"openAccess\" e 1 como \"embargoedAccess\". O dado indica como o registro está liberado no acervo. Ele não diz se o arquivo está disponível para download imediato nem em que condições. [medido — dados da página]\n\nO país aparece de forma irregular. Em 269 registros não há informação de país. Entre os que têm, há variações de escrita para o mesmo lugar: \"Brasil\", \"BR\", \"brasil\" e \"BRASIL\". O número por país não fecha com o total de registros. [medido — dados da página]\n\nO que o dado não mede: ele não informa quantos trabalhos foram produzidos na região da rota, quantos tratam do tema da bacia ou quantos estão completos. A página mostra o tamanho do conjunto e como ele está classificado. Não mostra conteúdo, qualidade nem relação com o território. [não dá para concluir]",
+ "markdown": "# O que a biblioteca do Paraopeba reúne\n\nA biblioteca reúne **841 itens** em três conjuntos: 645 publicações das assessorias técnicas independentes (AEDAS, Guaicuy e NACAB), 129 documentos oficiais do Acordo Judicial de Reparação e 67 trabalhos acadêmicos sobre o caso. [medido — dados da página]\n\nAs assessorias publicaram de março de 2020 a junho de 2026, em 26 temas e 17 tags de assunto: cartilhas, boletins, jornais, programas de rádio, vídeos, documentos técnicos e os produtos do plano de trabalho. A AEDAS responde por 435 itens, o Guaicuy por 162 e o NACAB por 48. [medido — dados da página]\n\nO acervo oficial do Pró-Brumadinho cobre 2019 a 2026 em 23 tipos de documento — legislação, deliberações do Comitê Gestor, termos, prestações de contas e relatórios ambientais. [medido — dados da página]\n\nA produção acadêmica entra com 53 artigos científicos sobre a bacia do Paraopeba, publicados entre 2010 e 2026, e 14 teses e dissertações do caso B1, defendidas entre 2018 e 2026 em 9 instituições. [medido — dados da página]\n\nTodo item leva à fonte original e nenhum arquivo é hospedado aqui: o leitor chega ao texto completo no site da assessoria, no repositório da universidade ou no portal do Governo de MG. [medido — dados da página]",
  "fontes": [
+  "biblioteca-ati.json",
+  "biblioteca-pro-brumadinho.json",
+  "biblioteca-evidencias-cientificas.json",
   "biblioteca-teses-atingidos.json"
  ],
- "impressao": "b16c904dc5999a1b"
+ "impressao": "ff9e71e61d61aaa4"
 }

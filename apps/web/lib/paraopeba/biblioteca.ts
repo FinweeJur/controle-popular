@@ -51,8 +51,17 @@ import { ehItemBloqueado } from "./triagem";
  * inteiro sai. Não há meio-termo quando o título é o único texto.
  */
 
-/** As organizações e fontes medidas. ATIs + portal Pró-Brumadinho (Gov MG). */
-export type AtiBiblioteca = "aedas" | "guaicuy" | "nacab" | "adai" | "probrumadinho";
+/**
+ * As organizações e fontes medidas. ATIs + portal Pró-Brumadinho (Gov MG) +
+ * o acervo acadêmico (artigos e teses/dissertações do caso).
+ */
+export type AtiBiblioteca =
+  | "aedas"
+  | "guaicuy"
+  | "nacab"
+  | "adai"
+  | "probrumadinho"
+  | "academico";
 
 export interface ItemBiblioteca {
   id: string;
@@ -279,6 +288,7 @@ export const ATI_BIBLIOTECA_LABEL: Record<AtiBiblioteca, string> = {
   nacab: "NACAB",
   adai: "ADAI",
   probrumadinho: "Governo de MG · Pró-Brumadinho",
+  academico: "Pesquisa acadêmica",
 };
 
 /** Tipos presentes no acervo, em ordem de frequência medida. */
