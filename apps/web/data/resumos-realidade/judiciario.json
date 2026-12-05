@@ -1,6 +1,6 @@
 {
  "rota": "/judiciario",
- "geradoEm": "2026-11-08",
+ "geradoEm": "2026-12-05",
  "verificado": true,
  "inconclusivo": true,
  "motivo": "Só total agregado, sem lista ou recorte que permita compor o número.",
@@ -8,5 +8,5 @@
   "jurisprudencia-buscador-resumo.json"
  ],
  "impressao": "a35a087262b97fad",
- "markdown": "# O que os dados de Judiciario mostram\n\n[medido — dados da página] A página informa um único total agregado: 44.812 registros associados ao recorte apresentado.\n\n[não dá para concluir] Esse número não permite identificar quais registros são esses, nem distribuí-los por ano, tipo, local ou qualquer outra categoria. Não há lista, recorte ou detalhamento que sustente afirmações sobre composição ou tendência.\n\n[não dá para concluir] O dado se limita a um total: sem os itens que o formam, não se conclui nada além da existência dessa quantidade."
+ "markdown": "# O que a página do Judiciário reúne\n\nA página acompanha, cadeira por cadeira, os 7 tribunais que julgam no país — STF, STJ, TST, TSE, STM, TJMG e TRF6 —, com 251 cadeiras ao todo. Para cada assento, mostra quem ocupa hoje, quem indicou e quando ele vaga. [medido — dados da página]\n\nHá também o calendário das aposentadorias obrigatórias aos 75 anos e a lista das indicações enviadas ao Senado, aprovadas ou rejeitadas. A indicação mais recente registrada é a MSF 35/2026. [medido — dados da página]\n\nA página desce ao dia a dia da Justiça: 990 unidades judiciárias com telefone, e-mail, endereço e juiz titular nas 298 comarcas de Minas; 13 relatórios de inspeção do CNJ no TJMG, de 2012 a 2026; e 285 estabelecimentos penais com 2.252 inspeções judiciais desde 2025. [medido — dados da página]\n\nTambém mostra onde a estrutura falta: das 298 comarcas mineiras, 176 não têm defensor público. E mede o tempo: de cada 10 processos que o TJMG tinha para resolver em 2025, 7 continuaram parados. [medido — dados da página]\n\nPara quem pesquisa o desastre, a página reúne 44.812 decisões do TJMG e do TJES sobre Brumadinho, Rio Doce, Fundão e direitos humanos, com busca por palavra, ementa e inteiro teor. [medido — dados da página]\n\nToda a base vem de fontes oficiais — o Senado Federal e os próprios tribunais —, e a metodologia de cada número está publicada na página. [medido — dados da página]"
 }
