@@ -282,6 +282,36 @@ select:not(.appearance-none) {
   /* Recessive chart chrome: gridlines/tracks sit behind the data. */
   --cp-chart-track: #eef1f5;
   --cp-chart-grid: #e2e8f0;
+
+  /* Nominal series palette — four independent categories, NOT steps of a
+     ramp. The ordinal ramp above is deliberately close in lightness
+     (`--cp-ord-1` vs `--cp-ord-2`), which is right for "maior vale mais" and
+     wrong for "Sudeste vs Sul": na carga por subsistema as duas linhas
+     viravam o mesmo azul (dono, 05/12/2026). These four are the Okabe-Ito
+     nominal set, darkened for contrast on white. Each clears 4,5:1 here
+     (#0072b2 5,19; #b34700 5,50; #a34d7e 5,36; #007a5a 5,34) and the hues
+     stay apart under protanopia/deuteranopia. */
+  --cp-serie-1: #0072b2;
+  --cp-serie-2: #b34700;
+  --cp-serie-3: #a34d7e;
+  --cp-serie-4: #007a5a;
+}
+
+/* Nominal series tokens on the dark themes: same four Okabe-Ito families,
+   re-lit for dark surfaces instead of lightened from the light set. Measured
+   against the lightest surface of the group (#231a0f): #56b4e9 7,42:1;
+   #e69f00 7,60:1; #cc79a7 5,60:1; #009e73 5,01:1. The high-contrast theme
+   is light, so it keeps its own overrides below. */
+[data-theme="dark"],
+[data-theme="pequi"],
+[data-theme="cerrado"],
+[data-theme="mata-atlantica"],
+[data-theme="caatinga"],
+[data-theme="pantanal"] {
+  --cp-serie-1: #56b4e9;
+  --cp-serie-2: #e69f00;
+  --cp-serie-3: #cc79a7;
+  --cp-serie-4: #009e73;
 }
 
 [data-theme="dark"] {
@@ -608,6 +638,11 @@ select:not(.appearance-none) {
   --cp-ord-4-ink: #ffffff;
   --cp-chart-track: #ffffff;
   --cp-chart-grid: #000000;
+  /* Same nominal series, pushed to the theme's 7:1 text floor. */
+  --cp-serie-1: #00406b; /* 10,79:1 */
+  --cp-serie-2: #7a3300; /* 9,13:1 */
+  --cp-serie-3: #6b1f4a; /* 10,94:1 */
+  --cp-serie-4: #00523c; /* 9,24:1 */
 }
 
 /* Paleta segura para daltonismo (deuteranopia/protanopia/tritanopia) --

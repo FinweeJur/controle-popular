@@ -562,10 +562,10 @@ export default function EnergiaPage() {
 
       <SecaoWiki id="carga" titulo="2. Carga de energia por subsistema">
         <p className="max-w-3xl text-sm leading-relaxed text-text-soft">
-          Cada linha é um subsistema do ONS, em gigawatts médios. A distância entre Sudeste/Centro-Oeste
-          e os demais mostra o peso da região no consumo nacional. A janela cobre os{" "}
-          {JANELA_CARGA.meses.length} meses mais recentes — o que muda a leitura de hoje. O racionamento
-          de 2001 fica fora dela: a série completa, desde 2000, está no arquivo do ONS.
+          Cada linha é um subsistema do ONS, em GWmed. Sudeste/Centro-Oeste é
+          <strong>um só subsistema</strong>: o ONS mede as duas regiões juntas. A distância aos demais
+          mostra o peso da região no consumo. A janela cobre os {JANELA_CARGA.meses.length} meses
+          mais recentes; o racionamento de 2001 fica fora dela, na série completa desde 2000.
         </p>
 
         <div className="mt-4">

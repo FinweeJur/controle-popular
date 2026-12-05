@@ -19,12 +19,18 @@ import {
  * - a tabela equivalente fica logo abaixo, na página.
  */
 
-/** Cor e padrão de traço por subsistema — as vars acompanham o tema. */
+/** Cor e padrão de traço por subsistema — as vars acompanham o tema.
+ *
+ * A cor vem de `--cp-serie-*`, a paleta NOMINAL do site, não da rampa
+ * `--cp-ord-*`: a rampa é ordinal e seus degraus vizinhos são parecidos de
+ * propósito, o que fazia SE/CO e Sul parecerem a mesma linha. O traço
+ * diferente segue valendo para quem imprime ou passa em `forced-colors`.
+ */
 const ESTILO: Record<string, { cor: string; tracejado?: string }> = {
-  SE: { cor: "var(--cp-ord-1, #102f5e)" },
-  S: { cor: "var(--cp-ord-2, #186aa8)", tracejado: "7 4" },
-  NE: { cor: "var(--cp-tertiary, #8a5300)", tracejado: "2 4" },
-  N: { cor: "var(--cp-accent, #0e8f6e)", tracejado: "9 3 2 3" },
+  SE: { cor: "var(--cp-serie-1, #0072b2)" },
+  S: { cor: "var(--cp-serie-2, #b34700)", tracejado: "7 4" },
+  NE: { cor: "var(--cp-serie-3, #a34d7e)", tracejado: "2 4" },
+  N: { cor: "var(--cp-serie-4, #007a5a)", tracejado: "9 3 2 3" },
 };
 
 const LARGURA = 640;
@@ -109,7 +115,7 @@ export default function GraficoCargaSubsistemas({
       .filter((s) => s.pontos[s.pontos.length - 1] !== null)
       .map((s) => ({
         y: yDe(s.pontos[s.pontos.length - 1] as number),
-        texto: `${s.codigo} ${formatarGeracaoGw(s.pontos[s.pontos.length - 1] as number)}`,
+        texto: `${s.curto} ${formatarGeracaoGw(s.pontos[s.pontos.length - 1] as number)}`,
         cor: ESTILO[s.codigo]?.cor ?? "var(--cp-primary)",
       })),
     MARGENS.topo,
@@ -159,7 +165,7 @@ export default function GraficoCargaSubsistemas({
                   strokeLinecap="round"
                 />
                 <text x={x + 23} y={y + 4} fontSize={13} fill="currentColor" className="text-text-soft">
-                  {s.curto}
+                  {s.rotulo}
                 </text>
               </g>
             );
