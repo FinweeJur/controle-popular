@@ -1,25 +1,19 @@
-name: Imagem para o Guara
+name: Imagem Guara
 
 # Builda a imagem Docker no GitHub Actions e publica no GHCR.
 #
-# Por que existe: o builder do Guara (3 CPUs, teto de 2100 s) não fecha o
-# `next build` deste portal com o banco em us-east-1 — medido em 07/12/2026,
-# três deploys morreram no deadline. O runner do GitHub tem 4 CPUs e 6 h.
-# A imagem sobe pronta; o Guara só publica.
+# Motivo: o builder do Guara (3 CPUs, teto de 2100 s) nao fecha o next build
+# deste portal com o banco em us-east-1 (medido em 07/12/2026). O runner do
+# GitHub tem 4 CPUs e 6 h; a imagem sobe pronta e o Guara so publica.
 #
-# O DATABASE_URL entra como build arg porque o prebuild (gerar-cidades,
-# indice de busca, SSG) lê o Postgres. O estágio builder NÃO entra na imagem
-# final, então a credencial não fica nas camadas publicadas.
+# O DATABASE_URL entra como build arg porque o prebuild le o Postgres. O
+# estagio builder nao entra na imagem final, entao a credencial nao fica nas
+# camadas publicadas.
 #
-# Uso: Actions → "Imagem para o Guara" → Run workflow.
+# Uso: Actions > Imagem Guara > Run workflow.
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Tag da imagem"
-        required: false
-        default: latest
 
 permissions:
   contents: read
@@ -27,14 +21,9 @@ permissions:
 
 jobs:
   imagem:
-    name: Build e push para ghcr.io
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Nome do pacote em minúsculas
-        id: repo
-        run: echo "nome=${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -49,9 +38,7 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: |
-            ghcr.io/${{ steps.repo.outputs.nome }}:${{ inputs.tag }}
-            ghcr.io/${{ steps.repo.outputs.nome }}:${{ github.sha }}
+          tags: ghcr.io/finweejur/controle-popular:latest
           build-args: |
             DATABASE_URL=${{ secrets.DATABASE_URL }}
           cache-from: type=gha
