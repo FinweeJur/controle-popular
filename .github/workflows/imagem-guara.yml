@@ -1,6 +1,9 @@
 name: Imagem Guara
 on:
   workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
 jobs:
   imagem:
     runs-on: ubuntu-latest
