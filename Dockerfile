@@ -152,5 +152,9 @@ USER nextjs
 
 EXPOSE 3000
 
-# Executa o servidor standalone gerado pelo Next.js no workspace
-CMD ["node", "apps/web/server.js"]
+# Executa o servidor standalone gerado pelo Next.js no workspace.
+# O teto de heap vai no CMD, não só no ENV: a plataforma sobrescreve
+# NODE_OPTIONS (nome reservado) e o ENV do Dockerfile some no runtime.
+# Medido em 07/12/2026: com 192 MB o app morria em "JavaScript heap out of
+# memory" (~210 MB) ao renderizar página pesada; 384 MB cabe em 512 MiB.
+CMD ["node", "--max-old-space-size=384", "apps/web/server.js"]
