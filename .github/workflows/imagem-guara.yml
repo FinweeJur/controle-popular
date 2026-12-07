@@ -1,45 +1,21 @@
 name: Imagem Guara
-
-# Builda a imagem Docker no GitHub Actions e publica no GHCR.
-#
-# Motivo: o builder do Guara (3 CPUs, teto de 2100 s) nao fecha o next build
-# deste portal com o banco em us-east-1 (medido em 07/12/2026). O runner do
-# GitHub tem 4 CPUs e 6 h; a imagem sobe pronta e o Guara so publica.
-#
-# O DATABASE_URL entra como build arg porque o prebuild le o Postgres. O
-# estagio builder nao entra na imagem final, entao a credencial nao fica nas
-# camadas publicadas.
-#
-# Uso: Actions > Imagem Guara > Run workflow.
-
 on:
   workflow_dispatch:
-
-permissions:
-  contents: read
-  packages: write
-
 jobs:
   imagem:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: docker/setup-buildx-action@v3
-
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
       - uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Dockerfile
           push: true
           tags: ghcr.io/finweejur/controle-popular:latest
           build-args: |
             DATABASE_URL=${{ secrets.DATABASE_URL }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
