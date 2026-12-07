@@ -51,10 +51,17 @@ WORKDIR /app
 # "Nenhuma licenca coletada ainda" com 8.612 linhas na tabela do Guara.
 # O estagio builder nao entra na imagem final: o valor nao vaza para o runner.
 ARG DATABASE_URL
+ARG DATABASE_URL_BUILD
 ARG DATABASE_URL_NEON
 ARG DATABASE_URL_HOMEPC
 ARG DATABASE_URL_RESERVA
-ENV DATABASE_URL=$DATABASE_URL
+# DATABASE_URL_BUILD vence o DATABASE_URL no BUILD, e so nele (medido
+# 07/12/2026). Motivo: o container de build do Guara roda FORA da rede
+# privada do projeto e nao alcanca o Postgres do catalogo
+# ("Connection terminated due to connection timeout" em gerar-cidades).
+# O runtime continua com DATABASE_URL (que aponta para o banco do projeto).
+# Sem DATABASE_URL_BUILD definida, o comportamento antigo fica igual.
+ENV DATABASE_URL=${DATABASE_URL_BUILD:-$DATABASE_URL}
 ENV DATABASE_URL_NEON=$DATABASE_URL_NEON
 ENV DATABASE_URL_HOMEPC=$DATABASE_URL_HOMEPC
 ENV DATABASE_URL_RESERVA=$DATABASE_URL_RESERVA
