@@ -1,8 +1,0 @@
-name: Teste CI
-on:
-  workflow_dispatch:
-jobs:
-  t:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo ok
