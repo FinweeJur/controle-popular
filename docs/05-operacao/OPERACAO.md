@@ -2,7 +2,7 @@
 
 > **Tipo:** OPERACAO
 > **Domínio:** global
-> **Última medição:** 2026-12-01 (Azure fora por créditos; `www` no túnel do `home-pc`; Guara novo em conta de teste; cartão da home virou "História do Dia")
+> **Última medição:** 2026-12-07 (site no Guara por imagem do GHCR, banco do catálogo em SP; `.tech` no túnel do `home-pc`)
 > **Leitura estimada:** longa (> 15 min)
 > **Relacionados:** [ARQUITETURA.md](../04-arquitetura/ARQUITETURA.md), [GATILHO-REMOTO.md](GATILHO-REMOTO.md), [AGENTS.md](/AGENTS.md)
 > **Palavras-chave:** operacao, coleta, build, deploy, credenciais, rotina, home-pc, guara, docker, duplo deploy
@@ -11,6 +11,7 @@
 
 - [Propósito](#propósito)
 - [Quem publica, e de onde](#quem-publica-e-de-onde)
+- [07/12/2026 — site no Guara por imagem; `.tech` no home-pc](#07122026--site-no-guara-por-imagem-tech-no-home-pc)
 - [01/12/2026 — Azure fora, Guara novo e domínio no túnel](#01122026--azure-fora-guara-novo-e-domínio-no-túnel)
 - [Deploy na Guara Cloud (PaaS Brasil)](#deploy-na-guara-cloud-paas-brasil)
 - [Ciclo de coleta](#ciclo-de-coleta)
@@ -29,18 +30,73 @@ Este arquivo é o procedimento de operação do portal: quem publica, como colet
 
 | | |
 |---|---|
-| Publica | **home-pc** — `next start` na porta 3000 via **Cloudflare Tunnel** desde 01/12/2026 |
-| Servidor de produção | `next start -p 3000` no home-pc (túnel `e0d8ef85-…`). O Azure Container Apps parou em 01/12/2026 (créditos esgotados, 522 na origem) |
-| Domínio | `www.controlepopular.com.br` (CNAME → `e0d8ef85-e1c2-4958-b503-d7cc71556876.cfargotunnel.com`, proxy laranja); apex → 301 para `www` |
+| Publica | **Guara Cloud** (`www.controlepopular.com.br`) e **home-pc** pelo túnel (`www.controlepopular.tech`) |
+| Servidor de produção | Container `web-img-b1fb5b` (imagem `ghcr.io/finweejur/controle-popular:latest`, 500m / 1 GiB) e `next start -p 3000` no home-pc (túnel `e0d8ef85-…`) |
+| Domínio | `.com.br` → CNAME `web-img-b1fb5b-meu-projeto-f177.guaracloud.com` (**DNS only** no Cloudflare: o proxy esconde o CNAME e o Guara não valida); `.tech` → CNAME `e0d8ef85-e1c2-4958-b503-d7cc71556876.cfargotunnel.com` (proxied); os dois apex fazem 301 para o `www` |
 | Worker Cloudflare | continua deployado como **fallback técnico** internacional |
-| Guara Cloud | deploy novo em **conta de teste** (`colito2023`): projeto `meu-projeto-f177`, serviço `web-768801`, `br-gru`. A conta paga (`arturcolito`) está restrita e segura o domínio — ver seção de 01/12/2026 |
-| Banco | **Heroku Postgres**, `cluster-czrs8kj4isg7.us-east-1` (vivo em 01/12/2026; 19.713 licenças). Neon e Guara Managed Postgres sem uso |
+| Guara Cloud | conta `colito2023` (FinweeJur, Starter pago), projeto `meu-projeto-f177`: `web-img-b1fb5b` (imagem) e `postgres-cb61f5` (catálogo). CLI 0.3.9 |
+| Banco | **Postgres do Guara** `postgres-cb61f5:5432` (rede privada) no `.com.br`; **Heroku** `cluster-czrs8kj4isg7.us-east-1` no `.tech` e no build da imagem |
 | D1 / Escritas | binding Worker nativo ou PostgreSQL direto via `lib/db/d1-compat.ts` |
 | Tarefa do Windows | `Controle Popular - rotina diaria`, 06:00, `StartWhenAvailable`, teto 4 h |
 | Log | `logs/rotina-<carimbo>-<pid>.log` — a última linha diz `publicado.` ou `ABORTADO:` |
 | Conferir | `Get-ScheduledTaskInfo -TaskName 'Controle Popular - rotina diaria'` (resultado 0 = publicou) |
 
 Nesta máquina de desenvolvimento **não dá para buildar nem medir `.cache`**: não há banco, e a medida de tamanho de rota acontece no build. Se a tarefa depender disso, diga em vez de estimar.
+
+## 07/12/2026 — site no Guara por imagem; `.tech` no home-pc
+
+**Por que imagem.** O builder do Guara (3 CPUs, teto de 2100 s) não fecha mais
+o `next build`: medido em 07/12/2026, quatro deploys morreram no deadline,
+inclusive com o banco em SP. O `npm ci` sozinho consome ~15 min (o builder não
+reaproveita camada). A saída foi buildar no GitHub Actions (4 CPUs, 6 h) e
+publicar a imagem pronta.
+
+**Como publicar.** `.github/workflows/imagem-guara.yml` (`workflow_dispatch`)
+builda o Dockerfile e empurra `ghcr.io/finweejur/controle-popular:latest`. O
+`DATABASE_URL` entra como build arg (secret), porque o prebuild lê o Postgres.
+Depois do push: `guara services restart --service web-img-b1fb5b` — a tag
+`:latest` faz o cluster rebaixar a imagem.
+
+Armadilhas medidas no mesmo dia:
+
+- O workflow falha com `startup_failure` quando junta `cache-to: type=gha` e
+  `permissions` no arquivo atual. O arquivo que funciona está no repo; não
+  acrescente cache sem testar.
+- Sem `permissions: packages: write` o push é recusado
+  (`installation not allowed to Write organization package`).
+- O `NODE_OPTIONS` do Dockerfile é **descartado em runtime** (nome reservado).
+  O teto de heap precisa ir no `CMD`: `--max-old-space-size=384`. Com 192 o app
+  morre em "JavaScript heap out of memory" (~210 MB).
+
+**Banco.** Postgres 18 do catálogo (`postgres-cb61f5`, 5 GiB), restaurado de um
+dump do Heroku (412 MB, formato directory) **tabela por tabela** — COPY grande
+derruba o túnel do `guara proxy`, então `licitacoes` (347 MB) foi fatiada por
+`ctid` em pedaços de 4 mil páginas. Conferido em 07/12: 77.955 licitações,
+139.599 servidores, 19.713 licenças, 141 FKs, sequences ajustadas.
+
+**Build da imagem ainda usa o Heroku.** O container de build do Guara fica fora
+da rede privada do projeto ("Connection terminated due to connection timeout").
+Para buildar contra o banco do Guara seria preciso `guara db public enable` com
+o IP do builder — que é dinâmico e não está documentado — ou `--allow-any`
+durante a janela de build. Enquanto o secret `DATABASE_URL` existir, os builds
+funcionam.
+
+**Domínio.** `www.controlepopular.com.br` estava preso na conta `arturcolito`.
+Foi removido pelo painel (a CLI daquela conta estava bloqueada) e registrado no
+serviço novo. O Guara levou **~20 min** para validar e emitir o certificado, e
+**só valida com o CNAME visível** (DNS only): com proxy laranja o status fica
+`pending_dns` e a borda devolve 403/404. Certificado: Google Trust Services WE1,
+válido até 07/2027.
+
+**`.tech` no home-pc.** O `config.yml` do túnel ganhou `controlepopular.tech` e
+`www.controlepopular.tech` → `localhost:3000`. O `.tech` serve o build do
+próprio home-pc (código de 01/12, banco Heroku) — é o ambiente antigo, mantido
+como reserva.
+
+**CLI 0.3.9.** `npm i -g @guaracloud/cli` libera `db public`, `db extensions`,
+`scale --cpu/--memory/--replicas`, `services update/move/public`,
+`dns zones/records`, `crons`, `traces` e `projects observatory`. A 0.3.0 só
+tinha autoscaling em `scale`.
 
 ## 01/12/2026 — Azure fora, Guara novo e domínio no túnel
 
