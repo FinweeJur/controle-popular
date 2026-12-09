@@ -6,6 +6,7 @@ import OuvirNavbar from "@/app/components/OuvirNavbar";
 import ThemeSwitcher from "@/app/[municipio]/components/ThemeSwitcher";
 import CvdToggle from "@/app/components/CvdToggle";
 import FontSizeControl from "@/app/[municipio]/components/FontSizeControl";
+import LeituraFacilToggle from "@/app/components/LeituraFacilToggle";
 
 /**
  * @file Controles da navbar superior.
@@ -53,6 +54,7 @@ export default function TopNavControles() {
       <span className="hidden md:inline-flex"><ThemeSwitcher /></span>
       <span className="hidden lg:inline-flex"><CvdToggle /></span>
       <span className="hidden sm:inline-flex"><FontSizeControl /></span>
+      <span className="hidden sm:inline-flex"><LeituraFacilToggle /></span>
     </div>
   );
 }
