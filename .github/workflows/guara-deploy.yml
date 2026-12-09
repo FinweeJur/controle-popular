@@ -86,6 +86,9 @@ jobs:
           # Slug do projeto (guara projects list). Pode ser sobrescrito pela
           # variável de repositório GUARA_PROJECT se o projeto mudar de nome.
           GUARA_PROJECT: ${{ vars.GUARA_PROJECT }}
+          # O CLI novo exige o servico: sem --service ele falha com
+          # "No service specified" (medido 09/12/2026, run 48366481863).
+          GUARA_SERVICE: ${{ vars.GUARA_SERVICE }}
         run: |
           if [ -n "$GUARA_API_KEY" ]; then
             echo "Instalando Guara CLI..."
@@ -93,8 +96,9 @@ jobs:
             # O CLI 0.3.0 não acha o projeto sozinho no runner (sem guara link):
             # sem --project ele falha com "No project specified" (medido 28/09).
             PROJECT="${GUARA_PROJECT:-controle-popular}"
-            echo "Disparando deploy do projeto $PROJECT, branch main..."
-            guara deploy --project "$PROJECT" --branch main --yes
+            SERVICE="${GUARA_SERVICE:-controle-popular-web-0b4895}"
+            echo "Disparando deploy do projeto $PROJECT, servico $SERVICE, branch main..."
+            guara deploy --project "$PROJECT" --service "$SERVICE" --branch main --yes
             echo "Deploy disparado com sucesso."
           else
             echo "GUARA_API_KEY não configurado nos secrets do repositório."
