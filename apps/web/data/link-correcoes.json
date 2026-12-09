@@ -1842,17 +1842,14 @@
   },
   {
     "urlVelha": "https://natal.rn.gov.br/transparencia",
-    "urlNova": "https://www.natal.rn.gov.br/",
+    "urlNova": "https://transparencia.natal.rn.gov.br/",
     "criterios": [
-      "vivo-2xx",
+      "redirect-declarado-pelo-servidor",
       "dominio-oficial",
-      "corpo-confere",
-      "caminho-especifico",
-      "titulo-similar",
-      "tipo-igual-html",
-      "estrategia:titulo-orgao-filetype"
+      "destino-verificado-vivo",
+      "estrategia:redirect"
     ],
-    "data": "2026-11-11T11:38:43.009Z"
+    "data": "2026-12-09T17:44:08.563Z"
   },
   {
     "urlVelha": "https://oficial.cacoal.ro.gov.br/",
@@ -66732,5 +66729,16 @@
       "estrategia:redirect"
     ],
     "data": "2026-11-11T19:25:07.031Z"
+  },
+  {
+    "urlVelha": "https://www.tefe.am.gov.br/transparencia",
+    "urlNova": "https://transparencia.tefe.am.gov.br/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-09T17:44:08.563Z"
   }
 ]
