@@ -339,7 +339,7 @@ export default function BuscaUniversal({
       </div>
 
       {mostraPainel ? (
-        <div className="cp-painel-entra absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-[var(--cp-border)] bg-[var(--cp-surface)] shadow-lg">
+        <div role="region" aria-label="Sugestões da busca" className="cp-painel-entra absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-[var(--cp-border)] bg-[var(--cp-surface)] shadow-lg">
           {estado.fase === "pensando" ? (
             <div className="relative h-0.5 overflow-hidden bg-[var(--cp-surface-2)]">
               <div className="cp-varredura absolute inset-0" />
