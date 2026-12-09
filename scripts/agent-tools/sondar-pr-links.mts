@@ -53,6 +53,10 @@ function gitShow(refEArquivo: string): string | null {
       cwd: RAIZ,
       encoding: "utf-8",
       stdio: ["ignore", "pipe", "pipe"],
+      // O link-correcoes.json passou de 2 MB (medido 09/12/2026). O padrao do
+      // execFileSync e 1 MB: estourar virava null e o portao sondava a camada
+      // inteira (5.938 URLs), travando o job por horas.
+      maxBuffer: 64 * 1024 * 1024,
     }).trim();
   } catch {
     return null;
