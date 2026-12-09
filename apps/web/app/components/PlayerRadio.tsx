@@ -17,8 +17,8 @@ import {
   estacaoPorId,
   ORDEM_TIPOS,
   ROTULO_TIPO,
-  type EstacaoRadio,
 } from "@/lib/radio/estacoes";
+import { useTocarRadio } from "@/app/components/radio/useTocarRadio";
 import {
   EVENTO_ESTADO,
   EVENTO_TOCAR,
@@ -30,6 +30,7 @@ import LogoRadio from "@/app/components/LogoRadio";
 import TranscricaoRadio from "@/app/components/TranscricaoRadio";
 import MedidorLiquido from "@/app/components/react-bits/SloshGauge";
 import { useProximidadeLinha } from "@/app/components/react-bits/useProximidadeLinha";
+import { useBotaoArrastavel } from "@/app/components/pilha/useBotaoArrastavel";
 import PilhaBotao from "@/app/components/pilha/PilhaBotao";
 import { classesPilha, useSlotPilha } from "@/app/components/pilha/estadoPilha";
 import {
@@ -77,13 +78,9 @@ import {
  * também ganhou o efeito de proximidade LineSidebar: barra de acento no
  * item mais perto do ponteiro (`useProximidadeLinha`).
  *
- * RÁDIO FIXO NA PILHA (conserto, 04/12/2026): o botão saiu do arrasto. Ele
- * usava o hook `useArrastavel` e guardava o deslocamento
- * em `cp_radio_pos`; quando a pilha de 08/11/2026 passou a posicionar o rádio
- * por degrau (`data-cp-slot`), o `translate` antigo vencia o `bottom` e jogava
- * o botão para a direita do Seu Nonô (dono: "tá à direita e não acima"). Um
- * esbarrão de dedo no celular já bastava para gravar o desvio. Agora a posição
- * é só a do slot: o rádio fica sempre no eixo da pilha, acima do Seu Nonô.
+ * RÁDIO ARRASTÁVEL DE VOLTA (dono, 05/12/2026): o botão voltou a usar
+ * `useArrastavel`. A posição mora em `cp_radio_pos_v2`: a chave antiga
+ * (`cp_radio_pos`) fica órfã e não joga mais o botão fora do eixo.
  *
  * MEDIA SESSION (dono, 18/11/2026): no celular, no tablet e no painel de mídia
  * do navegador a estação agora tem nome e controle. `navigator.mediaSession`
@@ -155,7 +152,6 @@ export default function PlayerRadio() {
   // Pilha da esquerda (dono, 08/11/2026): a rádio só aparece com o ponteiro
   // no Seu Nonô (ou em tela sem hover). Tocando ou com o índice aberto,
   // fica visível e DESCE para encostar no Seu Nonô (ver `useSlotPilha`).
-  // Sem arrasto desde 04/12/2026: o slot é a única fonte da posição.
   const radio = useSlotPilha("radio", tocando, indiceAberto);
 
   // Posicionamento do índice (pedido do dono, 03/10/2026): o painel abria
@@ -290,83 +286,23 @@ export default function PlayerRadio() {
     window.dispatchEvent(new CustomEvent(EVENTO_ESTADO, { detail: estado }));
   }, [idAtual, tocando, carregando]);
 
-  /** Carrega e toca uma estação (troca o stream do `<audio>`). */
-  const carregar = useCallback(async (estacao: EstacaoRadio) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    setCarregando(true);
-    setIdAtual(estacao.id);
+  // Carrega e alterna o stream; a regra da estação lembrada mora no hook.
+  const { tocar } = useTocarRadio({
+    idAtual,
+    setIdAtual,
+    audioRef,
+    hlsRef,
+    setCarregando,
+    setTocando,
+  });
 
-    // Limpa um HLS anterior antes de qualquer troca.
-    if (hlsRef.current) {
-      hlsRef.current.destroy();
-      hlsRef.current = null;
-    }
-    audio.pause();
-
-    const suporteHlsNativo =
-      audio.canPlayType("application/vnd.apple.mpegurl") !== "";
-
-    if (estacao.formato === "hls" && !suporteHlsNativo) {
-      try {
-        // Import sob demanda: o hls.js só entra no navegador de quem toca uma
-        // estação HLS — o bundle inicial fica leve.
-        const { default: Hls } = await import("hls.js");
-        if (Hls.isSupported()) {
-          const hls = new Hls({ enableWorker: false });
-          hlsRef.current = hls;
-          hls.on(Hls.Events.ERROR, (_evt: unknown, data: { fatal?: boolean }) => {
-            if (data?.fatal) {
-              setCarregando(false);
-              setTocando(false);
-            }
-          });
-          hls.loadSource(estacao.stream);
-          hls.attachMedia(audio);
-        } else {
-          audio.src = estacao.stream;
-        }
-      } catch {
-        setCarregando(false);
-        return;
-      }
-    } else {
-      audio.src = estacao.stream;
-    }
-
-    audio.load();
-    try {
-      await audio.play();
-    } catch {
-      // Autoplay barrado ou stream fora do ar: não trava a interface.
-      setCarregando(false);
-    }
-  }, []);
-
-  /** Toca/pausa a estação indicada (ou troca, se for outra). */
-  const tocar = useCallback(
-    async (id: string) => {
-      const estacao = estacaoPorId(id);
-      const audio = audioRef.current;
-      if (!estacao || !audio) return;
-
-      if (idAtual === id) {
-        if (audio.paused) {
-          setCarregando(true);
-          try {
-            await audio.play();
-          } catch {
-            setCarregando(false);
-          }
-        } else {
-          audio.pause();
-        }
-        return;
-      }
-      await carregar(estacao);
-    },
-    [idAtual, carregar],
-  );
+  // Arrasto com posição lembrada (dono, 05/12/2026). A chave `_v2` ignora o
+  // deslocamento antigo que, antes dos degraus, jogava o botão fora do eixo.
+  const { estilo, props: propsArrasto } = useBotaoArrastavel({
+    chave: "cp_radio_pos_v2",
+    aoClicar: () => void tocar(idAtual ?? ESTACAO_PADRAO_RADIO),
+    aoPegar: fecharIndiceJa,
+  });
 
   // Notificação do sistema + estação lembrada: hook próprio (ver
   // `lib/radio/useRadioDoSistema`), para o componente não crescer.
@@ -428,10 +364,10 @@ export default function PlayerRadio() {
         // com 8 px de emenda (dono, 07/10/2026, pediu sobreposição pequena).
         // VISÍVEL SÓ NA PILHA (dono, 08/11/2026): com o ponteiro no Seu Nonô
         // o botão entra; tocando ou com o índice aberto, fica visível.
-        // `data-cp-slot` é a ÚNICA fonte do `bottom` (globals.css, degraus da
-        // pilha). Sem `transform` de arrasto: a posição antiga em
-        // `cp_radio_pos` jogava o botão para fora do eixo (04/12/2026).
+        // `data-cp-slot` dá o degrau; o `transform` de arrasto soma o
+        // deslocamento da pessoa, como no FAB e na pata.
         ref={grupoRef}
+        style={estilo}
         // `left` pelo eixo comum da pilha (`--cp-pilha-centro`, globals.css):
         // o centro do botão cai na mesma linha da pata e do Seu Nonô. Com
         // `left-5` fixo isso só valia porque 20 + 48/2 = 44 por coincidência.
@@ -439,6 +375,7 @@ export default function PlayerRadio() {
         // em vez de encostar na borda esquerda da coluna.
         className={`group fixed left-[calc(var(--cp-pilha-centro)-1.375rem)] z-[44] flex flex-col items-center print:hidden ${classesPilha(radio.visivel)}`}
         data-cp-slot={radio.indice}
+        data-arrastavel-caixa
         data-nao-plataforma
         data-cp-pilha
         inert={!radio.visivel}
@@ -467,10 +404,10 @@ export default function PlayerRadio() {
             Desde 08/11/2026 o nome "Rádio" abre ao lado no hover — junto com
             a pata e o rastro, o botão só aparece com o ponteiro no Seu Nonô. */}
         <PilhaBotao
+          {...propsArrasto}
           rotulo="Rádio"
           ativo={tocando}
           estado={estadoDoRadio(tocando)}
-          onClick={() => void tocar(idAtual ?? ESTACAO_PADRAO_RADIO)}
           aria-label={rotulo}
           aria-expanded={indiceAberto}
           aria-controls="cp-radio-indice"

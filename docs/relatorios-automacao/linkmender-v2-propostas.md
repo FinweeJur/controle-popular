@@ -1,18 +1,18 @@
 # LinkMender v2 — Auditoria de Links e Validação de Conteúdo
 
-- Data da auditoria: 2026-12-05T07:48:50.849Z
-- Duração da rodada: 88948.7 s
+- Data da auditoria: 2026-11-19T03:08:11.543Z
+- Duração da rodada: 72352.1 s
 - Pausa configurada entre requisições: 300ms
 
 ## Resumo Consolidado
 
-- Total de URLs verificadas (HTTP + validação de conteúdo): 33623
-- ✅ Links Íntegros (OK): 27483
-- ↪️ Redirecionamentos Válidos (REDIRECT): 648
-- ❌ Links Quebrados (QUEBRADO): 1824
-- ⚠️ Respostas Falsas (MENTIROSO / 200 que mente): 5
-- ❓ Inconsistências de Rede (INCONSISTENTE): 3663
-- 📝 Propostas automáticas de correção aceitas: 2
+- Total de URLs verificadas (HTTP + validação de conteúdo): 33041
+- ✅ Links Íntegros (OK): 27114
+- ↪️ Redirecionamentos Válidos (REDIRECT): 608
+- ❌ Links Quebrados (QUEBRADO): 1215
+- ⚠️ Respostas Falsas (MENTIROSO / 200 que mente): 3
+- ❓ Inconsistências de Rede (INCONSISTENTE): 4101
+- 📝 Propostas automáticas de correção aceitas: 18
 
 ## Detalhamento das Verificações por URL
 
@@ -20,14 +20,13 @@
 |---|---|---|---|
 | ✅ OK | `https://t.me/ControlePopularBOT` | Geral | OK |
 | ✅ OK | `https://barragens.mpmg.mp.br/` | Geral | OK |
-| ✅ OK | `https://csr.ufmg.br/car20_mg/` | Plataforma CAR 2.0 MG do Centro de Sensoriamento Remoto da UFMG | OK |
+| ❓ INCONSISTENTE | `https://csr.ufmg.br/car20_mg/` | Plataforma CAR 2.0 MG do Centro de Sensoriamento Remoto da UFMG | INCONSISTENTE |
 | ✅ OK | `https://consulta.car.gov.br/` | Portal oficial da Consulta Pública do SICAR Nacional | OK |
 | ✅ OK | `https://dados.mg.gov.br/dataset/convenios-saida` | Geral | OK |
 | ✅ OK | `https://sistemas.meioambiente.mg.gov.br/licenciamento/site/consulta-licenca` | Geral | OK |
 | ✅ OK | `https://www.acessoainformacao.mg.gov.br/sistema/site/busca_decisao.aspx` | Geral | OK |
 | ✅ OK | `https://github.com/FinweeJur/controle-popular` | Geral | OK |
 | ✅ OK | `https://dados.mg.gov.br/dataset/portal_mariana` | Geral | OK |
-| ✅ OK | `https://www.snisb.gov.br/` | 7. De onde vem cada dado | OK |
 | ↪️ REDIRECT | `https://core-ombuds.canada.ca/core_ombuds-ocre_ombuds/complaint-plainte.aspx?lang=eng` | Geral | REDIRECT |
 | ❓ INCONSISTENTE | `https://atip-aiprp.apps.gc.ca/atip/welcome.do?lang=en` | Geral | INCONSISTENTE |
 | ✅ OK | `https://servicodados.ibge.gov.br/api/v1/localidades/estados/35/municipios` | Geral | OK |
@@ -36,7 +35,7 @@
 | ✅ OK | `https://servicodados.ibge.gov.br/api/v1/localidades/estados/33/municipios` | Geral | OK |
 | ✅ OK | `https://servicodados.ibge.gov.br/api/v1/localidades/estados/43/municipios` | Geral | OK |
 | ✅ OK | `https://www.brasilcoms.com.br/` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.controlepopular.com.br` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.controlepopular.com.br` | Geral | OK |
 | ✅ OK | `https://dadosabertos.camara.leg.br/` | Geral | OK |
 | ✅ OK | `https://www.gov.br/secom/pt-br/acesso-a-informacao/comunicabr` | Geral | OK |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br` | Geral | INCONSISTENTE |
@@ -49,7 +48,7 @@
 | ↪️ REDIRECT | `https://www.fundacaorenova.org` | IBAMA — TACs ambientais | REDIRECT |
 | ✅ OK | `https://www.gov.br/mma` | Lei Rouanet (SALIC) | OK |
 | ✅ OK | `https://divulgacandcontas.tse.jus.br` | CNUC/MMA — Unidades de Conservacao | OK |
-| ❓ INCONSISTENTE | `https://controlepopular.com.br` | Cloudflare R2 — Arquivamento Perene | INCONSISTENTE |
+| ↪️ REDIRECT | `https://controlepopular.com.br` | Cloudflare R2 — Arquivamento Perene | REDIRECT |
 | ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art205` | LDB — Lei de Diretrizes e Bases da Educação (Lei nº 9.394/1996) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/leis/l9394.htm` | Novo Fundeb Permanente (EC 108/2020 e Lei nº 14.113/2020) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/leis/l14113.htm` | Plano Nacional de Educação — PNE (Lei nº 13.005/2014) | INCONSISTENTE |
@@ -68,17 +67,16 @@
 | ✅ OK | `https://www.tre-al.jus.br/comunicacao/noticias/2026/Outubro/tre-al-garante-transporte-gratuito-de-eleitores-em-todo-o-estado-e-alerta-para-proibicao-do-servico-por-candidatos-e-partidos` | Amazonas: pedido negado, logística limitada | OK |
 | ✅ OK | `https://www.tre-am.jus.br/comunicacao/noticias/2026/Outubro/tre-am-esclarece-atuacao-no-transporte-de-eleitores-em-areas-indigenas-e-de-dificil-acesso` | A PEC de 21/10 não muda a regra deste domingo | OK |
 | ✅ OK | `https://g1.globo.com/politica/noticia/2026/10/21/lula-envia-ao-congresso-nesta-quarta-pec-que-preve-tarifa-zero-para-onibus-aos-finais-de-semana.ghtml` | Geral | OK |
-| ✅ OK | `https://www.ba.gov.br/comunicacao/noticias/2026-10/384592/governo-da-bahia-amplia-periodo-de-transporte-gratuito-para-eleitores-no` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.ba.gov.br/comunicacao/noticias/2026-10/384592/governo-da-bahia-amplia-periodo-de-transporte-gratuito-para-eleitores-no` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.estado.rs.gov.br/segundo-turno-das-eleicoes-tera-gratuidade-no-transporte-intermunicipal-de-longo-curso` | Geral | OK |
 | ✅ OK | `https://agenciapara.com.br/noticia/80132/governo-do-para-garante-transporte-intermunicipal-gratuito-no-segundo-turno-das-eleicoes` | Geral | OK |
 | ✅ OK | `https://www.pi.gov.br/piaui-assegura-transporte-intermunicipal-gratuito-para-eleitores-no-2o-turno-conforme-legislacao-eleitoral` | Geral | OK |
 | ✅ OK | `https://www.sptrans.com.br/domingao-tarifa-zero/` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.controlepopular.com.br/empresas/fortunas` | 1.000 Maiores Fortunas Mundiais — Controle Popular | INCONSISTENTE |
+| ✅ OK | `https://www.controlepopular.com.br/empresas/fortunas` | 1.000 Maiores Fortunas Mundiais — Controle Popular | OK |
 | ✅ OK | `https://www.gov.br/mre/pt-br` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/` | Geral | OK |
-| ❓ INCONSISTENTE | `https://app.anm.gov.br/sigbm` | Geral | INCONSISTENTE |
 | ✅ OK | `https://sistemas.tjes.jus.br/consulta-jurisprudencia/` | TJMG — jurisprudência | OK |
-| ✅ OK | `https://prd.s3.cnj.jus.br/sirenejud/vw_sirenejud.parquet` | Geral | OK |
+| ❓ INCONSISTENTE | `https://prd.s3.cnj.jus.br/sirenejud/vw_sirenejud.parquet` | Geral | INCONSISTENTE |
 | ✅ OK | `https://nacab.org.br/wp-content/uploads/2025/07/Relatorio_PesquisaJurisprudencial_2023.pdf` | Geral | OK |
 | ✅ OK | `https://guaicuy.org.br/biblioteca/` | Geral | OK |
 | ❌ QUEBRADO | `https://github.com/FinweeJur/tjmg-jurimetria/blob/master/relatorios/RELATORIO-GUAICUY-NACAB.md` | Geral | QUEBRADO |
@@ -100,10 +98,10 @@
 | ✅ OK | `https://levante.org.br/` | Geral | OK |
 | ✅ OK | `https://brasilpopular.org/` | Geral | OK |
 | ✅ OK | `https://codigonaobinario.org/` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.controlepopular.com.br/` | Guara — páginas | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.controlepopular.com.br/api/saude` | Guara — páginas | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://backup.controlepopular.com.br/` | Casa (home-pc) — páginas | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://backup.controlepopular.com.br/api/saude` | Casa (home-pc) — aplicação | INCONSISTENTE |
+| ✅ OK | `https://www.controlepopular.com.br/` | Guara — páginas | OK |
+| ✅ OK | `https://www.controlepopular.com.br/api/saude` | Guara — páginas | OK |
+| ✅ OK | `https://backup.controlepopular.com.br/` | Casa (home-pc) — páginas | OK |
+| ✅ OK | `https://backup.controlepopular.com.br/api/saude` | Casa (home-pc) — aplicação | OK |
 | ❓ INCONSISTENTE | `https://www.controlepopular.tech/` | Azure (espelho) — páginas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.controlepopular.tech/api/saude` | Azure (espelho) — aplicação | INCONSISTENTE |
 | ✅ OK | `https://applivre.pages.dev` | Geral | OK |
@@ -137,19 +135,20 @@
 | ✅ OK | `https://siconfi.tesouro.gov.br/` | SICONFI/Tesouro Nacional | OK |
 | ✅ OK | `https://cnes.datasus.gov.br/` | Rede de saúde cadastrada | OK |
 | ✅ OK | `https://info.dengue.mat.br/` | Arboviroses (semana mais recente) | OK |
-| ✅ OK | `https://www.ssp.sp.gov.br/estatistica/dados-mensais` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.ssp.sp.gov.br/estatistica/dados-mensais` | Geral | INCONSISTENTE |
 | ✅ OK | `https://dados.mg.gov.br/dataset/crimes-violentos` | Geral | OK |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br/beneficios` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.openstreetmap.org/` | Geral | OK |
 | ✅ OK | `https://www.tse.jus.br/` | Doações de campanha (2024) — quem financiou | OK |
 | ❌ QUEBRADO | `https://drive.google.com/exemplo` | Geral | QUEBRADO |
 | ✅ OK | `http://www.ecsb2007.ufba.br/layout/padrao/azul/ecsb2007/arquivos_anteriores/st1_04.pdf` | De Usina Irapé à Usina Presidente Juscelino Kubitschek: implicações da lógica desenvolvimentista nas práticas do licenciamento ambiental | OK |
-| ✅ OK | `https://conflitosambientaismg.lcc.ufmg.br/producao-academica/606-2` | Estratégias de viabilização política da Usina de Irapé: o (des)cumprimento de normas e o ocultamento de conflitos no licenciamento ambiental de hidrelétricas | OK |
+| ❓ INCONSISTENTE | `https://conflitosambientaismg.lcc.ufmg.br/producao-academica/606-2` | Estratégias de viabilização política da Usina de Irapé: o (des)cumprimento de normas e o ocultamento de conflitos no licenciamento ambiental de hidrelétricas | INCONSISTENTE |
 | ↪️ REDIRECT | `http://www.teses.usp.br/teses/disponiveis/86/86131/tde-04112010-135107/` | A inserção dos custos sociais nos empreendimentos hidrelétricos: estudo de caso da UHE Irapé (MG) | REDIRECT |
-| ✅ OK | `https://conflitosambientaismg.lcc.ufmg.br/wp-content/uploads/2014/05/Relat%C3%B3rio-sobre-qualidade-da-%C3%A1gua-a-jusante-da-UHE-Irap%C3%A9-2006.pdf` | Relatório técnico sobre a qualidade da água do rio Jequitinhonha em trechos a jusante da Usina de Irapé | OK |
-| ✅ OK | `https://conflitosambientaismg.lcc.ufmg.br/wp-content/uploads/2014/05/Relat%C3%B3rio-sobre-qualidade-da-%C3%A1gua-a-jusante-da-UHE-Irap%C3%A9-2011.pdf` | Relatório técnico: impactos da UHE Irapé para comunidades a jusante da barragem | OK |
+| ❓ INCONSISTENTE | `https://conflitosambientaismg.lcc.ufmg.br/wp-content/uploads/2014/05/Relat%C3%B3rio-sobre-qualidade-da-%C3%A1gua-a-jusante-da-UHE-Irap%C3%A9-2006.pdf` | Relatório técnico sobre a qualidade da água do rio Jequitinhonha em trechos a jusante da Usina de Irapé | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://conflitosambientaismg.lcc.ufmg.br/wp-content/uploads/2014/05/Relat%C3%B3rio-sobre-qualidade-da-%C3%A1gua-a-jusante-da-UHE-Irap%C3%A9-2011.pdf` | Relatório técnico: impactos da UHE Irapé para comunidades a jusante da barragem | INCONSISTENTE |
 | ✅ OK | `https://www.cgti.org.br/publicacoes/wp-content/uploads/2016/04/FERRAMENTAS-DE-GESTA%CC%83O-DE-PROJETOS-APLICADAS-AO-GERENCIAMENTO-DE-RISCOS-SO%CC%81CIO-AMBIENTAIS-NA-IMPLANTAC%CC%A7A%CC%83O-DE-PROJETOS-DE-GERAC%CC%A7A%CC%83O-HIDRA%CC%81ULICA-A-EXPERIE%CC%82NCIA-DA-CEMIG.pdf` | Ferramentas de gestão de projetos aplicadas ao gerenciamento de riscos sócio-ambientais — a experiência da CEMIG | OK |
-| ✅ OK | `https://www.almg.gov.br/comunicacao/noticias/arquivos/Impactos-socioambientais-da-Barragem-de-Setubal-pautam-audiencia-publica/` | Impactos socioambientais da Barragem de Setúbal pautam audiência pública | OK |
+| ❓ INCONSISTENTE | `https://www.almg.gov.br/acompanhe/noticias/arquivos/2006/06/Not_590862.html` | Condicionantes da Licença Prévia da Barragem de Setúbal (36 itens) e deliberação do COPAM | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.almg.gov.br/comunicacao/noticias/arquivos/Impactos-socioambientais-da-Barragem-de-Setubal-pautam-audiencia-publica/` | Impactos socioambientais da Barragem de Setúbal pautam audiência pública | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.htm` | Lei nº 12.527/2011 | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/L14133.htm` | Lei nº 14.133/2021 | INCONSISTENTE |
 | ✅ OK | `https://www.gov.br/pncp/pt-br` | PNCP — Portal Nacional de Contratações Públicas | OK |
@@ -157,10 +156,9 @@
 | ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm` | Lei nº 12.651/2012 (Código Florestal) | INCONSISTENTE |
 | ✅ OK | `https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico` | Cadastro Único — Ministério do Desenvolvimento Social | OK |
 | ✅ OK | `https://servicodados.ibge.gov.br/api/docs/localidades` | IBGE — API de Localidades | OK |
-| ❓ INCONSISTENTE | `https://www.controlepopular.com.br/betim/prefeitura/contratos` | Contratos da prefeitura | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://exemplo.gov.br` | Diário Oficial | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://siam.meioambiente.mg.gov.br/licencas/processo-1024-2024` | Geral | INCONSISTENTE |
-| ✅ OK | `https://feam.br/documents/d/feam/lista-de-barragens-2024-xlsx` | Inventário de Barragens da FEAM | OK |
+| ❓ INCONSISTENTE | `https://feam.br/documents/d/feam/lista-de-barragens-2024-xlsx` | Inventário de Barragens da FEAM | INCONSISTENTE |
 | ✅ OK | `https://www.snirh.gov.br/snisb/` | Inventário de Barragens da FEAM | OK |
 | ✅ OK | `https://www.ibge.gov.br/estatisticas/sociais/populacao/9103-estimativas-de-populacao.html` | Geral | OK |
 | ✅ OK | `https://www.ibge.gov.br/estatisticas/economicas/contas-nacionais/9088-produto-interno-bruto-dos-municipios.html` | Geral | OK |
@@ -168,11 +166,11 @@
 | ✅ OK | `https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais` | Geral | OK |
 | ✅ OK | `https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/novo-caged` | Geral | OK |
 | ✅ OK | `https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-Senatran/frota-de-veiculos-2025` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.atlasbrasil.org.br/` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.atlasbrasil.org.br/` | Geral | OK |
 | ✅ OK | `https://www.betim.mg.gov.br/publicos/leiorganicadebetim_21084838.pdf` | Geral | OK |
 | ✅ OK | `https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/controladoria/2018/documentos/Legisla%C3%A7%C3%A3o/Lei_Organica_do_Municipio.pdf` | Geral | OK |
 | ✅ OK | `https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/meio-ambiente/lei11181-atual.pdf` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/atividade-legislativa/pesquisar-legislacao/lei/11181/2019` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.cmbh.mg.gov.br/atividade-legislativa/pesquisar-legislacao/lei/11181/2019` | Geral | OK |
 | ✅ OK | `https://www.aracuai.mg.gov.br/transparencia/legislacao?category=60` | Geral | OK |
 | ✅ OK | `https://www.aracuai.mg.gov.br/transparencia/legislacao?category=65` | Geral | OK |
 | ✅ OK | `https://www.diamantina.mg.gov.br/arquivos/lei-org--nica-do-munic--pio-de-diamantina_20020813.pdf` | Geral | OK |
@@ -181,7 +179,7 @@
 | ❓ INCONSISTENTE | `https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/2022/variaveis/93` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.gov.br/acessoainformacao/pt-br` | Portal da LAI (Gov.br) | OK |
 | ❓ INCONSISTENTE | `https://x` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.controlepopular.com.br/indice` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.controlepopular.com.br/indice` | Geral | OK |
 | ✅ OK | `https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho` | Trabalho formal e renda | OK |
 | ✅ OK | `https://www.gov.br/saude` | Geral | OK |
 | ✅ OK | `https://www.cnj.jus.br` | Geral | OK |
@@ -865,10 +863,9 @@
 | ✅ OK | `https://www.sec.gov/edgar` | Eixos EUA e Canadá no portal | OK |
 | ✅ OK | `https://www.cnj.jus.br/download/2664/tribunal-de-justica-do-estado-de-minas-gerais/419313/relatorio-de-inspecao-ordinaria-tjmg-2026-2` | Geral | OK |
 | ✅ OK | `https://geopresidios.cnj.jus.br` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/formEspelhoAcordao.do` | Geral | OK |
 | ❓ INCONSISTENTE | `https://exemplo.com/direto` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://nao-deve-entrar.com/x` | Geral | INCONSISTENTE |
-| ❌ QUEBRADO | `https://revendedoresapi.anp.gov.br/swagger/index.html` | Manual de usuario da API de revendedores | QUEBRADO |
+| ✅ OK | `https://revendedoresapi.anp.gov.br/swagger/index.html` | Manual de usuario da API de revendedores | OK |
 | ✅ OK | `https://www.gov.br/anp/doc/relatorio.pdf` | Relatorio anual | OK |
 | ✅ OK | `https://www.gov.br/anp/paineis-dinamicos/api-revendedores` | Relatorio anual | OK |
 | ❓ INCONSISTENTE | `https://qualquer.gov.br/x` | Geral | INCONSISTENTE |
@@ -1150,7 +1147,7 @@
 | ✅ OK | `https://aedasmg.org/documento/informes-aecom-1225/` | Aedas divulga informes sobre auditoria dos estudos socioambientais feitos pela AECOM no mês de dezembro de 2025 | OK |
 | ✅ OK | `https://www18.fgv.br/projetorioparaopeba/acompanhamento-saldo-municipios.html` | Geral | OK |
 | ❓ INCONSISTENTE | `http://exemplo/%E0%A4%A.pdf` | Geral | INCONSISTENTE |
-| ✅ OK | `https://www.samarco.com/` | Assinatura do TTAC | OK |
+| ↪️ REDIRECT | `https://www.samarco.com/` | Assinatura do TTAC | REDIRECT |
 | ✅ OK | `https://www.mpf.mp.br/` | Instalação da Fundação Renova | OK |
 | ✅ OK | `https://sjmg.trf6.jus.br/caso-samarco-justica-federal-homologa-novel-infraestrutura/` | PNAB entra em vigor | OK |
 | ❓ INCONSISTENTE | `https://www.oas.org/es/cidh/audiencias/` | Audiência na CIDH | INCONSISTENTE |
@@ -1173,9 +1170,9 @@
 | ✅ OK | `https://www.uesb.br/` | Universidade Estadual do Sudoeste da Bahia | OK |
 | ↪️ REDIRECT | `https://www.uesb.br/ppg/` | Universidade do Estado da Bahia | REDIRECT |
 | ✅ OK | `https://portal.uneb.br/` | Universidade do Estado da Bahia | OK |
-| ↪️ REDIRECT | `https://portal.uneb.br/ppg` | Universidade do Estado da Bahia | REDIRECT |
-| ✅ OK | `https://portal.ifba.edu.br/` | Instituto Federal da Bahia | OK |
-| ✅ OK | `https://portal.ifba.edu.br/prpgi` | Universidade Federal do Recôncavo da Bahia | OK |
+| ❓ INCONSISTENTE | `https://portal.uneb.br/ppg` | Universidade do Estado da Bahia | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://portal.ifba.edu.br/` | Instituto Federal da Bahia | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://portal.ifba.edu.br/prpgi` | Universidade Federal do Recôncavo da Bahia | INCONSISTENTE |
 | ↪️ REDIRECT | `https://www.ufrb.edu.br/` | Universidade Federal do Recôncavo da Bahia | REDIRECT |
 | ✅ OK | `https://www.ufmg.br/prpq` | Universidade Federal de Minas Gerais | OK |
 | ✅ OK | `https://www.ufmg.br/proex/` | Geral | OK |
@@ -1191,7 +1188,7 @@
 | ↪️ REDIRECT | `https://www.ufu.br/proex` | Universidade do Estado de Minas Gerais | REDIRECT |
 | ✅ OK | `https://www.uemg.br/` | Universidade do Estado de Minas Gerais | OK |
 | ❓ INCONSISTENTE | `https://unimontes.br/` | Universidade Estadual de Montes Claros | INCONSISTENTE |
-| ✅ OK | `https://www.ifmg.edu.br/portal` | Instituto Federal de Minas Gerais | OK |
+| ❓ INCONSISTENTE | `https://www.ifmg.edu.br/portal` | Instituto Federal de Minas Gerais | INCONSISTENTE |
 | ✅ OK | `https://www.ifnmg.edu.br/` | Instituto Federal do Norte de Minas Gerais | OK |
 | ✅ OK | `https://www.ifsudestemg.edu.br/` | Instituto Federal do Sudeste de Minas Gerais | OK |
 | ✅ OK | `https://iftm.edu.br/` | Instituto Federal do Triângulo Mineiro | OK |
@@ -1212,7 +1209,7 @@
 | ❓ INCONSISTENTE | `https://www.dippg.cefet-rj.br/index.php/pt/grupos-de-pesquisa` | Pontifícia Universidade Católica do Rio de Janeiro | INCONSISTENTE |
 | ✅ OK | `https://www.puc-rio.br/` | Pontifícia Universidade Católica do Rio de Janeiro | OK |
 | ❌ QUEBRADO | `https://www.puc-rio.br/pesquisa/` | Pontifícia Universidade Católica do Rio de Janeiro | QUEBRADO |
-| ↪️ REDIRECT | `https://www.ufrgs.br/` | Universidade Federal do Rio Grande do Sul | REDIRECT |
+| ❓ INCONSISTENTE | `https://www.ufrgs.br/` | Universidade Federal do Rio Grande do Sul | INCONSISTENTE |
 | ✅ OK | `https://www.ufrgs.br/propesq1/propesq/grupos-de-pesquisa` | Universidade Federal do Rio Grande do Sul | OK |
 | ✅ OK | `https://www.ufsm.br/` | Universidade Federal de Santa Maria | OK |
 | ✅ OK | `https://www.ufsm.br/pro-reitorias/prpgp/grupos-de-pesquisa` | Universidade Federal de Santa Maria | OK |
@@ -1287,14 +1284,15 @@
 | ✅ OK | `https://sigla.sema.ma.gov.br/sigla` | Geral | OK |
 | ✅ OK | `https://transparencia.sema.ma.gov.br/page/licenciamento_sigla` | Geral | OK |
 | ✅ OK | `https://geo.sema.mt.gov.br/geoserver/ows` | Geral | OK |
-| ❓ INCONSISTENTE | `https://geoportal.sema.mt.gov.br/` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br/transparencia/index.php/sistemas/simgeo` | Geral | INCONSISTENTE |
+| ✅ OK | `https://geoportal.sema.mt.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.sema.mt.gov.br/transparencia/index.php/sistemas/simgeo` | Geral | OK |
 | ✅ OK | `https://siga.meioambiente.go.gov.br/geoserver/ows` | Geral | OK |
 | ✅ OK | `https://siga.meioambiente.go.gov.br/catalogue` | Geral | OK |
 | ✅ OK | `https://siga.meioambiente.go.gov.br/catalogue/#/resource/106` | Geral | OK |
 | ✅ OK | `https://siga.meioambiente.go.gov.br/catalogue/#/resource/105` | Geral | OK |
 | ✅ OK | `https://siga.meioambiente.go.gov.br/catalogue/#/resource/104` | Geral | OK |
 | ✅ OK | `https://www.semarh.pi.gov.br/licencas/concedidas` | Geral | OK |
+| ✅ OK | `http://monitoramento.semas.pa.gov.br/simlam/ListarEmpreendimento.aspx` | Geral | OK |
 | ✅ OK | `http://monitoramento.semas.pa.gov.br/simlam/VisualizarEmpreendimento.aspx?id={eid}&UrlRetorno=ListarEmpreendimento.aspx` | Geral | OK |
 | ✅ OK | `http://monitoramento.semas.pa.gov.br/simlam/VisualizarProcesso.aspx?UrlRetorno=ListarProcessos.aspx&id={pid}` | Geral | OK |
 | ✅ OK | `http://monitoramento.semas.pa.gov.br/simlam/VisualizarProcesso.aspx?UrlRetorno=ListarProcessos.aspx&id=16995` | Geral | OK |
@@ -1439,7 +1437,6 @@
 | ✅ OK | `http://monitoramento.semas.pa.gov.br/simlam/VisualizarProcesso.aspx?UrlRetorno=ListarProcessos.aspx&id=7576` | Geral | OK |
 | ✅ OK | `http://monitoramento.semas.pa.gov.br/simlam/VisualizarProcesso.aspx?UrlRetorno=ListarProcessos.aspx&id=40898` | Geral | OK |
 | ✅ OK | `https://dadosabertos.aneel.gov.br/api/3/action/datastore_search?resource_id=6ad76203-68d8-48c1-a338-a6ff5e6167a7` | Geral | OK |
-| ❓ INCONSISTENTE | `https://dadosabertos.anm.gov.br/CFEM/CFEM_Distribuicao.csv` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.siaapm.cultura.mg.gov.br/modules/mapas_populacao/brtacervo.php?cid=536` | MAPAS DE POPULAÇÃO | OK |
 | ✅ OK | `https://www.siaapm.cultura.mg.gov.br/modules/mapas_populacao/brtacervo.php?cid=492` | MAPAS DE POPULAÇÃO | OK |
 | ✅ OK | `https://www.siaapm.cultura.mg.gov.br/modules/mapas_populacao/brtacervo.php?cid=406` | MAPAS DE POPULAÇÃO | OK |
@@ -3813,10 +3810,10 @@
 | ✅ OK | `https://www.youtube.com/watch?v=alrs_aud_diques` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/watch?v=alrs_aud_agro` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/watch?v=alrs_aud_escolas` | Geral | OK |
-| ✅ OK | `https://www.al.ba.gov.br/ouvidoria` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.al.ba.gov.br/ouvidoria` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://transparencia.al.ba.gov.br/` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://dados.al.ba.gov.br/` | Geral | INCONSISTENTE |
-| ✅ OK | `https://www.al.ba.gov.br/atividade-legislativa/proposicoes` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.al.ba.gov.br/atividade-legislativa/proposicoes` | Geral | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.youtube.com/@tvassembleiadabahia` | Geral | QUEBRADO |
 | ✅ OK | `https://www.youtube.com/watch?v=alba_aud_seca` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/watch?v=alba_aud_dh` | Geral | OK |
@@ -3825,7 +3822,7 @@
 | ❓ INCONSISTENTE | `https://dados.alepe.pe.gov.br/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.alepe.pe.gov.br/proposicoes/` | Geral | OK |
 | ❌ QUEBRADO | `https://www.youtube.com/@tvalepe` | Geral | QUEBRADO |
-| ✅ OK | `https://www.alepe.pe.gov.br/tv-alepe/` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.alepe.pe.gov.br/tv-alepe/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.youtube.com/watch?v=alepe_aud_agua` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/watch?v=alepe_aud_morros` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/watch?v=alepe_aud_enfermagem` | Geral | OK |
@@ -3995,7 +3992,7 @@
 | ✅ OK | `https://www.youtube.com/watch?v=alerr_aud_migracao` | Geral | OK |
 | ❓ INCONSISTENTE | `https://transparencia.al.to.leg.br/` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://dados.al.to.leg.br/` | Geral | INCONSISTENTE |
-| ✅ OK | `https://sapl.al.to.leg.br/` | Geral | OK |
+| ❓ INCONSISTENTE | `https://sapl.al.to.leg.br/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.youtube.com/@tvaleto` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/watch?v=aleto_aud_jalapao` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/watch?v=aleto_aud_saude` | Geral | OK |
@@ -4003,7 +4000,7 @@
 | ✅ OK | `https://pncp.gov.br/app/editais?uf=MG` | Como consultar compras e contratos das cidades do Vale do Jequitinhonha no PNCP? | OK |
 | ✅ OK | `https://www.gov.br/anm/pt-br/assuntos/arrecadacao/distribuicao-da-cfem` | Quais municípios fazem parte do polo do lítio no Jequitinhonha e como fiscalizar? | OK |
 | ✅ OK | `https://www.gov.br/funai/pt-br/atuacao/terras-indigenas` | Como acompanhar os 27 municípios do Vale do Mucuri e as terras indígenas Maxakali? | OK |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Te%C3%B3filo%20Otoni&uf=MG` | Como acompanhar os 27 municípios do Vale do Mucuri e as terras indígenas Maxakali? | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Te%C3%B3filo%20Otoni&uf=MG` | Como acompanhar os 27 municípios do Vale do Mucuri e as terras indígenas Maxakali? | OK |
 | ✅ OK | `https://www.gov.br/gestao/pt-br/assuntos/patrimonio-da-uniao` | Como consultar os imóveis da União em Minas Gerais? | OK |
 | ✅ OK | `https://www.transparencia.mg.gov.br` | Quais são as concessões e PPPs de Minas Gerais? | OK |
 | ❓ INCONSISTENTE | `https://www.money.tmx.com` | Quais mineradoras canadenses operam no Vale do Jequitinhonha? | INCONSISTENTE |
@@ -4014,6 +4011,7 @@
 | ✅ OK | `https://www.who.int` | Como comparar o Brasil com ONU, UNESCO, OMS e OMC? | OK |
 | ✅ OK | `https://www.sipri.org` | O que é o acervo de operações militares e contratos de defesa? | OK |
 | ↪️ REDIRECT | `https://www.icrc.org` | Como o portal monitora empresas militares privadas (PMCs) e mercenários? | REDIRECT |
+| ✅ OK | `https://www.gov.br/cvm` | O que são diretorias entrelaçadas e interlocking directorates nas empresas? | OK |
 | ✅ OK | `https://www.icmbio.gov.br` | Quais são as principais espécies, rios e serras ameaçados nas Américas? | OK |
 | ✅ OK | `https://www.iucnredlist.org` | Quais são as principais espécies, rios e serras ameaçados nas Américas? | OK |
 | ✅ OK | `https://www.icold-cigb.org` | Onde consultar o monitoramento global de grandes barragens e rejeitos? | OK |
@@ -4031,10 +4029,11 @@
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br` | Base de dados: Radar de Editais & Chamamentos Públicos | INCONSISTENTE |
 | ❌ QUEBRADO | `https://site.ufvjm.edu.br/posestudosrurais` | Base de dados: Acervo de Estudos Rurais e Territoriais | QUEBRADO |
 | ❓ INCONSISTENTE | `https://paraopeba.fgv.br` | Base de dados: Execução Financeira do Acordo de Brumadinho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://app.anm.gov.br/sigbm` | Base de dados: Cadastro Nacional de Barragens de Mineração (SIGBM) | INCONSISTENTE |
 | ✅ OK | `https://datasus.saude.gov.br` | Base de dados: Cadastro Nacional de Estabelecimentos de Saúde (CNES) | OK |
 | ✅ OK | `https://dados.mg.gov.br` | Base de dados: Conselhos de Direitos e Colegiados Municipais | OK |
 | ✅ OK | `https://salic.cultura.gov.br` | Base de dados: Incentivadores Culturais e Projetos (Lei Rouanet) | OK |
-| ❓ INCONSISTENTE | `https://controlepopular.com.br/noticias` | Base de dados: Relatórios Técnicos, Investigações e Notícias do Portal | INCONSISTENTE |
+| ↪️ REDIRECT | `https://controlepopular.com.br/noticias` | Base de dados: Relatórios Técnicos, Investigações e Notícias do Portal | REDIRECT |
 | ❓ INCONSISTENTE | `https://dadosabertos.anm.gov.br/SIGBM/Barragens.csv` | Geral | INCONSISTENTE |
 | ✅ OK | `https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/6d4743b1a7387a2f8ede699273970d77.pdf` | BATER — População em Áreas de Risco no Brasil | OK |
 | ✅ OK | `https://www.cemaden.gov.br/pluviometros-tempo-real/` | Rede de Pluviômetros Automáticos | OK |
@@ -4989,7 +4988,7 @@
 | ✅ OK | `https://consensus.app/papers/o-dano-extrapatrimonial-ambiental-e-o-posicionamento-do-leite-ferreira/8a5b2a75b09c5f21bf0368003cf28644/` | O dano extrapatrimonial ambiental e o posicionamento do Superior Tribunal de Justiça | OK |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.scitotenv.2019.135914` | Severe impacts of the Brumadinho dam failure (Minas Gerais, Brazil) on the water quality of the Paraopeba River. | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/severe-impacts-of-the-brumadinho-dam-failure-minas-gerais-thompson-oliveira/12880808497050ca8a94f5f8a2817adc/` | Severe impacts of the Brumadinho dam failure (Minas Gerais, Brazil) on the water quality of the Paraopeba River. | REDIRECT |
-| ↪️ REDIRECT | `https://doi.org/10.1590/0102-311x00052519` | From Samarco in Mariana to Vale in Brumadinho: mining dam disasters and Public Health. | REDIRECT |
+| ❓ INCONSISTENTE | `https://doi.org/10.1590/0102-311x00052519` | From Samarco in Mariana to Vale in Brumadinho: mining dam disasters and Public Health. | INCONSISTENTE |
 | ↪️ REDIRECT | `https://consensus.app/papers/from-samarco-in-mariana-to-vale-in-brumadinho-mining-dam-freitas-barcellos/6de3825e4bef5deb8b37d5dec1c4098b/` | From Samarco in Mariana to Vale in Brumadinho: mining dam disasters and Public Health. | REDIRECT |
 | ❓ INCONSISTENTE | `https://doi.org/10.24221/jeap.4.2.2019.2373.122-129` | Impactos do rompimento da barragem de rejeitos de Brumadinho, Brasil: uma análise baseada nas mudanças de cobertura da terra | INCONSISTENTE |
 | ↪️ REDIRECT | `https://consensus.app/papers/impactos-do-rompimento-da-barragem-de-rejeitos-de-pereira-cruz/76dfb1d945375dd480b205aea196f182/` | Impactos do rompimento da barragem de rejeitos de Brumadinho, Brasil: uma análise baseada nas mudanças de cobertura da terra | REDIRECT |
@@ -5009,7 +5008,7 @@
 | ↪️ REDIRECT | `https://consensus.app/papers/metal-concentrations-and-biological-effects-from-one-of-vergilio-lacerda/61a8bb75f29b50fc872d10caba342e44/` | Metal concentrations and biological effects from one of the largest mining disasters in the world (Brumadinho, Minas Gerais, Brazil) | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.envres.2020.110526` | First year after the Brumadinho tailings' dam collapse: Spatial and seasonal variation of trace elements in sediments, fishes and macrophytes from the Paraopeba River, Brazil. | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/first-year-after-the-brumadinho-tailings-dam-collapse-parente-lino/9064de71cb445b6082d1c08120f98463/` | First year after the Brumadinho tailings' dam collapse: Spatial and seasonal variation of trace elements in sediments, fishes and macrophytes from the Paraopeba River, Brazil. | REDIRECT |
-| ↪️ REDIRECT | `https://doi.org/10.48075/amb.v2i1.23299` | Rompimento de barragens em Mariana e Brumadinho (MG): Desastres como meio de acumulação por despossessão | REDIRECT |
+| ❓ INCONSISTENTE | `https://doi.org/10.48075/amb.v2i1.23299` | Rompimento de barragens em Mariana e Brumadinho (MG): Desastres como meio de acumulação por despossessão | INCONSISTENTE |
 | ↪️ REDIRECT | `https://consensus.app/papers/rompimento-de-barragens-em-mariana-e-brumadinho-mg-laschefski/eb5979bac73952a1aca881097631b7d8/` | Rompimento de barragens em Mariana e Brumadinho (MG): Desastres como meio de acumulação por despossessão | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.33448/rsd-v9i4.2517` | Dam collapse and right to adequate housing: insights from the biggest socio-environmental disaster involving Brazilian mining sector | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/dam-collapse-and-right-to-adequate-housing-insights-from-scarpelin-herculano/24432f4b60c05803bbc87c26cf4b5d06/` | Dam collapse and right to adequate housing: insights from the biggest socio-environmental disaster involving Brazilian mining sector | REDIRECT |
@@ -5022,11 +5021,11 @@
 | ✅ OK | `https://doi.org/10.3390/ijerph182111346` | Mining Dam Failures in Brazil: Comparing Legal Post-Disaster Decisions | OK |
 | ↪️ REDIRECT | `https://consensus.app/papers/mining-dam-failures-in-brazil-comparing-legal-primo-antunes/1ea4e0db139f5626a257b7fed54a1ac5/` | Mining Dam Failures in Brazil: Comparing Legal Post-Disaster Decisions | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1590/1413-2311.310.102806` | A PANORAMA OF MARIANA AND BRUMADINHO DISASTERS: WHAT DO WE KNOW SO FAR? | REDIRECT |
-| ↪️ REDIRECT | `https://consensus.app/papers/a-panorama-of-mariana-and-brumadinho-disasters-what-do-we-fabr%C3%ADcio-ferreira/55f44e672c805594aa1da4c39c258e85/` | A PANORAMA OF MARIANA AND BRUMADINHO DISASTERS: WHAT DO WE KNOW SO FAR? | REDIRECT |
+| ✅ OK | `https://consensus.app/papers/a-panorama-of-mariana-and-brumadinho-disasters-what-do-we-fabr%C3%ADcio-ferreira/55f44e672c805594aa1da4c39c258e85/` | A PANORAMA OF MARIANA AND BRUMADINHO DISASTERS: WHAT DO WE KNOW SO FAR? | OK |
 | ↪️ REDIRECT | `https://doi.org/10.24302/drd.v11.2876` | A valoração ecossistêmica da área afetada pela barragem 1 da Vale S.A – Brumadinho/MG | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/a-valora%C3%A7%C3%A3o-ecossist%C3%AAmica-da-%C3%A1rea-afetada-pela-barragem-1-barcelos-chain/e9c07ea2913e5e79985100335a3c75e6/` | A valoração ecossistêmica da área afetada pela barragem 1 da Vale S.A – Brumadinho/MG | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.14210/rdp.v16n1.p157-180` | AS TRAGÉDIAS SOCIOAMBIENTAIS NO BRASIL: A EMERGÊNCIA DA RESPONSABILIZAÇÃO DAS EMPRESAS MINERADORAS FRENTE À VIOLAÇÃO DOS DIREITOS HUMANOS | REDIRECT |
-| ✅ OK | `https://consensus.app/papers/as-trag%C3%A9dias-socioambientais-no-brasil-a-emerg%C3%AAncia-da-leal/b167fae8f3a35d9a98748013f7a5549f/` | AS TRAGÉDIAS SOCIOAMBIENTAIS NO BRASIL: A EMERGÊNCIA DA RESPONSABILIZAÇÃO DAS EMPRESAS MINERADORAS FRENTE À VIOLAÇÃO DOS DIREITOS HUMANOS | OK |
+| ↪️ REDIRECT | `https://consensus.app/papers/as-trag%C3%A9dias-socioambientais-no-brasil-a-emerg%C3%AAncia-da-leal/b167fae8f3a35d9a98748013f7a5549f/` | AS TRAGÉDIAS SOCIOAMBIENTAIS NO BRASIL: A EMERGÊNCIA DA RESPONSABILIZAÇÃO DAS EMPRESAS MINERADORAS FRENTE À VIOLAÇÃO DOS DIREITOS HUMANOS | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1590/1980-549720220002.supl.2` | Brumadinho Health Project: methodological aspects and epidemiological profile of participants in the cohort baseline. | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/brumadinho-health-project-methodological-aspects-and-peixoto-firmo/a60ff4a070d152f6bd65958caa78f47a/` | Brumadinho Health Project: methodological aspects and epidemiological profile of participants in the cohort baseline. | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1590/1980-549720220007.supl.2` | Brumadinho Health Project: food and nutrition insecurity versus socioeconomic statuses and dimensions of the food system after the dam rupture. | REDIRECT |
@@ -5056,7 +5055,7 @@
 | ↪️ REDIRECT | `https://consensus.app/papers/dispersion-of-tailings-in-the-paraopeba-river-system-after-silva-pican%C3%A7o/959c7af9773851faa76dee02809adb6e/` | Dispersion of tailings in the Paraopeba River system after Brumadinho dam failure: Brazil | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.ijdrr.2024.104945` | DISASTER GOVERNANCE AND THE ROLE OF CIVIL SOCIETY: A STUDY OF THE MINING DISASTER IN BRUMADINHO, BRAZIL | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/disaster-governance-and-the-role-of-civil-society-a-study-of-melo-guimar%C3%A3es/35683f9e47c15ae1915f7f7fd0e2e432/` | DISASTER GOVERNANCE AND THE ROLE OF CIVIL SOCIETY: A STUDY OF THE MINING DISASTER IN BRUMADINHO, BRAZIL | REDIRECT |
-| ❓ INCONSISTENTE | `https://doi.org/10.20950/1678-2305/bip.2024.50.e879` | Socio-environmental and economic impacts due to the disaster at Vale S.A. in Brumadinho, MG, Brazil: A systematic review | INCONSISTENTE |
+| ↪️ REDIRECT | `https://doi.org/10.20950/1678-2305/bip.2024.50.e879` | Socio-environmental and economic impacts due to the disaster at Vale S.A. in Brumadinho, MG, Brazil: A systematic review | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/socioenvironmental-and-economic-impacts-due-to-the-petesse-ferreira/89b8c9e3d73d5195b528fe95b6ee266f/` | Socio-environmental and economic impacts due to the disaster at Vale S.A. in Brumadinho, MG, Brazil: A systematic review | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.56238/sevenvmulti2024-110` | Environmental damage and its valuation in court | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/environmental-damage-and-its-valuation-in-court/2cac0a9449455a1db7475687a7ff1400/` | Environmental damage and its valuation in court | REDIRECT |
@@ -5080,12 +5079,12 @@
 | ↪️ REDIRECT | `https://doi.org/10.26512/revistainsurgncia.v11i2.57749` | Direito à Assessoria Técnica Independente (ATI) | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/direito-%C3%A0-assessoria-t%C3%A9cnica-independente-ati-sandri-pinheiro/2d6baaf108b4596981bcdd30f3e8a582/` | Direito à Assessoria Técnica Independente (ATI) | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.envres.2026.124829` | Environmental, ecotoxicological, and human health impacts of a major tailings dam collapse: a systematic review of current knowledge and research gaps. | REDIRECT |
-| ↪️ REDIRECT | `https://consensus.app/papers/environmental-ecotoxicological-and-human-health-impacts-fistarol-santos/73f5cf69fba6531d9ac7bcd70cc02aee/` | Environmental, ecotoxicological, and human health impacts of a major tailings dam collapse: a systematic review of current knowledge and research gaps. | REDIRECT |
+| ✅ OK | `https://consensus.app/papers/environmental-ecotoxicological-and-human-health-impacts-fistarol-santos/73f5cf69fba6531d9ac7bcd70cc02aee/` | Environmental, ecotoxicological, and human health impacts of a major tailings dam collapse: a systematic review of current knowledge and research gaps. | OK |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.watbs.2026.100707` | Pulse versus press in a mining-impacted river: water and sediment quality recovery in the Paraopeba River, Brazil, five years after the Brumadinho tailings dam failure | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/pulse-versus-press-in-a-miningimpacted-river-water-and-pujoni-gagliardi/e7e46ada35455fa3828516cf50eebed8/` | Pulse versus press in a mining-impacted river: water and sediment quality recovery in the Paraopeba River, Brazil, five years after the Brumadinho tailings dam failure | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.watbs.2026.100669` | Multivariate modeling of Paraopeba River ecotoxicity after the Brumadinho dam collapse | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/multivariate-modeling-of-paraopeba-river-ecotoxicity-lima-moura/162ab207e9c85831ada39e949a1497df/` | Multivariate modeling of Paraopeba River ecotoxicity after the Brumadinho dam collapse | REDIRECT |
-| ↪️ REDIRECT | `https://doi.org/10.1590/1413-81232026317.21112024` | "The mud still rolls": implications of compensatory reparations for the post-disaster health service in Brumadinho-MG, Brazil. | REDIRECT |
+| ❓ INCONSISTENTE | `https://doi.org/10.1590/1413-81232026317.21112024` | "The mud still rolls": implications of compensatory reparations for the post-disaster health service in Brumadinho-MG, Brazil. | INCONSISTENTE |
 | ↪️ REDIRECT | `https://consensus.app/papers/the-mud-still-rolls-implications-of-compensatory-aredes-peixoto/5f993e84f2a4543a9e915ff9cce1bb70/` | "The mud still rolls": implications of compensatory reparations for the post-disaster health service in Brumadinho-MG, Brazil. | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.14210/alcance.v33n1(jan/abr).p1-20` | WICKED PROBLEMS, IMPERFECT SOLUTIONS | REDIRECT |
 | ↪️ REDIRECT | `https://consensus.app/papers/wicked-problems-imperfect-solutions/8acb596bf8d8573c82754d695f82db9f/` | WICKED PROBLEMS, IMPERFECT SOLUTIONS | REDIRECT |
@@ -5096,7 +5095,7 @@
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.marpolbul.2017.04.056` | The impacts of the Samarco mine tailing spill on the Rio Doce estuary, Eastern Brazil | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.21664/2238-8869.2017v6i2.p127-146` | Tragédia do Povo Krenak pela Morte do Rio Doce / Uatu, no Desastre da Samarco / Vale/ BHP, Brasil | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1038/s41598-017-11143-x` | The environmental impacts of one of the largest tailing dam failures worldwide | REDIRECT |
-| ❓ INCONSISTENTE | `https://doi.org/10.1590/1809-43412017v14n2p081` | THE RIO DOCE MINING DISASTER IN BRAZIL: BETWEEN POLICIES OF REPARATION AND THE POLITICS OF AFFECTATIONS | INCONSISTENTE |
+| ↪️ REDIRECT | `https://doi.org/10.1590/1809-43412017v14n2p081` | THE RIO DOCE MINING DISASTER IN BRAZIL: BETWEEN POLICIES OF REPARATION AND THE POLITICS OF AFFECTATIONS | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.scitotenv.2019.136151` | Heavy metals in iron ore tailings and floodplain soils affected by the Samarco dam collapse in Brazil | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.scitotenv.2019.134038` | Remote sensing, isotopic composition and metagenomics analyses revealed Doce River ore plume reached the southern Abrolhos Bank Reefs | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.15448/1984-7289.2019.2.30227` | Desastre socioambiental e Termo de Transação e Ajustamento de Conduta (TTAC) como instrumento de política pública: o caso da barragem de Fundão, MG | REDIRECT |
@@ -5122,8 +5121,8 @@
 | ✅ OK | `https://doi.org/10.1177/00113921211059224` | Mining disaster in the Doce River: Dilemma between governance and participation | OK |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.scitotenv.2021.150727` | Biochemical response and metals bioaccumulation in planktonic communities from marine areas impacted by the Fundão mine dam rupture (southeast Brazil) | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.scitotenv.2020.144532` | Time-sequence development of metal(loid)s following the 2015 dam failure in the Doce river estuary, Brazil | REDIRECT |
-| ↪️ REDIRECT | `https://doi.org/10.48075/amb.v3i2.28271` | Os Krenak e o desastre da mineração no Rio Doce | REDIRECT |
-| ↪️ REDIRECT | `https://doi.org/10.1017/bhj.2021.59` | A New Route for Redress in the Samarco Case? An Overview of the Simplified Indemnification System’s (Un)Lawfulness | REDIRECT |
+| ❓ INCONSISTENTE | `https://doi.org/10.48075/amb.v3i2.28271` | Os Krenak e o desastre da mineração no Rio Doce | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://doi.org/10.1017/bhj.2021.59` | A New Route for Redress in the Samarco Case? An Overview of the Simplified Indemnification System’s (Un)Lawfulness | INCONSISTENTE |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.seares.2022.102284` | Monitoring of ichthyoplanktonic community at the Doce River mouth and adjacent marine region in Southeast Brazil after Fundão dam collapse | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.47328/ufvbbt.2023.655` | Entre margens, águas e rejeitos: o desastre da Samarco e as afetações na territorialidade ilheira na bacia do rio Doce | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1590/2675-2824070.21097atl` | Spreading and accumulation of river-borne sediments in the coastal ocean after the environmental disaster at the Doce River in Brazil | REDIRECT |
@@ -5145,7 +5144,7 @@
 | ↪️ REDIRECT | `https://doi.org/10.1590/2675-2824072.23165` | Changes and challenges in artisanal fishery: unpacking the impact of a mining waste disaster | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.22409/antropolitica2024.v56.i2.a56626` | Patrimônio cultural em disputa: ações de preservação e resistência nos territórios atingidos pelo rompimento da barragem de Fundão, em Mariana/MG | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.22296/2317-1529.rbeur.202420en` | Neoextractivism and corporate authoritarianism in the resettlement process of Bento Rodrigues, Mariana-MG | REDIRECT |
-| ❓ INCONSISTENTE | `https://doi.org/10.1590/2179-8966/2025/86363` | “O rio Doce é praticamente a mãe de Tumiritinga”: os sentidos em jogo no vale do rio Doce e os limites do tratamento institucional do “Caso Samarco” | INCONSISTENTE |
+| ↪️ REDIRECT | `https://doi.org/10.1590/2179-8966/2025/86363` | “O rio Doce é praticamente a mãe de Tumiritinga”: os sentidos em jogo no vale do rio Doce e os limites do tratamento institucional do “Caso Samarco” | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.15392/2319-0612.2025.2618` | Determination of metals concentration in sedimentary profiles from lagoons affected by the tailings from the collapse of the Fundão dam | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.7440/res91.2025.04` | Territorialidad y ascendencia: formación y reconocimiento de una comunidad pesquera extractivista del Quilombo do Degredo, Brasil | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1016/j.envpol.2025.125897` | A Six-Year Ecotoxicological Assessment of the Doce River and Coastal Marine Areas Impacted by the Fundão Tailings Dam Failure, Brazil | REDIRECT |
@@ -5195,7 +5194,6 @@
 | ❓ INCONSISTENTE | `https://www.defensoria.ap.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Amapá (NUDEP/DPAP) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.defensoria.ap.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Amapá | INCONSISTENTE |
 | ↪️ REDIRECT | `https://www.defensoria.ba.def.br/noticias` | Sessão Solene: Camila Angélica Canário de Sá Teixeira assume como Defensor(a) Público(a)-Geral do DPBA (2025–2027) | REDIRECT |
-| ❌ QUEBRADO | `https://www.defensoria.ba.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Bahia (NUDEP/DPBA) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.ba.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Bahia | QUEBRADO |
 | ↪️ REDIRECT | `https://www.defensoria.ce.def.br/noticias` | Sessão Solene: Sâmia Costa Farias Maia assume como Defensor(a) Público(a)-Geral do DPCE (2023–2025) | REDIRECT |
 | ❌ QUEBRADO | `https://www.defensoria.ce.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Ceará (NUDEP/DPCE) | QUEBRADO |
@@ -5207,11 +5205,10 @@
 | ❌ QUEBRADO | `https://www.defensoria.es.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Espírito Santo (NUDEP/DPES) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.es.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Espírito Santo | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.go.def.br/noticias` | Sessão Solene: Tiago Gregório Fernandes assume como Defensor(a) Público(a)-Geral do DPGO (2022–2024) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.go.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Goiás (NUDEP/DPGO) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.go.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Goiás | QUEBRADO |
-| ✅ OK | `https://www.defensoria.ma.def.br/noticias/posse-gabriel-santana-furtado-s` | Sessão Solene: Gabriel Santana Furtado Soares assume como Defensor(a) Público(a)-Geral do DPMA (2022–2024) | OK |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Maranhão (NUDEP/DPMA) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Maranhão | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/noticias/posse-gabriel-santana-furtado-s` | Sessão Solene: Gabriel Santana Furtado Soares assume como Defensor(a) Público(a)-Geral do DPMA (2022–2024) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Maranhão (NUDEP/DPMA) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Maranhão | INCONSISTENTE |
 | ✅ OK | `https://defensoria.mg.def.br/noticias/` | Sessão Solene: Raquel Gomes de Sousa da Costa Dias assume como Defensora Pública-Geral do DPMG (2024–2026) | OK |
 | ❌ QUEBRADO | `https://www.defensoria.mg.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Minas Gerais (NUDEP/DPMG) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.mg.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Minas Gerais | QUEBRADO |
@@ -5251,9 +5248,9 @@
 | ✅ OK | `https://www.defensoria.rs.def.br/noticias/posse-larissa-rocha-ferreira-ca` | Sessão Solene: Larissa Rocha Ferreira Caon assume como Defensor(a) Público(a)-Geral do DPRS (2026–2028) | OK |
 | ❌ QUEBRADO | `https://www.defensoria.rs.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Rio Grande do Sul (NUDEP/DPRS) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.rs.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Rio Grande do Sul | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/noticias/posse-renan-soares-de-souza` | Sessão Solene: Renan Soares de Souza assume como Defensor(a) Público(a)-Geral do DPSC (2022–2024) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Santa Catarina (NUDEP/DPSC) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Santa Catarina | QUEBRADO |
+| ✅ OK | `https://www.defensoria.sc.def.br/noticias/posse-renan-soares-de-souza` | Sessão Solene: Renan Soares de Souza assume como Defensor(a) Público(a)-Geral do DPSC (2022–2024) | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Santa Catarina (NUDEP/DPSC) | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Santa Catarina | OK |
 | ❌ QUEBRADO | `https://www.defensoria.se.def.br/noticias` | Sessão Solene: Vinícius Menezes Barreto assume como Defensor(a) Público(a)-Geral do DPSE (2022–2024) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.se.def.br/relatorios-prisionais` | Relatório de Inspeção nos Estabelecimentos Penais de Sergipe (NUDEP/DPSE) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.se.def.br/balanco-anual-2026` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Sergipe | QUEBRADO |
@@ -5267,12 +5264,10 @@
 | ❓ INCONSISTENTE | `https://www.dpu.jus.br/transparencia` | Relatório de Gestão e Atividades Institucionais (DPU 2025/2026) | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.mpac.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Acre | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpac.mp.br/atuacao/saude/acp-farmacia` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
-| ❌ QUEBRADO | `https://www.cnmp.mp.br/portal/relatorios-inspecoes` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPAC | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpac.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPAC combate desvios em licitações de transporte público escolar | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpal.mp.br/noticias` | Sessão Solene: Lean Antônio Ferreira de Araújo assume como Procurador-Geral de Justiça do MPAL (2024–2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpal.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Alagoas | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpal.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPAL combate desvios em licitações de transporte público escolar | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpam.mp.br/noticias/posse-alberto-rodrigues-do-nasc` | Sessão Solene: Alberto Rodrigues do Nascimento Júnior assume como Procurador-Geral de Justiça do MPAM (2022–2024) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpam.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Amazonas | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpam.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPAM combate desvios em licitações de transporte público escolar | QUEBRADO |
 | ✅ OK | `https://www.mpap.mp.br/noticias/posse-paulo-celso-ramos-dos-san` | Sessão Solene: Paulo Celso Ramos dos Santos assume como Procurador-Geral de Justiça do MPAP (2023–2025) | OK |
@@ -5281,8 +5276,6 @@
 | ✅ OK | `https://www.mpba.mp.br/noticias/posse-pedro-maia-souza-marques` | Sessão Solene: Pedro Maia Souza Marques assume como Procurador-Geral de Justiça do MPBA (2024–2026) | OK |
 | ❌ QUEBRADO | `https://www.mpba.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Bahia | QUEBRADO |
 | ✅ OK | `https://www.mpba.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPBA combate desvios em licitações de transporte público escolar | OK |
-| ❌ QUEBRADO | `https://www.mpce.mp.br/noticias/posse-haley-de-carvalho-filho` | Sessão Solene: Haley de Carvalho Filho assume como Procurador-Geral de Justiça do MPCE (2024–2025) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpce.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Ceará | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpce.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPCE combate desvios em licitações de transporte público escolar | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.mpdft.mp.br/noticias/posse-georges-seigneur` | Sessão Solene: Georges Seigneur assume como Procurador-Geral de Justiça do MPDFT (2022–2024) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mpdft.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Distrito Federal | INCONSISTENTE |
@@ -5290,7 +5283,6 @@
 | ❓ INCONSISTENTE | `https://www.mpes.mp.br/noticias` | Sessão Solene: Francisco Martínez Berdeal assume como Procurador-Geral de Justiça do MPES (2024–2026) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mpes.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Espírito Santo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mpes.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPES combate desvios em licitações de transporte público escolar | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.mpf.mp.br/noticias/posse` | Posse Solene: Paulo Gonet Branco assume como Procurador-Geral da República (2023–2025) | QUEBRADO |
 | ✅ OK | `https://www.mpf.mp.br` | Relatório de Gestão e Atividades Institucionais (MPF 2025/2026) | OK |
 | ❌ QUEBRADO | `https://www.mpgo.mp.br/noticias/posse-cyro-terra-peres` | Sessão Solene: Cyro Terra Peres assume como Procurador-Geral de Justiça do MPGO (2023–2025) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpma.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Maranhão | QUEBRADO |
@@ -5306,8 +5298,8 @@
 | ✅ OK | `https://www.mppa.mp.br/noticias` | Sessão Solene: César Mattar Jr. assume como Procurador-Geral de Justiça do MPPA (2023–2025) | OK |
 | ❌ QUEBRADO | `https://www.mppa.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Pará | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mppa.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPPA combate desvios em licitações de transporte público escolar | QUEBRADO |
-| ✅ OK | `https://www.mppe.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Pernambuco | OK |
-| ✅ OK | `https://www.mppe.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPPE combate desvios em licitações de transporte público escolar | OK |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Pernambuco | QUEBRADO |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPPE combate desvios em licitações de transporte público escolar | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mppi.mp.br/noticias/posse-cleandro-alves-de-moura` | Sessão Solene: Cleandro Alves de Moura assume como Procurador-Geral de Justiça do MPPI (2023–2025) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mppi.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Piauí | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mppi.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPPI combate desvios em licitações de transporte público escolar | QUEBRADO |
@@ -5323,21 +5315,19 @@
 | ✅ OK | `https://www.mprr.mp.br/noticias` | Sessão Solene: Fábio Bastos Stica assume como Procurador-Geral de Justiça do MPRR (2023–2025) | OK |
 | ❌ QUEBRADO | `https://www.mprr.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Roraima | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mprr.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPRR combate desvios em licitações de transporte público escolar | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mprs.mp.br/noticias/posse-alexandre-sikinowski-salt` | Sessão Solene: Alexandre Sikinowski Saltz assume como Procurador-Geral de Justiça do MPRS (2023–2025) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mprs.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Rio Grande do Sul | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mprs.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPRS combate desvios em licitações de transporte público escolar | QUEBRADO |
 | ✅ OK | `https://www.mpsc.mp.br/noticias` | Sessão Solene: Fábio de Souza Trajano assume como Procurador-Geral de Justiça do MPSC (2023–2025) | OK |
 | ❌ QUEBRADO | `https://www.mpsc.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Santa Catarina | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpsc.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPSC combate desvios em licitações de transporte público escolar | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpse.mp.br/noticias/posse-manoel-cabral-machado-net` | Sessão Solene: Manoel Cabral Machado Neto assume como Procurador-Geral de Justiça do MPSE (2022–2024) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpse.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpse.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPSE combate desvios em licitações de transporte público escolar | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/noticias/posse-manoel-cabral-machado-net` | Sessão Solene: Manoel Cabral Machado Neto assume como Procurador-Geral de Justiça do MPSE (2022–2024) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPSE combate desvios em licitações de transporte público escolar | INCONSISTENTE |
 | ✅ OK | `https://www.mpsp.mp.br/noticias` | Sessão Solene: Paulo Sérgio de Oliveira e Costa assume como Procurador-Geral de Justiça do MPSP (2024–2026) | OK |
 | ✅ OK | `https://www.mpsp.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em São Paulo | OK |
 | ✅ OK | `https://www.mpsp.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPSP combate desvios em licitações de transporte público escolar | OK |
 | ❌ QUEBRADO | `https://www.mpto.mp.br/tacs-ambientais` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Tocantins | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpto.mp.br/noticias/operacao-gaeco-transporte` | Operação do GAECO do MPTO combate desvios em licitações de transporte público escolar | QUEBRADO |
-| ❌ QUEBRADO | `https://www.stf.jus.br/noticias/posse` | Posse Solene: Luís Roberto Barroso assume como Presidente do STF e do CNJ (2023–2025) | QUEBRADO |
+| ❌ QUEBRADO | `https://www.stf.jus.br/transparencia` | Relatório de Gestão e Atividades Institucionais (STF 2025/2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.stj.jus.br/noticias/posse` | Posse Solene: Herman Benjamin assume como Presidente do Superior Tribunal de Justiça (2024–2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.stj.jus.br/transparencia` | Relatório de Gestão e Atividades Institucionais (STJ 2025/2026) | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tcemg.jus.br/noticias/posse` | Posse Solene: Durval Ângelo assume como Presidente do TCE-MG (2025–2026) | INCONSISTENTE |
@@ -5350,15 +5340,11 @@
 | ✅ OK | `https://www.tjal.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJAL 2025/2026) | OK |
 | ✅ OK | `https://www.tjal.jus.br/noticias/metas-nacionais-2026` | TJAL atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | OK |
 | ✅ OK | `https://www.tjal.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Alagoas | OK |
-| ❌ QUEBRADO | `https://www.tjam.jus.br/noticias/posse-jomar-ricardo-saunders-fe` | Sessão Solene: Jomar Ricardo Saunders Fernandes assume como Presidente do Tribunal de Justiça do TJAM (2025–2027) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjam.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJAM 2025/2026) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjam.jus.br/noticias/metas-nacionais-2026` | TJAM atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjam.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Amazonas | QUEBRADO |
 | ↪️ REDIRECT | `https://www.tjap.jus.br/noticias/posse-jayme-henrique-ferreira` | Sessão Solene: Jayme Henrique Ferreira assume como Presidente do Tribunal de Justiça do TJAP (2025–2027) | REDIRECT |
 | ↪️ REDIRECT | `https://www.tjap.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJAP 2025/2026) | REDIRECT |
 | ↪️ REDIRECT | `https://www.tjap.jus.br/noticias/metas-nacionais-2026` | TJAP atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | REDIRECT |
 | ↪️ REDIRECT | `https://www.tjap.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Amapá | REDIRECT |
-| ❌ QUEBRADO | `https://www.tjba.jus.br/noticias/posse-cynthia-maria-pina-resend` | Sessão Solene: Cynthia Maria Pina Resende assume como Presidente do Tribunal de Justiça do TJBA (2024–2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjba.jus.br/noticias/metas-nacionais-2026` | TJBA atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjba.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Bahia | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjce.jus.br/noticias/posse-abelardo-benevides-moraes` | Sessão Solene: Abelardo Benevides Moraes assume como Presidente do Tribunal de Justiça do TJCE (2023–2025) | QUEBRADO |
@@ -5368,7 +5354,6 @@
 | ✅ OK | `https://www.tjdft.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJDFT 2025/2026) | OK |
 | ✅ OK | `https://www.tjdft.jus.br/noticias/metas-nacionais-2026` | TJDFT atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | OK |
 | ✅ OK | `https://www.tjdft.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Distrito Federal | OK |
-| ❌ QUEBRADO | `https://www.tjes.jus.br/noticias/posse-samuel-meira-brasil-jr` | Sessão Solene: Samuel Meira Brasil Jr. assume como Presidente do Tribunal de Justiça do TJES (2024–2025) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjes.jus.br/noticias/metas-nacionais-2026` | TJES atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ✅ OK | `https://www.tjes.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Espírito Santo | OK |
 | ✅ OK | `https://www.tjgo.jus.br/noticias/posse-leandro-crispim` | Sessão Solene: Leandro Crispim assume como Presidente do Tribunal de Justiça do TJGO (2025–2027) | OK |
@@ -5381,7 +5366,6 @@
 | ✅ OK | `https://www.tjma.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Maranhão | OK |
 | ✅ OK | `https://www.gov.br/noticias/posse-desembargador-luiz-carlos` | Sessão Solene: Desembargador Luiz Carlos de Azevedo Corrêa Junior assume como Presidente do TJMG (2024–2026) | OK |
 | ❌ QUEBRADO | `https://www.tjmg.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJMG 2025/2026) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjmg.jus.br/noticias/metas-nacionais-2026` | TJMG atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjmg.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Minas Gerais | QUEBRADO |
 | ✅ OK | `https://www.tjms.jus.br/noticias/posse-sideni-soncini-pimentel` | Sessão Solene: Sideni Soncini Pimentel assume como Presidente do Tribunal de Justiça do TJMS (2025–2026) | OK |
 | ❌ QUEBRADO | `https://www.tjms.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJMS 2025/2026) | QUEBRADO |
@@ -5397,26 +5381,20 @@
 | ✅ OK | `https://www.tjpb.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJPB 2025/2026) | OK |
 | ✅ OK | `https://www.tjpb.jus.br/noticias/metas-nacionais-2026` | TJPB atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | OK |
 | ✅ OK | `https://www.tjpb.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Paraíba | OK |
-| ❌ QUEBRADO | `https://www.tjpe.jus.br/noticias` | Sessão Solene: Ricardo de Oliveira Paes Barreto assume como Presidente do Tribunal de Justiça do TJPE (2024–2026) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjpe.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJPE 2025/2026) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjpe.jus.br/noticias/metas-nacionais-2026` | TJPE atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjpe.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Pernambuco | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjpi.jus.br/noticias/posse-aderson-nogueira` | Sessão Solene: Aderson Nogueira assume como Presidente do Tribunal de Justiça do TJPI (2025–2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjpi.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJPI 2025/2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjpi.jus.br/noticias/metas-nacionais-2026` | TJPI atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjpi.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Piauí | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjpr.jus.br/noticias/posse-luiz-fernando-tomasi-kepp` | Sessão Solene: Luiz Fernando Tomasi Keppen assume como Presidente do Tribunal de Justiça do TJPR (2023–2025) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjpr.jus.br/noticias/metas-nacionais-2026` | TJPR atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ✅ OK | `https://www.tjpr.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Paraná | OK |
 | ❓ INCONSISTENTE | `https://www.tjrj.jus.br/noticias/posse-ricardo-rodrigues-cardozo` | Sessão Solene: Ricardo Rodrigues Cardozo assume como Presidente do Tribunal de Justiça do TJRJ (2023–2025) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tjrj.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJRJ 2025/2026) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tjrj.jus.br/noticias/metas-nacionais-2026` | TJRJ atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tjrj.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Rio de Janeiro | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tjrn.jus.br/noticias/posse-ibanez-monteiro` | Sessão Solene: Ibanez Monteiro assume como Presidente do Tribunal de Justiça do TJRN (2025–2026) | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.tjrn.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJRN 2025/2026) | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tjrn.jus.br/noticias/metas-nacionais-2026` | TJRN atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.tjrn.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Rio Grande do Norte | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjro.jus.br/noticias/posse-alexandre-miguel` | Sessão Solene: Alexandre Miguel assume como Presidente do Tribunal de Justiça do TJRO (2026–2027) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjro.jus.br/noticias/metas-nacionais-2026` | TJRO atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjro.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Rondônia | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjrr.jus.br/noticias/posse-leonardo-cupello` | Sessão Solene: Leonardo Cupello assume como Presidente do Tribunal de Justiça do TJRR (2025–2027) | QUEBRADO |
@@ -5431,24 +5409,19 @@
 | ❌ QUEBRADO | `https://www.tjsc.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJSC 2025/2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjsc.jus.br/noticias/metas-nacionais-2026` | TJSC atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjsc.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Santa Catarina | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjse.jus.br/noticias` | Sessão Solene: Iolanda Santos Guimarães assume como Presidente do Tribunal de Justiça do TJSE (2025–2027) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjse.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJSE 2025/2026) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjse.jus.br/noticias/metas-nacionais-2026` | TJSE atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjse.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Sergipe | QUEBRADO |
 | ✅ OK | `https://www.tjsp.jus.br/noticias/posse-fernando-antonio-torres-g` | Sessão Solene: Fernando Antonio Torres Garcia assume como Presidente do Tribunal de Justiça do TJSP (2024–2026) | OK |
 | ✅ OK | `https://www.tjsp.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJSP 2025/2026) | OK |
 | ✅ OK | `https://www.tjsp.jus.br/noticias/metas-nacionais-2026` | TJSP atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | OK |
-| ❌ QUEBRADO | `https://www.tjto.jus.br/noticias/posse-maysa-vendramini-rosal` | Sessão Solene: Maysa Vendramini Rosal assume como Presidente do Tribunal de Justiça do TJTO (2025–2027) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjto.jus.br/transparencia/gestao-fiscal` | Relatório de Gestão Fiscal e Cumprimento da LRF (TJTO 2025/2026) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tjto.jus.br/noticias/metas-nacionais-2026` | TJTO atinge 98,4% de cumprimento das Metas Nacionais de Julgamento | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tjto.jus.br/custas-processuais` | Resolução de Reajuste da Tabela de Custas Judiciais e Emolumentos de Cartórios de Tocantins | QUEBRADO |
 | ✅ OK | `https://portal.trf6.jus.br/noticias/` | Posse Solene: Vallisney de Souza Oliveira assume como Presidente do TRF da 6ª Região (2024–2026) | OK |
 | ❌ QUEBRADO | `https://portal.trt3.jus.br/internet/conheca-o-trt/comunicacao/noticias` | Posse Solene: Denise Alves Horta assume como Presidente do TRT da 3ª Região (2024–2025) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tst.jus.br/noticias/posse` | Posse Solene: Aloysio Corrêa da Veiga assume como Presidente do Tribunal Superior do Trabalho (2024–2026) | QUEBRADO |
 | ✅ OK | `https://www.tst.jus.br/transparencia` | Relatório de Gestão e Atividades Institucionais (TST 2025/2026) | OK |
 | ❌ QUEBRADO | `https://www.scielo.br/j/csp/a/BrumadinhoSaude` | Avaliação dos Impactos na Saúde Coletiva e Exposição a Metais Pesados Pós-Rompimento da Barragem B1 da Vale em Brumadinho | QUEBRADO |
-| ⚠️ MENTIROSO | `https://repositorio.ufmg.br/handle/1843/DIR-ACORDO-BRUMADINHO` | A Arquitetura Jurídico-Econômica do Acordo Judicial de Brumadinho: Assimetria de Informação e Limites da Reparação Integral | MENTIROSO |
-| ❓ INCONSISTENTE | `https://repositorio.ufop.br/handle/123456789/descaracterizacao-barragens-2024` | Análise Crítica da Descaracterização de Barragens a Montante em Minas Gerais: Prazos, Riscos de Liquefação e a Lei Estadual 23.291/2019 | INCONSISTENTE |
+| ✅ OK | `https://repositorio.ufmg.br/handle/1843/DIR-ACORDO-BRUMADINHO` | A Arquitetura Jurídico-Econômica do Acordo Judicial de Brumadinho: Assimetria de Informação e Limites da Reparação Integral | OK |
+| ↪️ REDIRECT | `https://repositorio.ufop.br/handle/123456789/descaracterizacao-barragens-2024` | Análise Crítica da Descaracterização de Barragens a Montante em Minas Gerais: Prazos, Riscos de Liquefação e a Lei Estadual 23.291/2019 | REDIRECT |
 | ❌ QUEBRADO | `https://revista.fct.unesp.br/index.php/pegada/article/view/litio-jequitinhonha` | A Corrida Global pelo Lítio e a Pressão Hídrica no Médio Jequitinhonha: O Caso das Cavas Xuxa e Barreiro da Sigma Lithium | QUEBRADO |
 | ❌ QUEBRADO | `https://www.inesc.org.br/publicacoes/transicao-litio-jequitinhonha` | Para Quem É a Transição? Mineração de Lítio, Subsídios Fiscais e Conflitos Socioambientais no Vale do Jequitinhonha | QUEBRADO |
 | ✅ OK | `https://locus.ufv.br/handle/123456789/conflitos-aguas-jequitinhonha` | Conflitos pelo Uso da Água e Vulnerabilidade Climática no Semiárido Mineiro: Análise Histórica e Contemporânea | OK |
@@ -5460,16 +5433,16 @@
 | ❌ QUEBRADO | `https://www.transparencia.org.br/publicacoes/relatorio-emendas-pix-2025` | O Rastreamento das 'Transferências Especiais' (Emendas Pix): Desafios de Prestação de Contas nos Municípios Brasileiros | QUEBRADO |
 | ❌ QUEBRADO | `https://www.anadep.org.br/diagnostico-defensoria-publica-2024` | V Diagnóstico da Defensoria Pública no Brasil: Mapa das Assimetrias Orçamentárias frente aos TJs e Ministérios Públicos | QUEBRADO |
 | ✅ OK | `https://www.cnj.jus.br/pesquisas-judiciarias/justica-em-numeros` | Custos da Justiça, Despesa com Pessoal e Produtividade nos 27 Tribunais Estaduais: Uma Leitura Cívica do Justiça em Números | OK |
-| ❌ QUEBRADO | `https://www.scielo.br/j/rda/a/AtuacaoMPTermosConduta` | A Atuação Extrajudicial do Ministério Público em Conflitos Ambientais: Efetividade dos TACs e Limites da Tutela Coletiva | QUEBRADO |
-| ⚠️ MENTIROSO | `https://repositorio.ufmg.br/handle/1843/IGC-SEGREGACO-URBANA-RMBH` | Segregação Socioespacial, Enchentes e Orçamento Municipal na Região Metropolitana de Belo Horizonte | MENTIROSO |
+| ❓ INCONSISTENTE | `https://www.scielo.br/j/rda/a/AtuacaoMPTermosConduta` | A Atuação Extrajudicial do Ministério Público em Conflitos Ambientais: Efetividade dos TACs e Limites da Tutela Coletiva | INCONSISTENTE |
+| ✅ OK | `https://repositorio.ufmg.br/handle/1843/IGC-SEGREGACO-URBANA-RMBH` | Segregação Socioespacial, Enchentes e Orçamento Municipal na Região Metropolitana de Belo Horizonte | OK |
 | ✅ OK | `https://discovery.nationalarchives.gov.uk/details/r/C11234980` | MI5 / Security Service: Dossiê de Contraespionagem sobre a Fuga de Kim Philby e os Cinco de Cambridge | OK |
 | ❓ INCONSISTENTE | `https://discovery.nationalarchives.gov.uk/download/KV-2-3498.pdf` | MI5 / Security Service: Dossiê de Contraespionagem sobre a Fuga de Kim Philby e os Cinco de Cambridge | INCONSISTENTE |
 | ↪️ REDIRECT | `https://www.stasi-unterlagen-archiv.de/archiv/themen/beitrag/mauerbau-1961/` | Stasi / HA II: Dossiê Operacional sobre a Construção e Fechamento do Muro de Berlim | REDIRECT |
 | ↪️ REDIRECT | `https://www.stasi-unterlagen-archiv.de/pdf/mfs-ha-ii-berliner-mauer-1961.pdf` | Stasi / HA II: Dossiê Operacional sobre a Construção e Fechamento do Muro de Berlim | REDIRECT |
 | ✅ OK | `https://www.servicehistorique.sga.defense.gouv.fr/` | SDECE / SHD: Diretiva Operacional sobre a Batalha de Argel e Ações Especiais na Argélia | OK |
 | ⚠️ MENTIROSO | `https://francearchives.gouv.fr/pdf/shd-sdece-algerie-1957.pdf` | SDECE / SHD: Diretiva Operacional sobre a Batalha de Argel e Ações Especiais na Argélia | MENTIROSO |
-| ❓ INCONSISTENTE | `http://dati.acs.beniculturali.it/comitatodirettiva/` | Direttiva Declassifica: Dossiê SISMI sobre o Atentado Terrorista na Estação de Bolonha | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://dati.acs.beniculturali.it/declassificati/strage-bologna-fasc-22.pdf` | Direttiva Declassifica: Dossiê SISMI sobre o Atentado Terrorista na Estação de Bolonha | INCONSISTENTE |
+| ❌ QUEBRADO | `http://dati.acs.beniculturali.it/comitatodirettiva/` | Direttiva Declassifica: Dossiê SISMI sobre o Atentado Terrorista na Estação de Bolonha | QUEBRADO |
+| ❌ QUEBRADO | `http://dati.acs.beniculturali.it/declassificati/strage-bologna-fasc-22.pdf` | Direttiva Declassifica: Dossiê SISMI sobre o Atentado Terrorista na Estação de Bolonha | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.bac-lac.gc.ca/` | CSIS / RCMP Security Service: Relatório sobre a Linha DEW e Soberania Aérea Polar no Ártico | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://open.canada.ca/en/search/ati/reference/lac-rg146-dew-line-1959.pdf` | CSIS / RCMP Security Service: Relatório sobre a Linha DEW e Soberania Aérea Polar no Ártico | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://digitalarchive.wilsoncenter.org/collection/76/soviet-invasion-of-afghanistan` | KGB / Politburo: Decisão Secreta sobre o Envio de Contingente Militar Soviético ao Afeganistão | INCONSISTENTE |
@@ -5478,7 +5451,7 @@
 | ❓ INCONSISTENTE | `https://digitalarchive.wilsoncenter.org/document/mao-nixon-meeting-beijing-transcript-1972.pdf` | FMA: Minutas Diplomáticas Desclassificadas das Conversações entre Mao Tsé-Tung e Richard Nixon | INCONSISTENTE |
 | ✅ OK | `https://www.mofa.go.jp/about/history/archive/` | MOFA: Relatório Secreto sobre a Renovação do Tratado de Segurança e Cooperação Mútua EUA-Japão | OK |
 | ✅ OK | `https://www.mofa.go.jp/mofaj/files/000182741.pdf` | MOFA: Relatório Secreto sobre a Renovação do Tratado de Segurança e Cooperação Mútua EUA-Japão | OK |
-| ❓ INCONSISTENTE | `https://www.nationalarchives.nic.in/` | RAW / MEA: Relatório Ultrassecreto sobre o Teste Nuclear de Pokhran (Operação Smiling Buddha) | INCONSISTENTE |
+| ✅ OK | `https://www.nationalarchives.nic.in/` | RAW / MEA: Relatório Ultrassecreto sobre o Teste Nuclear de Pokhran (Operação Smiling Buddha) | OK |
 | ❓ INCONSISTENTE | `https://www.nationalarchives.nic.in/pdf/raw-pokhran-smiling-buddha-1974.pdf` | RAW / MEA: Relatório Ultrassecreto sobre o Teste Nuclear de Pokhran (Operação Smiling Buddha) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.nationalarchives.gov.za/` | SADF / DANS: Relatório Militar Secreto sobre a Invasão e Operação Savannah no Sul de Angola | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.saha.org.za/pdf/foip/sadf-operation-savannah-angola-1975.pdf` | SADF / DANS: Relatório Militar Secreto sobre a Invasão e Operação Savannah no Sul de Angola | QUEBRADO |
@@ -5488,7 +5461,7 @@
 | ❌ QUEBRADO | `https://www.argentina.gob.ar/sites/default/files/informe-rattenbach-malvinas-1982.pdf` | MinDef / Estado-Maior: O Relatório da Comissão Rattenbach sobre a Guerra das Malvinas | QUEBRADO |
 | ✅ OK | `https://recordsearch.naa.gov.au/` | ASIO / NAA: Avaliação Secreta sobre o Desdobramento da 1st Australian Task Force no Vietnã | OK |
 | ✅ OK | `https://recordsearch.naa.gov.au/download/A6119-92-ASIO-VIETNAM-1966.pdf` | ASIO / NAA: Avaliação Secreta sobre o Desdobramento da 1st Australian Task Force no Vietnã | OK |
-| ↪️ REDIRECT | `https://www.archives.go.kr/` | KCIA / NAK: Relatório de Inteligência sobre a Infiltração na Blue House e Captura do USS Pueblo | REDIRECT |
+| ❓ INCONSISTENTE | `https://www.archives.go.kr/` | KCIA / NAK: Relatório de Inteligência sobre a Infiltração na Blue House e Captura do USS Pueblo | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.archives.go.kr/open_content/pdf/nak-kcia-blue-house-pueblo-1968.pdf` | KCIA / NAK: Relatório de Inteligência sobre a Infiltração na Blue House e Captura do USS Pueblo | QUEBRADO |
 | ↪️ REDIRECT | `https://www.cultura.gob.es/cultura/archivos/portada/aga.html` | CESID / AGA: Informação de Inteligência sobre a Tentativa de Golpe de Estado de 23 de Fevereiro de 1981 | REDIRECT |
 | ❌ QUEBRADO | `https://www.defensa.gob.es/cni/archivo/cesid-informe-23f-1981.pdf` | CESID / AGA: Informação de Inteligência sobre a Tentativa de Golpe de Estado de 23 de Fevereiro de 1981 | QUEBRADO |
@@ -5503,7 +5476,7 @@
 | ✅ OK | `https://www.devletarsivleri.gov.tr/` | MİT / Genelkurmay: Diretiva Estratégica da Operação de Paz de Chipre (Operação Átila) | OK |
 | ⚠️ MENTIROSO | `https://www.devletarsivleri.gov.tr/pdf/mit-kibris-baris-harekati-1974.pdf` | MİT / Genelkurmay: Diretiva Estratégica da Operação de Paz de Chipre (Operação Átila) | MENTIROSO |
 | ↪️ REDIRECT | `https://www.eui.eu/Research/HistoricalArchivesOfEU` | HAEU / CEE: O Relatório Spaak sobre o Mercado Comum Europeu e a Criação da Comunidade Econômica | REDIRECT |
-| ❌ QUEBRADO | `https://archives.eui.eu/en/fonds/CM3-1956-SPAAK-REPORT.pdf` | HAEU / CEE: O Relatório Spaak sobre o Mercado Comum Europeu e a Criação da Comunidade Econômica | QUEBRADO |
+| ❓ INCONSISTENTE | `https://archives.eui.eu/en/fonds/CM3-1956-SPAAK-REPORT.pdf` | HAEU / CEE: O Relatório Spaak sobre o Mercado Comum Europeu e a Criação da Comunidade Econômica | INCONSISTENTE |
 | ✅ OK | `https://www.gleif.org/en/lei-data/access-and-use-lei-data` | GLEIF: Catálogo Global de Identificadores de Entidades Jurídicas (LEI) e Grupos Econômicos Transnacionais | OK |
 | ❌ QUEBRADO | `https://www.gleif.org/downloads/lei-data/2024-global-lei-compendium.pdf` | GLEIF: Catálogo Global de Identificadores de Entidades Jurídicas (LEI) e Grupos Econômicos Transnacionais | QUEBRADO |
 | ❓ INCONSISTENTE | `https://tailings.grida.no/` | GRID-Arendal / UNEP: Global Tailings Portal — Inventário Internacional de Barragens de Rejeitos de Mineração | INCONSISTENTE |
@@ -5523,7 +5496,7 @@
 | ✅ OK | `https://find-and-update.company-information.service.gov.uk/company/04366849` | Reino Unido: Shell plc — ANP / IBAMA CGPEG / Companies House | OK |
 | ❓ INCONSISTENTE | `https://www.bafa.de/DE/Lieferketten/Beschwerdeverfahren/beschwerdeverfahren_node.html` | Alemanha: Tradings e Indústrias Alemãs de Ração (Tönnies / Bunge DE) — BAFA (Bundesamt für Wirtschaft und Ausfuhrkontrolle) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.bafa.de/DE/Lieferketten/Ueberblick/ueberblick_node.html` | Alemanha: Importadoras e Torrefadoras Alemãs (Dallmayr / Neumann Kaffee) — BAFA / Ministério do Trabalho e Emprego (Brasil) | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.govdata.de/ckan/api/3/action/package_search?q=Brasilien` | Alemanha: Volkswagen AG / Mercedes-Benz Group AG / BMW AG — BAFA / VDA (Verband der Automobilindustrie) | INCONSISTENTE |
+| ✅ OK | `https://www.govdata.de/ckan/api/3/action/package_search?q=Brasilien` | Alemanha: Volkswagen AG / Mercedes-Benz Group AG / BMW AG — BAFA / VDA (Verband der Automobilindustrie) | OK |
 | ❓ INCONSISTENTE | `https://www.handelsregister.de/` | Alemanha: Thyssenkrupp AG — Handelsregister Duisburg / CVM / INEA-RJ | INCONSISTENTE |
 | ✅ OK | `https://annuaire-entreprises.data.gouv.fr/entreprise/552037807` | França: Casino Guichard-Perrachon S.A. (Rallye SA) — Tribunal judiciaire de Paris | OK |
 | ✅ OK | `https://annuaire-entreprises.data.gouv.fr/entreprise/662042449` | França: BNP Paribas S.A. — Tribunal judiciaire de Paris / Parquet National Financier (PNF) | OK |
@@ -5551,108 +5524,69 @@
 | ❓ INCONSISTENTE | `https://www.lbr.lu/` | Luxemburgo: ArcelorMittal S.A. (Luxemburgo) — RCS Luxembourg B42180 / ANM SIGBM / MPMG | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.hydro.com/pt-BR/` | Noruega: Norsk Hydro ASA (Oslo) — Brønnøysundregistrene / MPF-PA / SEMAS-PA | QUEBRADO |
 | ✅ OK | `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/` | Geral | OK |
-| ❌ QUEBRADO | `https://www.cacoal.ro.gov.br/transparencia` | Prefeitura Municipal de Cacoal | QUEBRADO |
-| ❌ QUEBRADO | `https://portovelho.ro.gov.br/transparencia` | Prefeitura Municipal de Porto Velho | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.cruzeiro-do-sul.ac.gov.br/transparencia` | Prefeitura Municipal de Cruzeiro do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://riobranco.ac.gov.br/transparencia` | Prefeitura Municipal de Rio Branco | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.manacapuru.am.gov.br/transparencia` | Prefeitura Municipal de Manacapuru | QUEBRADO |
-| ✅ OK | `https://www.parintins.am.gov.br/transparencia` | Prefeitura Municipal de Parintins | OK |
+| ❓ INCONSISTENTE | `https://www.parintins.am.gov.br/transparencia` | Prefeitura Municipal de Parintins | INCONSISTENTE |
 | ↪️ REDIRECT | `https://www.tefe.am.gov.br/transparencia` | Prefeitura Municipal de Tefé | REDIRECT |
-| ❌ QUEBRADO | `https://boavista.rr.gov.br/transparencia` | Prefeitura Municipal de Boa Vista | QUEBRADO |
-| ❌ QUEBRADO | `https://www.abaetetuba.pa.gov.br/transparencia` | Prefeitura Municipal de Abaetetuba | QUEBRADO |
 | ✅ OK | `https://www.ananindeua.pa.gov.br/transparencia` | Prefeitura Municipal de Ananindeua | OK |
 | ❓ INCONSISTENTE | `https://belem.pa.gov.br/transparencia` | Prefeitura Municipal de Belém | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.cameta.pa.gov.br/transparencia` | Prefeitura Municipal de Cametá | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.castanhal.pa.gov.br/transparencia` | Prefeitura Municipal de Castanhal | QUEBRADO |
 | ✅ OK | `https://www.itaituba.pa.gov.br/transparencia` | Prefeitura Municipal de Itaituba | OK |
-| ❌ QUEBRADO | `https://www.maraba.pa.gov.br/transparencia` | Prefeitura Municipal de Marabá | QUEBRADO |
-| ❌ QUEBRADO | `https://www.paragominas.pa.gov.br/transparencia` | Prefeitura Municipal de Paragominas | QUEBRADO |
-| ❌ QUEBRADO | `https://www.redencao.pa.gov.br/transparencia` | Prefeitura Municipal de Redenção | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.santarem.pa.gov.br/transparencia` | Prefeitura Municipal de Santarém | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.araguaina.to.gov.br/transparencia` | Prefeitura Municipal de Araguaína | QUEBRADO |
-| ❌ QUEBRADO | `https://www.gurupi.to.gov.br/transparencia` | Prefeitura Municipal de Gurupi | QUEBRADO |
-| ❌ QUEBRADO | `https://palmas.to.gov.br/transparencia` | Prefeitura Municipal de Palmas | QUEBRADO |
-| ❌ QUEBRADO | `https://www.imperatriz.ma.gov.br/transparencia` | Prefeitura Municipal de Imperatriz | QUEBRADO |
 | ✅ OK | `https://saoluis.ma.gov.br/transparencia` | Prefeitura Municipal de São Luís | OK |
 | ✅ OK | `https://www.floriano.pi.gov.br/transparencia` | Prefeitura Municipal de Floriano | OK |
 | ✅ OK | `https://www.parnaiba.pi.gov.br/transparencia` | Prefeitura Municipal de Parnaíba | OK |
-| ❌ QUEBRADO | `https://www.picos.pi.gov.br/transparencia` | Prefeitura Municipal de Picos | QUEBRADO |
-| ❌ QUEBRADO | `https://teresina.pi.gov.br/transparencia` | Prefeitura Municipal de Teresina | QUEBRADO |
-| ❌ QUEBRADO | `https://www.crateus.ce.gov.br/transparencia` | Prefeitura Municipal de Crateús | QUEBRADO |
-| ❌ QUEBRADO | `https://www.crato.ce.gov.br/transparencia` | Prefeitura Municipal de Crato | QUEBRADO |
-| ❌ QUEBRADO | `https://fortaleza.ce.gov.br/transparencia` | Prefeitura Municipal de Fortaleza | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.iguatu.ce.gov.br/transparencia` | Prefeitura Municipal de Iguatu | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.juazeiro-do-norte.ce.gov.br/transparencia` | Prefeitura Municipal de Juazeiro do Norte | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.quixada.ce.gov.br/transparencia` | Prefeitura Municipal de Quixadá | QUEBRADO |
 | ✅ OK | `https://www.sobral.ce.gov.br/transparencia` | Prefeitura Municipal de Sobral | OK |
 | ❌ QUEBRADO | `https://www.caico.rn.gov.br/transparencia` | Prefeitura Municipal de Caicó | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.ceara-mirim.rn.gov.br/transparencia` | Prefeitura Municipal de Ceará-Mirim | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.currais-novos.rn.gov.br/transparencia` | Prefeitura Municipal de Currais Novos | INCONSISTENTE |
-| ✅ OK | `https://www.macaiba.rn.gov.br/transparencia` | Prefeitura Municipal de Macaíba | OK |
 | ❓ INCONSISTENTE | `https://www.mossoro.rn.gov.br/transparencia` | Prefeitura Municipal de Mossoró | INCONSISTENTE |
-| ↪️ REDIRECT | `https://natal.rn.gov.br/transparencia` | Prefeitura Municipal de Natal | REDIRECT |
 | ❓ INCONSISTENTE | `https://www.pau-dos-ferros.rn.gov.br/transparencia` | Prefeitura Municipal de Pau dos Ferros | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.cajazeiras.pb.gov.br/transparencia` | Prefeitura Municipal de Cajazeiras | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.campina-grande.pb.gov.br/transparencia` | Prefeitura Municipal de Campina Grande | INCONSISTENTE |
 | ✅ OK | `https://www.guarabira.pb.gov.br/transparencia` | Prefeitura Municipal de Guarabira | OK |
-| ❌ QUEBRADO | `https://www.patos.pb.gov.br/transparencia` | Prefeitura Municipal de Patos | QUEBRADO |
-| ❌ QUEBRADO | `https://www.sousa.pb.gov.br/transparencia` | Prefeitura Municipal de Sousa | QUEBRADO |
-| ❌ QUEBRADO | `https://www.araripina.pe.gov.br/transparencia` | Prefeitura Municipal de Araripina | QUEBRADO |
 | ↪️ REDIRECT | `https://www.garanhuns.pe.gov.br/transparencia` | Prefeitura Municipal de Garanhuns | REDIRECT |
-| ❌ QUEBRADO | `https://www.ouricuri.pe.gov.br/transparencia` | Prefeitura Municipal de Ouricuri | QUEBRADO |
 | ❓ INCONSISTENTE | `https://recife.pe.gov.br/transparencia` | Prefeitura Municipal de Recife | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.serra-talhada.pe.gov.br/transparencia` | Prefeitura Municipal de Serra Talhada | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.vitoria-de-santo-antao.pe.gov.br/transparencia` | Prefeitura Municipal de Vitória de Santo Antão | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.arapiraca.al.gov.br/transparencia` | Prefeitura Municipal de Arapiraca | QUEBRADO |
-| ❌ QUEBRADO | `https://www.coruripe.al.gov.br/transparencia` | Prefeitura Municipal de Coruripe | QUEBRADO |
-| ❌ QUEBRADO | `https://maceio.al.gov.br/transparencia` | Prefeitura Municipal de Maceió | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.palmeira-dos-indios.al.gov.br/transparencia` | Prefeitura Municipal de Palmeira dos Índios | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.uniao-dos-palmares.al.gov.br/transparencia` | Prefeitura Municipal de União dos Palmares | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.itabaiana.se.gov.br/transparencia` | Prefeitura Municipal de Itabaiana | QUEBRADO |
 | ✅ OK | `https://www.alagoinhas.ba.gov.br/transparencia` | Prefeitura Municipal de Alagoinhas | OK |
 | ❓ INCONSISTENTE | `https://www.barreiras.ba.gov.br/transparencia` | Prefeitura Municipal de Barreiras | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.feira-de-santana.ba.gov.br/transparencia` | Prefeitura Municipal de Feira de Santana | INCONSISTENTE |
 | ✅ OK | `https://www.ilheus.ba.gov.br/transparencia` | Prefeitura Municipal de Ilhéus | OK |
-| ❌ QUEBRADO | `https://www.jequie.ba.gov.br/transparencia` | Prefeitura Municipal de Jequié | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.lauro-de-freitas.ba.gov.br/transparencia` | Prefeitura Municipal de Lauro de Freitas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.paulo-afonso.ba.gov.br/transparencia` | Prefeitura Municipal de Paulo Afonso | INCONSISTENTE |
-| ❌ QUEBRADO | `https://salvador.ba.gov.br/transparencia` | Prefeitura Municipal de Salvador | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.vitoria-da-conquista.ba.gov.br/transparencia` | Prefeitura Municipal de Vitória da Conquista | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.belo-horizonte.mg.gov.br/transparencia` | Prefeitura Municipal de Belo Horizonte | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.contagem.mg.gov.br/transparencia` | Prefeitura Municipal de Contagem | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.divinopolis.mg.gov.br/transparencia` | Prefeitura Municipal de Divinópolis | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.governador-valadares.mg.gov.br/transparencia` | Prefeitura Municipal de Governador Valadares | INCONSISTENTE |
 | ✅ OK | `https://www.ipatinga.mg.gov.br/transparencia` | Prefeitura Municipal de Ipatinga | OK |
 | ❓ INCONSISTENTE | `https://www.juiz-de-fora.mg.gov.br/transparencia` | Prefeitura Municipal de Juiz de Fora | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.montes-claros.mg.gov.br/transparencia` | Prefeitura Municipal de Montes Claros | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.passos.mg.gov.br/transparencia` | Prefeitura Municipal de Passos | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.patos-de-minas.mg.gov.br/transparencia` | Prefeitura Municipal de Patos de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.pocos-de-caldas.mg.gov.br/transparencia` | Prefeitura Municipal de Poços de Caldas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.pouso-alegre.mg.gov.br/transparencia` | Prefeitura Municipal de Pouso Alegre | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sete-lagoas.mg.gov.br/transparencia` | Prefeitura Municipal de Sete Lagoas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.teofilo-otoni.mg.gov.br/transparencia` | Prefeitura Municipal de Teófilo Otoni | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.varginha.mg.gov.br/transparencia` | Prefeitura Municipal de Varginha | QUEBRADO |
+| ✅ OK | `https://www.uberlandia.mg.gov.br/transparencia` | Prefeitura Municipal de Uberlândia | OK |
 | ✅ OK | `https://www.linhares.es.gov.br/transparencia` | Prefeitura Municipal de Linhares | OK |
-| ❌ QUEBRADO | `https://vitoria.es.gov.br/transparencia` | Prefeitura Municipal de Vitória | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.campos-dos-goytacazes.rj.gov.br/transparencia` | Prefeitura Municipal de Campos dos Goytacazes | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.duque-de-caxias.rj.gov.br/transparencia` | Prefeitura Municipal de Duque de Caxias | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.macae.rj.gov.br/transparencia` | Prefeitura Municipal de Macaé | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.nova-friburgo.rj.gov.br/transparencia` | Prefeitura Municipal de Nova Friburgo | INCONSISTENTE |
 | ✅ OK | `https://www.petropolis.rj.gov.br/transparencia` | Prefeitura Municipal de Petrópolis | OK |
-| ❌ QUEBRADO | `https://rio.rj.gov.br/transparencia` | Prefeitura Municipal de Rio de Janeiro | QUEBRADO |
+| ✅ OK | `https://rio.rj.gov.br/transparencia` | Prefeitura Municipal de Rio de Janeiro | OK |
 | ❓ INCONSISTENTE | `https://www.sao-goncalo.rj.gov.br/transparencia` | Prefeitura Municipal de São Gonçalo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.volta-redonda.rj.gov.br/transparencia` | Prefeitura Municipal de Volta Redonda | INCONSISTENTE |
 | ✅ OK | `https://www.araraquara.sp.gov.br/transparencia` | Prefeitura Municipal de Araraquara | OK |
-| ❌ QUEBRADO | `https://www.bauru.sp.gov.br/transparencia` | Prefeitura Municipal de Bauru | QUEBRADO |
 | ✅ OK | `https://www.campinas.sp.gov.br/transparencia` | Prefeitura Municipal de Campinas | OK |
-| ❌ QUEBRADO | `https://www.carapicuiba.sp.gov.br/transparencia` | Prefeitura Municipal de Carapicuíba | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.franca.sp.gov.br/transparencia` | Prefeitura Municipal de Franca | INCONSISTENTE |
 | ✅ OK | `https://www.guarulhos.sp.gov.br/transparencia` | Prefeitura Municipal de Guarulhos | OK |
-| ❌ QUEBRADO | `https://www.jundiai.sp.gov.br/transparencia` | Prefeitura Municipal de Jundiaí | QUEBRADO |
 | ✅ OK | `https://www.limeira.sp.gov.br/transparencia` | Prefeitura Municipal de Limeira | OK |
-| ❌ QUEBRADO | `https://www.marilia.sp.gov.br/transparencia` | Prefeitura Municipal de Marília | QUEBRADO |
 | ✅ OK | `https://www.maua.sp.gov.br/transparencia` | Prefeitura Municipal de Mauá | OK |
-| ❌ QUEBRADO | `https://www.osasco.sp.gov.br/transparencia` | Prefeitura Municipal de Osasco | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.presidente-prudente.sp.gov.br/transparencia` | Prefeitura Municipal de Presidente Prudente | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.ribeirao-preto.sp.gov.br/transparencia` | Prefeitura Municipal de Ribeirão Preto | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.santo-andre.sp.gov.br/transparencia` | Prefeitura Municipal de Santo André | INCONSISTENTE |
@@ -5662,21 +5596,16 @@
 | ❓ INCONSISTENTE | `https://www.sao-jose-dos-campos.sp.gov.br/transparencia` | Prefeitura Municipal de São José dos Campos | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-paulo.sp.gov.br/transparencia` | Prefeitura Municipal de São Paulo | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.taubate.sp.gov.br/transparencia` | Prefeitura Municipal de Taubaté | QUEBRADO |
-| ❌ QUEBRADO | `https://www.apucarana.pr.gov.br/transparencia` | Prefeitura Municipal de Apucarana | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.araucaria.pr.gov.br/transparencia` | Prefeitura Municipal de Araucária | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.campo-mourao.pr.gov.br/transparencia` | Prefeitura Municipal de Campo Mourão | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.cascavel.pr.gov.br/transparencia` | Prefeitura Municipal de Cascavel | QUEBRADO |
 | ✅ OK | `https://curitiba.pr.gov.br/transparencia` | Prefeitura Municipal de Curitiba | OK |
 | ❓ INCONSISTENTE | `https://www.foz-do-iguacu.pr.gov.br/transparencia` | Prefeitura Municipal de Foz do Iguaçu | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.londrina.pr.gov.br/transparencia` | Prefeitura Municipal de Londrina | QUEBRADO |
 | ✅ OK | `https://www.paranavai.pr.gov.br/transparencia` | Prefeitura Municipal de Paranavaí | OK |
 | ❓ INCONSISTENTE | `https://www.ponta-grossa.pr.gov.br/transparencia` | Prefeitura Municipal de Ponta Grossa | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-jose-dos-pinhais.pr.gov.br/transparencia` | Prefeitura Municipal de São José dos Pinhais | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.toledo.pr.gov.br/transparencia` | Prefeitura Municipal de Toledo | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.umuarama.pr.gov.br/transparencia` | Prefeitura Municipal de Umuarama | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.balneario-camboriu.sc.gov.br/transparencia` | Prefeitura Municipal de Balneário Camboriú | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.blumenau.sc.gov.br/transparencia` | Prefeitura Municipal de Blumenau | QUEBRADO |
-| ✅ OK | `https://www.brusque.sc.gov.br/transparencia` | Prefeitura Municipal de Brusque | OK |
+| ❓ INCONSISTENTE | `https://www.brusque.sc.gov.br/transparencia` | Prefeitura Municipal de Brusque | INCONSISTENTE |
 | ✅ OK | `https://www.chapeco.sc.gov.br/transparencia` | Prefeitura Municipal de Chapecó | OK |
 | ❓ INCONSISTENTE | `https://www.criciuma.sc.gov.br/transparencia` | Prefeitura Municipal de Criciúma | INCONSISTENTE |
 | ✅ OK | `https://pmf.sc.gov.br/transparencia` | Prefeitura Municipal de Florianópolis | OK |
@@ -5686,7 +5615,6 @@
 | ❓ INCONSISTENTE | `https://www.sao-jose.sc.gov.br/transparencia` | Prefeitura Municipal de São José | INCONSISTENTE |
 | ✅ OK | `https://www.tubarao.sc.gov.br/transparencia` | Prefeitura Municipal de Tubarão | OK |
 | ❓ INCONSISTENTE | `https://www.caxias-do-sul.rs.gov.br/transparencia` | Prefeitura Municipal de Caxias do Sul | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.erechim.rs.gov.br/transparencia` | Prefeitura Municipal de Erechim | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.novo-hamburgo.rs.gov.br/transparencia` | Prefeitura Municipal de Novo Hamburgo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.passo-fundo.rs.gov.br/transparencia` | Prefeitura Municipal de Passo Fundo | INCONSISTENTE |
 | ✅ OK | `https://www.pelotas.rs.gov.br/transparencia` | Prefeitura Municipal de Pelotas | OK |
@@ -5695,34 +5623,27 @@
 | ❓ INCONSISTENTE | `https://www.santa-maria.rs.gov.br/transparencia` | Prefeitura Municipal de Santa Maria | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-leopoldo.rs.gov.br/transparencia` | Prefeitura Municipal de São Leopoldo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.corumba.ms.gov.br/transparencia` | Prefeitura Municipal de Corumbá | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.dourados.ms.gov.br/transparencia` | Prefeitura Municipal de Dourados | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tres-lagoas.ms.gov.br/transparencia` | Prefeitura Municipal de Três Lagoas | INCONSISTENTE |
 | ✅ OK | `https://www.caceres.mt.gov.br/transparencia` | Prefeitura Municipal de Cáceres | OK |
-| ❌ QUEBRADO | `https://cuiaba.mt.gov.br/transparencia` | Prefeitura Municipal de Cuiabá | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.lucas-do-rio-verde.mt.gov.br/transparencia` | Prefeitura Municipal de Lucas do Rio Verde | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.sinop.mt.gov.br/transparencia` | Prefeitura Municipal de Sinop | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tangara-da-serra.mt.gov.br/transparencia` | Prefeitura Municipal de Tangará da Serra | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.varzea-grande.mt.gov.br/transparencia` | Prefeitura Municipal de Várzea Grande | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.aguas-lindas-de-goias.go.gov.br/transparencia` | Prefeitura Municipal de Águas Lindas de Goiás | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.aparecida-de-goiania.go.gov.br/transparencia` | Prefeitura Municipal de Aparecida de Goiânia | INCONSISTENTE |
 | ✅ OK | `https://www.catalao.go.gov.br/transparencia` | Prefeitura Municipal de Catalão | OK |
-| ❌ QUEBRADO | `https://goiania.go.gov.br/transparencia` | Prefeitura Municipal de Goiânia | QUEBRADO |
 | ↪️ REDIRECT | `https://www.jatai.go.gov.br/transparencia` | Prefeitura Municipal de Jataí | REDIRECT |
 | ❓ INCONSISTENTE | `https://www.rio-verde.go.gov.br/transparencia` | Prefeitura Municipal de Rio Verde | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.valparaiso-de-goias.go.gov.br/transparencia` | Prefeitura Municipal de Valparaíso de Goiás | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://df.gov.br/transparencia` | Prefeitura Municipal de Brasília | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracacoal.ro.gov.br/transparencia` | Câmara Municipal de Cacoal | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraji-parana.ro.gov.br/transparencia` | Câmara Municipal de Ji-Paraná | INCONSISTENTE |
-| ❌ QUEBRADO | `https://sapl.portovelho.ro.leg.br/transparencia` | Câmara Municipal de Porto Velho | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaravilhena.ro.gov.br/transparencia` | Câmara Municipal de Vilhena | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracruzeiro-do-sul.ac.gov.br/transparencia` | Câmara Municipal de Cruzeiro do Sul | INCONSISTENTE |
-| ❌ QUEBRADO | `https://sapl.riobranco.ac.leg.br/transparencia` | Câmara Municipal de Rio Branco | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraitacoatiara.am.gov.br/transparencia` | Câmara Municipal de Itacoatiara | INCONSISTENTE |
 | ✅ OK | `https://www.camaramanacapuru.am.gov.br/transparencia` | Câmara Municipal de Manacapuru | OK |
 | ❓ INCONSISTENTE | `https://sapl.cmm.am.gov.br/transparencia` | Câmara Municipal de Manaus | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraparintins.am.gov.br/transparencia` | Câmara Municipal de Parintins | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaratefe.am.gov.br/transparencia` | Câmara Municipal de Tefé | INCONSISTENTE |
-| ❌ QUEBRADO | `https://sapl.boavista.rr.leg.br/transparencia` | Câmara Municipal de Boa Vista | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraabaetetuba.pa.gov.br/transparencia` | Câmara Municipal de Abaetetuba | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraaltamira.pa.gov.br/transparencia` | Câmara Municipal de Altamira | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraananindeua.pa.gov.br/transparencia` | Câmara Municipal de Ananindeua | INCONSISTENTE |
@@ -5731,38 +5652,30 @@
 | ❓ INCONSISTENTE | `https://www.camaracastanhal.pa.gov.br/transparencia` | Câmara Municipal de Castanhal | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraitaituba.pa.gov.br/transparencia` | Câmara Municipal de Itaituba | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaramaraba.pa.gov.br/transparencia` | Câmara Municipal de Marabá | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camaraparagominas.pa.gov.br/transparencia` | Câmara Municipal de Paragominas | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camararedencao.pa.gov.br/transparencia` | Câmara Municipal de Redenção | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarasantarem.pa.gov.br/transparencia` | Câmara Municipal de Santarém | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camaratucurui.pa.gov.br/transparencia` | Câmara Municipal de Tucuruí | QUEBRADO |
 | ❓ INCONSISTENTE | `https://sapl.macapa.ap.leg.br/transparencia` | Câmara Municipal de Macapá | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarasantana.ap.gov.br/transparencia` | Câmara Municipal de Santana | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraaraguaina.to.gov.br/transparencia` | Câmara Municipal de Araguaína | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaragurupi.to.gov.br/transparencia` | Câmara Municipal de Gurupi | INCONSISTENTE |
-| ❌ QUEBRADO | `https://sapl.palmas.to.leg.br/transparencia` | Câmara Municipal de Palmas | QUEBRADO |
 | ✅ OK | `https://www.camaraimperatriz.ma.gov.br/transparencia` | Câmara Municipal de Imperatriz | OK |
 | ❓ INCONSISTENTE | `https://sapl.saoluis.ma.leg.br/transparencia` | Câmara Municipal de São Luís | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarafloriano.pi.gov.br/transparencia` | Câmara Municipal de Floriano | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraparnaiba.pi.gov.br/transparencia` | Câmara Municipal de Parnaíba | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarapicos.pi.gov.br/transparencia` | Câmara Municipal de Picos | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.teresina.pi.leg.br/transparencia` | Câmara Municipal de Teresina | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camaracrateus.ce.gov.br/transparencia` | Câmara Municipal de Crateús | QUEBRADO |
 | ✅ OK | `https://www.camaracrato.ce.gov.br/transparencia` | Câmara Municipal de Crato | OK |
 | ❓ INCONSISTENTE | `https://sapl.cmfor.ce.gov.br/transparencia` | Câmara Municipal de Fortaleza | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarajuazeiro-do-norte.ce.gov.br/transparencia` | Câmara Municipal de Juazeiro do Norte | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camarasobral.ce.gov.br/transparencia` | Câmara Municipal de Sobral | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaracaico.rn.gov.br/transparencia` | Câmara Municipal de Caicó | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraceara-mirim.rn.gov.br/transparencia` | Câmara Municipal de Ceará-Mirim | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracurrais-novos.rn.gov.br/transparencia` | Câmara Municipal de Currais Novos | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaramacaiba.rn.gov.br/transparencia` | Câmara Municipal de Macaíba | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaramossoro.rn.gov.br/transparencia` | Câmara Municipal de Mossoró | INCONSISTENTE |
-| ❌ QUEBRADO | `https://sapl.natal.rn.leg.br/transparencia` | Câmara Municipal de Natal | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camarapau-dos-ferros.rn.gov.br/transparencia` | Câmara Municipal de Pau dos Ferros | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracajazeiras.pb.gov.br/transparencia` | Câmara Municipal de Cajazeiras | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracampina-grande.pb.gov.br/transparencia` | Câmara Municipal de Campina Grande | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraguarabira.pb.gov.br/transparencia` | Câmara Municipal de Guarabira | INCONSISTENTE |
-| ❌ QUEBRADO | `https://sapl.joaopessoa.pb.leg.br/transparencia` | Câmara Municipal de João Pessoa | QUEBRADO |
-| ❌ QUEBRADO | `https://www.camarasousa.pb.gov.br/transparencia` | Câmara Municipal de Sousa | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraararipina.pe.gov.br/transparencia` | Câmara Municipal de Araripina | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracaruaru.pe.gov.br/transparencia` | Câmara Municipal de Caruaru | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaragaranhuns.pe.gov.br/transparencia` | Câmara Municipal de Garanhuns | INCONSISTENTE |
@@ -5798,7 +5711,6 @@
 | ❓ INCONSISTENTE | `https://www.camaraipatinga.mg.gov.br/transparencia` | Câmara Municipal de Ipatinga | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarajuiz-de-fora.mg.gov.br/transparencia` | Câmara Municipal de Juiz de Fora | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaramontes-claros.mg.gov.br/transparencia` | Câmara Municipal de Montes Claros | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camarapassos.mg.gov.br/transparencia` | Câmara Municipal de Passos | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camarapatos-de-minas.mg.gov.br/transparencia` | Câmara Municipal de Patos de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarapocos-de-caldas.mg.gov.br/transparencia` | Câmara Municipal de Poços de Caldas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarapouso-alegre.mg.gov.br/transparencia` | Câmara Municipal de Pouso Alegre | INCONSISTENTE |
@@ -5813,7 +5725,6 @@
 | ❓ INCONSISTENTE | `https://www.camaracampos-dos-goytacazes.rj.gov.br/transparencia` | Câmara Municipal de Campos dos Goytacazes | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraduque-de-caxias.rj.gov.br/transparencia` | Câmara Municipal de Duque de Caxias | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaramacae.rj.gov.br/transparencia` | Câmara Municipal de Macaé | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camaraniteroi.rj.gov.br/transparencia` | Câmara Municipal de Niterói | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaranova-friburgo.rj.gov.br/transparencia` | Câmara Municipal de Nova Friburgo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarapetropolis.rj.gov.br/transparencia` | Câmara Municipal de Petrópolis | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camara.rio/transparencia` | Câmara Municipal de Rio de Janeiro | INCONSISTENTE |
@@ -5831,7 +5742,6 @@
 | ❓ INCONSISTENTE | `https://www.camaramarilia.sp.gov.br/transparencia` | Câmara Municipal de Marília | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaramaua.sp.gov.br/transparencia` | Câmara Municipal de Mauá | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraosasco.sp.gov.br/transparencia` | Câmara Municipal de Osasco | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camarapiracicaba.sp.gov.br/transparencia` | Câmara Municipal de Piracicaba | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camarapresidente-prudente.sp.gov.br/transparencia` | Câmara Municipal de Presidente Prudente | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camararibeirao-preto.sp.gov.br/transparencia` | Câmara Municipal de Ribeirão Preto | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarasanto-andre.sp.gov.br/transparencia` | Câmara Municipal de Santo André | INCONSISTENTE |
@@ -5842,7 +5752,6 @@
 | ❓ INCONSISTENTE | `https://www.camarasao-jose-dos-campos.sp.gov.br/transparencia` | Câmara Municipal de São José dos Campos | INCONSISTENTE |
 | ✅ OK | `https://www.saopaulo.sp.leg.br/transparencia` | Câmara Municipal de São Paulo | OK |
 | ✅ OK | `https://www.camarasorocaba.sp.gov.br/transparencia` | Câmara Municipal de Sorocaba | OK |
-| ❌ QUEBRADO | `https://www.camarataubate.sp.gov.br/transparencia` | Câmara Municipal de Taubaté | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraapucarana.pr.gov.br/transparencia` | Câmara Municipal de Apucarana | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraaraucaria.pr.gov.br/transparencia` | Câmara Municipal de Araucária | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracampo-mourao.pr.gov.br/transparencia` | Câmara Municipal de Campo Mourão | INCONSISTENTE |
@@ -5861,7 +5770,6 @@
 | ❓ INCONSISTENTE | `https://www.camarablumenau.sc.gov.br/transparencia` | Câmara Municipal de Blumenau | INCONSISTENTE |
 | ✅ OK | `https://www.camarabrusque.sc.gov.br/transparencia` | Câmara Municipal de Brusque | OK |
 | ❓ INCONSISTENTE | `https://www.camarachapeco.sc.gov.br/transparencia` | Câmara Municipal de Chapecó | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camaracriciuma.sc.gov.br/transparencia` | Câmara Municipal de Criciúma | QUEBRADO |
 | ❓ INCONSISTENTE | `https://sapl.florianopolis.sc.leg.br/transparencia` | Câmara Municipal de Florianópolis | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraitajai.sc.gov.br/transparencia` | Câmara Municipal de Itajaí | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarajaragua-do-sul.sc.gov.br/transparencia` | Câmara Municipal de Jaraguá do Sul | INCONSISTENTE |
@@ -5881,8 +5789,6 @@
 | ❓ INCONSISTENTE | `https://www.camarasanta-maria.rs.gov.br/transparencia` | Câmara Municipal de Santa Maria | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarasao-leopoldo.rs.gov.br/transparencia` | Câmara Municipal de São Leopoldo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.campogrande.ms.leg.br/transparencia` | Câmara Municipal de Campo Grande | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camaracorumba.ms.gov.br/transparencia` | Câmara Municipal de Corumbá | QUEBRADO |
-| ❌ QUEBRADO | `https://www.camaradourados.ms.gov.br/transparencia` | Câmara Municipal de Dourados | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaratres-lagoas.ms.gov.br/transparencia` | Câmara Municipal de Três Lagoas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracaceres.mt.gov.br/transparencia` | Câmara Municipal de Cáceres | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.cuiaba.mt.leg.br/transparencia` | Câmara Municipal de Cuiabá | INCONSISTENTE |
@@ -5894,8 +5800,6 @@
 | ❓ INCONSISTENTE | `https://www.camaraaguas-lindas-de-goias.go.gov.br/transparencia` | Câmara Municipal de Águas Lindas de Goiás | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraanapolis.go.gov.br/transparencia` | Câmara Municipal de Anápolis | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraaparecida-de-goiania.go.gov.br/transparencia` | Câmara Municipal de Aparecida de Goiânia | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.camaracatalao.go.gov.br/transparencia` | Câmara Municipal de Catalão | QUEBRADO |
-| ❌ QUEBRADO | `https://www.camaraformosa.go.gov.br/transparencia` | Câmara Municipal de Formosa | QUEBRADO |
 | ❓ INCONSISTENTE | `https://sapl.goiania.go.leg.br/transparencia` | Câmara Municipal de Goiânia | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraitumbiara.go.gov.br/transparencia` | Câmara Municipal de Itumbiara | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarajatai.go.gov.br/transparencia` | Câmara Municipal de Jataí | INCONSISTENTE |
@@ -5910,14 +5814,13 @@
 | ✅ OK | `https://www.gov.br/anm/pt-br/canais_atendimento/ouvidoria` | Agência Nacional de Mineração (ANM) | OK |
 | ✅ OK | `https://www.gov.br/inss/pt-br/canais-de-atendimento/ouvidoria` | Instituto Nacional do Seguro Social (INSS) | OK |
 | ✅ OK | `https://www.gov.br/receitafederal/pt-br/canais_atendimento/ouvidoria` | Secretaria Especial da Receita Federal do Brasil (RFB) | OK |
+| ✅ OK | `https://www.gov.br/cvm/pt-br/canais_atendimento/ouvidoria` | Comissão de Valores Mobiliários (CVM) | OK |
 | ✅ OK | `https://www.gov.br/mma/pt-br/canais_atendimento/ouvidoria` | Ministério do Meio Ambiente e Mudança do Clima (MMA) | OK |
 | ✅ OK | `https://www.gov.br/saude/pt-br/canais-de-atendimento/ouvidoria-geral-do-sus` | Ministério da Saúde (MS) | OK |
 | ✅ OK | `https://www.gov.br/mec/pt-br/canais_atendimento/ouvidoria` | Ministério da Educação (MEC) | OK |
 | ✅ OK | `https://www.gov.br/mme/pt-br/canais_atendimento/ouvidoria` | Ministério de Minas e Energia (MME) | OK |
 | ✅ OK | `https://www.gov.br/mj/pt-br/canais_atendimento/ouvidoria` | Ministério da Justiça e Segurança Pública (MJSP) | OK |
 | ✅ OK | `https://www.gov.br/cidades/pt-br/canais_atendimento/ouvidoria` | Ministério das Cidades (MCID) | OK |
-| ❌ QUEBRADO | `https://www.mpf.mp.br/servicos/sac` | Ministério Público Federal (MPF) — Sala de Atendimento ao Cidadão | QUEBRADO |
-| ❌ QUEBRADO | `https://www.dpu.def.br/ouvidoria` | Defensoria Pública da União (DPU) | QUEBRADO |
 | ✅ OK | `https://www.copasa.com.br/wps/portal/internet/acesso-a-informacao/ouvidoria` | Companhia de Saneamento de Minas Gerais (COPASA MG) | OK |
 | ✅ OK | `https://www.copasa.com.br/wps/portal/internet/copanor` | Copasa Serviços de Saneamento Integrado do Norte e Nordeste de Minas Gerais (COPANOR) | OK |
 | ✅ OK | `https://www.sabesp.com.br/ouvidoria` | Companhia de Saneamento Básico do Estado de São Paulo (Sabesp) | OK |
@@ -5938,7 +5841,6 @@
 | ❌ QUEBRADO | `https://www.neoenergia.com/web/bahia/ouvidoria` | Neoenergia Coelba (Companhia de Eletricidade do Estado da Bahia) | QUEBRADO |
 | ✅ OK | `https://www.equatorialenergia.com.br/ouvidoria` | Equatorial Energia (Maranhão / Pará / Piauí / Alagoas / Goiás) | OK |
 | ✅ OK | `https://www.energisa.com.br/canais-de-atendimento/ouvidoria` | Energisa Minas Rio (antiga Cataguazes-Leopoldina) | OK |
-| ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/canais_atendimento/ouvidoria` | Agência Nacional de Energia Elétrica (ANEEL) | QUEBRADO |
 | ✅ OK | `https://apps.anatel.gov.br/anatelconsumidor/` | Agência Nacional de Telecomunicações (ANATEL) | OK |
 | ✅ OK | `https://www.vivo.com.br/para-voce/ajuda/ouvidoria` | Telefônica Brasil S.A. (Vivo) | OK |
 | ✅ OK | `https://www.claro.com.br/atendimento/ouvidoria` | Claro Brasil (Claro / Embratel) | OK |
@@ -5948,10 +5850,8 @@
 | ✅ OK | `https://www.brisanet.com.br/ouvidoria/` | Brisanet Telecomunicações | OK |
 | ✅ OK | `https://plataforma.monitormineracao.mapbiomas.org/` | Geral | OK |
 | ❓ INCONSISTENTE | `https://www.camaracacoal.ro.gov.br` | Cacoal | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.cacoal.ro.gov.br/diario-oficial` | Cacoal | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraji-parana.ro.gov.br` | Ji-Paraná | INCONSISTENTE |
 | ✅ OK | `https://sapl.portovelho.ro.leg.br/` | Porto Velho | OK |
-| ❌ QUEBRADO | `https://portovelho.ro.gov.br//diario-oficial` | Porto Velho | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaravilhena.ro.gov.br` | Vilhena | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.vilhena.ro.gov.br/diario-oficial` | Vilhena | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.cruzeiro-do-sul.ac.gov.br` | Cruzeiro do Sul | INCONSISTENTE |
@@ -5971,7 +5871,6 @@
 | ❓ INCONSISTENTE | `https://www.camaratefe.am.gov.br` | Tefé | INCONSISTENTE |
 | ✅ OK | `https://boavista.rr.gov.br/` | Boa Vista | OK |
 | ✅ OK | `https://sapl.boavista.rr.leg.br/` | Boa Vista | OK |
-| ❌ QUEBRADO | `https://boavista.rr.gov.br//diario-oficial` | Boa Vista | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraabaetetuba.pa.gov.br` | Abaetetuba | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.abaetetuba.pa.gov.br/diario-oficial` | Abaetetuba | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraaltamira.pa.gov.br` | Altamira | INCONSISTENTE |
@@ -5984,7 +5883,6 @@
 | ❓ INCONSISTENTE | `https://www.camaracameta.pa.gov.br` | Cametá | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.cameta.pa.gov.br/diario-oficial` | Cametá | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracastanhal.pa.gov.br` | Castanhal | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.castanhal.pa.gov.br/diario-oficial` | Castanhal | QUEBRADO |
 | ✅ OK | `https://www.itaituba.pa.gov.br` | Itaituba | OK |
 | ❓ INCONSISTENTE | `https://www.camaraitaituba.pa.gov.br` | Itaituba | INCONSISTENTE |
 | ✅ OK | `https://www.itaituba.pa.gov.br/diario-oficial` | Itaituba | OK |
@@ -5992,7 +5890,6 @@
 | ❌ QUEBRADO | `https://www.maraba.pa.gov.br/diario-oficial` | Marabá | QUEBRADO |
 | ❌ QUEBRADO | `https://www.paragominas.pa.gov.br/diario-oficial` | Paragominas | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camararedencao.pa.gov.br` | Redenção | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.redencao.pa.gov.br/diario-oficial` | Redenção | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.santarem.pa.gov.br` | Santarém | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarasantarem.pa.gov.br` | Santarém | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.santarem.pa.gov.br/diario-oficial` | Santarém | INCONSISTENTE |
@@ -6002,12 +5899,9 @@
 | ❓ INCONSISTENTE | `https://www.camarasantana.ap.gov.br` | Santana | INCONSISTENTE |
 | ✅ OK | `https://www.araguaina.to.gov.br` | Araguaína | OK |
 | ❓ INCONSISTENTE | `https://www.camaraaraguaina.to.gov.br` | Araguaína | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.araguaina.to.gov.br/diario-oficial` | Araguaína | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaragurupi.to.gov.br` | Gurupi | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.gurupi.to.gov.br/diario-oficial` | Gurupi | QUEBRADO |
 | ✅ OK | `https://palmas.to.gov.br/` | Palmas | OK |
 | ✅ OK | `https://sapl.palmas.to.leg.br/` | Palmas | OK |
-| ❌ QUEBRADO | `https://palmas.to.gov.br//diario-oficial` | Palmas | QUEBRADO |
 | ✅ OK | `https://www.camaraimperatriz.ma.gov.br` | Imperatriz | OK |
 | ❌ QUEBRADO | `https://www.imperatriz.ma.gov.br/diario-oficial` | Imperatriz | QUEBRADO |
 | ✅ OK | `https://saoluis.ma.gov.br/` | São Luís | OK |
@@ -6021,30 +5915,23 @@
 | ❌ QUEBRADO | `https://www.parnaiba.pi.gov.br/diario-oficial` | Parnaíba | QUEBRADO |
 | ✅ OK | `https://www.picos.pi.gov.br` | Picos | OK |
 | ❓ INCONSISTENTE | `https://www.camarapicos.pi.gov.br` | Picos | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.picos.pi.gov.br/diario-oficial` | Picos | QUEBRADO |
 | ❓ INCONSISTENTE | `https://sapl.teresina.pi.leg.br/` | Teresina | INCONSISTENTE |
-| ❌ QUEBRADO | `https://teresina.pi.gov.br//diario-oficial` | Teresina | QUEBRADO |
 | ✅ OK | `https://www.crateus.ce.gov.br` | Crateús | OK |
 | ✅ OK | `https://www.camaracrateus.ce.gov.br` | Crateús | OK |
-| ❌ QUEBRADO | `https://www.crateus.ce.gov.br/diario-oficial` | Crateús | QUEBRADO |
 | ✅ OK | `https://www.crato.ce.gov.br` | Crato | OK |
-| ❌ QUEBRADO | `https://www.crato.ce.gov.br/diario-oficial` | Crato | QUEBRADO |
 | ✅ OK | `https://fortaleza.ce.gov.br/` | Fortaleza | OK |
 | ❓ INCONSISTENTE | `https://sapl.cmfor.ce.gov.br/` | Fortaleza | INCONSISTENTE |
-| ❌ QUEBRADO | `https://fortaleza.ce.gov.br//diario-oficial` | Fortaleza | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.iguatu.ce.gov.br` | Iguatu | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.iguatu.ce.gov.br/diario-oficial` | Iguatu | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.juazeiro-do-norte.ce.gov.br` | Juazeiro do Norte | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarajuazeiro-do-norte.ce.gov.br` | Juazeiro do Norte | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.juazeiro-do-norte.ce.gov.br/diario-oficial` | Juazeiro do Norte | INCONSISTENTE |
 | ✅ OK | `https://www.quixada.ce.gov.br` | Quixadá | OK |
-| ❌ QUEBRADO | `https://www.quixada.ce.gov.br/diario-oficial` | Quixadá | QUEBRADO |
 | ✅ OK | `https://www.sobral.ce.gov.br` | Sobral | OK |
 | ✅ OK | `https://www.camarasobral.ce.gov.br` | Sobral | OK |
 | ❌ QUEBRADO | `https://www.sobral.ce.gov.br/diario-oficial` | Sobral | QUEBRADO |
 | ✅ OK | `https://www.caico.rn.gov.br` | Caicó | OK |
 | ❓ INCONSISTENTE | `https://www.camaracaico.rn.gov.br` | Caicó | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.caico.rn.gov.br/diario-oficial` | Caicó | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.ceara-mirim.rn.gov.br` | Ceará-Mirim | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaraceara-mirim.rn.gov.br` | Ceará-Mirim | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.ceara-mirim.rn.gov.br/diario-oficial` | Ceará-Mirim | INCONSISTENTE |
@@ -6070,11 +5957,9 @@
 | ❓ INCONSISTENTE | `https://www.camaraguarabira.pb.gov.br` | Guarabira | INCONSISTENTE |
 | ✅ OK | `https://www.guarabira.pb.gov.br/diario-oficial` | Guarabira | OK |
 | ✅ OK | `https://sapl.joaopessoa.pb.leg.br/` | João Pessoa | OK |
-| ❌ QUEBRADO | `https://joaopessoa.pb.gov.br//diario-oficial` | João Pessoa | QUEBRADO |
 | ✅ OK | `https://www.patos.pb.gov.br` | Patos | OK |
 | ✅ OK | `https://www.sousa.pb.gov.br` | Sousa | OK |
 | ✅ OK | `https://www.camarasousa.pb.gov.br` | Sousa | OK |
-| ❌ QUEBRADO | `https://www.sousa.pb.gov.br/diario-oficial` | Sousa | QUEBRADO |
 | ✅ OK | `https://www.araripina.pe.gov.br` | Araripina | OK |
 | ❓ INCONSISTENTE | `https://www.camaraararipina.pe.gov.br` | Araripina | INCONSISTENTE |
 | ✅ OK | `https://www.araripina.pe.gov.br/diario-oficial` | Araripina | OK |
@@ -6102,7 +5987,6 @@
 | ❌ QUEBRADO | `https://www.coruripe.al.gov.br/diario-oficial` | Coruripe | QUEBRADO |
 | ✅ OK | `https://maceio.al.gov.br/` | Maceió | OK |
 | ❓ INCONSISTENTE | `https://sapl.maceio.al.leg.br/` | Maceió | INCONSISTENTE |
-| ❌ QUEBRADO | `https://maceio.al.gov.br//diario-oficial` | Maceió | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.palmeira-dos-indios.al.gov.br` | Palmeira dos Índios | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarapalmeira-dos-indios.al.gov.br` | Palmeira dos Índios | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.palmeira-dos-indios.al.gov.br/diario-oficial` | Palmeira dos Índios | INCONSISTENTE |
@@ -6129,7 +6013,7 @@
 | ✅ OK | `https://www.ilheus.ba.gov.br/diario-oficial` | Ilhéus | OK |
 | ❓ INCONSISTENTE | `https://www.camaraitabuna.ba.gov.br` | Itabuna | INCONSISTENTE |
 | ✅ OK | `https://www.jequie.ba.gov.br` | Jequié | OK |
-| ❓ INCONSISTENTE | `https://www.camarajequie.ba.gov.br` | Jequié | INCONSISTENTE |
+| ✅ OK | `https://www.camarajequie.ba.gov.br` | Jequié | OK |
 | ❌ QUEBRADO | `https://www.jequie.ba.gov.br/diario-oficial` | Jequié | QUEBRADO |
 | ✅ OK | `https://www.juazeiro.ba.gov.br` | Juazeiro | OK |
 | ❓ INCONSISTENTE | `https://www.camarajuazeiro.ba.gov.br` | Juazeiro | INCONSISTENTE |
@@ -6148,14 +6032,13 @@
 | ❓ INCONSISTENTE | `https://www.camaraaraxa.mg.gov.br` | Araxá | INCONSISTENTE |
 | ⚠️ MENTIROSO | `https://www.barbacena.mg.gov.br/diario-oficial` | Barbacena | MENTIROSO |
 | ❓ INCONSISTENTE | `https://www.belo-horizonte.mg.gov.br` | Belo Horizonte | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/` | Belo Horizonte | INCONSISTENTE |
+| ✅ OK | `https://www.cmbh.mg.gov.br/` | Belo Horizonte | OK |
 | ✅ OK | `https://dom-web.pbh.gov.br/` | Belo Horizonte | OK |
 | ❓ INCONSISTENTE | `https://www.contagem.mg.gov.br` | Contagem | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracontagem.mg.gov.br` | Contagem | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.contagem.mg.gov.br/diario-oficial` | Contagem | INCONSISTENTE |
 | ✅ OK | `https://www.divinopolis.mg.gov.br` | Divinópolis | OK |
 | ❓ INCONSISTENTE | `https://www.camaradivinopolis.mg.gov.br` | Divinópolis | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.divinopolis.mg.gov.br/diario-oficial` | Divinópolis | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.governador-valadares.mg.gov.br` | Governador Valadares | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaragovernador-valadares.mg.gov.br` | Governador Valadares | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governador-valadares.mg.gov.br/diario-oficial` | Governador Valadares | INCONSISTENTE |
@@ -6188,6 +6071,7 @@
 | ❓ INCONSISTENTE | `https://www.teofilo-otoni.mg.gov.br/diario-oficial` | Teófilo Otoni | INCONSISTENTE |
 | ✅ OK | `https://www.uberlandia.mg.gov.br` | Uberlândia | OK |
 | ✅ OK | `https://www.camarauberlandia.mg.gov.br` | Uberlândia | OK |
+| ✅ OK | `https://www.uberlandia.mg.gov.br/diario-oficial` | Uberlândia | OK |
 | ✅ OK | `https://www.varginha.mg.gov.br` | Varginha | OK |
 | ❌ QUEBRADO | `https://www.varginha.mg.gov.br/diario-oficial` | Varginha | QUEBRADO |
 | ✅ OK | `https://www.linhares.es.gov.br` | Linhares | OK |
@@ -6197,7 +6081,6 @@
 | ✅ OK | `https://www.camaraserra.es.gov.br` | Serra | OK |
 | ✅ OK | `https://vitoria.es.gov.br/` | Vitória | OK |
 | ❓ INCONSISTENTE | `https://sapl.vitoria.es.leg.br/` | Vitória | INCONSISTENTE |
-| ❌ QUEBRADO | `https://vitoria.es.gov.br//diario-oficial` | Vitória | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.campos-dos-goytacazes.rj.gov.br` | Campos dos Goytacazes | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaracampos-dos-goytacazes.rj.gov.br` | Campos dos Goytacazes | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.campos-dos-goytacazes.rj.gov.br/diario-oficial` | Campos dos Goytacazes | INCONSISTENTE |
@@ -6217,7 +6100,6 @@
 | ❌ QUEBRADO | `https://www.petropolis.rj.gov.br/diario-oficial` | Petrópolis | QUEBRADO |
 | ✅ OK | `https://rio.rj.gov.br/` | Rio de Janeiro | OK |
 | ❓ INCONSISTENTE | `https://www.camara.rio/` | Rio de Janeiro | INCONSISTENTE |
-| ❌ QUEBRADO | `https://rio.rj.gov.br//diario-oficial` | Rio de Janeiro | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.sao-goncalo.rj.gov.br` | São Gonçalo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarasao-goncalo.rj.gov.br` | São Gonçalo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-goncalo.rj.gov.br/diario-oficial` | São Gonçalo | INCONSISTENTE |
@@ -6226,14 +6108,13 @@
 | ❓ INCONSISTENTE | `https://www.volta-redonda.rj.gov.br/diario-oficial` | Volta Redonda | INCONSISTENTE |
 | ✅ OK | `https://www.araraquara.sp.gov.br` | Araraquara | OK |
 | ❓ INCONSISTENTE | `https://www.camaraararaquara.sp.gov.br` | Araraquara | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.araraquara.sp.gov.br/diario-oficial` | Araraquara | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camarabauru.sp.gov.br` | Bauru | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.bauru.sp.gov.br/diario-oficial` | Bauru | QUEBRADO |
 | ✅ OK | `https://www.campinas.sp.gov.br` | Campinas | OK |
 | ❓ INCONSISTENTE | `https://www.camaracampinas.sp.gov.br` | Campinas | INCONSISTENTE |
 | ✅ OK | `https://www.campinas.sp.gov.br/diario-oficial` | Campinas | OK |
 | ✅ OK | `https://www.carapicuiba.sp.gov.br` | Carapicuíba | OK |
-| ❓ INCONSISTENTE | `https://www.camaracarapicuiba.sp.gov.br` | Carapicuíba | INCONSISTENTE |
+| ✅ OK | `https://www.camaracarapicuiba.sp.gov.br` | Carapicuíba | OK |
 | ❌ QUEBRADO | `https://www.carapicuiba.sp.gov.br/diario-oficial` | Carapicuíba | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaradiadema.sp.gov.br` | Diadema | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.franca.sp.gov.br` | Franca | INCONSISTENTE |
@@ -6251,7 +6132,6 @@
 | ❌ QUEBRADO | `https://www.marilia.sp.gov.br/diario-oficial` | Marília | QUEBRADO |
 | ✅ OK | `https://www.maua.sp.gov.br` | Mauá | OK |
 | ✅ OK | `https://www.camaramaua.sp.gov.br` | Mauá | OK |
-| ❌ QUEBRADO | `https://www.maua.sp.gov.br/diario-oficial` | Mauá | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraosasco.sp.gov.br` | Osasco | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.osasco.sp.gov.br/diario-oficial` | Osasco | QUEBRADO |
 | ✅ OK | `https://www.camarapiracicaba.sp.gov.br` | Piracicaba | OK |
@@ -6321,16 +6201,13 @@
 | ❌ QUEBRADO | `https://www.toledo.pr.gov.br/diario-oficial` | Toledo | QUEBRADO |
 | ✅ OK | `https://www.umuarama.pr.gov.br` | Umuarama | OK |
 | ❓ INCONSISTENTE | `https://www.camaraumuarama.pr.gov.br` | Umuarama | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.umuarama.pr.gov.br/diario-oficial` | Umuarama | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.balneario-camboriu.sc.gov.br` | Balneário Camboriú | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarabalneario-camboriu.sc.gov.br` | Balneário Camboriú | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.balneario-camboriu.sc.gov.br/diario-oficial` | Balneário Camboriú | INCONSISTENTE |
 | ✅ OK | `https://www.blumenau.sc.gov.br` | Blumenau | OK |
 | ❓ INCONSISTENTE | `https://www.camarablumenau.sc.gov.br` | Blumenau | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.blumenau.sc.gov.br/diario-oficial` | Blumenau | QUEBRADO |
-| ✅ OK | `https://www.brusque.sc.gov.br` | Brusque | OK |
+| ❓ INCONSISTENTE | `https://www.brusque.sc.gov.br` | Brusque | INCONSISTENTE |
 | ✅ OK | `https://www.camarabrusque.sc.gov.br` | Brusque | OK |
-| ❌ QUEBRADO | `https://www.brusque.sc.gov.br/diario-oficial` | Brusque | QUEBRADO |
 | ✅ OK | `https://www.chapeco.sc.gov.br` | Chapecó | OK |
 | ❓ INCONSISTENTE | `https://www.camarachapeco.sc.gov.br` | Chapecó | INCONSISTENTE |
 | ✅ OK | `https://www.chapeco.sc.gov.br/diario-oficial` | Chapecó | OK |
@@ -6339,14 +6216,12 @@
 | ❓ INCONSISTENTE | `https://www.criciuma.sc.gov.br/diario-oficial` | Criciúma | INCONSISTENTE |
 | ✅ OK | `https://pmf.sc.gov.br/` | Florianópolis | OK |
 | ❓ INCONSISTENTE | `https://sapl.florianopolis.sc.leg.br/` | Florianópolis | INCONSISTENTE |
-| ❌ QUEBRADO | `https://pmf.sc.gov.br//diario-oficial` | Florianópolis | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaraitajai.sc.gov.br` | Itajaí | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jaragua-do-sul.sc.gov.br` | Jaraguá do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarajaragua-do-sul.sc.gov.br` | Jaraguá do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jaragua-do-sul.sc.gov.br/diario-oficial` | Jaraguá do Sul | INCONSISTENTE |
 | ✅ OK | `https://www.joinville.sc.gov.br` | Joinville | OK |
 | ❓ INCONSISTENTE | `https://www.camarajoinville.sc.gov.br` | Joinville | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.joinville.sc.gov.br/diario-oficial` | Joinville | QUEBRADO |
 | ✅ OK | `https://www.lages.sc.gov.br` | Lages | OK |
 | ✅ OK | `https://www.camaralages.sc.gov.br` | Lages | OK |
 | ❌ QUEBRADO | `https://www.lages.sc.gov.br/diario-oficial` | Lages | QUEBRADO |
@@ -6376,7 +6251,6 @@
 | ❓ INCONSISTENTE | `https://www.camarapelotas.rs.gov.br` | Pelotas | INCONSISTENTE |
 | ✅ OK | `https://portoalegre.rs.gov.br/` | Porto Alegre | OK |
 | ❓ INCONSISTENTE | `https://sapl.portoalegre.rs.leg.br/` | Porto Alegre | INCONSISTENTE |
-| ❌ QUEBRADO | `https://portoalegre.rs.gov.br//diario-oficial` | Porto Alegre | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.rio-grande.rs.gov.br` | Rio Grande | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarario-grande.rs.gov.br` | Rio Grande | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.rio-grande.rs.gov.br/diario-oficial` | Rio Grande | INCONSISTENTE |
@@ -6405,7 +6279,6 @@
 | ✅ OK | `https://www.caceres.mt.gov.br/diario-oficial` | Cáceres | OK |
 | ✅ OK | `https://cuiaba.mt.gov.br/` | Cuiabá | OK |
 | ❓ INCONSISTENTE | `https://sapl.cuiaba.mt.leg.br/` | Cuiabá | INCONSISTENTE |
-| ❌ QUEBRADO | `https://cuiaba.mt.gov.br//diario-oficial` | Cuiabá | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.lucas-do-rio-verde.mt.gov.br` | Lucas do Rio Verde | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camaralucas-do-rio-verde.mt.gov.br` | Lucas do Rio Verde | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.lucas-do-rio-verde.mt.gov.br/diario-oficial` | Lucas do Rio Verde | INCONSISTENTE |
@@ -6440,7 +6313,9 @@
 | ✅ OK | `https://www.jatai.go.gov.br` | Jataí | OK |
 | ❓ INCONSISTENTE | `https://www.camarajatai.go.gov.br` | Jataí | INCONSISTENTE |
 | ✅ OK | `https://www.jatai.go.gov.br/diario-oficial` | Jataí | OK |
+| ✅ OK | `https://www.luziania.go.gov.br` | Luziânia | OK |
 | ❓ INCONSISTENTE | `https://www.camaraluziania.go.gov.br` | Luziânia | INCONSISTENTE |
+| ❌ QUEBRADO | `https://www.luziania.go.gov.br/diario-oficial` | Luziânia | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.camaramineiros.go.gov.br` | Mineiros | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.rio-verde.go.gov.br` | Rio Verde | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.camarario-verde.go.gov.br` | Rio Verde | INCONSISTENTE |
@@ -6453,7 +6328,7 @@
 | ❓ INCONSISTENTE | `https://dados.manaus.am.gov.br/api/3/action/` | Manaus | INCONSISTENTE |
 | ❌ QUEBRADO | `http://dados.recife.pe.gov.br/api/3/action/` | Recife | QUEBRADO |
 | ❌ QUEBRADO | `https://dados.salvador.ba.gov.br/api/3/action/` | Salvador | QUEBRADO |
-| ❓ INCONSISTENTE | `https://ckan.pbh.gov.br/api/3/action/` | Belo Horizonte | INCONSISTENTE |
+| ❌ QUEBRADO | `https://ckan.pbh.gov.br/api/3/action/` | Belo Horizonte | QUEBRADO |
 | ❌ QUEBRADO | `https://dados.rio/api/3/action/` | Rio de Janeiro | QUEBRADO |
 | ✅ OK | `http://dados.prefeitura.sp.gov.br/api/3/action/` | São Paulo | OK |
 | ❌ QUEBRADO | `https://dadosabertos.curitiba.pr.gov.br/api/3/action/` | Curitiba | QUEBRADO |
@@ -6465,7 +6340,7 @@
 | ✅ OK | `https://www.cebraspe.org.br/concursos/petrobras_2026` | Geral | OK |
 | ❌ QUEBRADO | `https://www.cesgranrio.org.br/concursos/caixa2026` | Geral | QUEBRADO |
 | ✅ OK | `https://www.gov.br/inss/pt-br/acesso-a-informacao/concurso-publico` | Geral | OK |
-| ❓ INCONSISTENTE | `https://portal.fiocruz.br/concursos-e-processos-seletivos` | Geral | INCONSISTENTE |
+| ❌ QUEBRADO | `https://portal.fiocruz.br/concursos-e-processos-seletivos` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www12.senado.leg.br/transparencia/concursos` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.camara.leg.br/transparencia/concursos-e-selecoes` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://portal.tcu.gov.br/concursos/` | Geral | QUEBRADO |
@@ -6488,12 +6363,13 @@
 | ❌ QUEBRADO | `https://www.al.sp.gov.br/transparencia/concursos/` | Geral | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tjrj.jus.br/web/portal-do-tjrj/concursos` | Geral | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.tjes.jus.br/transparencia/concursos-publicos/` | Geral | QUEBRADO |
-| ✅ OK | `https://www.tcesc.tc.br/transparencia/concursos` | Geral | OK |
+| ❌ QUEBRADO | `https://www.tcesc.tc.br/transparencia/concursos` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://conhecimento.fgv.br/concursos/tjrs` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.quadrix.org.br/concursos/seedf_pss_2026` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://institutoverbena.ufg.br/concursos/tjgo2026` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.saude.mt.gov.br/processo-seletivo` | Geral | QUEBRADO |
 | ✅ OK | `https://www.tce.ms.gov.br/concursos` | Geral | OK |
+| ❌ QUEBRADO | `http://www.educacao.ba.gov.br/reda` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.concursosfcc.com.br/concursos/tjba123/index.html` | Geral | QUEBRADO |
 | ✅ OK | `https://www.cebraspe.org.br/concursos/tjce_2026` | Geral | OK |
 | ❓ INCONSISTENTE | `https://www.tce.pe.gov.br/concursos` | Geral | INCONSISTENTE |
@@ -6517,7 +6393,7 @@
 | ❌ QUEBRADO | `https://www.gestaodeconcursos.com.br/concursos/betim-2026` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.betim.mg.gov.br/concursos-e-processos-seletivos` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.gestaodeconcursos.com.br/concursos/uberlandia-2026` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://www.rio.rj.gov.br/web/sme/concursos` | Geral | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.rio.rj.gov.br/web/sme/concursos` | Geral | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.idecan.org.br/concursos/salvador2026` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.idecan.org.br/concursos/gmf-fortaleza` | Geral | QUEBRADO |
 | ❌ QUEBRADO | `https://www.nc.ufpr.br/concursos/curitiba2026` | Geral | QUEBRADO |
@@ -6610,9 +6486,6 @@
 | ❓ INCONSISTENTE | `https://www.mulher.ac.gov.br` | Conselho Estadual dos Direitos da Mulher de Acre | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.ac.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Acre | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.ac.gov.br` | Conselho Estadual do Meio Ambiente de Acre | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.meioambiente.mg.gov.br/copam/atas` | Conselho Estadual do Meio Ambiente de Acre | QUEBRADO |
-| ❌ QUEBRADO | `https://www.saude.al.gov.br/ces` | Conselho Estadual de Sa?de de Alagoas | QUEBRADO |
-| ❌ QUEBRADO | `https://www.saude.al.gov.br/atas` | Conselho Estadual de Sa?de de Alagoas | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.al.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Alagoas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.al.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Alagoas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mulher.al.gov.br` | Conselho Estadual dos Direitos da Mulher de Alagoas | INCONSISTENTE |
@@ -6647,7 +6520,6 @@
 | ❓ INCONSISTENTE | `https://www.mulher.df.gov.br` | Conselho Estadual dos Direitos da Mulher de Distrito Federal | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.df.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Distrito Federal | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.df.gov.br` | Conselho Estadual do Meio Ambiente de Distrito Federal | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.saude.es.gov.br/atas` | Conselho Estadual de Sa?de de Esp?rito Santo | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.es.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Esp?rito Santo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.es.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Esp?rito Santo | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mulher.es.gov.br` | Conselho Estadual dos Direitos da Mulher de Esp?rito Santo | INCONSISTENTE |
@@ -6659,25 +6531,21 @@
 | ❌ QUEBRADO | `https://www.saude.ma.gov.br/atas` | Conselho Estadual de Sa?de de Maranh?o | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.ma.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Maranh?o | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.ma.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Maranh?o | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.mulher.ma.gov.br` | Conselho Estadual dos Direitos da Mulher de Maranh?o | INCONSISTENTE |
+| ✅ OK | `https://www.mulher.ma.gov.br` | Conselho Estadual dos Direitos da Mulher de Maranh?o | OK |
 | ❓ INCONSISTENTE | `https://www.governo.ma.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Maranh?o | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.ma.gov.br` | Conselho Estadual do Meio Ambiente de Maranh?o | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.saude.mt.gov.br/ces` | Conselho Estadual de Sa?de de Mato Grosso | QUEBRADO |
-| ❌ QUEBRADO | `https://www.saude.mt.gov.br/atas` | Conselho Estadual de Sa?de de Mato Grosso | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.mt.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Mato Grosso | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.mt.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Mato Grosso | INCONSISTENTE |
 | ✅ OK | `https://www.mulher.mt.gov.br` | Conselho Estadual dos Direitos da Mulher de Mato Grosso | OK |
 | ❓ INCONSISTENTE | `https://www.governo.mt.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Mato Grosso | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.mt.gov.br` | Conselho Estadual do Meio Ambiente de Mato Grosso | INCONSISTENTE |
 | ✅ OK | `https://www.saude.ms.gov.br/ces` | Conselho Estadual de Sa?de de Mato Grosso do Sul | OK |
-| ❌ QUEBRADO | `https://www.saude.ms.gov.br/atas` | Conselho Estadual de Sa?de de Mato Grosso do Sul | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.ms.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Mato Grosso do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.ms.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Mato Grosso do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mulher.ms.gov.br` | Conselho Estadual dos Direitos da Mulher de Mato Grosso do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.ms.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Mato Grosso do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.ms.gov.br` | Conselho Estadual do Meio Ambiente de Mato Grosso do Sul | INCONSISTENTE |
 | ✅ OK | `https://ces.saude.mg.gov.br` | Conselho Estadual de Sa?de de Minas Gerais | OK |
-| ❌ QUEBRADO | `https://www.social.mg.gov.br/conselhos/conedh` | Conselho Estadual de Defesa dos Direitos Humanos de Minas Gerais | QUEBRADO |
 | ✅ OK | `https://www.governo.mg.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Minas Gerais | OK |
 | ❌ QUEBRADO | `https://www.social.mg.gov.br/conselhos/cedm` | Conselho Estadual dos Direitos da Mulher de Minas Gerais | QUEBRADO |
 | ✅ OK | `https://www.governo.mg.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Minas Gerais | OK |
@@ -6703,8 +6571,6 @@
 | ❓ INCONSISTENTE | `https://www.mulher.pr.gov.br` | Conselho Estadual dos Direitos da Mulher de Paran? | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.pr.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Paran? | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.pr.gov.br` | Conselho Estadual do Meio Ambiente de Paran? | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.saude.pe.gov.br/ces` | Conselho Estadual de Sa?de de Pernambuco | QUEBRADO |
-| ❌ QUEBRADO | `https://www.saude.pe.gov.br/atas` | Conselho Estadual de Sa?de de Pernambuco | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.pe.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Pernambuco | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.pe.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Pernambuco | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mulher.pe.gov.br` | Conselho Estadual dos Direitos da Mulher de Pernambuco | INCONSISTENTE |
@@ -6722,14 +6588,13 @@
 | ❓ INCONSISTENTE | `https://www.mulher.rj.gov.br` | Conselho Estadual dos Direitos da Mulher de Rio de Janeiro | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.rj.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Rio de Janeiro | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.rj.gov.br` | Conselho Estadual do Meio Ambiente de Rio de Janeiro | INCONSISTENTE |
+| ❌ QUEBRADO | `https://www.saude.rn.gov.br/ces` | Conselho Estadual de Sa?de de Rio Grande do Norte | QUEBRADO |
 | ❌ QUEBRADO | `https://www.saude.rn.gov.br/atas` | Conselho Estadual de Sa?de de Rio Grande do Norte | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.rn.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Rio Grande do Norte | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.rn.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Rio Grande do Norte | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mulher.rn.gov.br` | Conselho Estadual dos Direitos da Mulher de Rio Grande do Norte | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.rn.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Rio Grande do Norte | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.rn.gov.br` | Conselho Estadual do Meio Ambiente de Rio Grande do Norte | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.saude.rs.gov.br/ces` | Conselho Estadual de Sa?de de Rio Grande do Sul | QUEBRADO |
-| ❌ QUEBRADO | `https://www.saude.rs.gov.br/atas` | Conselho Estadual de Sa?de de Rio Grande do Sul | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.direitoshumanos.rs.gov.br` | Conselho Estadual de Defesa dos Direitos Humanos de Rio Grande do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.rs.gov.br/conselhos/atas` | Conselho Estadual de Defesa dos Direitos Humanos de Rio Grande do Sul | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.rs.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Rio Grande do Sul | INCONSISTENTE |
@@ -6770,8 +6635,6 @@
 | ❓ INCONSISTENTE | `https://www.mulher.to.gov.br` | Conselho Estadual dos Direitos da Mulher de Tocantins | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governo.to.gov.br/mulher/atas` | Conselho Estadual dos Direitos da Mulher de Tocantins | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.meioambiente.to.gov.br` | Conselho Estadual do Meio Ambiente de Tocantins | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.cacoal.ro.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Cacoal - RO | QUEBRADO |
-| ❌ QUEBRADO | `https://www.cacoal.ro.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Cacoal - RO | QUEBRADO |
 | ❌ QUEBRADO | `https://www.vilhena.ro.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Vilhena - RO | QUEBRADO |
 | ❌ QUEBRADO | `https://www.vilhena.ro.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Vilhena - RO | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.cruzeiro-do-sul.ac.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Cruzeiro do Sul - AC | INCONSISTENTE |
@@ -6789,8 +6652,6 @@
 | ✅ OK | `https://www.parintins.am.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Parintins - AM | OK |
 | ❌ QUEBRADO | `https://www.tefe.am.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Tefé - AM | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tefe.am.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Tefé - AM | QUEBRADO |
-| ❌ QUEBRADO | `https://www.tefe.am.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Tefé - AM | QUEBRADO |
-| ❌ QUEBRADO | `https://boavista.rr.gov.br//transparencia/conselhos` | Conselho Municipal de Sa?de de Boa Vista - RR | QUEBRADO |
 | ❌ QUEBRADO | `https://boavista.rr.gov.br//conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Boa Vista - RR | QUEBRADO |
 | ❌ QUEBRADO | `https://boavista.rr.gov.br//cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Boa Vista - RR | QUEBRADO |
 | ❌ QUEBRADO | `https://www.abaetetuba.pa.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Abaetetuba - PA | QUEBRADO |
@@ -6807,7 +6668,6 @@
 | ❓ INCONSISTENTE | `https://www.cameta.pa.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Cametá - PA | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.castanhal.pa.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Castanhal - PA | QUEBRADO |
 | ❌ QUEBRADO | `https://www.castanhal.pa.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Castanhal - PA | QUEBRADO |
-| ❌ QUEBRADO | `https://www.itaituba.pa.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Itaituba - PA | QUEBRADO |
 | ✅ OK | `https://www.itaituba.pa.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Itaituba - PA | OK |
 | ❌ QUEBRADO | `https://www.maraba.pa.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Marabá - PA | QUEBRADO |
 | ❌ QUEBRADO | `https://www.paragominas.pa.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Paragominas - PA | QUEBRADO |
@@ -6818,11 +6678,6 @@
 | ❓ INCONSISTENTE | `https://www.santarem.pa.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Santarém - PA | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.tucurui.pa.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Tucuruí - PA | QUEBRADO |
 | ❌ QUEBRADO | `https://www.tucurui.pa.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Tucuruí - PA | QUEBRADO |
-| ❌ QUEBRADO | `https://macapa.ap.gov.br//conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Macapá - AP | QUEBRADO |
-| ❌ QUEBRADO | `https://www.araguaina.to.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Araguaína - TO | QUEBRADO |
-| ❌ QUEBRADO | `https://www.araguaina.to.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Araguaína - TO | QUEBRADO |
-| ❌ QUEBRADO | `https://www.imperatriz.ma.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Imperatriz - MA | QUEBRADO |
-| ❌ QUEBRADO | `https://www.imperatriz.ma.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Imperatriz - MA | QUEBRADO |
 | ✅ OK | `https://saoluis.ma.gov.br//transparencia/conselhos` | Conselho Municipal de Sa?de de São Luís - MA | OK |
 | ✅ OK | `https://saoluis.ma.gov.br//conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de São Luís - MA | OK |
 | ✅ OK | `https://saoluis.ma.gov.br//cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de São Luís - MA | OK |
@@ -6838,9 +6693,6 @@
 | ❌ QUEBRADO | `https://www.crateus.ce.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Crateús - CE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.crateus.ce.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Crateús - CE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.crateus.ce.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Crateús - CE | QUEBRADO |
-| ❌ QUEBRADO | `https://www.crato.ce.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Crato - CE | QUEBRADO |
-| ❌ QUEBRADO | `https://www.crato.ce.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Crato - CE | QUEBRADO |
-| ❌ QUEBRADO | `https://www.crato.ce.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Crato - CE | QUEBRADO |
 | ❌ QUEBRADO | `https://fortaleza.ce.gov.br//cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Fortaleza - CE | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.iguatu.ce.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Iguatu - CE | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.iguatu.ce.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Iguatu - CE | INCONSISTENTE |
@@ -6853,7 +6705,6 @@
 | ❌ QUEBRADO | `https://www.quixada.ce.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Quixadá - CE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.sobral.ce.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Sobral - CE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.sobral.ce.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Sobral - CE | QUEBRADO |
-| ❌ QUEBRADO | `https://www.caico.rn.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Caicó - RN | QUEBRADO |
 | ❌ QUEBRADO | `https://www.caico.rn.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Caicó - RN | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.ceara-mirim.rn.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Ceará-Mirim - RN | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.ceara-mirim.rn.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Ceará-Mirim - RN | INCONSISTENTE |
@@ -6861,12 +6712,11 @@
 | ❓ INCONSISTENTE | `https://www.currais-novos.rn.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Currais Novos - RN | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.currais-novos.rn.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Currais Novos - RN | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.currais-novos.rn.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Currais Novos - RN | INCONSISTENTE |
-| ✅ OK | `https://www.macaiba.rn.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Macaíba - RN | OK |
-| ✅ OK | `https://www.macaiba.rn.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Macaíba - RN | OK |
+| ❌ QUEBRADO | `https://www.macaiba.rn.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Macaíba - RN | QUEBRADO |
+| ❌ QUEBRADO | `https://www.macaiba.rn.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Macaíba - RN | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.mossoro.rn.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Mossoró - RN | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mossoro.rn.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Mossoró - RN | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.mossoro.rn.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Mossoró - RN | INCONSISTENTE |
-| ❌ QUEBRADO | `https://natal.rn.gov.br//conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Natal - RN | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.pau-dos-ferros.rn.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Pau dos Ferros - RN | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.pau-dos-ferros.rn.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Pau dos Ferros - RN | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.pau-dos-ferros.rn.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Pau dos Ferros - RN | INCONSISTENTE |
@@ -6882,11 +6732,8 @@
 | ❌ QUEBRADO | `https://www.patos.pb.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Patos - PB | QUEBRADO |
 | ❌ QUEBRADO | `https://www.araripina.pe.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Araripina - PE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.araripina.pe.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Araripina - PE | QUEBRADO |
-| ❌ QUEBRADO | `https://www.araripina.pe.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Araripina - PE | QUEBRADO |
-| ❌ QUEBRADO | `https://www.caruaru.pe.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Caruaru - PE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.ouricuri.pe.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Ouricuri - PE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.ouricuri.pe.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Ouricuri - PE | QUEBRADO |
-| ❌ QUEBRADO | `https://www.ouricuri.pe.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Ouricuri - PE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.pesqueira.pe.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Pesqueira - PE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.pesqueira.pe.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Pesqueira - PE | QUEBRADO |
 | ❌ QUEBRADO | `https://www.petrolina.pe.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Petrolina - PE | QUEBRADO |
@@ -6899,7 +6746,6 @@
 | ❓ INCONSISTENTE | `https://www.vitoria-de-santo-antao.pe.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Vitória de Santo Antão - PE | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.vitoria-de-santo-antao.pe.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Vitória de Santo Antão - PE | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.vitoria-de-santo-antao.pe.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Vitória de Santo Antão - PE | INCONSISTENTE |
-| ❌ QUEBRADO | `https://maceio.al.gov.br//conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Maceió - AL | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.palmeira-dos-indios.al.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Palmeira dos Índios - AL | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.palmeira-dos-indios.al.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Palmeira dos Índios - AL | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.palmeira-dos-indios.al.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Palmeira dos Índios - AL | INCONSISTENTE |
@@ -6921,7 +6767,6 @@
 | ✅ OK | `https://www.ilheus.ba.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Ilhéus - BA | OK |
 | ✅ OK | `https://www.ilheus.ba.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Ilhéus - BA | OK |
 | ❌ QUEBRADO | `https://www.itabuna.ba.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Itabuna - BA | QUEBRADO |
-| ❌ QUEBRADO | `https://www.jequie.ba.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Jequié - BA | QUEBRADO |
 | ❌ QUEBRADO | `https://www.jequie.ba.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Jequié - BA | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.lauro-de-freitas.ba.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Lauro de Freitas - BA | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.lauro-de-freitas.ba.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Lauro de Freitas - BA | INCONSISTENTE |
@@ -6945,15 +6790,12 @@
 | ❓ INCONSISTENTE | `https://www.governador-valadares.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Governador Valadares - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.governador-valadares.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Governador Valadares - MG | INCONSISTENTE |
 | ✅ OK | `https://www.ipatinga.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Ipatinga - MG | OK |
-| ❌ QUEBRADO | `https://www.ipatinga.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Ipatinga - MG | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.juiz-de-fora.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Juiz de Fora - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.juiz-de-fora.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Juiz de Fora - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.juiz-de-fora.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Juiz de Fora - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.montes-claros.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Montes Claros - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.montes-claros.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Montes Claros - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.montes-claros.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Montes Claros - MG | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.passos.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Passos - MG | QUEBRADO |
-| ❌ QUEBRADO | `https://www.passos.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Passos - MG | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.patos-de-minas.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Patos de Minas - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.patos-de-minas.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Patos de Minas - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.patos-de-minas.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Patos de Minas - MG | INCONSISTENTE |
@@ -6969,10 +6811,10 @@
 | ❓ INCONSISTENTE | `https://www.teofilo-otoni.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Teófilo Otoni - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.teofilo-otoni.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Teófilo Otoni - MG | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.teofilo-otoni.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Teófilo Otoni - MG | INCONSISTENTE |
+| ✅ OK | `https://www.uberlandia.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Uberlândia - MG | OK |
 | ✅ OK | `https://www.uberlandia.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Uberlândia - MG | OK |
+| ✅ OK | `https://www.uberlandia.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Uberlândia - MG | OK |
 | ❌ QUEBRADO | `https://www.varginha.mg.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Varginha - MG | QUEBRADO |
-| ❌ QUEBRADO | `https://www.varginha.mg.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Varginha - MG | QUEBRADO |
-| ❌ QUEBRADO | `https://www.varginha.mg.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Varginha - MG | QUEBRADO |
 | ✅ OK | `https://www.linhares.es.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Linhares - ES | OK |
 | ✅ OK | `https://www.linhares.es.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Linhares - ES | OK |
 | ✅ OK | `https://www.linhares.es.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Linhares - ES | OK |
@@ -7000,17 +6842,13 @@
 | ❓ INCONSISTENTE | `https://www.volta-redonda.rj.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Volta Redonda - RJ | INCONSISTENTE |
 | ✅ OK | `https://www.araraquara.sp.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Araraquara - SP | OK |
 | ❌ QUEBRADO | `https://www.bauru.sp.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Bauru - SP | QUEBRADO |
-| ❌ QUEBRADO | `https://www.bauru.sp.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Bauru - SP | QUEBRADO |
-| ❌ QUEBRADO | `https://www.bauru.sp.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Bauru - SP | QUEBRADO |
 | ✅ OK | `https://www.campinas.sp.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Campinas - SP | OK |
 | ✅ OK | `https://www.campinas.sp.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Campinas - SP | OK |
 | ✅ OK | `https://www.campinas.sp.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Campinas - SP | OK |
-| ❌ QUEBRADO | `https://www.carapicuiba.sp.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Carapicuíba - SP | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.franca.sp.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Franca - SP | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.franca.sp.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Franca - SP | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.guarulhos.sp.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Guarulhos - SP | QUEBRADO |
 | ✅ OK | `https://www.limeira.sp.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Limeira - SP | OK |
-| ❌ QUEBRADO | `https://www.marilia.sp.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Marília - SP | QUEBRADO |
 | ❌ QUEBRADO | `https://www.maua.sp.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Mauá - SP | QUEBRADO |
 | ❌ QUEBRADO | `https://www.maua.sp.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Mauá - SP | QUEBRADO |
 | ❌ QUEBRADO | `https://www.maua.sp.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Mauá - SP | QUEBRADO |
@@ -7038,9 +6876,6 @@
 | ❓ INCONSISTENTE | `https://www.sao-paulo.sp.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de São Paulo - SP | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-paulo.sp.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de São Paulo - SP | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-paulo.sp.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de São Paulo - SP | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.sorocaba.sp.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Sorocaba - SP | QUEBRADO |
-| ❌ QUEBRADO | `https://www.apucarana.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Apucarana - PR | QUEBRADO |
-| ❌ QUEBRADO | `https://www.apucarana.pr.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Apucarana - PR | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.araucaria.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Araucária - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.araucaria.pr.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Araucária - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.araucaria.pr.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Araucária - PR | INCONSISTENTE |
@@ -7053,10 +6888,8 @@
 | ❓ INCONSISTENTE | `https://www.foz-do-iguacu.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Foz do Iguaçu - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.foz-do-iguacu.pr.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Foz do Iguaçu - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.foz-do-iguacu.pr.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Foz do Iguaçu - PR | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.londrina.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Londrina - PR | QUEBRADO |
 | ❌ QUEBRADO | `https://www.paranavai.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Paranavaí - PR | QUEBRADO |
 | ❌ QUEBRADO | `https://www.paranavai.pr.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Paranavaí - PR | QUEBRADO |
-| ❌ QUEBRADO | `https://www.paranavai.pr.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Paranavaí - PR | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.ponta-grossa.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Ponta Grossa - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.ponta-grossa.pr.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Ponta Grossa - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.ponta-grossa.pr.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Ponta Grossa - PR | INCONSISTENTE |
@@ -7064,7 +6897,6 @@
 | ❓ INCONSISTENTE | `https://www.sao-jose-dos-pinhais.pr.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de São José dos Pinhais - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-jose-dos-pinhais.pr.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de São José dos Pinhais - PR | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.toledo.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Toledo - PR | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.toledo.pr.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Toledo - PR | QUEBRADO |
 | ❌ QUEBRADO | `https://www.umuarama.pr.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Umuarama - PR | QUEBRADO |
 | ❌ QUEBRADO | `https://www.umuarama.pr.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Umuarama - PR | QUEBRADO |
 | ❌ QUEBRADO | `https://www.umuarama.pr.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Umuarama - PR | QUEBRADO |
@@ -7073,8 +6905,8 @@
 | ❓ INCONSISTENTE | `https://www.balneario-camboriu.sc.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Balneário Camboriú - SC | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.blumenau.sc.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Blumenau - SC | QUEBRADO |
 | ❌ QUEBRADO | `https://www.blumenau.sc.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Blumenau - SC | QUEBRADO |
-| ❌ QUEBRADO | `https://www.brusque.sc.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Brusque - SC | QUEBRADO |
-| ❌ QUEBRADO | `https://www.brusque.sc.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Brusque - SC | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.brusque.sc.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Brusque - SC | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.brusque.sc.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Brusque - SC | INCONSISTENTE |
 | ✅ OK | `https://www.chapeco.sc.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Chapecó - SC | OK |
 | ✅ OK | `https://www.chapeco.sc.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Chapecó - SC | OK |
 | ✅ OK | `https://www.chapeco.sc.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Chapecó - SC | OK |
@@ -7101,8 +6933,6 @@
 | ❓ INCONSISTENTE | `https://www.caxias-do-sul.rs.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Caxias do Sul - RS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.caxias-do-sul.rs.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Caxias do Sul - RS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.caxias-do-sul.rs.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Caxias do Sul - RS | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.erechim.rs.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Erechim - RS | QUEBRADO |
-| ❌ QUEBRADO | `https://www.erechim.rs.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Erechim - RS | QUEBRADO |
 | ❌ QUEBRADO | `https://www.erechim.rs.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Erechim - RS | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.novo-hamburgo.rs.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Novo Hamburgo - RS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.novo-hamburgo.rs.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Novo Hamburgo - RS | INCONSISTENTE |
@@ -7110,8 +6940,6 @@
 | ❓ INCONSISTENTE | `https://www.passo-fundo.rs.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Passo Fundo - RS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.passo-fundo.rs.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Passo Fundo - RS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.passo-fundo.rs.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Passo Fundo - RS | INCONSISTENTE |
-| ❌ QUEBRADO | `https://portoalegre.rs.gov.br//transparencia/conselhos` | Conselho Municipal de Sa?de de Porto Alegre - RS | QUEBRADO |
-| ❌ QUEBRADO | `https://portoalegre.rs.gov.br//conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Porto Alegre - RS | QUEBRADO |
 | ❌ QUEBRADO | `https://portoalegre.rs.gov.br//cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Porto Alegre - RS | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.rio-grande.rs.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Rio Grande - RS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.rio-grande.rs.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Rio Grande - RS | INCONSISTENTE |
@@ -7131,8 +6959,6 @@
 | ❓ INCONSISTENTE | `https://www.corumba.ms.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Corumbá - MS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.corumba.ms.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Corumbá - MS | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.dourados.ms.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Dourados - MS | QUEBRADO |
-| ❌ QUEBRADO | `https://www.dourados.ms.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Dourados - MS | QUEBRADO |
-| ❌ QUEBRADO | `https://www.dourados.ms.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Dourados - MS | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tres-lagoas.ms.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Três Lagoas - MS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tres-lagoas.ms.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Três Lagoas - MS | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tres-lagoas.ms.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Três Lagoas - MS | INCONSISTENTE |
@@ -7143,8 +6969,6 @@
 | ❓ INCONSISTENTE | `https://www.lucas-do-rio-verde.mt.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Lucas do Rio Verde - MT | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.lucas-do-rio-verde.mt.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Lucas do Rio Verde - MT | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.lucas-do-rio-verde.mt.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Lucas do Rio Verde - MT | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.sinop.mt.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Sinop - MT | QUEBRADO |
-| ❌ QUEBRADO | `https://www.sinop.mt.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Sinop - MT | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tangara-da-serra.mt.gov.br/transparencia/conselhos` | Conselho Municipal de Sa?de de Tangará da Serra - MT | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tangara-da-serra.mt.gov.br/conselhos/codema` | Conselho Municipal de Conserva??o e Defesa do Meio Ambiente de Tangará da Serra - MT | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tangara-da-serra.mt.gov.br/cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Tangará da Serra - MT | INCONSISTENTE |
@@ -7170,27 +6994,27 @@
 | ❓ INCONSISTENTE | `https://df.gov.br//cmdca` | Conselho Municipal dos Direitos da Crian?a e do Adolescente de Brasília - DF | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/83551549000100-2-000139/2026` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/83551549000100-2-000140/2026` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/92465228000175-2-000133/2026` | Geral | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos/92465228000175-2-000133/2026` | Geral | OK |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/92465228000175-2-000134/2026` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/92465228000175-2-000135/2026` | Geral | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004600/2026` | Geral | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004600/2026` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004601/2026` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004602/2026` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004603/2026` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004604/2026` | Geral | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004603/2026` | Geral | OK |
+| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004604/2026` | Geral | OK |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004605/2026` | Geral | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004606/2026` | Geral | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004606/2026` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004607/2026` | Geral | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004608/2026` | Geral | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004608/2026` | Geral | INCONSISTENTE |
 | ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004609/2026` | Geral | OK |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004610/2026` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004611/2026` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004612/2026` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004613/2026` | Geral | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004611/2026` | Geral | OK |
+| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004612/2026` | Geral | OK |
+| ✅ OK | `https://pncp.gov.br/app/contratos/00394460005887-2-004613/2026` | Geral | OK |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos/00394460005887-2-004614/2026` | Geral | INCONSISTENTE |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2025.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155313` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=155313` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2025.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152874` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2025.zip` | Geral | OK |
@@ -7198,27 +7022,27 @@
 | ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=150500` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=152560` | Geral | INCONSISTENTE |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2024.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=145455` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=145455` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2024.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=142244` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2024.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=135918` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=139893` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=139893` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=142334` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2023.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134200` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=134200` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2023.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=131415` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2023.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=125475` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=129283` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=131627` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=131627` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2022.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123591` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123591` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2022.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=123327` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2022.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=114080` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=114080` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=118792` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=121194` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2021.zip` | Geral | OK |
@@ -7226,40 +7050,40 @@
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2021.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109022` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2021.zip` | Geral | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=103078` | Geral | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=106831` | Geral | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109308` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=103078` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=106831` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=109308` | Geral | INCONSISTENTE |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2020.zip` | Geral | OK |
 | ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=100475` | Geral | INCONSISTENTE |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2020.zip` | Geral | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=96220` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=96220` | Geral | INCONSISTENTE |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2020.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=92568` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=95152` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=92568` | Geral | OK |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=95152` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=97948` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2019.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=91294` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=91294` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2019.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=87109` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2019.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=83060` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=93633` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=88794` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=83060` | Geral | OK |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=93633` | Geral | OK |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=88794` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2018.zip` | Geral | OK |
 | ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=82269` | Geral | INCONSISTENTE |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2018.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=80267` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2018.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=73496` | Geral | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=76479` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=76479` | Geral | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=78256` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2017.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=71834` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2017.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=69107` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2017.zip` | Geral | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=64456` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=67346` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=64456` | Geral | OK |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=67346` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=69270` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/dfp_cia_aberta_2016.zip` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=62733` | Geral | OK |
@@ -7275,7 +7099,7 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=52210` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/ITR/DADOS/itr_cia_aberta_2015.zip` | Geral | OK |
 | ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=46237` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=49330` | Geral | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=49330` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=51039` | Geral | OK |
 | ✅ OK | `http://acessoainformacao.mg.gov.br/sistema/site/busca_decisao.aspx` | Geral | OK |
 | ✅ OK | `https://qlik-publico.paineis.gov.br/extensions/transparencia-ativa/transparencia-ativa.html` | Destinacoes de Imoveis da Uniao em Minas Gerais | OK |
@@ -7283,7 +7107,6 @@
 | ✅ OK | `https://www.betim.mg.gov.br/portal/diario-oficial/` | AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 055/2026 | OK |
 | ❌ QUEBRADO | `https://aracuai.mg.gov.br/diario-oficial` | EXTRATO DE CONTRATO Nº 041/2026 | QUEBRADO |
 | ❌ QUEBRADO | `https://itinga.mg.gov.br/diario-oficial` | EXTRATO DE CONTRATO Nº 019/2026 | QUEBRADO |
-| ✅ OK | `https://servicos.dnit.gov.br/dnitgeo/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=vgeo%3Avw_snv_rod&propertyname=id_snv%2CCodigo_SNV%2CCodigo_BR%2CUnidade_Federacao%2CQuilometragem_Inicio%2CQuilometragem_Fim%2CExtensao%2CSuperficie_Federal%2CAdministracao%2CVersao_SNV%2Cdt_ini&outputFormat=application/json&sortBy=id_snv&cql_filter=Unidade_Federacao%3D%27PA%27` | Geral | OK |
 | ❓ INCONSISTENTE | `https://fontes.controlepopular.com.br/docs/892dbb9d5a437837.pdf` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://fontes.controlepopular.com.br/docs/5254899d54b8bd6e.pdf` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://fontes.controlepopular.com.br/docs/8ac36f07dd8227c4.pdf` | Geral | INCONSISTENTE |
@@ -7525,401 +7348,401 @@
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/41399` | Até onde vai a lama? Impactos do rompimento da barragem Córrego do Feijão e da pandemia COVID-19 na cadeia produtiva de minhocuçu (Rhinodrilus alatus) e outras iscas, em Minas Gerais | REDIRECT |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/43274` | Utilização de modelos digitais de terreno com diferentes resoluções espaciais provenientes de dados Lidar na simulação da ruptura da Barragem em Brumadinho- Minas Gerais | REDIRECT |
 | ↪️ REDIRECT | `https://repositorio.ufpa.br/handle/2011/11745` | Análise do potencial de risco de rompimento em barragens de rejeito de mineração do Estado do Pará utilizando a metodologia Risk-Based Profiling System (RBPS). | REDIRECT |
-| ❓ INCONSISTENTE | `https://www.repositorio.ufop.br/handle/123456789/21510` | Linguagem, memória e resistência : a construção narrativa no jornal A Sirene como ferramenta discursiva de preservação da memória coletiva e do patrimônio cultural das pessoas atingidas pelo crime socioambiental do rompimento da Barragem de Fundão, das mineradoras Samarco/Vale/BHP, em Mariana (MG). | INCONSISTENTE |
+| ✅ OK | `https://www.repositorio.ufop.br/handle/123456789/21510` | Linguagem, memória e resistência : a construção narrativa no jornal A Sirene como ferramenta discursiva de preservação da memória coletiva e do patrimônio cultural das pessoas atingidas pelo crime socioambiental do rompimento da Barragem de Fundão, das mineradoras Samarco/Vale/BHP, em Mariana (MG). | OK |
 | ✅ OK | `https://locus.ufv.br/handle/123456789/34369` | “Quantas lágrimas disfarçamos sem berro?”: a luta dos/as atingidos/as por barragens pela reparação integral em Mariana/MG e o papel do Estado | OK |
-| ❓ INCONSISTENTE | `https://www.repositorio.ufop.br/handle/123456789/18201` | Atravessando labirintos : processos de socialização de jovens atingidos pelo rompimento da Barragem de Fundão, em Mariana-MG. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.repositorio.ufop.br/handle/123456789/18682` | O radar de percepção sobre o desastre socioambiental causado pelo rompimento da Barragem do Fundão em Mariana-MG sob a ótica dos jovens impactados. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.repositorio.ufop.br/handle/123456789/20064` | Sob a sombra da mineração : 3 artigos sobre os impactos econômicos e sociais do rompimento da barragem de Fundão em Mariana-MG (2015-2023). | INCONSISTENTE |
+| ✅ OK | `https://www.repositorio.ufop.br/handle/123456789/18201` | Atravessando labirintos : processos de socialização de jovens atingidos pelo rompimento da Barragem de Fundão, em Mariana-MG. | OK |
+| ✅ OK | `https://www.repositorio.ufop.br/handle/123456789/18682` | O radar de percepção sobre o desastre socioambiental causado pelo rompimento da Barragem do Fundão em Mariana-MG sob a ótica dos jovens impactados. | OK |
+| ✅ OK | `https://www.repositorio.ufop.br/handle/123456789/20064` | Sob a sombra da mineração : 3 artigos sobre os impactos econômicos e sociais do rompimento da barragem de Fundão em Mariana-MG (2015-2023). | OK |
 | ✅ OK | `https://locus.ufv.br/handle/123456789/33017` | “Resistir e construir história”: etnoindicadores e indicadores de avaliação dos impactos do rompimento da barragem do Fundão em agroecossistemas na bacia do rio Doce | OK |
-| ✅ OK | `http://repositorio.unb.br/handle/10482/50566` | Instrumentos e mecanismos políticos-institucionais nas práticas empresariais e estatais : reflexões a partir do desastre da Samarco no Vale do Rio Doce | OK |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/18020` | Análise multicritério espacial como ferramenta para avaliação de projeto de restauração florestal realizado nos municípios de Mariana/MG e Barra Longa/MG, afetados pelo rompimento da barragem de Fundão. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/15667` | O trabalho improdutivo das pessoas atingidas de Gesteira : uma visibilização necessária para reparação integral de direitos. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/15468` | As memórias das comunidades atingidas pelo rompimento da barragem de rejeitos de Fundão como elementos para a construção de bionarrativas sociais. | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://repositorio.unb.br/handle/10482/50566` | Instrumentos e mecanismos políticos-institucionais nas práticas empresariais e estatais : reflexões a partir do desastre da Samarco no Vale do Rio Doce | INCONSISTENTE |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/18020` | Análise multicritério espacial como ferramenta para avaliação de projeto de restauração florestal realizado nos municípios de Mariana/MG e Barra Longa/MG, afetados pelo rompimento da barragem de Fundão. | REDIRECT |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/15667` | O trabalho improdutivo das pessoas atingidas de Gesteira : uma visibilização necessária para reparação integral de direitos. | REDIRECT |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/15468` | As memórias das comunidades atingidas pelo rompimento da barragem de rejeitos de Fundão como elementos para a construção de bionarrativas sociais. | REDIRECT |
 | ✅ OK | `https://locus.ufv.br//handle/123456789/30667` | Restauração florestal em áreas atingidas pelo rejeito da barragem de Fundão, Minas Gerais, Brasil | OK |
 | ✅ OK | `https://arca.fiocruz.br/handle/icict/57478` | O princípio da precaução como instrumento de tutela da saúde pública: um estudo de caso do processo de cadastramento de atingidos e atingidas pelo rompimento da barragem da Samarco | OK |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/15496` | O direito à assessoria técnica independente às pessoas atingidas pelo desastre-crime de Fundão na bacia do Rio Doce : percursos e percalços. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/15410` | AQUA : um comum na comunidade de Gesteira, Barra Longa, Minas Gerais - dimensionando as limitações do “direito humano de acesso à água potável e saneamento básico” nos territórios atingidos pela mineração de barragens. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/14700` | Valoração das perdas e danos decorrentes do rompimento da barragem de Fundão : uma perspectiva em emergia. | INCONSISTENTE |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/15496` | O direito à assessoria técnica independente às pessoas atingidas pelo desastre-crime de Fundão na bacia do Rio Doce : percursos e percalços. | REDIRECT |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/15410` | AQUA : um comum na comunidade de Gesteira, Barra Longa, Minas Gerais - dimensionando as limitações do “direito humano de acesso à água potável e saneamento básico” nos territórios atingidos pela mineração de barragens. | REDIRECT |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/14700` | Valoração das perdas e danos decorrentes do rompimento da barragem de Fundão : uma perspectiva em emergia. | REDIRECT |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/50335` | Diferenciais demográficos em índices multidimensionais de vulnerabilidade: estudo de caso do impacto do desastre em Mariana nas famílias de trabalhadores em condição de pobreza | REDIRECT |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/60221` | Imprensados no tempo da crise : a gestão das afetações no desastre da Samarco (Vale e BHP Billiton) e a crise como contexto no território tradicionalmente ocupado na foz sul do rio Doce | REDIRECT |
 | ✅ OK | `https://repositorio.ufu.br/handle/123456789/36351` | Nicho ecológico e áreas prioritárias para a conservação de camarões Peneídeos (Decapoda; Penaeidae) ao longo da região costeira afetada pelo rejeito da barragem de Fundão (Mariana-MG) | OK |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/49483` | Caracterização química e comparação entre as bacias do rio Piranga e rio Santo Antônio após o rompimento da barragem de Fundão, Mariana, MG | REDIRECT |
-| ↪️ REDIRECT | `http://repositorio.utfpr.edu.br/jspui/handle/1/30338` | Reaproveitamento do rejeito de enriquecimento do minério de ferro – lodo de Mariana – MG, para a produção de cerâmica ambientalmente correta | REDIRECT |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/13952` | Escola e produção de saberes : narrativas de jovens atingidas pelo rompimento da barragem de Fundão. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/14703` | Entre barreiras e barragens : escreviviência, história e o crime da Barragem de Fundão (Mariana, 2015). | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/jspui/handle/123456789/13468` | Tecnologias sociais inovadoras para recuperação de áreas degradadas pela mineração - barragem de Fundão em Mariana/MG. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/handle/123456789/13172` | O que pode o povo decidir? : uma genealogia do direito de participação das atingidas e atingidos pelo desastre de Fundão. | INCONSISTENTE |
+| ❌ QUEBRADO | `http://repositorio.utfpr.edu.br/jspui/handle/1/30338` | Reaproveitamento do rejeito de enriquecimento do minério de ferro – lodo de Mariana – MG, para a produção de cerâmica ambientalmente correta | QUEBRADO |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/13952` | Escola e produção de saberes : narrativas de jovens atingidas pelo rompimento da barragem de Fundão. | REDIRECT |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/14703` | Entre barreiras e barragens : escreviviência, história e o crime da Barragem de Fundão (Mariana, 2015). | REDIRECT |
+| ↪️ REDIRECT | `http://www.repositorio.ufop.br/jspui/handle/123456789/13468` | Tecnologias sociais inovadoras para recuperação de áreas degradadas pela mineração - barragem de Fundão em Mariana/MG. | REDIRECT |
+| ✅ OK | `http://www.repositorio.ufop.br/handle/123456789/13172` | O que pode o povo decidir? : uma genealogia do direito de participação das atingidas e atingidos pelo desastre de Fundão. | OK |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/36565` | Implicações do rompimento da barragem de Fundão nos usos da água e da terra na bacia do Alto Rio Doce - MG | REDIRECT |
 | ↪️ REDIRECT | `https://repositorio.cefetmg.br//handle/123456789/1557` | Narrativas filtradas, a edição no documentário: imagens e efeitos de sentido em “Vozes de Mariana” | REDIRECT |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/34445` | O rompimento da barragem de rejeitos de Fundão e a ascensão do capitalismo de desastre no Brasil | REDIRECT |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/handle/123456789/13018` | Avaliação de atributos do solo determinantes para a arquitetura de raízes de espécies florestais arbóreas em substratos contendo rejeito proveniente da barragem de Fundão, Mariana MG. | INCONSISTENTE |
+| ✅ OK | `http://www.repositorio.ufop.br/handle/123456789/13018` | Avaliação de atributos do solo determinantes para a arquitetura de raízes de espécies florestais arbóreas em substratos contendo rejeito proveniente da barragem de Fundão, Mariana MG. | OK |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/35270` | A condição espectral da ruína | REDIRECT |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/39518` | Paisagem da destruição: autobiografia do desastre de Fundão no contexto de Mariana/MG | REDIRECT |
 | ✅ OK | `https://locus.ufv.br//handle/123456789/28360` | Cultivo do capim Xaraés em rejeito da mineração de ferro com diferentes lâminas de irrigação | OK |
 | ✅ OK | `https://arca.fiocruz.br/handle/icict/34236` | Eu quero minha liberdade de volta: Saúde Mental e Atenção Psicossocial junto aos Adolescentes Atingidos pelo Rompimento da Barragem de Fundão | OK |
-| ❓ INCONSISTENTE | `http://www.repositorio.ufop.br/handle/123456789/10634` | O rompimento da Barragem de Fundão (Mariana - MG) : análise contrastiva das estratégias da mídia de referência e da mídia radical na construção do acontecimento discursivo e no enfrentamento dos seus problemas e impactos no primeiro ano da tragédia. | INCONSISTENTE |
+| ✅ OK | `http://www.repositorio.ufop.br/handle/123456789/10634` | O rompimento da Barragem de Fundão (Mariana - MG) : análise contrastiva das estratégias da mídia de referência e da mídia radical na construção do acontecimento discursivo e no enfrentamento dos seus problemas e impactos no primeiro ano da tragédia. | OK |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/MMMD-B9KGLU` | Impactos socioambientais decorrentes do rompimento da barragem de Fundão no município de Barra Longa, Minas Gerais | REDIRECT |
 | ↪️ REDIRECT | `https://repositorio.metodista.br/handle/123456789/576` | Responsabilidade social empresarial e redes sociais na internet: estudo de caso da empresa Samarco | REDIRECT |
 | ❌ QUEBRADO | `http://www.locus.ufv.br/handle/123456789/19822` | O jornal A Sirene e a emergência do lugar dos atingidos: sofrimento, mineração e mineiridade na tragédia de Mariana (2015) | QUEBRADO |
 | ✅ OK | `https://repositorio.ufu.br/handle/123456789/21083` | Simulação de ondas de cheia induzidas pelo rompimento hipotético da barragem de Peti em São Gonçalo do Rio Abaixo-MG | OK |
-| ✅ OK | `http://repositorio.unb.br/handle/10482/31199` | A morte do Uatu : impactos do desastre da Samarco/Vale/BHP sobre a sustentabilidade do povo Krenak | OK |
+| ❓ INCONSISTENTE | `http://repositorio.unb.br/handle/10482/31199` | A morte do Uatu : impactos do desastre da Samarco/Vale/BHP sobre a sustentabilidade do povo Krenak | INCONSISTENTE |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/BUOS-AV3MTA` | Retroanálise da propagação decorrente da ruptura da barragem do fundão com diferentes modelos numéricos e hipóteses de simulação | REDIRECT |
 | ✅ OK | `http://locus.ufv.br/handle/123456789/4085` | A representação do Movimento dos Atingidos por Barragens na imprensa escrita: o caso da Hidrelétrica Candonga/MG | OK |
 | ✅ OK | `http://locus.ufv.br/handle/123456789/3311` | Da antiga à Nova Soberbo: contradições da modernidade no processo de deslocamento/reassentamento das famílias atingidas pela UHE Candonga | OK |
 | ↪️ REDIRECT | `https://hdl.handle.net/1843/MAPO-7RCJDB` | Desenvolvimento de equipamento produtor de pasta mineral | REDIRECT |
 | ❌ QUEBRADO | `http://www.locus.ufv.br/handle/123456789/9975` | A ausência presente e o silêncio que fala: impasses da extensão universitária | QUEBRADO |
 | ❌ QUEBRADO | `http://www.locus.ufv.br/handle/123456789/9974` | Religião e mobilização social na arquidiocese de Mariana/MG | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/consulta/-/buscar/dou` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/robots.txt` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.457-de-28-de-setembro-de-2026-736051365` | Alvará nº 7.457, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.461-de-28-de-setembro-de-2026-736046240` | Alvará nº 7.461, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.456-de-28-de-setembro-de-2026-736045754` | Alvará nº 7.456, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.462-de-28-de-setembro-de-2026-736043973` | Alvará nº 7.462, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.463-de-28-de-setembro-de-2026-736037736` | Alvará nº 7.463, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/resolucao-anm-n-248-de-1-de-outubro-de-2026-736029919` | Resolução ANM Nº 248, DE 1º DE outubro DE 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.458-de-28-de-setembro-de-2026-736025970` | Alvará nº 7.458, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.459-de-28-de-setembro-de-2026-736024143` | Alvará nº 7.459, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.460-de-28-de-setembro-de-2026-736020595` | Alvará nº 7.460, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.455-de-28-de-setembro-de-2026-735723257` | Alvará nº 7.455, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.453-de-28-de-setembro-de-2026-735721116` | Alvará nº 7.453, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.454-de-28-de-setembro-de-2026-735714101` | Alvará nº 7.454, de 28 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.432-de-26-de-setembro-de-2026-735125289` | Alvará nº 7.432, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.444-de-27-de-setembro-de-2026-735125261` | Alvará nº 7.444, de 27 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.293-de-25-de-setembro-de-2026-735124477` | Alvará nº 7.293, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.294-de-25-de-setembro-de-2026-735123203` | Alvará nº 7.294, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.285-de-24-de-setembro-de-2026-735121577` | Alvará nº 7.285, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.297-de-25-de-setembro-de-2026-735121503` | Alvará nº 7.297, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.295-de-25-de-setembro-de-2026-735119154` | Alvará nº 7.295, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.433-de-26-de-setembro-de-2026-735119017` | Alvará nº 7.433, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.437-de-26-de-setembro-de-2026-735118938` | Alvará nº 7.437, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.290-de-24-de-setembro-de-2026-735118175` | Alvará nº 7.290, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.296-de-25-de-setembro-de-2026-735118018` | Alvará nº 7.296, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.429-de-26-de-setembro-de-2026-735117087` | Alvará nº 7.429, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.442-de-27-de-setembro-de-2026-735117008` | Alvará nº 7.442, de 27 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.300-de-25-de-setembro-de-2026-735116771` | Alvará nº 7.300, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.436-de-26-de-setembro-de-2026-735116677` | Alvará nº 7.436, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.439-de-26-de-setembro-de-2026-735113971` | Alvará nº 7.439, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.435-de-26-de-setembro-de-2026-735113064` | Alvará nº 7.435, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.438-de-26-de-setembro-de-2026-735111950` | Alvará nº 7.438, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.430-de-26-de-setembro-de-2026-735111152` | Alvará nº 7.430, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735109707` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.291-de-24-de-setembro-de-2026-735108874` | Alvará nº 7.291, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.431-de-26-de-setembro-de-2026-735108726` | Alvará nº 7.431, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.443-de-27-de-setembro-de-2026-735106894` | Alvará nº 7.443, de 27 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.446-de-27-de-setembro-de-2026-735106295` | Alvará nº 7.446, de 27 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.299-de-25-de-setembro-de-2026-735104551` | Alvará nº 7.299, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.441-de-27-de-setembro-de-2026-735104472` | Alvará nº 7.441, de 27 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.445-de-27-de-setembro-de-2026-735104340` | Alvará nº 7.445, de 27 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.298-de-25-de-setembro-de-2026-735101444` | Alvará nº 7.298, de 25 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.434-de-26-de-setembro-de-2026-735101365` | Alvará nº 7.434, de 26 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.440-de-27-de-setembro-de-2026-735101219` | Alvará nº 7.440, de 27 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.292-de-24-de-setembro-de-2026-735039774` | Alvará nº 7.292, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.279-de-24-de-setembro-de-2026-734856475` | Alvará nº 7.279, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.277-de-24-de-setembro-de-2026-734854138` | Alvará nº 7.277, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.278-de-24-de-setembro-de-2026-734854057` | Alvará nº 7.278, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.282-de-24-de-setembro-de-2026-734845018` | Alvará nº 7.282, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.289-de-24-de-setembro-de-2026-734842968` | Alvará nº 7.289, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.283-de-24-de-setembro-de-2026-734841113` | Alvará nº 7.283, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.286-de-24-de-setembro-de-2026-734839187` | Alvará nº 7.286, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.276-de-24-de-setembro-de-2026-734837248` | Alvará nº 7.276, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.275-de-23-de-setembro-de-2026-734837247` | Alvará nº 7.275, de 23 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.280-de-24-de-setembro-de-2026-734830945` | Alvará nº 7.280, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.284-de-24-de-setembro-de-2026-734823374` | Alvará nº 7.284, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.281-de-24-de-setembro-de-2026-734820198` | Alvará nº 7.281, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.287-de-24-de-setembro-de-2026-734819346` | Alvará nº 7.287, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.288-de-24-de-setembro-de-2026-734817504` | Alvará nº 7.288, de 24 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.250-de-22-de-setembro-de-2026-734505185` | Alvará nº 7.250, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7261-de-22-de-setembro-de-2026-734504108` | Alvará nº 7261, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.241-de-18-de-setembro-de-2026-734502787` | Alvará nº 7.241, de 18 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.258-de-22-de-setembro-de-2026-734502759` | Alvará nº 7.258, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.259-de-22-de-setembro-de-2026-734501916` | Alvará nº 7.259, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.270-de-22-de-setembro-de-2026-734501835` | Alvará nº 7.270, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.248-de-22-de-setembro-de-2026-734500451` | Alvará nº 7.248, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.271-de-22-de-setembro-de-2026-734500312` | Alvará nº 7.271, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.249-de-22-de-setembro-de-2026-734497959` | Alvará nº 7.249, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.269-de-22-de-setembro-de-2026-734497931` | Alvará nº 7.269, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.257-de-22-de-setembro-de-2026-734496973` | Alvará nº 7.257, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.266-de-22-de-setembro-de-2026-734496945` | Alvará nº 7.266, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.263-de-22-de-setembro-de-2026-734495537` | Alvará nº 7.263, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.268-de-22-de-setembro-de-2026-734494745` | Alvará nº 7.268, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.267-de-22-de-setembro-de-2026-734494166` | Alvará nº 7.267, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.240-de-18-de-setembro-de-2026-734493286` | Alvará nº 7.240, de 18 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.251-de-22-de-setembro-de-2026-734490322` | Alvará nº 7.251, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.239-de-18-de-setembro-de-2026-734473295` | Alvará nº 7.239, de 18 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.256-de-22-de-setembro-de-2026-734473214` | Alvará nº 7.256, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.264-de-22-de-setembro-de-2026-734473135` | Alvará nº 7.264, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.273-de-22-de-setembro-de-2026-734473107` | Alvará nº 7.273, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.265-de-22-de-setembro-de-2026-734471802` | Alvará nº 7.265, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.253-de-22-de-setembro-de-2026-734436305` | Alvará nº 7.253, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.254-de-22-de-setembro-de-2026-734433258` | Alvará nº 7.254, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.272-de-22-de-setembro-de-2026-734433177` | Alvará nº 7.272, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.252-de-22-de-setembro-de-2026-734428605` | Alvará nº 7.252, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.262-de-22-de-setembro-de-2026-734424736` | Alvará nº 7.262, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.260-de-22-de-setembro-de-2026-734421779` | Alvará nº 7.260, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.255-de-22-de-setembro-de-2026-734420555` | Alvará nº 7.255, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.238-de-18-de-setembro-de-2026-734417759` | Alvará nº 7.238, de 18 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.242-de-18-de-setembro-de-2026-734417678` | Alvará nº 7.242, de 18 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.274-de-22-de-setembro-de-2026-734417599` | Alvará nº 7.274, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.245-de-22-de-setembro-de-2026-733737801` | Alvará nº 7.245, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.247-de-22-de-setembro-de-2026-733735869` | Alvará nº 7.247, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.243-de-22-de-setembro-de-2026-733733046` | Alvará nº 7.243, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.244-de-22-de-setembro-de-2026-733724813` | Alvará nº 7.244, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.246-de-22-de-setembro-de-2026-733722260` | Alvará nº 7.246, de 22 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.234-de-17-de-setembro-de-2026-733229497` | Alvará nº 7.234, de 17 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.236-de-17-de-setembro-de-2026-733228405` | Alvará nº 7.236, de 17 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.235-de-17-de-setembro-de-2026-733219444` | Alvará nº 7.235, de 17 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.233-de-17-de-setembro-de-2026-733216746` | Alvará nº 7.233, de 17 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.232-de-17-de-setembro-de-2026-733209861` | Alvará nº 7.232, de 17 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.237-de-17-de-setembro-de-2026-733208788` | Alvará nº 7.237, de 17 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.116-de-13-de-setembro-de-2026-732982459` | Alvará nº 7.116, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.132-de-14-de-setembro-de-2026-732978454` | Alvará nº 7.132, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.136-de-14-de-setembro-de-2026-732978358` | Alvará nº 7.136, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.141-de-15-de-setembro-de-2026-732975372` | Alvará nº 7.141, de 15 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.124-de-13-de-setembro-de-2026-732969647` | Alvará nº 7.124, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.128-de-14-de-setembro-de-2026-732968059` | Alvará nº 7.128, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.134-de-14-de-setembro-de-2026-732956848` | Alvará nº 7.134, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.138-de-14-de-setembro-de-2026-732956769` | Alvará nº 7.138, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.133-de-14-de-setembro-de-2026-732949284` | Alvará nº 7.133, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.137-de-14-de-setembro-de-2026-732949154` | Alvará nº 7.137, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.127-de-14-de-setembro-de-2026-732947348` | Alvará nº 7.127, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.130-de-14-de-setembro-de-2026-732946471` | Alvará nº 7.130, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.135-de-14-de-setembro-de-2026-732944118` | Alvará nº 7.135, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.140-de-14-de-setembro-de-2026-732942528` | Alvará nº 7.140, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.104-de-13-de-setembro-de-2026-732704158` | Alvará nº 7.104, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.120-de-13-de-setembro-de-2026-732704079` | Alvará nº 7.120, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.089-de-13-de-setembro-de-2026-732702629` | Alvará nº 7.089, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.123-de-13-de-setembro-de-2026-732702548` | Alvará nº 7.123, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.108-de-13-de-setembro-de-2026-732700328` | Alvará nº 7.108, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.090-de-13-de-setembro-de-2026-732698823` | Alvará nº 7.090, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.102-de-13-de-setembro-de-2026-732692649` | Alvará nº 7.102, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.122-de-13-de-setembro-de-2026-732692570` | Alvará nº 7.122, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.087-de-13-de-setembro-de-2026-732690363` | Alvará nº 7.087, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.105-de-13-de-setembro-de-2026-732690282` | Alvará nº 7.105, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.085-de-13-de-setembro-de-2026-732689093` | Alvará nº 7.085, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.101-de-13-de-setembro-de-2026-732689065` | Alvará nº 7.101, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.121-de-13-de-setembro-de-2026-732688222` | Alvará nº 7.121, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.106-de-13-de-setembro-de-2026-732627517` | Alvará nº 7.106, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.125-de-13-de-setembro-de-2026-732627433` | Alvará nº 7.125, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.107-de-13-de-setembro-de-2026-732623384` | Alvará nº 7.107, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.117-de-13-de-setembro-de-2026-732619954` | Alvará nº 7.117, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.103-de-13-de-setembro-de-2026-732619935` | Alvará nº 7.103, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.086-de-13-de-setembro-de-2026-732618739` | Alvará nº 7.086, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.088-de-13-de-setembro-de-2026-732615661` | Alvará nº 7.088, de 13 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.131-de-14-de-setembro-de-2026-732412437` | Alvará nº 7.131, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.137-de-14-de-setembro-de-2026-732412356` | Alvará nº 7.137, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.134-de-14-de-setembro-de-2026-732410904` | Alvará nº 7.134, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.140-de-14-de-setembro-de-2026-732410823` | Alvará nº 7.140, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.130-de-14-de-setembro-de-2026-732409286` | Alvará nº 7.130, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.139-de-14-de-setembro-de-2026-732409205` | Alvará nº 7.139, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.135-de-14-de-setembro-de-2026-732406491` | Alvará nº 7.135, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.129-de-14-de-setembro-de-2026-732405294` | Alvará nº 7.129, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.138-de-14-de-setembro-de-2026-732405213` | Alvará nº 7.138, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.136-de-14-de-setembro-de-2026-732402359` | Alvará nº 7.136, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.133-de-14-de-setembro-de-2026-732399817` | Alvará nº 7.133, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.128-de-14-de-setembro-de-2026-732397893` | Alvará nº 7.128, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.126-de-14-de-setembro-de-2026-732396455` | Alvará nº 7.126, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.132-de-14-de-setembro-de-2026-732395021` | Alvará nº 7.132, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.127-de-14-de-setembro-de-2026-732314966` | Alvará nº 7.127, de 14 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.079-de-12-de-setembro-de-2026-731890023` | Alvará nº 7.079, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.078-de-12-de-setembro-de-2026-731889203` | Alvará nº 7.078, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.080-de-12-de-setembro-de-2026-731884607` | Alvará nº 7.080, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.081-de-12-de-setembro-de-2026-731879776` | Alvará nº 7.081, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.082-de-12-de-setembro-de-2026-731878184` | Alvará nº 7.082, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.083-de-12-de-setembro-de-2026-731876670` | Alvará nº 7.083, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.077-de-12-de-setembro-de-2026-731808861` | Alvará nº 7.077, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-7.084-de-12-de-setembro-de-2026-731808724` | Alvará nº 7.084, de 12 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.956-de-10-de-setembro-de-2026-731391249` | Alvará nº 6.956, de 10 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.903-de-9-de-setembro-de-2026-731384724` | Alvará nº 6.903, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.957-de-10-de-setembro-de-2026-731375235` | Alvará nº 6.957, de 10 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.960-de-10-de-setembro-de-2026-731373719` | Alvará nº 6.960, de 10 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.959-de-10-de-setembro-de-2026-731362655` | Alvará nº 6.959, de 10 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.958-de-10-de-setembro-de-2026-731360527` | Alvará nº 6.958, de 10 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.898-de-9-de-setembro-de-2026-731350010` | Alvará nº 6.898, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.900-de-9-de-setembro-de-2026-731349046` | Alvará nº 6.900, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.887-de-9-de-setembro-de-2026-731347861` | Alvará nº 6.887, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.889-de-9-de-setembro-de-2026-731346717` | Alvará nº 6.889, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.895-de-9-de-setembro-de-2026-731344404` | Alvará nº 6.895, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.883-de-9-de-setembro-de-2026-731342652` | Alvará nº 6.883, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.888-de-9-de-setembro-de-2026-731341933` | Alvará nº 6.888, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.896-de-9-de-setembro-de-2026-731341852` | Alvará nº 6.896, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.885-de-9-de-setembro-de-2026-731339825` | Alvará nº 6.885, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.893-de-9-de-setembro-de-2026-731339746` | Alvará nº 6.893, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.894-de-9-de-setembro-de-2026-731337828` | Alvará nº 6.894, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.892-de-9-de-setembro-de-2026-731336897` | Alvará nº 6.892, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.902-de-9-de-setembro-de-2026-731334780` | Alvará nº 6.902, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.891-de-9-de-setembro-de-2026-731333581` | Alvará nº 6.891, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.897-de-9-de-setembro-de-2026-731327314` | Alvará nº 6.897, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.899-de-9-de-setembro-de-2026-731291475` | Alvará nº 6.899, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.886-de-9-de-setembro-de-2026-731290118` | Alvará nº 6.886, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.884-de-9-de-setembro-de-2026-731287320` | Alvará nº 6.884, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.901-de-9-de-setembro-de-2026-731283402` | Alvará nº 6.901, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.890-de-9-de-setembro-de-2026-731279496` | Alvará nº 6.890, de 9 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-n-152.150/sot-anm/anm/2026-731060147` | DESPACHO Nº 152.150/SOT-ANM/ANM/2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-n-96.074/divcli/anm/2026-731043614` | DESPACHO Nº 96.074/DIVCLI/ANM/2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-n-98.576/divcli/anm/2026-731043533` | DESPACHO Nº 98.576/DIVCLI/ANM/2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-n-99.523/divcli/anm/2026-731037706` | DESPACHO Nº 99.523/DIVCLI/ANM/2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-n-106.914/divcli/anm/2026-730966950` | DESPACHO Nº 106.914/DIVCLI/ANM/2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.838-de-4-de-setembro-de-2026-730783670` | Alvará nº 6.838, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.833-de-4-de-setembro-de-2026-730782131` | Alvará nº 6.833, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.837-de-4-de-setembro-de-2026-730782050` | Alvará nº 6.837, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.836-de-4-de-setembro-de-2026-730780292` | Alvará nº 6.836, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.831-de-4-de-setembro-de-2026-730778034` | Alvará nº 6.831, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.832-de-4-de-setembro-de-2026-730776839` | Alvará nº 6.832, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.835-de-4-de-setembro-de-2026-730772472` | Alvará nº 6.835, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.834-de-4-de-setembro-de-2026-730771119` | Alvará nº 6.834, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.830-de-4-de-setembro-de-2026-730731606` | Alvará nº 6.830, de 4 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.818-de-3-de-setembro-de-2026-730289589` | Alvará nº 6.818, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.819-de-3-de-setembro-de-2026-730283452` | Alvará nº 6.819, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.817-de-3-de-setembro-de-2026-730280364` | Alvará nº 6.817, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.822-de-3-de-setembro-de-2026-730273932` | Alvará nº 6.822, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.820-de-3-de-setembro-de-2026-730272735` | Alvará nº 6.820, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.821-de-3-de-setembro-de-2026-730264756` | Alvará nº 6.821, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.824-de-3-de-setembro-de-2026-730262485` | Alvará nº 6.824, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.816-de-3-de-setembro-de-2026-730260827` | Alvará nº 6.816, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/alvara-n-6.823-de-3-de-setembro-de-2026-730258089` | Alvará nº 6.823, de 3 de SETEMBRO de 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735714400` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735712698` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735415907` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735408958` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735388174` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735109786` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734864351` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734860840` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734856980` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734856880` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734854991` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734847039` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734846904` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734846876` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734845739` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734845122` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734843130` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734841273` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734839650` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734839590` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734839372` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734839210` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734837803` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734831026` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734829916` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734827313` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734825014` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734824692` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734823237` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734817745` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734817717` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734505266` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734504351` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734504189` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734502996` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734499152` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734493522` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734490619` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734425651` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731392397` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731379726` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731379650` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731360606` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731357594` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731333720` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731283483` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731278277` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731064513` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731064434` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731062138` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730978121` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/atos-de-8-de-setembro-de-2026-730782946` | ATOS DE 8 DE SETEMBRO DE 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730771281` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730733567` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730722438` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730303279` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730291345` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730287721` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730271724` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730268829` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730266482` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730266400` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730258249` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730251048` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730232029` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730140313` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735726310` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735714261` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735711149` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735417105` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735414485` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735411682` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735394340` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735390533` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735387136` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735384961` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735126318` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735112075` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-735103173` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734864265` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734856771` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734856690` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734856614` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734852118` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734852037` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734851551` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734845340` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734841435` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734837831` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734831269` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734829835` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734825710` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734824664` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734824423` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734824291` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734824129` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734820516` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734820358` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734819825` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734819691` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734819610` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734819448` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734811598` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734499252` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734497852` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734492469` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-732406732` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731342014` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731340875` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731338784` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731292089` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731291556` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731287457` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731286260` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731060226` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731043695` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731039302` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730978202` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730782212` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730779340` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730775486` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730774692` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730731741` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730724811` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730724674` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730294813` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730279879` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730273960` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730268857` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730267987` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730258170` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730241907` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730236971` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730146914` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/atos-de-28-de-setembro-de-2026-735123922` | ATOS DE 28 DE SETEMBRO DE 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734860680` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-734835333` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731378613` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731366561` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-731365025` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/despacho-730271589` | Despacho | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/circular-n-86-de-3-de-setembro-de-2026-730248549` | CIRCULAR Nº 86, DE 3 DE SETEMBRO DE 2026 | QUEBRADO |
-| ❌ QUEBRADO | `https://www.in.gov.br/web/dou/-/aviso-de-consulta-publica-anm-n-2/2026-730158812` | AVISO DE CONSULTA PÚBLICA ANM Nº 2/2026 | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/consulta/-/buscar/dou` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/robots.txt` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.457-de-28-de-setembro-de-2026-736051365` | Alvará nº 7.457, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.461-de-28-de-setembro-de-2026-736046240` | Alvará nº 7.461, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.456-de-28-de-setembro-de-2026-736045754` | Alvará nº 7.456, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.462-de-28-de-setembro-de-2026-736043973` | Alvará nº 7.462, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.463-de-28-de-setembro-de-2026-736037736` | Alvará nº 7.463, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/resolucao-anm-n-248-de-1-de-outubro-de-2026-736029919` | Resolução ANM Nº 248, DE 1º DE outubro DE 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.458-de-28-de-setembro-de-2026-736025970` | Alvará nº 7.458, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.459-de-28-de-setembro-de-2026-736024143` | Alvará nº 7.459, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.460-de-28-de-setembro-de-2026-736020595` | Alvará nº 7.460, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.455-de-28-de-setembro-de-2026-735723257` | Alvará nº 7.455, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.453-de-28-de-setembro-de-2026-735721116` | Alvará nº 7.453, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.454-de-28-de-setembro-de-2026-735714101` | Alvará nº 7.454, de 28 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.432-de-26-de-setembro-de-2026-735125289` | Alvará nº 7.432, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.444-de-27-de-setembro-de-2026-735125261` | Alvará nº 7.444, de 27 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.293-de-25-de-setembro-de-2026-735124477` | Alvará nº 7.293, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.294-de-25-de-setembro-de-2026-735123203` | Alvará nº 7.294, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.285-de-24-de-setembro-de-2026-735121577` | Alvará nº 7.285, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.297-de-25-de-setembro-de-2026-735121503` | Alvará nº 7.297, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.295-de-25-de-setembro-de-2026-735119154` | Alvará nº 7.295, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.433-de-26-de-setembro-de-2026-735119017` | Alvará nº 7.433, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.437-de-26-de-setembro-de-2026-735118938` | Alvará nº 7.437, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.290-de-24-de-setembro-de-2026-735118175` | Alvará nº 7.290, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.296-de-25-de-setembro-de-2026-735118018` | Alvará nº 7.296, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.429-de-26-de-setembro-de-2026-735117087` | Alvará nº 7.429, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.442-de-27-de-setembro-de-2026-735117008` | Alvará nº 7.442, de 27 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.300-de-25-de-setembro-de-2026-735116771` | Alvará nº 7.300, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.436-de-26-de-setembro-de-2026-735116677` | Alvará nº 7.436, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.439-de-26-de-setembro-de-2026-735113971` | Alvará nº 7.439, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.435-de-26-de-setembro-de-2026-735113064` | Alvará nº 7.435, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.438-de-26-de-setembro-de-2026-735111950` | Alvará nº 7.438, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.430-de-26-de-setembro-de-2026-735111152` | Alvará nº 7.430, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735109707` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.291-de-24-de-setembro-de-2026-735108874` | Alvará nº 7.291, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.431-de-26-de-setembro-de-2026-735108726` | Alvará nº 7.431, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.443-de-27-de-setembro-de-2026-735106894` | Alvará nº 7.443, de 27 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.446-de-27-de-setembro-de-2026-735106295` | Alvará nº 7.446, de 27 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.299-de-25-de-setembro-de-2026-735104551` | Alvará nº 7.299, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.441-de-27-de-setembro-de-2026-735104472` | Alvará nº 7.441, de 27 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.445-de-27-de-setembro-de-2026-735104340` | Alvará nº 7.445, de 27 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.298-de-25-de-setembro-de-2026-735101444` | Alvará nº 7.298, de 25 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.434-de-26-de-setembro-de-2026-735101365` | Alvará nº 7.434, de 26 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.440-de-27-de-setembro-de-2026-735101219` | Alvará nº 7.440, de 27 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.292-de-24-de-setembro-de-2026-735039774` | Alvará nº 7.292, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.279-de-24-de-setembro-de-2026-734856475` | Alvará nº 7.279, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.277-de-24-de-setembro-de-2026-734854138` | Alvará nº 7.277, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.278-de-24-de-setembro-de-2026-734854057` | Alvará nº 7.278, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.282-de-24-de-setembro-de-2026-734845018` | Alvará nº 7.282, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.289-de-24-de-setembro-de-2026-734842968` | Alvará nº 7.289, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.283-de-24-de-setembro-de-2026-734841113` | Alvará nº 7.283, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.286-de-24-de-setembro-de-2026-734839187` | Alvará nº 7.286, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/alvara-n-7.276-de-24-de-setembro-de-2026-734837248` | Alvará nº 7.276, de 24 de SETEMBRO de 2026 | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.275-de-23-de-setembro-de-2026-734837247` | Alvará nº 7.275, de 23 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.280-de-24-de-setembro-de-2026-734830945` | Alvará nº 7.280, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.284-de-24-de-setembro-de-2026-734823374` | Alvará nº 7.284, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.281-de-24-de-setembro-de-2026-734820198` | Alvará nº 7.281, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.287-de-24-de-setembro-de-2026-734819346` | Alvará nº 7.287, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.288-de-24-de-setembro-de-2026-734817504` | Alvará nº 7.288, de 24 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.250-de-22-de-setembro-de-2026-734505185` | Alvará nº 7.250, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7261-de-22-de-setembro-de-2026-734504108` | Alvará nº 7261, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.241-de-18-de-setembro-de-2026-734502787` | Alvará nº 7.241, de 18 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.258-de-22-de-setembro-de-2026-734502759` | Alvará nº 7.258, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.259-de-22-de-setembro-de-2026-734501916` | Alvará nº 7.259, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.270-de-22-de-setembro-de-2026-734501835` | Alvará nº 7.270, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.248-de-22-de-setembro-de-2026-734500451` | Alvará nº 7.248, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.271-de-22-de-setembro-de-2026-734500312` | Alvará nº 7.271, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.249-de-22-de-setembro-de-2026-734497959` | Alvará nº 7.249, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.269-de-22-de-setembro-de-2026-734497931` | Alvará nº 7.269, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.257-de-22-de-setembro-de-2026-734496973` | Alvará nº 7.257, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.266-de-22-de-setembro-de-2026-734496945` | Alvará nº 7.266, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.263-de-22-de-setembro-de-2026-734495537` | Alvará nº 7.263, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.268-de-22-de-setembro-de-2026-734494745` | Alvará nº 7.268, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.267-de-22-de-setembro-de-2026-734494166` | Alvará nº 7.267, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.240-de-18-de-setembro-de-2026-734493286` | Alvará nº 7.240, de 18 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.251-de-22-de-setembro-de-2026-734490322` | Alvará nº 7.251, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.239-de-18-de-setembro-de-2026-734473295` | Alvará nº 7.239, de 18 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.256-de-22-de-setembro-de-2026-734473214` | Alvará nº 7.256, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.264-de-22-de-setembro-de-2026-734473135` | Alvará nº 7.264, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.273-de-22-de-setembro-de-2026-734473107` | Alvará nº 7.273, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.265-de-22-de-setembro-de-2026-734471802` | Alvará nº 7.265, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.253-de-22-de-setembro-de-2026-734436305` | Alvará nº 7.253, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.254-de-22-de-setembro-de-2026-734433258` | Alvará nº 7.254, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.272-de-22-de-setembro-de-2026-734433177` | Alvará nº 7.272, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.252-de-22-de-setembro-de-2026-734428605` | Alvará nº 7.252, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.262-de-22-de-setembro-de-2026-734424736` | Alvará nº 7.262, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.260-de-22-de-setembro-de-2026-734421779` | Alvará nº 7.260, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.255-de-22-de-setembro-de-2026-734420555` | Alvará nº 7.255, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.238-de-18-de-setembro-de-2026-734417759` | Alvará nº 7.238, de 18 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.242-de-18-de-setembro-de-2026-734417678` | Alvará nº 7.242, de 18 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.274-de-22-de-setembro-de-2026-734417599` | Alvará nº 7.274, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.245-de-22-de-setembro-de-2026-733737801` | Alvará nº 7.245, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.247-de-22-de-setembro-de-2026-733735869` | Alvará nº 7.247, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.243-de-22-de-setembro-de-2026-733733046` | Alvará nº 7.243, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.244-de-22-de-setembro-de-2026-733724813` | Alvará nº 7.244, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.246-de-22-de-setembro-de-2026-733722260` | Alvará nº 7.246, de 22 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.234-de-17-de-setembro-de-2026-733229497` | Alvará nº 7.234, de 17 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.236-de-17-de-setembro-de-2026-733228405` | Alvará nº 7.236, de 17 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.235-de-17-de-setembro-de-2026-733219444` | Alvará nº 7.235, de 17 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.233-de-17-de-setembro-de-2026-733216746` | Alvará nº 7.233, de 17 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.232-de-17-de-setembro-de-2026-733209861` | Alvará nº 7.232, de 17 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.237-de-17-de-setembro-de-2026-733208788` | Alvará nº 7.237, de 17 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.116-de-13-de-setembro-de-2026-732982459` | Alvará nº 7.116, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.132-de-14-de-setembro-de-2026-732978454` | Alvará nº 7.132, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.136-de-14-de-setembro-de-2026-732978358` | Alvará nº 7.136, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.141-de-15-de-setembro-de-2026-732975372` | Alvará nº 7.141, de 15 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.124-de-13-de-setembro-de-2026-732969647` | Alvará nº 7.124, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.128-de-14-de-setembro-de-2026-732968059` | Alvará nº 7.128, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.134-de-14-de-setembro-de-2026-732956848` | Alvará nº 7.134, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.138-de-14-de-setembro-de-2026-732956769` | Alvará nº 7.138, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.133-de-14-de-setembro-de-2026-732949284` | Alvará nº 7.133, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.137-de-14-de-setembro-de-2026-732949154` | Alvará nº 7.137, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.127-de-14-de-setembro-de-2026-732947348` | Alvará nº 7.127, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.130-de-14-de-setembro-de-2026-732946471` | Alvará nº 7.130, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.135-de-14-de-setembro-de-2026-732944118` | Alvará nº 7.135, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.140-de-14-de-setembro-de-2026-732942528` | Alvará nº 7.140, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.104-de-13-de-setembro-de-2026-732704158` | Alvará nº 7.104, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.120-de-13-de-setembro-de-2026-732704079` | Alvará nº 7.120, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.089-de-13-de-setembro-de-2026-732702629` | Alvará nº 7.089, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.123-de-13-de-setembro-de-2026-732702548` | Alvará nº 7.123, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.108-de-13-de-setembro-de-2026-732700328` | Alvará nº 7.108, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.090-de-13-de-setembro-de-2026-732698823` | Alvará nº 7.090, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.102-de-13-de-setembro-de-2026-732692649` | Alvará nº 7.102, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.122-de-13-de-setembro-de-2026-732692570` | Alvará nº 7.122, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.087-de-13-de-setembro-de-2026-732690363` | Alvará nº 7.087, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.105-de-13-de-setembro-de-2026-732690282` | Alvará nº 7.105, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.085-de-13-de-setembro-de-2026-732689093` | Alvará nº 7.085, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.101-de-13-de-setembro-de-2026-732689065` | Alvará nº 7.101, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.121-de-13-de-setembro-de-2026-732688222` | Alvará nº 7.121, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.106-de-13-de-setembro-de-2026-732627517` | Alvará nº 7.106, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.125-de-13-de-setembro-de-2026-732627433` | Alvará nº 7.125, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.107-de-13-de-setembro-de-2026-732623384` | Alvará nº 7.107, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/alvara-n-7.117-de-13-de-setembro-de-2026-732619954` | Alvará nº 7.117, de 13 de SETEMBRO de 2026 | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.103-de-13-de-setembro-de-2026-732619935` | Alvará nº 7.103, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.086-de-13-de-setembro-de-2026-732618739` | Alvará nº 7.086, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.088-de-13-de-setembro-de-2026-732615661` | Alvará nº 7.088, de 13 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.131-de-14-de-setembro-de-2026-732412437` | Alvará nº 7.131, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.137-de-14-de-setembro-de-2026-732412356` | Alvará nº 7.137, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.134-de-14-de-setembro-de-2026-732410904` | Alvará nº 7.134, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.140-de-14-de-setembro-de-2026-732410823` | Alvará nº 7.140, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.130-de-14-de-setembro-de-2026-732409286` | Alvará nº 7.130, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.139-de-14-de-setembro-de-2026-732409205` | Alvará nº 7.139, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.135-de-14-de-setembro-de-2026-732406491` | Alvará nº 7.135, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.129-de-14-de-setembro-de-2026-732405294` | Alvará nº 7.129, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.138-de-14-de-setembro-de-2026-732405213` | Alvará nº 7.138, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.136-de-14-de-setembro-de-2026-732402359` | Alvará nº 7.136, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.133-de-14-de-setembro-de-2026-732399817` | Alvará nº 7.133, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.128-de-14-de-setembro-de-2026-732397893` | Alvará nº 7.128, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.126-de-14-de-setembro-de-2026-732396455` | Alvará nº 7.126, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.132-de-14-de-setembro-de-2026-732395021` | Alvará nº 7.132, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.127-de-14-de-setembro-de-2026-732314966` | Alvará nº 7.127, de 14 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.079-de-12-de-setembro-de-2026-731890023` | Alvará nº 7.079, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.078-de-12-de-setembro-de-2026-731889203` | Alvará nº 7.078, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.080-de-12-de-setembro-de-2026-731884607` | Alvará nº 7.080, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.081-de-12-de-setembro-de-2026-731879776` | Alvará nº 7.081, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.082-de-12-de-setembro-de-2026-731878184` | Alvará nº 7.082, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.083-de-12-de-setembro-de-2026-731876670` | Alvará nº 7.083, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.077-de-12-de-setembro-de-2026-731808861` | Alvará nº 7.077, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-7.084-de-12-de-setembro-de-2026-731808724` | Alvará nº 7.084, de 12 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.956-de-10-de-setembro-de-2026-731391249` | Alvará nº 6.956, de 10 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.903-de-9-de-setembro-de-2026-731384724` | Alvará nº 6.903, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.957-de-10-de-setembro-de-2026-731375235` | Alvará nº 6.957, de 10 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.960-de-10-de-setembro-de-2026-731373719` | Alvará nº 6.960, de 10 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.959-de-10-de-setembro-de-2026-731362655` | Alvará nº 6.959, de 10 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.958-de-10-de-setembro-de-2026-731360527` | Alvará nº 6.958, de 10 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.898-de-9-de-setembro-de-2026-731350010` | Alvará nº 6.898, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.900-de-9-de-setembro-de-2026-731349046` | Alvará nº 6.900, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.887-de-9-de-setembro-de-2026-731347861` | Alvará nº 6.887, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.889-de-9-de-setembro-de-2026-731346717` | Alvará nº 6.889, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.895-de-9-de-setembro-de-2026-731344404` | Alvará nº 6.895, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.883-de-9-de-setembro-de-2026-731342652` | Alvará nº 6.883, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.888-de-9-de-setembro-de-2026-731341933` | Alvará nº 6.888, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.896-de-9-de-setembro-de-2026-731341852` | Alvará nº 6.896, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.885-de-9-de-setembro-de-2026-731339825` | Alvará nº 6.885, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.893-de-9-de-setembro-de-2026-731339746` | Alvará nº 6.893, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.894-de-9-de-setembro-de-2026-731337828` | Alvará nº 6.894, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.892-de-9-de-setembro-de-2026-731336897` | Alvará nº 6.892, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.902-de-9-de-setembro-de-2026-731334780` | Alvará nº 6.902, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.891-de-9-de-setembro-de-2026-731333581` | Alvará nº 6.891, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.897-de-9-de-setembro-de-2026-731327314` | Alvará nº 6.897, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.899-de-9-de-setembro-de-2026-731291475` | Alvará nº 6.899, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.886-de-9-de-setembro-de-2026-731290118` | Alvará nº 6.886, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.884-de-9-de-setembro-de-2026-731287320` | Alvará nº 6.884, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.901-de-9-de-setembro-de-2026-731283402` | Alvará nº 6.901, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.890-de-9-de-setembro-de-2026-731279496` | Alvará nº 6.890, de 9 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-n-152.150/sot-anm/anm/2026-731060147` | DESPACHO Nº 152.150/SOT-ANM/ANM/2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-n-96.074/divcli/anm/2026-731043614` | DESPACHO Nº 96.074/DIVCLI/ANM/2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-n-98.576/divcli/anm/2026-731043533` | DESPACHO Nº 98.576/DIVCLI/ANM/2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-n-99.523/divcli/anm/2026-731037706` | DESPACHO Nº 99.523/DIVCLI/ANM/2026 | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-n-106.914/divcli/anm/2026-730966950` | DESPACHO Nº 106.914/DIVCLI/ANM/2026 | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.838-de-4-de-setembro-de-2026-730783670` | Alvará nº 6.838, de 4 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.833-de-4-de-setembro-de-2026-730782131` | Alvará nº 6.833, de 4 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.837-de-4-de-setembro-de-2026-730782050` | Alvará nº 6.837, de 4 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.836-de-4-de-setembro-de-2026-730780292` | Alvará nº 6.836, de 4 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.831-de-4-de-setembro-de-2026-730778034` | Alvará nº 6.831, de 4 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.832-de-4-de-setembro-de-2026-730776839` | Alvará nº 6.832, de 4 de SETEMBRO de 2026 | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/alvara-n-6.835-de-4-de-setembro-de-2026-730772472` | Alvará nº 6.835, de 4 de SETEMBRO de 2026 | OK |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/alvara-n-6.834-de-4-de-setembro-de-2026-730771119` | Alvará nº 6.834, de 4 de SETEMBRO de 2026 | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.830-de-4-de-setembro-de-2026-730731606` | Alvará nº 6.830, de 4 de SETEMBRO de 2026 | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/alvara-n-6.818-de-3-de-setembro-de-2026-730289589` | Alvará nº 6.818, de 3 de SETEMBRO de 2026 | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.819-de-3-de-setembro-de-2026-730283452` | Alvará nº 6.819, de 3 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.817-de-3-de-setembro-de-2026-730280364` | Alvará nº 6.817, de 3 de SETEMBRO de 2026 | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/alvara-n-6.822-de-3-de-setembro-de-2026-730273932` | Alvará nº 6.822, de 3 de SETEMBRO de 2026 | OK |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/alvara-n-6.820-de-3-de-setembro-de-2026-730272735` | Alvará nº 6.820, de 3 de SETEMBRO de 2026 | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.821-de-3-de-setembro-de-2026-730264756` | Alvará nº 6.821, de 3 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.824-de-3-de-setembro-de-2026-730262485` | Alvará nº 6.824, de 3 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.816-de-3-de-setembro-de-2026-730260827` | Alvará nº 6.816, de 3 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/alvara-n-6.823-de-3-de-setembro-de-2026-730258089` | Alvará nº 6.823, de 3 de SETEMBRO de 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735714400` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735712698` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735415907` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735408958` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735388174` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735109786` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734864351` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734860840` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734856980` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734856880` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734854991` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734847039` | Despacho | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-734846904` | Despacho | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734846876` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734845739` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734845122` | Despacho | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-734843130` | Despacho | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734841273` | Despacho | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-734839650` | Despacho | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734839590` | Despacho | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-734839372` | Despacho | OK |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-734839210` | Despacho | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734837803` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734831026` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734829916` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734827313` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734825014` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734824692` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734823237` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734817745` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734817717` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734505266` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734504351` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734504189` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734502996` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734499152` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734493522` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734490619` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734425651` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731392397` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731379726` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731379650` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731360606` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731357594` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731333720` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731283483` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731278277` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731064513` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731064434` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731062138` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730978121` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/atos-de-8-de-setembro-de-2026-730782946` | ATOS DE 8 DE SETEMBRO DE 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730771281` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730733567` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730722438` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730303279` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730291345` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730287721` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730271724` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730268829` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730266482` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730266400` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730258249` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730251048` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730232029` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730140313` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735726310` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735714261` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735711149` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735417105` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735414485` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735411682` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735394340` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735390533` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735387136` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735384961` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-735126318` | Despacho | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-735112075` | Despacho | OK |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-735103173` | Despacho | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734864265` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734856771` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734856690` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734856614` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734852118` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734852037` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734851551` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734845340` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734841435` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734837831` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734831269` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734829835` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734825710` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734824664` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734824423` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734824291` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734824129` | Despacho | INCONSISTENTE |
+| ✅ OK | `https://www.in.gov.br/web/dou/-/despacho-734820516` | Despacho | OK |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734820358` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734819825` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734819691` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734819610` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734819448` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734811598` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734499252` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734497852` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734492469` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-732406732` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731342014` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731340875` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731338784` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731292089` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731291556` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731287457` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731286260` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731060226` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731043695` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731039302` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730978202` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730782212` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730779340` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730775486` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730774692` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730731741` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730724811` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730724674` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730294813` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730279879` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730273960` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730268857` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730267987` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730258170` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730241907` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730236971` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730146914` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/atos-de-28-de-setembro-de-2026-735123922` | ATOS DE 28 DE SETEMBRO DE 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734860680` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-734835333` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731378613` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731366561` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-731365025` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/despacho-730271589` | Despacho | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/circular-n-86-de-3-de-setembro-de-2026-730248549` | CIRCULAR Nº 86, DE 3 DE SETEMBRO DE 2026 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.in.gov.br/web/dou/-/aviso-de-consulta-publica-anm-n-2/2026-730158812` | AVISO DE CONSULTA PÚBLICA ANM Nº 2/2026 | INCONSISTENTE |
 | ✅ OK | `https://direitoshumanos.dpu.def.br/nota-publica-dpu-reafirma-matriz-negra-africana-dos-povos-de-terreiro-e-defende-enfrentamento-ao-racismo-religioso/` | NOTA PÚBLICA: DPU reafirma matriz negra africana dos Povos de Terreiro e defende enfrentamento ao racismo religioso | OK |
 | ✅ OK | `https://direitoshumanos.dpu.def.br/posse-de-subdefensor-publico-geral-federal-e-corregedor-geral-da-dpu-ocorre-nesta-sexta-feira-4/` | Posse de subdefensor público-geral federal e corregedor-geral da DPU ocorre nesta sexta-feira (4) | OK |
 | ✅ OK | `https://direitoshumanos.dpu.def.br/0x-htm-2/` | hacked by chinafans | OK |
@@ -8033,7 +7856,7 @@
 | ✅ OK | `https://iema.es.gov.br` | Geral | OK |
 | ✅ OK | `https://ouvidoria.es.gov.br` | Geral | OK |
 | ❓ INCONSISTENTE | `https://ouvidoria.go.gov.br` | Geral | INCONSISTENTE |
-| ✅ OK | `https://sema.ma.gov.br` | Geral | OK |
+| ❓ INCONSISTENTE | `https://sema.ma.gov.br` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://ouvidoria.ma.gov.br` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.meioambiente.mg.gov.br` | Geral | OK |
 | ✅ OK | `https://www.feam.br` | Geral | OK |
@@ -8041,7 +7864,7 @@
 | ✅ OK | `https://www.igam.mg.gov.br` | Geral | OK |
 | ✅ OK | `https://www.imasul.ms.gov.br` | Geral | OK |
 | ❓ INCONSISTENTE | `https://ouvidoria.ms.gov.br` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.sema.mt.gov.br` | Geral | OK |
 | ✅ OK | `https://www.semas.pa.gov.br` | Geral | OK |
 | ✅ OK | `https://ouvidoria.pa.gov.br` | Geral | OK |
 | ✅ OK | `https://sudema.pb.gov.br` | Geral | OK |
@@ -8057,7 +7880,7 @@
 | ❓ INCONSISTENTE | `https://ouvidoria.rn.gov.br` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.sedam.ro.gov.br` | Geral | OK |
 | ❓ INCONSISTENTE | `https://ouvidoria.ro.gov.br` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://femarh.rr.gov.br` | Geral | INCONSISTENTE |
+| ✅ OK | `https://femarh.rr.gov.br` | Geral | OK |
 | ✅ OK | `https://ouvidoria.rr.gov.br` | Geral | OK |
 | ❓ INCONSISTENTE | `https://ouvidoria.rs.gov.br` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.ima.sc.gov.br` | Geral | OK |
@@ -8081,7 +7904,7 @@
 | ✅ OK | `https://eletrobras.com/pt/Paginas/Ouvidoria.aspx` | Geral | OK |
 | ↪️ REDIRECT | `https://www.chesf.com.br` | Geral | REDIRECT |
 | ❓ INCONSISTENTE | `https://www.eletronorte.gov.br` | Geral | INCONSISTENTE |
-| ✅ OK | `https://eletrobras.com` | Geral | OK |
+| ↪️ REDIRECT | `https://eletrobras.com` | Geral | REDIRECT |
 | ✅ OK | `https://www.itaipu.gov.br` | Geral | OK |
 | ✅ OK | `https://www.codevasf.gov.br` | Geral | OK |
 | ✅ OK | `https://www.embrapa.br` | Geral | OK |
@@ -8101,7 +7924,7 @@
 | ✅ OK | `https://www.cedae.com.br` | Geral | OK |
 | ✅ OK | `https://www.cedae.com.br/ouvidoria` | Geral | OK |
 | ↪️ REDIRECT | `https://aguasdorio.com.br` | Geral | REDIRECT |
-| ↪️ REDIRECT | `https://aguasdorio.com.br/ouvidoria` | Geral | REDIRECT |
+| ✅ OK | `https://aguasdorio.com.br/ouvidoria` | Geral | OK |
 | ✅ OK | `https://www.aegea.com.br` | Geral | OK |
 | ❌ QUEBRADO | `https://www.aegea.com.br/contato/ouvidoria` | Geral | QUEBRADO |
 | ✅ OK | `https://www.brkambiental.com.br` | Geral | OK |
@@ -8121,15 +7944,11 @@
 | ↪️ REDIRECT | `https://www.light.com.br/ouvidoria` | Geral | REDIRECT |
 | ✅ OK | `https://www.ons.org.br` | Geral | OK |
 | ❌ QUEBRADO | `https://www.ons.org.br/paginas/sobre-o-ons/ouvidoria` | Geral | QUEBRADO |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-28` | Credenciamento IPSM nº 48: Credenciamento de clínicas e profissionais especiali… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-26` | Credenciamento IPSM nº 48: Credenciamento de instituições hospitalares privadas… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-18` | Credenciamento IPSM nº 48: Abertura de prazo de 3 dias úteis para recursos de c… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-17` | Credenciamento IPSM nº 48: Prestação de serviços de assistência médica, ambulat… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-20` | Chamamento Público Governo de Minas Gerais: Atendimento aos critérios técnicos e exigências fixa… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-19` | Pregão Eletrônico Governo de Minas Gerais: Atendimento aos critérios técnicos e exigências fixa… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-24` | Chamamento Público FHEMIG nº 25/2026: Retificação e termo aditivo para credenciamento de s… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-15` | Chamamento Público Governo de Minas Gerais nº 4570019326: Contratação de bens e serviços comuns por pr… | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-12` | Chamada Pública FAPEMIG/CNPq: Fomento à pesquisa científica e bolsas de inovação | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-11` | Credenciamento IPSM nº 48: Credenciamento de clínicas e profissionais especiali… | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-10` | Chamamento Público SEE/MG nº 135/2026: Credenciamento de profissionais e prestadores de ser… | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-07` | Credenciamento IPSM: Credenciamento de clínicas e profissionais especiali… | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-15` | Credenciamento IPSM: Publicada inabilitação de prestadores de serviços | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-12` | Credenciamento IPSM nº 48: Credenciamento de instituições hospitalares privadas… | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-10` | Edital Convocatório CONDEL/PPDDH-MG nº 02/2026: Prorrogação de prazos para seleção de entidades civi… | INCONSISTENTE |
 | ✅ OK | `https://revista-cognitio.tjpb.jus.br/COGNITIO/about/submissions` | Cognitio | OK |
 | ✅ OK | `https://revista-cognitio.tjpb.jus.br/COGNITIO/issue/view/10` | Cognitio | OK |
@@ -8174,12 +7993,16 @@
 | ✅ OK | `http://revistas.planejamento.rs.gov.br/index.php/boletim-geografico-rs` | Boletim Geográfico do Rio Grande do Sul | OK |
 | ❌ QUEBRADO | `http://periodicos.ifap.edu.br/index.php/JBFS/about/submissions#onlineSubmissions` | Journal of Bioenergy and Food Science | QUEBRADO |
 | ❌ QUEBRADO | `http://periodicos.ifap.edu.br/index.php/JBFS` | Journal of Bioenergy and Food Science | QUEBRADO |
+| ❓ INCONSISTENTE | `http://lexcultccjf.trf2.jus.br/index.php/LexCult/about/submissions` | LexCult | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://lexcultccjf.trf2.jus.br/index.php/LexCult/index` | LexCult | INCONSISTENTE |
 | ✅ OK | `https://repis.saude.rj.gov.br/repis/about/submissions` | REPIS | OK |
 | ✅ OK | `https://repis.saude.rj.gov.br/repis/index` | REPIS | OK |
 | ✅ OK | `https://seer.ines.gov.br/index.php/revista-espaco/diretrizes-para-autores` | Revista Espaço | OK |
 | ✅ OK | `https://seer.ines.gov.br/index.php/revista-espaco` | Revista Espaço | OK |
 | ✅ OK | `https://www.ipea.gov.br/revistas/index.php/rtm/about/submissions#authorGuidelines` | Revista Tempo do Mundo | OK |
 | ✅ OK | `https://www.ipea.gov.br/revistas/index.php/rtm/index` | Revista Tempo do Mundo | OK |
+| ❓ INCONSISTENTE | `http://lexcultccjf.trf2.jus.br/index.php/revistasjrj/about/submissions` | Revista da Seção Judiciária do Rio de Janeiro | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://lexcultccjf.trf2.jus.br/index.php/revistasjrj/index` | Revista da Seção Judiciária do Rio de Janeiro | INCONSISTENTE |
 | ↪️ REDIRECT | `http://periodicos.ifpb.edu.br/index.php/principia/about/submissions#authorGuidelines` | Revista Principia | REDIRECT |
 | ↪️ REDIRECT | `http://periodicos.ifpb.edu.br/index.php/principia` | Revista Principia | REDIRECT |
 | ✅ OK | `https://cadernosarquivo.cm-lisboa.pt/index.php/am/about/submissions` | Cadernos do Arquivo Municipal | OK |
@@ -8190,7 +8013,7 @@
 | ✅ OK | `https://periodicos.ifrs.edu.br/index.php/LinguaTec/index` | LínguaTec | OK |
 | ✅ OK | `https://periodicos.ifrs.edu.br/index.php/REMAT/about/submissions` | REMAT | OK |
 | ✅ OK | `https://periodicos.ifrs.edu.br/index.php/REMAT` | REMAT | OK |
-| ↪️ REDIRECT | `https://revstat.ine.pt/index.php/REVSTAT/about/submissions` | Revstat Statistical Journal | REDIRECT |
+| ✅ OK | `https://revstat.ine.pt/index.php/REVSTAT/about/submissions` | Revstat Statistical Journal | OK |
 | ↪️ REDIRECT | `https://revstat.ine.pt/` | Revstat Statistical Journal | REDIRECT |
 | ✅ OK | `https://www.scielo.br/journal/ress/about/#instructions` | Epidemiologia e Serviços de Saúde | OK |
 | ✅ OK | `https://www.scielo.br/j/ress/` | Epidemiologia e Serviços de Saúde | OK |
@@ -8200,7 +8023,7 @@
 | ✅ OK | `https://publicacoes.ifc.edu.br/index.php/RevExt/index` | Extensão Tecnológica | OK |
 | ✅ OK | `https://www2.ifrn.edu.br/ojs/index.php/geoconexoes/about/submissions` | Geoconexões | OK |
 | ✅ OK | `https://www2.ifrn.edu.br/ojs/index.php/geoconexoes/index` | Geoconexões | OK |
-| ↪️ REDIRECT | `https://ojs.jaff.org.br/ojs/index.php/jaff/about/submissions` | Jornal de Assistência Farmacêutica e Farmacoeconomia | REDIRECT |
+| ✅ OK | `https://ojs.jaff.org.br/ojs/index.php/jaff/about/submissions` | Jornal de Assistência Farmacêutica e Farmacoeconomia | OK |
 | ↪️ REDIRECT | `https://jaff.org.br/` | Jornal de Assistência Farmacêutica e Farmacoeconomia | REDIRECT |
 | ✅ OK | `http://www2.ifrn.edu.br/ojs/index.php/RBEPT/about/submissions#authorGuidelines` | Revista Brasileira da Educação Profissional e Tecnológica | OK |
 | ✅ OK | `http://www2.ifrn.edu.br/ojs/index.php/RBEPT` | Revista Brasileira da Educação Profissional e Tecnológica | OK |
@@ -8213,7 +8036,6 @@
 | ✅ OK | `https://suprema.stf.jus.br/index.php/suprema/diretrizes` | Suprema | OK |
 | ✅ OK | `https://suprema.stf.jus.br/` | Suprema | OK |
 | ❌ QUEBRADO | `https://revistajuridica.tjdft.jus.br/index.php/rdj/about/submissions#authorGuidelines` | Revista de Doutrina e Jurisprudência | QUEBRADO |
-| ❌ QUEBRADO | `https://revistajuridica.tjdft.jus.br/` | Revista de Doutrina e Jurisprudência | QUEBRADO |
 | ↪️ REDIRECT | `http://www.scielo.br/revistas/pab/iinstruc.htm` | Pesquisa Agropecuária Brasileira | REDIRECT |
 | ↪️ REDIRECT | `http://www.scielo.br/scielo.php?pid=0100-204X&script=sci_serial` | Pesquisa Agropecuária Brasileira | REDIRECT |
 | ✅ OK | `https://revistajuridica.presidencia.gov.br/index.php/saj/about/submissions` | Revista Jurídica da Presidência | OK |
@@ -8249,8 +8071,8 @@
 | ✅ OK | `https://aas.afc.kg.ac.rs/aas` | Acta Agriculturae Serbica | OK |
 | ❓ INCONSISTENTE | `https://abmj.ro/instructions-for-authors/submissions-guidelines/` | Acta Biologica Marisiensis | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://abmj.ro/` | Acta Biologica Marisiensis | INCONSISTENTE |
-| ✅ OK | `https://asmj.ro/instructions-for-authors/submissions-guidelines/` | Acta Stomatologica Marisiensis | OK |
-| ✅ OK | `https://asmj.ro` | Acta Stomatologica Marisiensis | OK |
+| ❓ INCONSISTENTE | `https://asmj.ro/instructions-for-authors/submissions-guidelines/` | Acta Stomatologica Marisiensis | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://asmj.ro` | Acta Stomatologica Marisiensis | INCONSISTENTE |
 | ✅ OK | `https://ejournal.uiidalwa.ac.id/index.php/adabuna/AuthorGuidelines` | Adabuna | OK |
 | ✅ OK | `https://ejournal.uiidalwa.ac.id/index.php/adabuna` | Adabuna | OK |
 | ✅ OK | `https://egap.xunta.gal/revistas/AC/publicationStandards` | Administración & Cidadanía | OK |
@@ -8317,18 +8139,18 @@
 | ↪️ REDIRECT | `http://revistas.pucp.edu.pe/index.php/arete` | Areté | REDIRECT |
 | ↪️ REDIRECT | `https://revistaasri.com/about/submissions` | Arte y Sociedad | REDIRECT |
 | ↪️ REDIRECT | `https://revistaasri.com/` | Arte y Sociedad | REDIRECT |
-| ✅ OK | `https://www.openscience.fr/Auteurs` | Arts et Sciences | OK |
-| ✅ OK | `https://www.openscience.fr/Arts-et-sciences` | Arts et Sciences | OK |
+| ❓ INCONSISTENTE | `https://www.openscience.fr/Auteurs` | Arts et Sciences | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.openscience.fr/Arts-et-sciences` | Arts et Sciences | INCONSISTENTE |
 | ❌ QUEBRADO | `http://aspects.org.ua/index.php/journal/pages/view/for-authors` | Aspekti Publìčnogo Upravlìnnâ | QUEBRADO |
 | ↪️ REDIRECT | `http://www.aspects.org.ua` | Aspekti Publìčnogo Upravlìnnâ | REDIRECT |
-| ✅ OK | `http://journals.lagh-univ.dz/index.php/amr/about/submissions` | Avicenna Medical Research | OK |
-| ✅ OK | `http://journals.lagh-univ.dz/index.php/amr/about` | Avicenna Medical Research | OK |
+| ❓ INCONSISTENTE | `http://journals.lagh-univ.dz/index.php/amr/about/submissions` | Avicenna Medical Research | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://journals.lagh-univ.dz/index.php/amr/about` | Avicenna Medical Research | INCONSISTENTE |
 | ✅ OK | `https://periodicos.ufmg.br/index.php/revistadestrocos/about/submissions` | (Des)troços | OK |
 | ✅ OK | `https://periodicos.ufmg.br/index.php/revistadestrocos/` | (Des)troços | OK |
 | ↪️ REDIRECT | `https://periodicos.ufop.br/entrelinhas/about/submissions` | (Entre)linhas | REDIRECT |
 | ↪️ REDIRECT | `https://periodicos.ufop.br/entrelinhas/index` | (Entre)linhas | REDIRECT |
-| ✅ OK | `https://periodicos.uem.br/ojs/index.php/revhist29abril/about/submissions` | 29 de Abril | OK |
-| ✅ OK | `https://periodicos.uem.br/ojs/index.php/revhist29abril/index` | 29 de Abril | OK |
+| ❓ INCONSISTENTE | `https://periodicos.uem.br/ojs/index.php/revhist29abril/about/submissions` | 29 de Abril | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://periodicos.uem.br/ojs/index.php/revhist29abril/index` | 29 de Abril | INCONSISTENTE |
 | ✅ OK | `https://revista.abcustos.org.br/abcustos/about/submissions` | ABCustos | OK |
 | ✅ OK | `https://revista.abcustos.org.br/abcustos/index` | ABCustos | OK |
 | ↪️ REDIRECT | `https://www.revistas.usp.br/abei/about` | ABEI Journal | REDIRECT |
@@ -8347,10 +8169,10 @@
 | ✅ OK | `http://revista.arquivonacional.gov.br/` | Acervo | OK |
 | ❓ INCONSISTENTE | `http://bell.unochapeco.edu.br/revistas/index.php/acta/about/submissions` | Acta Ambiental Catarinense | INCONSISTENTE |
 | ❓ INCONSISTENTE | `http://bell.unochapeco.edu.br/revistas/index.php/acta/index` | Acta Ambiental Catarinense | INCONSISTENTE |
-| ✅ OK | `https://periodicos.uem.br/ojs/index.php/ActaSciEduc/about/submissions#authorGuidelines` | Acta Scientiarum. Education | OK |
-| ✅ OK | `https://periodicos.uem.br/ojs/index.php/ActaSciEduc` | Acta Scientiarum. Education | OK |
-| ✅ OK | `https://periodicos.uem.br/ojs/index.php/ActaSciLangCult/about/submissions#authorGuidelines` | Acta Scientiarum: Language and Culture | OK |
-| ✅ OK | `https://periodicos.uem.br/ojs/index.php/ActaSciLangCult/index` | Acta Scientiarum: Language and Culture | OK |
+| ❓ INCONSISTENTE | `https://periodicos.uem.br/ojs/index.php/ActaSciEduc/about/submissions#authorGuidelines` | Acta Scientiarum. Education | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://periodicos.uem.br/ojs/index.php/ActaSciEduc` | Acta Scientiarum. Education | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://periodicos.uem.br/ojs/index.php/ActaSciLangCult/about/submissions#authorGuidelines` | Acta Scientiarum: Language and Culture | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://periodicos.uem.br/ojs/index.php/ActaSciLangCult/index` | Acta Scientiarum: Language and Culture | INCONSISTENTE |
 | ✅ OK | `https://periodicos.ufv.br/apgs/about/submissions` | Administração Pública e Gestão Social | OK |
 | ↪️ REDIRECT | `http://www.apgs.ufv.br` | Administração Pública e Gestão Social | REDIRECT |
 | ✅ OK | `http://raep.emnuvens.com.br/raep/about/submissions#authorGuidelines` | Administração: Ensino e Pesquisa | OK |
@@ -8397,8 +8219,8 @@
 | ✅ OK | `https://periodicos.ufsc.br/index.php/literatura` | Anuário de Literatura | OK |
 | ✅ OK | `http://ojs.ufgd.edu.br/index.php/arredia/about/submissions#authorGuidelines` | ArReDia | OK |
 | ✅ OK | `http://ojs.ufgd.edu.br/index.php/arredia` | ArReDia | OK |
-| ↪️ REDIRECT | `https://www.e-publicacoes.uerj.br/index.php/arcosdesign/about/submissions#authorGuidelines` | Arcos Design | REDIRECT |
-| ↪️ REDIRECT | `https://www.e-publicacoes.uerj.br/arcosdesign/index` | Arcos Design | REDIRECT |
+| ❓ INCONSISTENTE | `https://www.e-publicacoes.uerj.br/index.php/arcosdesign/about/submissions#authorGuidelines` | Arcos Design | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.e-publicacoes.uerj.br/arcosdesign/index` | Arcos Design | INCONSISTENTE |
 | ✅ OK | `http://periodicos.ufc.br/argumentos/about/submissions` | Argumentos | OK |
 | ✅ OK | `http://periodicos.ufc.br/argumentos/` | Argumentos | OK |
 | ✅ OK | `https://www.periodicos.unimontes.br/index.php/argumentos/about/submissions` | Argumentos | OK |
@@ -8415,8 +8237,8 @@
 | ✅ OK | `https://periodicos.ufrn.br/artresearchjournal` | Art Research Journal | OK |
 | ✅ OK | `https://artstyle-editions.org/author-guidelines/` | Art Style | OK |
 | ✅ OK | `https://artstyle-editions.org/` | Art Style | OK |
-| ↪️ REDIRECT | `http://periodicos.unespar.edu.br/index.php/sensorium/about/submissions#authorGuidelines` | Art&Sensorium: Revista Interdisciplinar Internacional de Artes Visuais | REDIRECT |
-| ↪️ REDIRECT | `http://periodicos.unespar.edu.br/index.php/sensorium` | Art&Sensorium: Revista Interdisciplinar Internacional de Artes Visuais | REDIRECT |
+| ✅ OK | `http://periodicos.unespar.edu.br/index.php/sensorium/about/submissions#authorGuidelines` | Art&Sensorium: Revista Interdisciplinar Internacional de Artes Visuais | OK |
+| ✅ OK | `http://periodicos.unespar.edu.br/index.php/sensorium` | Art&Sensorium: Revista Interdisciplinar Internacional de Artes Visuais | OK |
 | ↪️ REDIRECT | `http://www.seer.ufu.br/index.php/artcultura/about/submissions` | ArtCultura | REDIRECT |
 | ↪️ REDIRECT | `http://www.seer.ufu.br/index.php/artcultura` | ArtCultura | REDIRECT |
 | ✅ OK | `https://revistas.ufrj.br/index.php/ae/about/submissions#authorGuidelines` | Arte & Ensaios | OK |
@@ -8427,8 +8249,8 @@
 | ↪️ REDIRECT | `https://www.revistas.ufg.br/artce` | Arte da Cena | REDIRECT |
 | ↪️ REDIRECT | `https://periodicos.ufop.br/raf/about/submissions` | Artefilosofia | REDIRECT |
 | ↪️ REDIRECT | `https://periodicos.ufop.br/raf/about` | Artefilosofia | REDIRECT |
-| ↪️ REDIRECT | `https://periodicos.ufpb.br/ojs/index.php/arf/about/submissions` | Aufklärung | REDIRECT |
-| ↪️ REDIRECT | `http://periodicos.ufpb.br/ojs/index.php/arf/issue/current` | Aufklärung | REDIRECT |
+| ❓ INCONSISTENTE | `https://periodicos.ufpb.br/ojs/index.php/arf/about/submissions` | Aufklärung | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://periodicos.ufpb.br/ojs/index.php/arf/issue/current` | Aufklärung | INCONSISTENTE |
 | ✅ OK | `http://seer.ufrgs.br/index.php/austral/about/submissions#authorGuidelines` | Austral | OK |
 | ✅ OK | `http://seer.ufrgs.br/Austral` | Austral | OK |
 | ✅ OK | `https://www.scielo.br/journal/aval/about/#instructions` | Avaliação: Revista da Avaliação da Educação Superior | OK |
@@ -8472,7 +8294,7 @@
 | ✅ OK | `https://jamildo.com/politica/frente-de-transporte-e-pt-acionam-tre-para-cobrar-frota-integral-e-passe-livre-de-onibus-no-2-turno.html` | Frente de Luta e PT acionam TRE-PE por frota integral e passe livre | OK |
 | ✅ OK | `https://www1.folha.uol.com.br/colunas/painel/2026/10/pt-pede-ao-mp-eleitoral-que-obrigue-frota-de-onibus-de-dia-util-na-eleicao-em-sp.shtml` | PT pede ao MP Eleitoral frota de dia útil no 2º turno em SP | OK |
 | ✅ OK | `https://www.otempo.com.br/eleicoes/2026/presidentes/2026/10/13/leninha-aciona-tse-solicitando-transporte-gratuito-no-segundo-turno-em-minas-gerais` | Deputada Leninha aciona TSE e TRE-MG por transporte no 2º turno | OK |
-| ✅ OK | `https://tconline.com.br/camila-valadao-cobra-gratuidade-no-transporte-intermunicipal-no-segundo-turno-das-eleicoes/` | Deputada Camila Valadão cobra gratuidade intermunicipal no 2º turno | OK |
+| ❓ INCONSISTENTE | `https://tconline.com.br/camila-valadao-cobra-gratuidade-no-transporte-intermunicipal-no-segundo-turno-das-eleicoes/` | Deputada Camila Valadão cobra gratuidade intermunicipal no 2º turno | INCONSISTENTE |
 | ✅ OK | `https://g1.globo.com/rs/rio-grande-do-sul/videos-jornal-do-almoco/video/policia-federal-investiga-denuncia-de-falta-de-onibus-para-eleitores-em-santa-maria-15106464.ghtml` | PF investiga denúncia de falta de ônibus em Santa Maria | OK |
 | ✅ OK | `https://www.maiscariri.com/2026/10/defensoria-publica-notifica-sete.html` | DPU notifica sete municípios do Cariri por transporte gratuito | OK |
 | ✅ OK | `https://www.mpf.mp.br/o-mpf/unidades/pr-ce/noticias/ministerio-publico-eleitoral-recomenda-a-adesao-de-municipios-cearenses-a-acordo-para-garantir-transporte-acessivel-nas-eleicoes` | MPF recomenda que 160 municípios cearenses adiram ao Seu Voto Importa | OK |
@@ -8508,90 +8330,6 @@
 | ✅ OK | `https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_candidatos_2026.zip` | TSE — Dados Abertos | OK |
 | ✅ OK | `https://cdn.tse.jus.br/estatistica/sead/odsele/prestacao_contas/prestacao_de_contas_eleitorais_orgaos_partidarios_2026.zip` | TSE — Dados Abertos | OK |
 | ✅ OK | `https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2026.zip` | TSE — Dados Abertos | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=336597&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=123&inteiroTeor=true&numero=366&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=400&inteiroTeor=true&numero=377&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=18&codigoOrigem=64&inteiroTeor=true&numero=545&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=150589&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=852&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=853&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=854&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=855&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=856&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=857&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=858&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=914&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=915&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=916&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=917&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=918&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=919&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=952&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=953&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=954&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=955&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=980&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=981&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=982&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1015&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1016&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1017&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1018&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=611&inteiroTeor=true&numero=984&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=393&inteiroTeor=true&numero=1835&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=2010&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=2034&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=396&inteiroTeor=true&numero=2242&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=241872&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=13&codigoOrigem=342&inteiroTeor=true&numero=10310&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=11&codigoOrigem=707&inteiroTeor=true&numero=15883&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=313&inteiroTeor=true&numero=24699&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=5&codigoOrigem=34&inteiroTeor=true&numero=35084&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=9&codigoOrigem=400&inteiroTeor=true&numero=38384&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=111164&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=245&inteiroTeor=true&numero=14716&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=12&codigoOrigem=24&inteiroTeor=true&numero=139081&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=200059&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=212266&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=24&inteiroTeor=true&numero=227284&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=260160&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=18&codigoOrigem=0&inteiroTeor=true&numero=52535&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=2753&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=168661&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=81214&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=135845&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=18&codigoOrigem=0&inteiroTeor=true&numero=100524&sequencial=5&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=10745&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=17&codigoOrigem=0&inteiroTeor=true&numero=107951&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1148&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=17&codigoOrigem=486&inteiroTeor=true&numero=1172&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1235&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=611&inteiroTeor=true&numero=1279&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1555&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1556&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=327&inteiroTeor=true&numero=1605&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1681&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1682&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=400&inteiroTeor=true&numero=1976&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=611&inteiroTeor=true&numero=2083&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=15&codigoOrigem=570&inteiroTeor=true&numero=2561&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=36076&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=611&inteiroTeor=true&numero=3438&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=13&codigoOrigem=400&inteiroTeor=true&numero=3758&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=15&codigoOrigem=611&inteiroTeor=true&numero=3928&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=79&inteiroTeor=true&numero=8304&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=8431&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=8537&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=8593&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=35337&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=45551&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=65043&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=111183&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=16103&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=147137&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=184518&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=62406&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=20309&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/FRE/DADOS/` | Geral | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161255` | ANTONIO KANDIR | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161415` | FERNANDA HELENA CARVALHO GONÇALVES DA SILVA | OK |
@@ -8610,16 +8348,16 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160994` | ANDRÉ FLORES CORONEL | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157542` | MATEUS JOSÉ DE LIMA WESP | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158236` | MAURICIO SILVEIRA PINTO | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161474` | AZIZ XAVIER BEIRUTH | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161474` | AZIZ XAVIER BEIRUTH | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158372` | CLAYTON LUIZ MONTES | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156844` | JOSÉ ALVES BABINSKA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160021` | LUIZ ANTONIO DE ASSUMPÇÃO NETO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159452` | ANTONIO MANOEL MARQUES GUEDES DA CRUZ JUNIOR | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161445` | AMARO LUIZ DE OLIVEIRA GOMES | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161398` | ALAN CARLOS GUEDES DE OLIVEIRA | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161398` | ALAN CARLOS GUEDES DE OLIVEIRA | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157774` | TATIANA ROSITO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159614` | BRUNO DUQUE HORTA NOGUEIRA | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161335` | ADEMARIO ALVES DE JESUS | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161335` | ADEMARIO ALVES DE JESUS | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157745` | SARAH TARSILA ARAÚJO ANDREOZZI | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159539` | ADLER GERCILEY ALMEIDA DA SILVEIRA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157406` | BRUNO PINTO SIMÃO | OK |
@@ -8635,7 +8373,7 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161416` | ADAUTO MODESTO JÚNIOR | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157898` | LUIZ AUGUSTO FRAGA NAVARRO DE BRITTO FILHO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161392` | RONALDO TOMAZELLA MONTEIRO | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161226` | AMARO LUIZ DE OLIVEIRA GOMES | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161226` | AMARO LUIZ DE OLIVEIRA GOMES | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160469` | LUIZ CARLOS TRABUCO CAPPI | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161347` | HELCIO TOKESHI | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161395` | ANTÔNIO JOSÉ BARRETO DE ARAÚJO JÚNIOR | OK |
@@ -8655,13 +8393,13 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157203` | LUCAS DE VASCONCELOS GONZALEZ | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161434` | AFONSO HENRIQUES MOREIRA SANTOS | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157205` | LUCAS DE VASCONCELOS GONZALEZ | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161461` | CESAR SOUZA JUNIOR | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161461` | CESAR SOUZA JUNIOR | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159721` | ROBERTO RODRIGUES | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161423` | ALDO LUIZ MENDES | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161319` | VINÍCIUS DA SILVEIRA BOSSI | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161248` | BRUNO BARTELLE BASSO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158083` | MARCIO CESAR PEREIRA | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161124` | LUIZ CLAUDIO COSTA | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161124` | LUIZ CLAUDIO COSTA | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161208` | EDISON ANTONIO COSTA BRITTO GARCIA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161435` | AFONSO HENRIQUES MOREIRA SANTOS | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157201` | LUCAS DE VASCONCELOS GONZALEZ | OK |
@@ -8701,7 +8439,7 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158601` | MARCELO DE OLIVEIRA E SILVA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159617` | RENATA REGIANE LACERDA SIMAS | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161455` | GUILHERME WALDER MORA RAMALHO | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161240` | ODAIR GARCIA SENRA | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161240` | ODAIR GARCIA SENRA | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161287` | MARCOS DE BARROS CRUZ | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160333` | DIOGO MAC CORD DE FARIA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161145` | ANTONIO KANDIR | OK |
@@ -8714,9 +8452,9 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161238` | VINÍCIUS SANTANA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161090` | BRUNO LAGE DE ARAÚJO PAULINO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158234` | UDO DÖHLER | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160365` | JOÃO ELISIO FERRAZ DE CAMPOS | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160365` | JOÃO ELISIO FERRAZ DE CAMPOS | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161468` | JOÃO ALBERTO GOMES BERNACCHIO | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160782` | HÉLIO VETTER | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160782` | HÉLIO VETTER | INCONSISTENTE |
 | ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161215` | EDISON ANTONIO COSTA BRITTO GARCIA | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=148387` | IVO SERGIO BARAN | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=149686` | MÁRCIO SANTIAGO CÂMARA | OK |
@@ -8741,17 +8479,17 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161397` | CARLOS MAURICIO SAKATA MIRANDOLA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=154992` | ANTONIO KANDIR | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158630` | WARLEY DE OLIVEIRA DIAS | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161389` | JACKSON MEDEIROS DE FARIAS SCHNEIDER | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161389` | JACKSON MEDEIROS DE FARIAS SCHNEIDER | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161271` | CORINTO LUCCA ARRUDA | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158479` | LUCAS PINHEIRO VIVONE | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158479` | LUCAS PINHEIRO VIVONE | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158200` | FLÁVIO GURGEL ROCHA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158919` | ANTONIO RANHA DA SILVA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161477` | GUILHERME WALDER MORA RAMALHO | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159427` | ADRIANO MATTHEIS LONDRES | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159427` | ADRIANO MATTHEIS LONDRES | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158593` | VALDIR AUGUSTO DE ASSUNÇÃO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161448` | ISRAEL ARON ZYLBERMAN | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=157884` | JULIANO HEINEN | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158541` | PEDRO JEREISSATI | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158541` | PEDRO JEREISSATI | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161470` | ANA CRISTINA REMIGIO DE OLIVEIRA BASTOS | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161288` | MARIO PEREIRA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161269` | MATEUS AFFONSO BANDEIRA | OK |
@@ -8764,13 +8502,13 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161274` | MAURICIO QUINTELLA MALTA LESSA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161286` | JOÍSA CAMPANHER DUTRA SARAIVA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160142` | FABRICIO BLOISI ROCHA | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151571` | LEANDRO ANTONIO MARINI PIRES | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=151571` | LEANDRO ANTONIO MARINI PIRES | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160288` | OTAVIO LAGE DE SIQUEIRA FILHO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161131` | CARLOS HAMILTON VASCONCELOS ARAÚJO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161405` | CARLOS HAMILTON VASCONCELOS ARAÚJO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=149705` | HENRIQUE DE CAMPOS MEIRELLES | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159845` | RODOLFO TORRES DOS SANTOS | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158026` | ARMANDO C. HESS DE SOUZA | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159845` | RODOLFO TORRES DOS SANTOS | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158026` | ARMANDO C. HESS DE SOUZA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161068` | FRANCISCO MATTURRO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159573` | CELSO LAFER | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158158` | ANDREIA CAVALCANTE DA SILVA | OK |
@@ -8785,14 +8523,14 @@
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161166` | CARLOS FERNANDO COUTO DE OLIVEIRA SOUTO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161268` | SIMONE ANHAIA MELO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159239` | PEDRO PULLEN PARENTE | OK |
-| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159326` | BETÂNIA TANURE DE BARROS | OK |
+| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=159326` | BETÂNIA TANURE DE BARROS | INCONSISTENTE |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=158212` | ESMIR DE OLIVEIRA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161396` | CARLOS MAURICIO SAKATA MIRANDOLA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161296` | FERNANDA HELENA CARVALHO GONÇALVES DA SILVA | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=160591` | CAIO MÁRIO VIEIRA MARQUES | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161446` | PATRÍCIA VALENTE STIERLI | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161458` | JOÃO DE ALMEIDA SAMPAIO FILHO | OK |
-| ❓ INCONSISTENTE | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161242` | JOÃO GUILHERME CALVÃO MORAES | INCONSISTENTE |
+| ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161242` | JOÃO GUILHERME CALVÃO MORAES | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156858` | ROBERTO EGYDIO SETUBAL | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=156482` | GILBERTO LOUREIRO | OK |
 | ✅ OK | `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=161160` | ANTÔNIO KANDIR | OK |
@@ -9000,7 +8738,6 @@
 | ✅ OK | `https://www.sec.gov/edgar/browse/?CIK=0001501585` | Huntington Ingalls Industries | OK |
 | ✅ OK | `https://www.sec.gov/edgar/browse/?CIK=0000217346` | Textron Inc. | OK |
 | ✅ OK | `https://www.sec.gov/edgar/browse/?CIK=0000026324` | Curtiss-Wright Corp. | OK |
-| ✅ OK | `https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel` | Usinas de geração de MG — as 300 maiores por potência outorgada | OK |
 | ✅ OK | `https://vale.com/documents/44618/387477/POL0012-G_Mud_Clim_i.pdf/4d00aad8-96a3-bf85-a1e1-12f95f66f30d?version=3.1&t=1764891755125&download=false` | Geral | OK |
 | ✅ OK | `https://vale.com/documents/44618/5301309/Vale+SA-07-04-2025-CORPORATE-14-30.pdf/dc5bd57b-2247-553e-33dc-b926b87f77b0?version=1.5&t=1773256616146&download=false&_gl=1*1lcko0d*_gcl_au*ODQ3MDIwODguMTc4MTE5ODkxMA..*_ga*NjQ4MzM3MDE0LjE3ODExOTg5MTA.*_ga_BNK5C1QYMC*czE3ODI4NDA1OTYkbzQ3JGcxJHQxNzgyODQzMDMyJGo1NiRsMCRoODYwMzc1NjQx` | Geral | OK |
 | ✅ OK | `https://vale.com/documents/44618/436238/VALE_Vale%26Natureza.pdf/fb444623-c6cd-bd1b-497e-b1b4832fda78?version=1.2&t=1773172120332&download=false&_gl=1*1h5u8rh*_gcl_au*ODQ3MDIwODguMTc4MTE5ODkxMA..*_ga*NjQ4MzM3MDE0LjE3ODExOTg5MTA.*_ga_BNK5C1QYMC*czE3ODI4NDA1OTYkbzQ3JGcxJHQxNzgyODQzMDMyJGo1NiRsMCRoODYwMzc1NjQx` | Geral | OK |
@@ -9010,7 +8747,7 @@
 | ✅ OK | `https://doi.org/10.1111/j.1471-0366.2004.00071.x` | Neo-classical neo-populism 25 years on: Déjà Vu and Déjà Passé. Towards a critique | OK |
 | ✅ OK | `https://doi.org/10.1080/03066150902820339` | Development strategies and rural development: Exploring synergies, eradicating poverty | OK |
 | ✅ OK | `https://doi.org/10.1080/03066150.2012.679931` | Land grabbing in Latin America and the Caribbean | OK |
-| ✅ OK | `https://doi.org/10.4324/9780429307492-9` | The peasant community of catacaos and the peruvian agrarian reform | OK |
+| ❓ INCONSISTENTE | `https://doi.org/10.4324/9780429307492-9` | The peasant community of catacaos and the peruvian agrarian reform | INCONSISTENTE |
 | ↪️ REDIRECT | `https://doi.org/10.1007/978-3-030-82852-3_3` | Land Governance and Land Reform in Southern Africa | REDIRECT |
 | ↪️ REDIRECT | `https://doi.org/10.1080/09578810312331287505` | Questioning the pro-market critique state-led agrarian reforms | REDIRECT |
 | ✅ OK | `https://doi.org/10.1080/03066150701802876` | The 'development state' in Latin America: Whose development, whose state? | OK |
@@ -9039,33 +8776,33 @@
 | ✅ OK | `https://doi.org/10.1080/01436590701637326` | Land, markets and neoliberal enclosure: An agrarian political economy perspective | OK |
 | ✅ OK | `https://doi.org/10.4324/9781315774206-28` | AGRICULTURE AND THE AGRARIAN QUESTION | OK |
 | ✅ OK | `https://doi.org/10.1111/j.1471-0366.2006.00114.x` | Differentiation of the peasantry under feudalism and the transition to capitalism: In defence of Rodney Hilton | OK |
-| ✅ OK | `https://doi.org/10.4324/9781003797661-18` | The Political Economy of Rural Development: The Case of Western U.S. Boomtowns | OK |
+| ❓ INCONSISTENTE | `https://doi.org/10.4324/9781003797661-18` | The Political Economy of Rural Development: The Case of Western U.S. Boomtowns | INCONSISTENTE |
 | ↪️ REDIRECT | `https://doi.org/10.1007/978-981-33-4635-2_4` | The Agrarian Question of Gendered Labour | REDIRECT |
 | ✅ OK | `https://doi.org/10.1080/03066150.2011.607692` | New frontiers of land control: Introduction | OK |
 | ✅ OK | `https://doi.org/10.4337/9781788972468.00075` | The interface of critical development studies and critical agrarian studies | OK |
 | ✅ OK | `https://doi.org/10.1111/1467-9523.00176` | Some reflections on late twentieth century agrarian political economy | OK |
 | ✅ OK | `https://doi.org/10.1080/02255189.2006.9669166` | Is there an agrarian question in the 21st century? | OK |
 | ✅ OK | `https://bdtd.ibict.br/` | Narrativas orais: saberes e fazeres da arquitetura vernácula na comunidade de São Gonçalo do Rio das Pedras (MG) e entorno | OK |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/ef7dece9-6a36-4d9f-851d-e55a12c2019e` | Narrativas orais: saberes e fazeres da arquitetura vernácula na comunidade de São Gonçalo do Rio das Pedras (MG) e entorno | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/e43599a0-1cc2-4498-989a-fa5638379b30` | Entre sons e discursos: as representações da mulher e do homem rural na música sertaneja | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/5ba64354-8d28-4256-932e-77b54fde8552` | Desempenho acadêmico de jovens rurais e percepção dos discentes e docentes sobre o Bacharelado Interdisciplinar no ICA/UFVJM, Campus Unaí/MG | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/1e1f3976-73fd-4139-8d5c-c728796518b3` | O processo de identidade de comunidades quilombolas de Peçanha-Minas Gerais: História oral, Cultura e Etnicidade | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/4e8cb9dc-1a24-474f-a070-56a68ddd0a5f` | Entre o dito e o construído: análise de reassentamento de atingidas/os por barragem no Vale do Jequitinhonha/MG, sob a ótica dos direitos humanos | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/2f309f38-4561-4582-ad2e-404a396e994b` | As novas formas de alteração do/no espaço: o turismo e as alterações no modo de vida dos moradores de Tabuleiro do Mato Dentro distrito de Conceição do Mato Dentro-MG | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/handle/123456789/3381` | O modo de vida tradicional da Comunidade Boiadas no município de Veredinha – MG | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/handle/123456789/3394` | Sítios arqueológicos de arte rupestre na região de Gouveia/MG: memória, ruralidades e identidade socioespacial | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/9e09ded2-2eb6-40bf-97df-d5115e911d17` | Licenciatura em educação do campo da Universidade Federal dos Vales do Jequitinhonha e Mucuri: um estudo sobre o acesso e permanência | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/37119495-d245-4ec2-be95-15ac486dfbe5` | Agricultura familiar no Vale do Jequitinhonha: produção agropecuária e o acesso às políticas públicas em Almenara/MG, 2006-2018 | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/be0bb7a0-8930-4bc8-b664-337080cc7921` | O Batuque como ferramenta de resistência territorial e identitária na Comunidade Quilombola Baú, Araçuaí/MG | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/8aff9372-8e66-466f-bb1e-a74d7524e001` | A Escola Família Agrícola de Veredinha e os desafios na formação das juventudes do campo | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/9af855fe-4702-4a35-afab-1660e281c9c4` | Vida talhada com as mãos: as representações sociais da feira livre de Capelinha-MG | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/66484702-2e8c-4559-a885-21c6e65f8cb5` | As percepções dos agricultores familiares do município de Ladainha – MG acerca do Programa Nacional de Alimentação Escolar: uma análise de conteúdo | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/00e11c57-18b0-4863-84cc-661c97acf9b2` | Trabalhadores, terra, sindicato: sindicalismo rural em Diamantina – MG (1970-1985) | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/aaa78236-384f-4d5d-8f6d-9f784f3e9083` | Agroecossistemas, trabalho e autonomia: o cotidiano de mulheres camponesas em realidades do Vale do Jequitinhonha | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/b14ef2b4-e528-4689-bbd0-15b54ea355ce` | Conservação da agrobiodiversidade em um agroecossistema familiar em São Gonçalo do Rio das Pedras, Serro – MG: um estudo de caso | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/8fccd55b-6e00-414c-8170-615386543dd8` | Políticas públicas para agricultura familiar: um estudo na Comunidade Quilombola de Raiz, no município de Presidente Kubitschek, Minas Gerais | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/53869a76-dc52-41c6-b973-4bbeb23152a5` | Educação popular, permacultura e agroecologia para transformação social, econômica e ambiental: um estudo de caso na comunidade rural de Extrema – Congonhas do Norte/MG | REDIRECT |
-| ↪️ REDIRECT | `https://acervo.ufvjm.edu.br/items/1d1a1e4b-82b3-4d08-9540-d9332f5adcb4` | Agricultura familiar e os circuitos curtos de comercialização no município de Diamantina, MG, durante a pandemia da Covid-19 | REDIRECT |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/ef7dece9-6a36-4d9f-851d-e55a12c2019e` | Narrativas orais: saberes e fazeres da arquitetura vernácula na comunidade de São Gonçalo do Rio das Pedras (MG) e entorno | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/e43599a0-1cc2-4498-989a-fa5638379b30` | Entre sons e discursos: as representações da mulher e do homem rural na música sertaneja | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/5ba64354-8d28-4256-932e-77b54fde8552` | Desempenho acadêmico de jovens rurais e percepção dos discentes e docentes sobre o Bacharelado Interdisciplinar no ICA/UFVJM, Campus Unaí/MG | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/1e1f3976-73fd-4139-8d5c-c728796518b3` | O processo de identidade de comunidades quilombolas de Peçanha-Minas Gerais: História oral, Cultura e Etnicidade | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/4e8cb9dc-1a24-474f-a070-56a68ddd0a5f` | Entre o dito e o construído: análise de reassentamento de atingidas/os por barragem no Vale do Jequitinhonha/MG, sob a ótica dos direitos humanos | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/2f309f38-4561-4582-ad2e-404a396e994b` | As novas formas de alteração do/no espaço: o turismo e as alterações no modo de vida dos moradores de Tabuleiro do Mato Dentro distrito de Conceição do Mato Dentro-MG | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/handle/123456789/3381` | O modo de vida tradicional da Comunidade Boiadas no município de Veredinha – MG | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/handle/123456789/3394` | Sítios arqueológicos de arte rupestre na região de Gouveia/MG: memória, ruralidades e identidade socioespacial | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/9e09ded2-2eb6-40bf-97df-d5115e911d17` | Licenciatura em educação do campo da Universidade Federal dos Vales do Jequitinhonha e Mucuri: um estudo sobre o acesso e permanência | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/37119495-d245-4ec2-be95-15ac486dfbe5` | Agricultura familiar no Vale do Jequitinhonha: produção agropecuária e o acesso às políticas públicas em Almenara/MG, 2006-2018 | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/be0bb7a0-8930-4bc8-b664-337080cc7921` | O Batuque como ferramenta de resistência territorial e identitária na Comunidade Quilombola Baú, Araçuaí/MG | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/8aff9372-8e66-466f-bb1e-a74d7524e001` | A Escola Família Agrícola de Veredinha e os desafios na formação das juventudes do campo | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/9af855fe-4702-4a35-afab-1660e281c9c4` | Vida talhada com as mãos: as representações sociais da feira livre de Capelinha-MG | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/66484702-2e8c-4559-a885-21c6e65f8cb5` | As percepções dos agricultores familiares do município de Ladainha – MG acerca do Programa Nacional de Alimentação Escolar: uma análise de conteúdo | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/00e11c57-18b0-4863-84cc-661c97acf9b2` | Trabalhadores, terra, sindicato: sindicalismo rural em Diamantina – MG (1970-1985) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/aaa78236-384f-4d5d-8f6d-9f784f3e9083` | Agroecossistemas, trabalho e autonomia: o cotidiano de mulheres camponesas em realidades do Vale do Jequitinhonha | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/b14ef2b4-e528-4689-bbd0-15b54ea355ce` | Conservação da agrobiodiversidade em um agroecossistema familiar em São Gonçalo do Rio das Pedras, Serro – MG: um estudo de caso | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/8fccd55b-6e00-414c-8170-615386543dd8` | Políticas públicas para agricultura familiar: um estudo na Comunidade Quilombola de Raiz, no município de Presidente Kubitschek, Minas Gerais | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/53869a76-dc52-41c6-b973-4bbeb23152a5` | Educação popular, permacultura e agroecologia para transformação social, econômica e ambiental: um estudo de caso na comunidade rural de Extrema – Congonhas do Norte/MG | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://acervo.ufvjm.edu.br/items/1d1a1e4b-82b3-4d08-9540-d9332f5adcb4` | Agricultura familiar e os circuitos curtos de comercialização no município de Diamantina, MG, durante a pandemia da Covid-19 | INCONSISTENTE |
 | ✅ OK | `https://www.scopus.com/` | Artigos com DOI (exportação Scopus) | OK |
 | ✅ OK | `https://sgppg.com.br/ppg/ppger/31/` | PPGER/UFVJM — site do programa | OK |
 | ✅ OK | `https://guiappger.pages.dev/` | Guia da Turma PPGER 2026/2 | OK |
@@ -9075,7 +8812,7 @@
 | ✅ OK | `https://news.google.com/rss/search?q=%22agricultura%20familiar%22%20(Jequitinhonha%20OR%20Diamantina%20OR%20%22vales%20do%20Jequitinhonha%22)&hl=pt-BR&gl=BR&ceid=BR:pt-419` | Google News — agricultura familiar no Jequitinhonha | OK |
 | ✅ OK | `https://news.google.com/rss/search?q=PPGER%20OR%20%22Estudos%20Rurais%22%20UFVJM&hl=pt-BR&gl=BR&ceid=BR:pt-419` | Google News — PPGER / UFVJM | OK |
 | ✅ OK | `https://site.ufvjm.edu.br/ica/feed/` | Feed do ICA/UFVJM, filtrado por palavras-chave de estudos rurais | OK |
-| ✅ OK | `https://repositorio.ufvjm.edu.br/collections/69a0a0d2-d9f0-4e08-a825-1265f156f608` | Repositório institucional UFVJM — dissertações do PPGER | OK |
+| ❓ INCONSISTENTE | `https://repositorio.ufvjm.edu.br/collections/69a0a0d2-d9f0-4e08-a825-1265f156f608` | Repositório institucional UFVJM — dissertações do PPGER | INCONSISTENTE |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1AFBVV95cUxNS3FrOXh2TW9YQkFqa2U0VTBuMl83emFKVTV2TjFmcGJWQURzUjdpNk93eFoyVC01b19QMXRjelZTVk9CazNRbl9DY2s2bmNHejhtVENyRmhJOVVIOXpFRGM1QjRwSHJ1aU93ZmZ3WDA3R3JiempMX1huUF9sYkFSOHNSdXNFSVZjbU1kQUhnc1FhU0NDX2xjVGJhOFNwenhSUkxidmw0X2tSRXg1V2cxNk12Z1ZyQXFISjcyU0FxT3ZIa3RQX0huV3FXelNqSHZ1NlQ5dw?oc=5` | Feira de Mineiridades reúne artesanato, cultura e agricultura familiar no Ponteio a partir de 17 de agosto - BHAZ | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisAFBVV95cUxQQ0p4MUtZWUN4aDJyNV9KQ1lmdk9TR25ScXpnUnliaTlYM3QxOVAtTHdNdjExUUpUUVBNSjZhRXNPS2xjd2JVZ1NkLV9PSlhoY3VTLWwzZkEzMmVDWDVpNWswMFphMHlKcFNCNkZCTzMxcTZsTy1fLWZSMjM1dzgyNnc5R05XblV0VGFfaVhCbm9kOWN4OG0yRmJsc002eFlERlZpdFgtR2F6dnpLUzU3YQ?oc=5` | Laticínio em Acauã impulsiona cadeia do leite no Vale do Jequitinhonha - Gazeta de Araçuaí | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0AFBVV95cUxPQXB1bVVvbzZKODVkTU9XcWVMN3J1MkdrS0UxX3pwa3ppdmRaVmVBZE56UjdQX044ejhjMzlNd0JQQXlHRFl2anF0cDdwOWhvTHZ6QjVvLWZ6SjdZX1BGR2tRbTNYcjdhZWxDejdRYmRidUhiZ1BDdV9xNDU1SnBfRjBiRFc1MjJ6aGI2SDBVZGtMSVNNT1Bud09qdWVGY0xtcWtXVHk4Y2NfbFItUWt6ajd4THdKemZuckEwaXlyZGZKQlg5SF9VOG5ER1haa2ty0gHWAUFVX3lxTE83aDdCWkcxb1ZndWRPSDVGUV9ySFNablJCLUkxYk9yeVF3eGt3aTBDRUYtREpvalY0cDdaNXlESnNQSlpzZ0xWVXdzR3hMTFRLLUxNR3hHaEU0TURJME5mOU42bVlHdUhHZ3d5dkZqbmZ0enBYU3F3alVPLTNFMlR4TERmcmg2NmlkYm1FTmFZRUtETnJIVzhZZWRBLWtZa0xlNjVsVF9MUno0QlVtMjlYSjFWb3ROZ0pMdEhabjM4c1duUEVwTFJxYm91dDhtbHJHX0QwN2c?oc=5` | Ministério do Esporte prorroga parceria com agricultores familiares do Baixo Jequitinhonha - O TEMPO | REDIRECT |
@@ -9135,7 +8872,7 @@
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiywFBVV95cUxPRVN2bXF3blpyT2lSb2dxY1JWUEV5T2JHVzg0dk1CNTFwZmMtbWpYMHlvLVRUT0JVVGJtU25wZXZZRUo0NEdaLXc5NHNYclRtR2YtTnlUWmxxTU1FUS1ZVThqQUxNMTE3d0ZUU3h2dTNhOW1TYUJWLUUwb1pOd0xzU2dkbi1mVVd5M1lrcGtlNWs2aUNIcktsUTFHRElzSm90Z2JQR2diYXdtWkI1VVE2blNjTFVUaTJ5VlkzWXdfM3BDblB4MDdhSzRsb9IB0AFBVV95cUxOZ1paM0QxUVFuT09vWllwRVB1YU1yM3ZfNTM2RFFBak9WLXhCZURQbUg1Q3NLY2xOd2lwckYtekFULUMzYkdSRWd4dGlGWDNPRjU5MXdDWkhELVZWTWFGUWpKS2ZLX1VrRlE4aWxFVXBDY25Mbl9WbE9YcDYtMUxUbm8tQjNmSzJIRVhGYjFrVXV5MTdNMzBHbjU0SnVaQWRHVTFzUGJ1YWNwSlZodjRzaTFpY1dFWDlzU2ZTWjRvTmFMTmtwTDdPSlYyM2xNSFJQ?oc=5` | Chapada: Feira de Agricultura Familiar e Economia Solidária reúne expositores em Jacobina - Jornal da Chapada | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2gFBVV95cUxNUzdtTXNxdUV1ejBRYVU5NTUtUk9jMWJNcmJrZWNNdHprREZWdXQxbVdoVDNQYkoxRWluS2hVTC1nRld3OGxKVVZEOHJuQzNsRC1nbHdiRGpNM3AyWlVtbFNMNFczVjBkQWxwZEJ4TTJIbWlzLU9nNUJUcXM2bm9abHNFbHV5cUd2Y2VkZTRYNUhtUXczelY1RWw5NnAxS3ZGZUlha2E0SnFjUTN0WGdvMkY4eUhISHIweUY4c0N6aVpGeXhWaENaUnpuT3FGMGU3SEU2MkkwWEhrUdIB3wFBVV95cUxNd2ZJNHp3WUhHbnJUZDNvZm5NbkZBNklnMndCSjd3bWtwZlZVZjFVQzNsNV9VaGlJSEtyVzhfakI3M05KWFE2czdmcl9VaXU5dDFSNHlEdTNRenNNY2Y3bmRCeTY5MEhQa0lULTBVR3kyR3JlZXdnMlpsWHFpZmNqZUdaMml6czU4cS02UUhpaF9qNG5fb0xhRVhzY0tBZXYzV3Y3MWQzMVNMMTR5NkV2MTh0VWtLbHZGUm5wWTFNc3QyMEw1TUkyX0pLelRPdHJfcnh1SU9YSEhqOEtPVHJj?oc=5` | Morangos da Chapada Diamantina mostram sucesso da produção agrícola da região em feira agropecuária - Jornal da Chapada | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi-wFBVV95cUxPMi1JcEdpelM4VzkxZFpPN2t0ZmpZd3I1VjRmeG1BZWFaS3NiTWxicGRkUXlid0FIUjZzY2t4NVloREVfcEhqdEhYVVNRRVBnQ2JqTDN3ZWFSM1RqR1ZMWk9teVNXazNfSHVnMmNqU2VtU1VKRUVVZlg3aFhGYU5ZajdSSzV5cVl0RFY1b2MwM05ueFpLOWVVWGhyaVNmZEtHU0g2TWJGNzM2ZzlEMmE2QldNSDBBV3loSWU0dlRaaEluejBoaE1Uc2dtbFN0aEZ1ZWdsVXB2Wm5HTWlHTzB4RUhaLTdiOGdmcngzMEFSZHV5cjZubFpyRTJhdw?oc=5` | Produção de uva surge como alternativa de renda no Vale do Jequitinhonha - Emater-MG | REDIRECT |
-| ❓ INCONSISTENTE | `https://news.google.com/rss/articles/CBMiowFBVV95cUxNSDI4VVZub1dFdnU5QnNZZG1lNndnQzhHM1dXYVdxb21mdmVEaDZQWE51amVfNlpxeVVmMnlVeERYOGlGVDNUYXloZVBlLTJBODR4ODFzSW9SSlpVdk5hRzlEUjlZcGxNa01xZ2NTZGtxX3N1SW8yNmZKZ1RpQTZnRjhSaWtNOUpDQ1ZVQTNsQXNmcDhacnNySEY2QzBjXzdUa3Rv?oc=5` | MG: Vale do Jequitinhonha conhece tecnologias para agroenergia - Revista Cultivar | INCONSISTENTE |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiowFBVV95cUxNSDI4VVZub1dFdnU5QnNZZG1lNndnQzhHM1dXYVdxb21mdmVEaDZQWE51amVfNlpxeVVmMnlVeERYOGlGVDNUYXloZVBlLTJBODR4ODFzSW9SSlpVdk5hRzlEUjlZcGxNa01xZ2NTZGtxX3N1SW8yNmZKZ1RpQTZnRjhSaWtNOUpDQ1ZVQTNsQXNmcDhacnNySEY2QzBjXzdUa3Rv?oc=5` | MG: Vale do Jequitinhonha conhece tecnologias para agroenergia - Revista Cultivar | REDIRECT |
 | ✅ OK | `https://consensus.app` | Consensus | OK |
 | ↪️ REDIRECT | `https://consensus.app/papers/analysis-of-the-first-domestic-precedent-recognizing-the-guedes-carvalho/f433cba6b5e0593c97e32ad46a3e5e5f/` | ANALYSIS OF THE FIRST DOMESTIC PRECEDENT RECOGNIZING THE POSSIBILITY OF COLLECTIVE ENVIRONMENTAL MORAL DAMAGE CIVIL APPEAL NO. 2001.001.14586 OF THE SECOND CHAMBER OF THE COURT OF JUSTICE OF RIO DE JANEIRO | REDIRECT |
 | ❓ INCONSISTENTE | `https://sapl.abadia-dos-dourados.mg.leg.br/` | Geral | INCONSISTENTE |
@@ -9343,7 +9080,7 @@
 | ❓ INCONSISTENTE | `https://sapl.conselheiro-lafaiete.mg.leg.br/` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.conselheiro-pena.mg.leg.br/` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.consolacao.mg.leg.br/` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://sapl.contagem.mg.leg.br/` | Geral | INCONSISTENTE |
+| ✅ OK | `https://sapl.contagem.mg.leg.br/` | Geral | OK |
 | ❓ INCONSISTENTE | `https://sapl.coqueiral.mg.leg.br/` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.coracao-de-jesus.mg.leg.br/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://sapl.cordisburgo.mg.leg.br/` | Geral | OK |
@@ -9994,15 +9731,12 @@
 | ❓ INCONSISTENTE | `https://sapl.visconde-do-rio-branco.mg.leg.br/` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.volta-grande.mg.leg.br/` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://sapl.wenceslau-braz.mg.leg.br/` | Geral | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.ief.mg.gov.br/reserva-da-biosfera-da-serra-do-espinhaco` | Relatórios Periódicos de Revisão da Reserva da Biosfera da Serra do Espinhaço / UNESCO MaB | QUEBRADO |
 | ✅ OK | `https://www.sgb.gov.br/` | CPRM/Serviço Geológico do Brasil — Mapa Geológico do Brasil (1:1.000.000) | OK |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidades-de-conservacao/unidades-de-biomas/cerrado/parque-nacional-da-serra-da-canastra` | Plano de Manejo do Parque Nacional da Serra da Canastra / ICMBio | OK |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidades-de-conservacao/unidades-de-biomas/mata-atlantica/apa-serra-da-mantiqueira` | Plano de Manejo da APA Serra da Mantiqueira / SOS Mata Atlântica Atlas dos Remanescentes | OK |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidades-de-conservacao/unidades-de-biomas/mata-atlantica/parque-nacional-da-serra-do-gandarela` | Plano de Manejo do Parque Nacional da Serra do Gandarela / ICMBio Relatório de Criação | OK |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidades-de-conservacao/unidades-de-biomas/cerrado/parque-nacional-da-serra-do-cipo` | Plano de Manejo do Parque Nacional da Serra do Cipó / ICMBio | OK |
-| ❌ QUEBRADO | `https://www.ief.mg.gov.br/unidades-de-conservacao/parque-estadual-da-serra-do-brigadeiro` | Plano de Manejo do Parque Estadual da Serra do Brigadeiro / IEF-MG | QUEBRADO |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidades-de-conservacao/unidades-de-biomas/amazonia/floresta-nacional-de-carajas` | Plano de Manejo da Floresta Nacional de Carajás (ICMBio) / Relatórios ANM | OK |
-| ❌ QUEBRADO | `https://www.igam.mg.gov.br/bacia-do-rio-doce` | Relatório de Monitoramento da Qualidade das Águas do Rio Doce (IGAM/IEMA 2024) / Acordo Rio Doce | QUEBRADO |
 | ❌ QUEBRADO | `https://www.igam.mg.gov.br/monitoramento-rio-paraopeba` | Boletins Informativos Especiais da Bacia do Rio Paraopeba (IGAM) / Termo de Reparação Integral | QUEBRADO |
 | ❌ QUEBRADO | `https://cbhsaofrancisco.org.br/monitoramento/` | Relatório de Conjuntura dos Recursos Hídricos no Brasil (ANA 2024) / Plano Diretor de Recursos Hídricos CBHSF | QUEBRADO |
 | ✅ OK | `https://cbhvelhas.org.br/` | Diagnóstico Hidroambiental do Rio das Velhas / Projeto Manuelzão UFMG | OK |
@@ -10023,7 +9757,7 @@
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-cetaceos-aquaticos` | PAN Cetáceos Amazônicos (ICMBio) / Moratória da Pesca da Piracatinga (MPA/MMA) | OK |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-ungulados` | PAN Ungulados / ICMBio Avaliação de Espécies Ameaçadas | OK |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-pequenos-felinos` | Avaliação do Risco de Extinção dos Felídeos Neotropicais (ICMBio) / IUCN 2024 | OK |
-| ❌ QUEBRADO | `https://www.gov.br/inpa/pt-br/assuntos/pesquisa/projetos-em-destaque/projeto-harpia` | Projeto Harpia / INPA Ministério da Ciência, Tecnologia e Inovação | QUEBRADO |
+| ✅ OK | `https://www.gov.br/inpa/pt-br/assuntos/pesquisa/projetos-em-destaque/projeto-harpia` | Projeto Harpia / INPA Ministério da Ciência, Tecnologia e Inovação | OK |
 | ❌ QUEBRADO | `https://www.savebrasil.org.br/projeto-jacutinga` | Projeto Jacutinga (SAVE Brasil) / Livro Vermelho da Fauna Brasileira ICMBio | QUEBRADO |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-micos-leoes` | Plano de Manejo da REBIO Poço das Antas / Censo Populacional AMLD 2023-2024 | OK |
 | ✅ OK | `https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/pan/pan-sirenios` | Plano de Ação Nacional para Conservação dos Sirênios (PAN Sirênios) | OK |
@@ -10054,7 +9788,7 @@
 | ❓ INCONSISTENTE | `https://compras.al.gov.br` | Alagoas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://meioambiente.al.gov.br` | Alagoas | INCONSISTENTE |
 | ✅ OK | `https://www.al.al.leg.br` | Alagoas | OK |
-| ❓ INCONSISTENTE | `https://transparencia.al.al.leg.br` | Alagoas | INCONSISTENTE |
+| ✅ OK | `https://transparencia.al.al.leg.br` | Alagoas | OK |
 | ❓ INCONSISTENTE | `https://dadosabertos.al.al.leg.br/api` | Alagoas | INCONSISTENTE |
 | ✅ OK | `https://www.tjal.jus.br` | Alagoas | OK |
 | ✅ OK | `https://api-publica.datajud.cnj.jus.br/api_publica_tjal/_search` | Alagoas | OK |
@@ -10168,7 +9902,7 @@
 | ✅ OK | `https://www.tjma.jus.br` | Maranhão | OK |
 | ✅ OK | `https://api-publica.datajud.cnj.jus.br/api_publica_tjma/_search` | Maranhão | OK |
 | ✅ OK | `https://www.mpma.mp.br` | Maranhão | OK |
-| ✅ OK | `https://www.defensoria.ma.def.br` | Maranhão | OK |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br` | Maranhão | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.tce-ma.tc.br` | Maranhão | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://osbrasil.org.br/unidade/ma` | Maranhão | INCONSISTENTE |
 | ✅ OK | `https://www.oabma.org.br` | Maranhão | OK |
@@ -10208,7 +9942,6 @@
 | ✅ OK | `https://compras.mg.gov.br` | Minas Gerais | OK |
 | ✅ OK | `https://meioambiente.mg.gov.br` | Minas Gerais | OK |
 | ✅ OK | `https://www.almg.gov.br` | Minas Gerais | OK |
-| ❌ QUEBRADO | `https://dadosabertos.almg.gov.br/api/v1` | Minas Gerais | QUEBRADO |
 | ✅ OK | `https://api-publica.datajud.cnj.jus.br/api_publica_tjmg/_search` | Minas Gerais | OK |
 | ↪️ REDIRECT | `https://www.defensoria.mg.def.br` | Minas Gerais | REDIRECT |
 | ❓ INCONSISTENTE | `https://www.tce-mg.tc.br` | Minas Gerais | INCONSISTENTE |
@@ -10369,7 +10102,7 @@
 | ✅ OK | `https://www.tjsc.jus.br` | Santa Catarina | OK |
 | ✅ OK | `https://api-publica.datajud.cnj.jus.br/api_publica_tjsc/_search` | Santa Catarina | OK |
 | ✅ OK | `https://www.mpsc.mp.br` | Santa Catarina | OK |
-| ↪️ REDIRECT | `https://www.defensoria.sc.def.br` | Santa Catarina | REDIRECT |
+| ✅ OK | `https://www.defensoria.sc.def.br` | Santa Catarina | OK |
 | ❓ INCONSISTENTE | `https://www.tce-sc.tc.br` | Santa Catarina | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://osbrasil.org.br/unidade/sc` | Santa Catarina | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.oabsc.org.br` | Santa Catarina | INCONSISTENTE |
@@ -10379,7 +10112,6 @@
 | ✅ OK | `https://compras.sp.gov.br` | São Paulo | OK |
 | ❓ INCONSISTENTE | `https://meioambiente.sp.gov.br` | São Paulo | INCONSISTENTE |
 | ✅ OK | `https://www.al.sp.gov.br` | São Paulo | OK |
-| ✅ OK | `https://www.al.sp.gov.br/transparencia` | São Paulo | OK |
 | ❓ INCONSISTENTE | `https://dadosabertos.al.sp.leg.br/api` | São Paulo | INCONSISTENTE |
 | ✅ OK | `https://www.tjsp.jus.br` | São Paulo | OK |
 | ✅ OK | `https://api-publica.datajud.cnj.jus.br/api_publica_tjsp/_search` | São Paulo | OK |
@@ -10398,7 +10130,7 @@
 | ❓ INCONSISTENTE | `https://dadosabertos.al.se.leg.br/api` | Sergipe | INCONSISTENTE |
 | ✅ OK | `https://www.tjse.jus.br` | Sergipe | OK |
 | ✅ OK | `https://api-publica.datajud.cnj.jus.br/api_publica_tjse/_search` | Sergipe | OK |
-| ✅ OK | `https://www.mpse.mp.br` | Sergipe | OK |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br` | Sergipe | INCONSISTENTE |
 | ✅ OK | `https://www.defensoria.se.def.br` | Sergipe | OK |
 | ❓ INCONSISTENTE | `https://www.tce-se.tc.br` | Sergipe | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://osbrasil.org.br/unidade/se` | Sergipe | INCONSISTENTE |
@@ -10413,12 +10145,10 @@
 | ❓ INCONSISTENTE | `https://dadosabertos.al.to.leg.br/api` | Tocantins | INCONSISTENTE |
 | ✅ OK | `https://www.tjto.jus.br` | Tocantins | OK |
 | ✅ OK | `https://api-publica.datajud.cnj.jus.br/api_publica_tjto/_search` | Tocantins | OK |
-| ✅ OK | `https://www.defensoria.to.def.br` | Tocantins | OK |
+| ❌ QUEBRADO | `https://www.defensoria.to.def.br` | Tocantins | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.tce-to.tc.br` | Tocantins | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://osbrasil.org.br/unidade/to` | Tocantins | INCONSISTENTE |
 | ✅ OK | `https://www.oabto.org.br` | Tocantins | OK |
-| ❓ INCONSISTENTE | `https://brasilapi.com.br/api/cnpj/v1/{cnpj}` | Brasil API (dados públicos da Receita Federal) | INCONSISTENTE |
-| ✅ OK | `https://brasilapi.com.br/docs` | Brasil API (dados públicos da Receita Federal) | OK |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br/busca/pessoa-juridica?termo=Microsoft+Informatica+Ltda` | Microsoft Corporation | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br/busca/pessoa-juridica?termo=Oracle+do+Brasil+Sistemas+Ltda` | Oracle Corporation | INCONSISTENTE |
 | ✅ OK | `https://www.saab.com/investors` | Saab AB | OK |
@@ -10441,10 +10171,9 @@
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br/busca/pessoa-juridica?termo=CRRC+Brasil` | CRRC Corporation Limited | INCONSISTENTE |
 | ✅ OK | `https://www.huawei.com/en/annual-report` | Huawei Technologies Co., Ltd. | OK |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br/busca/pessoa-juridica?termo=Huawei+do+Brasil+Telecomunicacoes+Ltda` | Huawei Technologies Co., Ltd. | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais_portarias&outputFormat=csv&maxFeatures=2000` | Geral | INCONSISTENTE |
 | ✅ OK | `https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/doc/130000845112` | Geral | OK |
-| ↪️ REDIRECT | `https://aracuai-mg.portaltp.com.br/` | Aquisição de veículos e van adaptada para TFD (Tratamento Fora de Domicílio) | REDIRECT |
-| ❓ INCONSISTENTE | `https://dados.mg.gov.br/dataset/despesa` | Convênio Seapa/Copasa nº 104/2023 - Sistema de abastecimento de água rural | INCONSISTENTE |
+| ✅ OK | `https://aracuai-mg.portaltp.com.br/` | Aquisição de veículos e van adaptada para TFD (Tratamento Fora de Domicílio) | OK |
+| ✅ OK | `https://dados.mg.gov.br/dataset/despesa` | Convênio Seapa/Copasa nº 104/2023 - Sistema de abastecimento de água rural | OK |
 | ✅ OK | `https://www.aracuai.mg.gov.br/` | Protocolo de intenções e cursos Senai/Sigma Lithium para jovens de Araçuaí | OK |
 | ❓ INCONSISTENTE | `https://dados.controlepopular.com.br/planos/aracuai-plano-governo.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/doc/130000789012` | Geral | OK |
@@ -10512,6 +10241,7 @@
 | ✅ OK | `https://www.cuiaba.mt.gov.br/` | Ato oficial de entrega da meta no município de Cuiabá | OK |
 | ❓ INCONSISTENTE | `https://dados.controlepopular.com.br/planos/cuiaba-plano-governo.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/doc/tse_2408102_2020` | Geral | OK |
+| ↪️ REDIRECT | `https://www.natal.rn.gov.br/` | Contrato administrativo de execução de obras em Natal | REDIRECT |
 | ❓ INCONSISTENTE | `https://dados.controlepopular.com.br/planos/natal-plano-governo.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://divulgacandcontas.tse.jus.br/divulga/rest/arquivo/doc/tse_2507507_2020` | Geral | OK |
 | ❓ INCONSISTENTE | `https://www.joao-pessoa.pb.gov.br/` | Ato oficial de entrega da meta no município de João Pessoa | INCONSISTENTE |
@@ -10987,164 +10717,6 @@
 | ✅ OK | `https://divulgacandcontas.tse.jus.br/divulga/rest/v1/candidatura/buscar/arquivo/2024/2045202024/130002134560/5` | Geral | OK |
 | ✅ OK | `https://divulgacandcontas.tse.jus.br/divulga/rest/v1/candidatura/buscar/arquivo/2024/2045202024/250002140500/5` | Geral | OK |
 | ✅ OK | `https://dados.gov.br/dados/conjuntos-dados/licencas-ambientais` | Geral | OK |
-| ✅ OK | `https://www.gov.br/incra/pt-br/assuntos/reforma-agraria/assentamentosgeral.csv/@@download/file` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/publicacoes/consulta-eia-rima/` | Geral | OK |
-| ❌ QUEBRADO | `https://www.inea.rj.gov.br/eia-rima-AAAA/` | Geral | QUEBRADO |
-| ✅ OK | `https://www.inea.rj.gov.br/audiencias-publicas/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2007/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2008/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2009/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2010/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2011/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2012/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2013/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2014/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2015/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2016/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2017/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2018/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2019/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2020/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2021/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2023/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2024/` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2025/` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2007/E_07_203.110_2005%20Itaipava%20Condom%C3%ADnio%20Residencial%20Condado%20Manga%20Larga.7z` | Geral | OK |
-| ✅ OK | `https://drive.google.com/file/d/1Cddvj5xiz5_WzBO9OBdDG8KR4U4ZpHIz/view?usp=sharing` | Geral | OK |
-| ✅ OK | `https://drive.google.com/file/d/1KU1DWX6DPiU5s-Rgr6Py65t2HwTF66Rh/view?usp=sharing` | Geral | OK |
-| ❌ QUEBRADO | `https://drive.google.com/file/d/1cpoq0LXCniBl_6oUFI6pmWRC6A_Xfydz/view?usp=sharing` | Geral | QUEBRADO |
-| ✅ OK | `https://drive.google.com/file/d/1f1uj_TXUtg0JqboNhh0v9c5yuyq80Qnx/view?usp=sharing` | Geral | OK |
-| ✅ OK | `https://drive.google.com/file/d/1oTpygsL9eLHlF32PJeLlv4-Z6E7yJOLt/view` | Geral | OK |
-| ❌ QUEBRADO | `https://drive.google.com/file/d/1y6dwxPEZm8_HZjcm7HF3cICcTXL4FpP6/view?usp=sharing` | Geral | QUEBRADO |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/04/2323-00-EIA-RL-0001-00_Volume-01.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_505.081_2011%20Rio%20de%20Janeiro%20Linhas%204%20e%201%20Metr%C3%B4%20Concession%C3%A1ria%20Rio%20Barra.rar` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA.zip` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2007/E_07_202.161_2006%20Nova%20Igua%C3%A7u%20Gasoduto%20Japeri%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/04/2323-00-EIA-RL-0001-00_Volume-02.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2008/E_07_201.347_2008%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20P%C3%A1tio%20%C3%81rea%20do%20Porto%20Porto%20do%20A%C3%A7u%20Opera%C3%A7%C3%B5es.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2008/E_07_201.653_2008%20Macuco%20PCH%20Sossego%20Desenvix%20S.A.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2008/E_07_201_347_2008%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20P%C3%A1tios%20na%20%C3%81rea%20do%20Porto%20Porto%20do%20A%C3%A7u%20Opera%C3%A7%C3%B5es%20S.A.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2008/E_07_202.247_2007%20Itabora%C3%AD%20Aterro%20Sanit%C3%A1rio%20Estre%20Ambiental.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2008/E_07_202.977_2008%20B%C3%BAzios%20Loteamento-Remembramento%20Marina%20Opportunity.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2008/E_07_203.812_2007%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Usina%20Termoel%C3%A9trica%20UTE%20Porto%20do%20A%C3%A7u%20S.A.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2009/E_07_203.370_2004%20Quissam%C3%A3%20Aterro%20Sanit%C3%A1rio%20Industrial%20TECNOSOL.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_200.199_2007%20Rio%20de%20Janeiro%20Terminais%20Aquavi%C3%A1rios%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_202.165_2008%20Campos%20Linha%20de%20Transmiss%C3%A3o%20UTE%20Porto%20A%C3%A7u%20Engenharia%20S.A..7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_203.322_2008%20Itabora%C3%AD%20Linhas%20de%20Transmi%C3%A7%C3%A3o%20345KV%20Comperj%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_203.855_2008%20Itabora%C3%AD%20Emiss%C3%A1rio%20Terrestre%20Submarino%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_500.673_2010%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20UTE%20Porto%20A%C3%A7u%20II%20G%C3%A1s%20Natural%20A%C3%A7u%20S.A.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_500.776_2009%20Niteroi%20Constru%C3%A7%C3%A3o%20de%20Barcos%20Alian%C3%A7a%20S.A.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_501.041_2010%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Usina%20Sider%C3%BArgica%20SNF%20Sider%C3%BArgica%20do%20Norte%20Fluminense.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_502.600_2010%20Angra%20dos%20Reis%20Amplia%C3%A7%C3%A3o%20do%20Porto%20Companhia%20Docas%20RJ.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_502.900_2010%20Rio%20de%20Janeiro%20Amplia%C3%A7%C3%A3o%20Terminal%20I%20Libras%20Terminais.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_503.751_2010%20Rio%20de%20Janeiro%20Terminal%20Hidrovi%C3%A1rio%20Rio%20Minas%2010.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_504.051_2010%20Serop%C3%A9dica%20UTE%20Baixada%20Fluminense%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_504.466_2010%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Constru%C3%A7%C3%A3o%20e%20Reparo%20de%20Embarca%C3%A7%C3%B5es%20OSX%20Constru%C3%A7%C3%A3o%20Naval.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2010/E_07_507.591_2009%20Itagua%C3%AD%20Terminal%20Mar%C3%ADtimo%20USIMINAS.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_200.549_2001%20Rio%20de%20Janeiro%20Terminal%20Portu%C3%A1rio%20Intercan%20Terminais.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_201.133_2004%20Cantagalo%20Extra%C3%A7%C3%A3o%20de%20Calc%C3%A1reo%20Votorantim.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_202.060_2007%20Maca%C3%A9%20Aterro%20Industrial%20Limpatech.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_502.352.2011%20Mangaratiba%20Amplia%C3%A7%C3%A3o%20Terminal%20TIG%20Vale.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_508.368_2010%20Rio%20de%20Janeiro%20Amplia%C3%A7%C3%A3o%20Cais%20Implanta%C3%A7%C3%A3o%20DOLFINS%20Mult-Rio.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_509.206_2010%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Terminal%20Sul%20Porto%20do%20A%C3%A7u%20Opera%C3%A7%C3%B5es.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2011/E_07_512.522_2010%20Rio%20de%20Janeiro%20Regulariza%C3%A7%C3%A3o%20do%20Cais%20Bric%20Brazilian.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/_2331-00-EIA-RL-0001-00_Final.zip` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_501.058_2012%20Resende%20Loteamento%20Villa%20Azul.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_502.825_2011%20Rio%20de%20Janeiro%20Transol%C3%ADmpica%20Prefeitura%20RJ.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_505.210_2009%20Duque%20de%20Caxias%20Constru%C3%A7%C3%A3o%20Vias%20Marginais%20Sarapu%C3%AD%20INEA.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_506.429.2011%20Mag%C3%A9%20Aterro%20de%20Res%C3%ADduos%20Terra%20Ambiental.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_506.429_2011%20Mag%C3%A9%20Aterro%20de%20Res%C3%ADduos%20Classe%20I%20Terra%20Ambiental.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_506.924_2010%20Areal%20PCH%20Piabanha%20Quanta.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_511.069_2011%20Itabora%C3%AD%20Processamento%20de%20G%C3%A1s%20Natural-Lubrificante%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2012/E_07_511.196_2011%20Maric%C3%A1%20Loteamento%20S%C3%A3o%20Jos%C3%A9%20Desenvolvimento%20Imobili%C3%A1rio.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_002.1325_2013%20Maca%C3%A9%20Terminal%20Portu%C3%A1rio%20TEPOR.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_002.7033_2013%20Rio%20de%20Janeiro%20Nova%20Via%20Rodovi%C3%A1ria%20e%20Ciclovi%C3%A1ria%20GEO-RIO.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_002.9010_2013%20Maca%C3%A9%20Amplia%C3%A7%C3%A3o%20Loteamento%20Industrial%20BellaVista.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_500.090_2010%20Arraial%20do%20Cabo%20Edfica%C3%A7%C3%A3o%20de%20Hotelaria%20Ecoresort.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_503.536_2011%20Cabo%20Frio%20Extra%C3%A7%C3%A3o%20de%20Areia%20Minerare.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_503.937_2012%20Rio%20das%20Ostras%20Loteamento%20AlphaVille%20Urbanismo.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_508.365_2012%20Cachoeira%20de%20Macac%C3%BA%20Barragem%20Guapia%C3%A7u%20SEA.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_508.580_2010%20Itaperuna%20Extra%C3%A7%C3%A3o%20de%20M%C3%A1rmore%20Comercial%20Santa%20Id%C3%A1lia.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_508.780_2011%20Duque%20de%20Caxias%20Aterro%20de%20Res%C3%ADduos%20CMX3.7z` | Geral | OK |
-| ❌ QUEBRADO | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_509.492_2011%20Belford%20Roxo%20Tratamento%20e%20Disposi%C3%A7%C3%A3o%20de%20Res%C3%ADduos%20Bob%20Ambiemtal.7z` | Geral | QUEBRADO |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_509.697_2012%20Cabo%20Frio%20Loteamento%20Alphaville%20Horizon%2035.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_511.525_2011%20S%C3%A3o%20Franc.%20de%20Itabapoana%20Terminal%20Cana%C3%A3%20Porto%20Norte%20Fluminence.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2013/E_07_512.045_2011%20Patr%C3%B3polis%20Loteamento%20JCN%20Patrimonial.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_002.2139_2014%20Maca%C3%A9%20Loteamento%20Alta%20Villa%20Maca%C3%A9%20Empreendimentos.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_002.2755_2014%20Volta%20Redonda%20Aterro%20Classe%20II%20CSN.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_002.3752_2013%20Niter%C3%B3i%20Corredor%20Transoce%C3%A2nico%20Prefeitura%20de%20Niter%C3%B3i.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_201.639_2008%20Itagua%C3%AD%20Expans%C3%A3o%20Pier%20TECAR%20CSN.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_501.978_2012%20Maca%C3%A9%20Complexo%20Log%C3%ADstico%20e%20Industrial%20CLIMA%20Agrivale.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_502.755_2011%20Maric%C3%A1%20Empreendimento%20Imobili%C3%A1rio%20IDB%20Brasil.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_503.139_2012%20Maric%C3%A1%20Terminal%20Portu%C3%A1rio%20DTA%20Engenharia.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_507.779_2012%20Cabo%20Frio%20Extra%C3%A7%C3%A3o%20de%20Areia%20Mineradora%20Ara%C3%A7%C3%A1.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_507.965_2012%20Maca%C3%A9%20PCH%20Glic%C3%A9rio%20Quanta%20Gera%C3%A7%C3%A3o%20S.A.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_510.556_2010%20S%C3%A3o%20Jo%C3%A3o%20de%20Meriti%20Loteamento%20Green%20Park.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2014/E_07_511.315_2011%20Duque%20de%20Caxias%20Readequa%C3%A7%C3%A3o%20das%20Linhas%20TECAM%20REDUC%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_002.00212_2015%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Usina%20Termel%C3%A9trica%20G%C3%A1s%20Natural%20A%C3%A7u%20S.A..7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_002.01601.2015%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Dragagem%20de%20Canal%20Porto%20do%20A%C3%A7u%20Opera%C3%A7%C3%B5es.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_002.15138_2014%20Maric%C3%A1%20Loteamento%20SP%2044%20Empreendimentos.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_002.7236_2015%20Rio%20de%20Janeiro%20Dragagem%20Complexo%20Lagunar%20Barra%20JPA%20INEA.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_002.759_2014%20Tr%C3%AAs%20Rios%20Central%20de%20Tratamento-Disposi%C3%A7%C3%A3o%20Res%C3%ADduos%20EMPESA.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_002.7646_2014%20Maca%C3%A9%20Aterro%20Sanit%C3%A1rio%20Zadar.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2023/05/EIA-CTDRS-TR-V-17092015.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_002.8569_2014%20S%C3%A3o%20Pedro%20da%20Aldeia%20Amplia%C3%A7%C3%A3o%20Aterro%20Sanit%C3%A1rio%20Dois%20Arcos.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_200.179.1990%20Volta%20Redonda%20F%C3%A1brica%20de%20Oxig%C3%AAnio%20CSN.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_200.180_1990%20Volta%20Redonda%20Termoel%C3%A9trica%20CSN.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_501.978_2012%20Maca%C3%A9%20Complexo%20Log%C3%ADstico%20e%20Industrial%20Agrivale.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_508.365_2012%20Cachoeira%20de%20Macac%C3%BA%20Barragem%20Guapi-A%C3%A7u%20SEA.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2015/E_07_510.998_2011%20Paracambi%20Condom%C3%ADnio%20Industrial%20Prefeitura%20Paracambi.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2016/E_07_505.510_2010%20Maca%C3%A9%20Amplia%C3%A7%C3%A3o%20Terminal%20Cabi%C3%BAnas%20Petrobr%C3%A1s.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2017/E_07_002.10501_2015%20Campos%20dos%20Goytacazes%20Usina%20Termoel%C3%A9trica%20Rolugi.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2017/E_07_002.216.2016%20Resende%20Tratamento%20de%20Res%C3%ADduos%20CJT%20Engenharia.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2017/E_07_002.3065_2016%20Barra%20Mansa%20Aterro%20Classe%20I%20CTR%20Barra%20Mansa%20S.A.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2017/E_07_002.5084_2016%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Gasoduto%20G%C3%A1s%20Natural%20A%C3%A7u.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2017/E_07_002.5657_2016%20S%C3%A3o%20Jo%C3%A3o%20da%20Barra%20Terminal%20de%20Regaseifica%C3%A7%C3%A3o%20G%C3%A1s%20Natural%20A%C3%A7u.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2017/E_07_511.415_2010%20Rio%20de%20Janeiro%20URE%20Caju%20CICLUS.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2018/E_07_002.1325_2013%20Maca%C3%A9%20Terminal%20Portu%C3%A1rio%20TEPOR.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2018/E_07_002.11386_2015%20Itagua%C3%AD%20Obras%20de%20Expan%C3%A7%C3%A3o%20TECON.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/2019/EIA-RIMA%20-%20Projeto%20de%20restaura%C3%A7%C3%A3o%20da%20circula%C3%A7%C3%A3o%20hidrodin%C3%A2mica%20e%20revitaliza%C3%A7%C3%A3o%20ambiental%20dos%20munic%C3%ADpios%20de%20Niter%C3%B3i%20e%20S%C3%A3o%20Gon%C3%A7alo..zip` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2019/09/EIA_LT_MarlimAzul_ArquivoUnico.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2019/12/1.-Volumes.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2019/12/2.-Anexos.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2019/12/RIMA-Autodromo.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/02/Complementa%C3%A7%C3%A3o-2020.7z` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/07/Volume-III-EIA-LT-A%C3%A7u-Campos-2.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/02/EIA_COMPLETO_BR_C.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/07/RIMA_SPOT.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/03/2__EIA_Completo_compressed.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/09/EIA-VOLUME-123-E-4_compressed.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/09/RIMA_compressed.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2022/05/Relat%C3%B3rio-Consolidado-do-ECQ-de-Barrinha-Final%C3%ADssimo.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/09/EIA_COMPLETO.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2020/09/RIMA_alta.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/05/Resposta-%C3%A0-Notifica%C3%A7%C3%A3o-CEAMNOT-01133699.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/EIA%20-%20PCH%20MACAE.zip` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2022/09/2421_EIA_SSP_Vol.Unico_ass.pdf` | Geral | OK |
-| ✅ OK | `http://www.inea.rj.gov.br/wp-content/uploads/2022/09/RIMA_SSP.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/Hub_H2_Derivados_Baixo_Carbono_PDA_EIA-RIMA.zip` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA-RIMA/RIMA_Hub_H2_Derivados_Baixo_Carbono_PDA.zip` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/02/RIMA-TERRANOBRE.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/downloads/EIA_Parque_Termoel%C3%A9trico_GasLub-V_Final.zip` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/04/VAST_RIMA_Rev1_DIGITAL.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/04/22553579_00_RPT_Inea_rev00-1.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/02/EIA_00_Unificado_revisado-pdf.io_compressed.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/02/E_07_00263142019_RIMA.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/02/1.-EIA_PCH_BoaVista.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/02/2.-Rima_PCH_BoaVista.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/10/EIA-RIMA-TFFN-REVISADO-2024.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2026/01/EIA-CEDRO.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2026/01/RIMA_CEDRO.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2025/07/EIA-COMPACTADO.zip` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2026/03/RIMA-Parque-Recreio.pdf` | Geral | OK |
-| ❓ INCONSISTENTE | `https://michelimoscon.blob.core.windows.net/micheli/EIA_RIMA_Hub%20Ferro%20Met%C3%A1lico%20-%20Porto%20do%20A%C3%A7u.rar` | Geral | INCONSISTENTE |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2025/09/DOC.-02_RIMA-do-Hub-de-Ferro-Met%C3%A1lico_rev.01.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2025/07/02_PARQUE-RECREIO-AP_30_07_25.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2025/01/01_TFFN-EMPREENDIMENTOS-PARTICIPA%C3%87%C3%95ES-AP_11_12_24.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2024/08/edital-petrobras.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2023/11/05_Edital_Porto-do-A%C3%A7u_AP-Hibrida.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2019/09/Transcri%C3%A7%C3%A3o-Completa-Audi%C3%AAncia-P%C3%BAblica-TEPOR.pdf` | Geral | OK |
-| ✅ OK | `https://www.inea.rj.gov.br/wp-content/uploads/2019/09/ATA-Audi%C3%AAncia-P%C3%BAblica-TEPOR-2018.pdf` | Geral | OK |
 | ✅ OK | `https://www.gov.br/fazenda/gabinete-do-ministro` | Ministério da Fazenda | OK |
 | ✅ OK | `https://www.gov.br/fazenda/secretaria-especial-da-re` | Ministério da Fazenda | OK |
 | ✅ OK | `https://www.gov.br/fazenda/secretaria-do-tesouro-nac` | Ministério da Fazenda | OK |
@@ -11181,8 +10753,6 @@
 | ✅ OK | `https://www.gov.br/mma/pt-br/assuntos/prevencao-e-controle-do-desmatamento` | Plano de Ação para Prevenção e Controle do Desmatamento (PPCDAm) | OK |
 | ✅ OK | `https://www.gov.br/mma/noticias` | MMA e IBAMA intensificam fiscalização preventiva contra incêndios no Pantanal e Cerrado | OK |
 | ❌ QUEBRADO | `https://www.gov.br/transportes/secretaria-nacional-de-tr` | Ministério dos Transportes | QUEBRADO |
-| ❌ QUEBRADO | `https://www.gov.br/transportes/departamento-nacional-de` | Ministério dos Transportes | QUEBRADO |
-| ❌ QUEBRADO | `https://www.gov.br/transportes/agencia-nacional-de-trans` | Ministério dos Transportes | QUEBRADO |
 | ✅ OK | `https://www.gov.br/transportes/pt-br/assuntos/transporte-terrestre/pnl` | Plano Nacional de Logística (PNL 2035) | OK |
 | ❌ QUEBRADO | `https://www.gov.br/transportes/noticias` | Ministério dos Transportes entrega novos trechos duplicados e avança leilões rodoviários | QUEBRADO |
 | ✅ OK | `https://www.gov.br/cidades/secretaria-nacional-de-ha` | Ministério das Cidades | OK |
@@ -11193,22 +10763,12 @@
 | ✅ OK | `https://www.gov.br/cidades/pt-br/assuntos/saneamento-ambiental` | Plano Nacional de Saneamento Básico (PLANSAB) | OK |
 | ✅ OK | `https://www.gov.br/cidades/pt-br/assuntos/habitacao` | Manual do Programa Minha Casa, Minha Vida (Portaria MCid 725/2023) | OK |
 | ✅ OK | `https://www.gov.br/cidades/noticias` | Ministério das Cidades autoriza contratação de novas moradias e obras de prevenção a encostas | OK |
-| ❌ QUEBRADO | `https://www.fazenda.mg.gov.br/gabinete-do-secretario` | Secretaria de Estado de Fazenda de Minas Gerais | QUEBRADO |
-| ❌ QUEBRADO | `https://www.fazenda.mg.gov.br/subsecretaria-da-receita` | Secretaria de Estado de Fazenda de Minas Gerais | QUEBRADO |
-| ❌ QUEBRADO | `https://www.fazenda.mg.gov.br/subsecretaria-do-tesouro` | Secretaria de Estado de Fazenda de Minas Gerais | QUEBRADO |
-| ❌ QUEBRADO | `https://www.fazenda.mg.gov.br/conselho-de-contribuintes` | Secretaria de Estado de Fazenda de Minas Gerais | QUEBRADO |
 | ✅ OK | `https://www.fazenda.mg.gov.br` | Secretaria de Estado de Fazenda de Minas Gerais | OK |
 | ✅ OK | `https://www.transparencia.mg.gov.br/` | Secretaria de Estado de Fazenda de Minas Gerais | OK |
 | ❓ INCONSISTENTE | `https://fazenda.mg.gov.br/transparencia/gestao-fiscal/` | Relatório de Gestão Fiscal de Minas Gerais (RGF/SEF-MG) | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://fazenda.mg.gov.br/municipios/repasses/` | Demonstrativo Mensal de Repasses Constitucionais aos Municípios | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.saude.mg.gov.br/subsecretaria-de-acesso-a` | Secretaria de Estado de Saúde de Minas Gerais | QUEBRADO |
-| ❌ QUEBRADO | `https://www.saude.mg.gov.br/subsecretaria-de-vigilanc` | Secretaria de Estado de Saúde de Minas Gerais | QUEBRADO |
 | ✅ OK | `https://www.saude.mg.gov.br` | Secretaria de Estado de Saúde de Minas Gerais | OK |
 | ❌ QUEBRADO | `https://saude.mg.gov.br/legislacao` | Resolução SES/MG nº 8.950/2024 (Cofinanciamento da Rede Regional) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.meioambiente.mg.gov.br/fundacao-estadual-do-meio` | Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável de MG | QUEBRADO |
-| ❌ QUEBRADO | `https://www.meioambiente.mg.gov.br/instituto-estadual-de-flo` | Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável de MG | QUEBRADO |
-| ❌ QUEBRADO | `https://www.meioambiente.mg.gov.br/instituto-mineiro-de-gest` | Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável de MG | QUEBRADO |
-| ❌ QUEBRADO | `https://www.meioambiente.mg.gov.br/copam-conselho-estadual-d` | Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável de MG | QUEBRADO |
 | ✅ OK | `https://meioambiente.mg.gov.br/copam` | Regimento do COPAM e Resoluções SEMAD/FEAM/IEF | OK |
 | ❌ QUEBRADO | `https://meioambiente.mg.gov.br/barragens` | Relatório de Gestão da Segurança de Barragens de Mineração (FEAM) | QUEBRADO |
 | ❌ QUEBRADO | `https://prefeitura.pbh.gov.br/saude/atencao-primaria-a-saude` | Secretaria Municipal de Saúde de Belo Horizonte | QUEBRADO |
@@ -11226,21 +10786,16 @@
 | ✅ OK | `https://www.camara.leg.br/transparencia/` | Câmara dos Deputados | OK |
 | ✅ OK | `https://www.camara.leg.br/transparencia` | Portal da Transparência: Cota Parlamentar (CEAP) | OK |
 | ✅ OK | `https://www.camara.leg.br/noticias` | Câmara aprova regime de urgência para matérias orçamentárias e de segurança pública | OK |
-| ❌ QUEBRADO | `https://www.senado.leg.br/plenario-do-senado` | Senado Federal | QUEBRADO |
-| ❌ QUEBRADO | `https://www.senado.leg.br/comissao-de-assuntos-econ` | Senado Federal | QUEBRADO |
-| ❌ QUEBRADO | `https://www.senado.leg.br/sabatina-de-autoridades` | Senado Federal | QUEBRADO |
-| ❌ QUEBRADO | `https://www.senado.leg.br/advocacia-do-senado-e-con` | Senado Federal | QUEBRADO |
 | ✅ OK | `https://www12.senado.leg.br/transparencia` | Senado Federal | OK |
 | ✅ OK | `https://legis.senado.leg.br/legislacao/ListaTextoIntegral.action?id=214041` | Regimento Interno do Senado Federal (RISF) | OK |
 | ✅ OK | `https://www12.senado.leg.br/noticias` | Senado debate proposta de renegociação das dívidas dos estados e pacto federativo | OK |
-| ❌ QUEBRADO | `https://www.almg.gov.br/conheca/regimento-interno/` | Regimento Interno da Assembleia Legislativa de Minas Gerais | QUEBRADO |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/plenario-amynthas-de-barr` | Câmara Municipal de Belo Horizonte | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/comissao-de-legislacao-e` | Câmara Municipal de Belo Horizonte | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/comissao-de-orcamento-e-f` | Câmara Municipal de Belo Horizonte | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/cpis-municipais` | Câmara Municipal de Belo Horizonte | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br` | Câmara Municipal de Belo Horizonte | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/legislacao/regimento-interno` | Regimento Interno da Câmara Municipal de Belo Horizonte | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/comunicacao/noticias` | CMBH realiza audiência pública sobre subsídio ao transporte e qualidade das linhas de ônibus | INCONSISTENTE |
+| ❌ QUEBRADO | `https://www.cmbh.mg.gov.br/plenario-amynthas-de-barr` | Câmara Municipal de Belo Horizonte | QUEBRADO |
+| ❌ QUEBRADO | `https://www.cmbh.mg.gov.br/comissao-de-legislacao-e` | Câmara Municipal de Belo Horizonte | QUEBRADO |
+| ❌ QUEBRADO | `https://www.cmbh.mg.gov.br/comissao-de-orcamento-e-f` | Câmara Municipal de Belo Horizonte | QUEBRADO |
+| ❌ QUEBRADO | `https://www.cmbh.mg.gov.br/cpis-municipais` | Câmara Municipal de Belo Horizonte | QUEBRADO |
+| ✅ OK | `https://www.cmbh.mg.gov.br` | Câmara Municipal de Belo Horizonte | OK |
+| ❌ QUEBRADO | `https://www.cmbh.mg.gov.br/legislacao/regimento-interno` | Regimento Interno da Câmara Municipal de Belo Horizonte | QUEBRADO |
+| ✅ OK | `https://www.cmbh.mg.gov.br/comunicacao/noticias` | CMBH realiza audiência pública sobre subsídio ao transporte e qualidade das linhas de ônibus | OK |
 | ✅ OK | `https://portal.stf.jus.br/plenario-do-stf-11-minist` | Supremo Tribunal Federal | OK |
 | ✅ OK | `https://portal.stf.jus.br/primeira-turma-5-ministro` | Supremo Tribunal Federal | OK |
 | ✅ OK | `https://portal.stf.jus.br/segunda-turma-5-ministros` | Supremo Tribunal Federal | OK |
@@ -11267,23 +10822,12 @@
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/api/v1/Jornal/ObterEdicaoPorDataPublicacao?dataPublicacao=2026-10-14` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/api/v1/Jornal/ObterEdicaoPorDataPublicacao?dataPublicacao=2026-10-15` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/api/v1/Jornal/ObterEdicaoPorDataPublicacao?dataPublicacao=2026-11-10` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/api/v1/Jornal/ObterEdicaoPorDataPublicacao?dataPublicacao=2026-11-18` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/api/v1/Jornal/ObterEdicaoPorDataPublicacao?dataPublicacao=2026-11-19` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/api/v1/Jornal/ObterEdicaoPorDataPublicacao?dataPublicacao=2026-11-20` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/api/v1/Jornal/ObterEdicaoPorDataPublicacao?dataPublicacao=2026-11-28` | Geral | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.cnj.jus.br/sobre-o-cnj/composicao-do-cnj/` | Conselho Nacional de Justiça | QUEBRADO |
-| ❌ QUEBRADO | `https://www.cnj.jus.br/sessoes-do-plenario/` | Conselho Nacional de Justiça | QUEBRADO |
 | ✅ OK | `https://www.cnj.jus.br/sobre-o-cnj/secretaria-geral/` | Conselho Nacional de Justiça | OK |
 | ✅ OK | `https://www.cnj.jus.br/ouvidoria-cnj/` | Conselho Nacional de Justiça | OK |
-| ❌ QUEBRADO | `https://www.cnj.jus.br/corregedoriacnj/fale-com-a-corregedoria/` | Conselho Nacional de Justiça | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/cnj/relatorio-anual-2025.pdf` | Relatório de Gestão e Atividades Institucionais (CNJ 2025/2026) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.cnj.jus.br/estrategia` | Plano Estratégico e Diretrizes de Transparência Cidadã (CNJ) | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/cnj/planejamento-2026.pdf` | Plano Estratégico e Diretrizes de Transparência Cidadã (CNJ) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.cnmp.mp.br/presidencia-direcao-geral` | Conselho Nacional do Ministério Público | QUEBRADO |
-| ❌ QUEBRADO | `https://www.cnmp.mp.br/plenario-turmas` | Conselho Nacional do Ministério Público | QUEBRADO |
-| ❌ QUEBRADO | `https://www.cnmp.mp.br/secretaria-geral` | Conselho Nacional do Ministério Público | QUEBRADO |
 | ❓ INCONSISTENTE | `https://ouvidoria.cnmp.mp.br/` | Conselho Nacional do Ministério Público | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.cnmp.mp.br/portal/institucional/corregedoria-nacional` | Conselho Nacional do Ministério Público | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/cnmp/relatorio-anual-2025.pdf` | Relatório de Gestão e Atividades Institucionais (CNMP 2025/2026) | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.cnmp.jus.br/estrategia` | Plano Estratégico e Diretrizes de Transparência Cidadã (CNMP) | INCONSISTENTE |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/cnmp/planejamento-2026.pdf` | Plano Estratégico e Diretrizes de Transparência Cidadã (CNMP) | QUEBRADO |
@@ -11350,7 +10894,6 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpba/balanco-atendimentos-2026.pdf` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Bahia | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.ba.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpba/recomendacao-cameras-2026.pdf` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ce.def.br/defensoria-geral` | Defensoria Pública do Estado de Ceará | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.ce.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Ceará | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.ce.def.br/nucleo-de-execucao-penal` | Defensoria Pública do Estado de Ceará | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.ce.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Ceará | QUEBRADO |
@@ -11395,18 +10938,18 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpgo/balanco-atendimentos-2026.pdf` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Goiás | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.go.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpgo/recomendacao-cameras-2026.pdf` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/defensoria-geral` | Defensoria Pública do Estado de Maranhão | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Maranhão | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/defensoria-geral` | Defensoria Pública do Estado de Maranhão | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Maranhão | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.defensoria.ma.def.br/nucleo-de-execucao-penal` | Defensoria Pública do Estado de Maranhão | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Maranhão | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/balcao-cidadao` | Defensoria Pública do Estado de Maranhão | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/ouvidoria` | Defensoria Pública do Estado de Maranhão | QUEBRADO |
-| ✅ OK | `https://www.defensoria.ma.def.br/corregedoria` | Defensoria Pública do Estado de Maranhão | OK |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Maranhão | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/balcao-cidadao` | Defensoria Pública do Estado de Maranhão | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/ouvidoria` | Defensoria Pública do Estado de Maranhão | INCONSISTENTE |
+| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/corregedoria` | Defensoria Pública do Estado de Maranhão | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpma/inspecao-prisional-2025.pdf` | Relatório de Inspeção nos Estabelecimentos Penais de Maranhão (NUDEP/DPMA) | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.ma.def.br/atuacao/moradia-coletiva` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpma/acao-moradia-2025.pdf` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpma/balanco-atendimentos-2026.pdf` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Maranhão | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.ma.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.defensoria.ma.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | INCONSISTENTE |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpma/recomendacao-cameras-2026.pdf` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
 | ✅ OK | `https://defensoria.mg.def.br/conselho-superior/` | Defensoria Pública do Estado de Minas Gerais | OK |
 | ↪️ REDIRECT | `https://defensoria.mg.def.br/corregedoria/` | Defensoria Pública do Estado de Minas Gerais | REDIRECT |
@@ -11444,11 +10987,6 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpmt/balanco-atendimentos-2026.pdf` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Mato Grosso | QUEBRADO |
 | ✅ OK | `https://www.defensoria.mt.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | OK |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpmt/recomendacao-cameras-2026.pdf` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.pa.def.br/defensoria-geral` | Defensoria Pública do Estado de Pará | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.pa.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Pará | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.pa.def.br/nucleo-de-execucao-penal` | Defensoria Pública do Estado de Pará | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.pa.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Pará | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.pa.def.br/balcao-cidadao` | Defensoria Pública do Estado de Pará | QUEBRADO |
 | ✅ OK | `https://www.defensoria.pa.def.br/ouvidoria` | Defensoria Pública do Estado de Pará | OK |
 | ✅ OK | `https://www.defensoria.pa.def.br/corregedoria` | Defensoria Pública do Estado de Pará | OK |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dppa/inspecao-prisional-2025.pdf` | Relatório de Inspeção nos Estabelecimentos Penais de Pará (NUDEP/DPPA) | QUEBRADO |
@@ -11574,31 +11112,31 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dprs/balanco-atendimentos-2026.pdf` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Rio Grande do Sul | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.rs.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dprs/recomendacao-cameras-2026.pdf` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/defensoria-geral` | Defensoria Pública do Estado de Santa Catarina | QUEBRADO |
-| ↪️ REDIRECT | `https://www.defensoria.sc.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Santa Catarina | REDIRECT |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/nucleo-de-execucao-penal` | Defensoria Pública do Estado de Santa Catarina | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Santa Catarina | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/balcao-cidadao` | Defensoria Pública do Estado de Santa Catarina | QUEBRADO |
-| ↪️ REDIRECT | `https://www.defensoria.sc.def.br/ouvidoria` | Defensoria Pública do Estado de Santa Catarina | REDIRECT |
-| ↪️ REDIRECT | `https://www.defensoria.sc.def.br/corregedoria` | Defensoria Pública do Estado de Santa Catarina | REDIRECT |
+| ✅ OK | `https://www.defensoria.sc.def.br/defensoria-geral` | Defensoria Pública do Estado de Santa Catarina | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Santa Catarina | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/nucleo-de-execucao-penal` | Defensoria Pública do Estado de Santa Catarina | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Santa Catarina | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/balcao-cidadao` | Defensoria Pública do Estado de Santa Catarina | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/ouvidoria` | Defensoria Pública do Estado de Santa Catarina | OK |
+| ✅ OK | `https://www.defensoria.sc.def.br/corregedoria` | Defensoria Pública do Estado de Santa Catarina | OK |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpsc/inspecao-prisional-2025.pdf` | Relatório de Inspeção nos Estabelecimentos Penais de Santa Catarina (NUDEP/DPSC) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/atuacao/moradia-coletiva` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | QUEBRADO |
+| ✅ OK | `https://www.defensoria.sc.def.br/atuacao/moradia-coletiva` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | OK |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpsc/acao-moradia-2025.pdf` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpsc/balanco-atendimentos-2026.pdf` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Santa Catarina | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.sc.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
+| ✅ OK | `https://www.defensoria.sc.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | OK |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpsc/recomendacao-cameras-2026.pdf` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/defensoria-geral` | Defensoria Pública do Estado de Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/nucleo-de-execucao-penal` | Defensoria Pública do Estado de Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/balcao-cidadao` | Defensoria Pública do Estado de Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/ouvidoria` | Defensoria Pública do Estado de Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/corregedoria` | Defensoria Pública do Estado de Sergipe | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/defensoria-geral` | Defensoria Pública do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/nucleo-de-execucao-penal` | Defensoria Pública do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/ouvidoria-geral-externa` | Defensoria Pública do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/balcao-cidadao` | Defensoria Pública do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/ouvidoria` | Defensoria Pública do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/corregedoria` | Defensoria Pública do Estado de Sergipe | INCONSISTENTE |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpse/inspecao-prisional-2025.pdf` | Relatório de Inspeção nos Estabelecimentos Penais de Sergipe (NUDEP/DPSE) | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/atuacao/moradia-coletiva` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/atuacao/moradia-coletiva` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | INCONSISTENTE |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpse/acao-moradia-2025.pdf` | Ação Coletiva de Regularização Fundiária e Suspensão de Despejo em Comunidade Periférica | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpse/balanco-atendimentos-2026.pdf` | Balanço Anual de Atendimento e Litigância Estratégica da Defensoria Pública de Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.defensoria.se.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.defensoria.se.def.br/recomendacao-seguranca-2026` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | INCONSISTENTE |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/dpse/recomendacao-cameras-2026.pdf` | Recomendação Conjunta sobre Uso de Câmeras Corporais e Protocolos de Abordagem Policial | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.sp.def.br/defensoria-geral` | Defensoria Pública do Estado do São Paulo | QUEBRADO |
 | ❌ QUEBRADO | `https://www.defensoria.sp.def.br/nucleo-de-direitos-humano` | Defensoria Pública do Estado do São Paulo | QUEBRADO |
@@ -11709,6 +11247,7 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpes/acp-saude-2025.pdf` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpes/inspecao-cnmp-2025.pdf` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPES | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpes/noticia-gaeco-2026.html` | Operação do GAECO do MPES combate desvios em licitações de transporte público escolar | QUEBRADO |
+| ↪️ REDIRECT | `https://www.mpf.mp.br/pgr` | Ministério Público Federal | REDIRECT |
 | ❌ QUEBRADO | `https://www.mpf.mp.br/atuacao-tematica` | Ministério Público Federal | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpf.mp.br/pgr/institucional/organograma` | Ministério Público Federal | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mpf.mp.br/servicos/ouvidoria` | Ministério Público Federal | QUEBRADO |
@@ -11770,14 +11309,14 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppb/acp-saude-2025.pdf` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppb/inspecao-cnmp-2025.pdf` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPPB | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppb/noticia-gaeco-2026.html` | Operação do GAECO do MPPB combate desvios em licitações de transporte público escolar | QUEBRADO |
-| ✅ OK | `https://www.mppe.mp.br/corregedoria-geral-do-mp` | Ministério Público do Estado de Pernambuco | OK |
-| ✅ OK | `https://www.mppe.mp.br/centros-de-apoio-operacio` | Ministério Público do Estado de Pernambuco | OK |
-| ✅ OK | `https://www.mppe.mp.br/gaeco` | Ministério Público do Estado de Pernambuco | OK |
-| ✅ OK | `https://www.mppe.mp.br/ouvidoria-do-mp` | Ministério Público do Estado de Pernambuco | OK |
-| ✅ OK | `https://www.mppe.mp.br/atendimento` | Ministério Público do Estado de Pernambuco | OK |
-| ✅ OK | `https://www.mppe.mp.br/corregedoria` | Ministério Público do Estado de Pernambuco | OK |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/corregedoria-geral-do-mp` | Ministério Público do Estado de Pernambuco | QUEBRADO |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/centros-de-apoio-operacio` | Ministério Público do Estado de Pernambuco | QUEBRADO |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/gaeco` | Ministério Público do Estado de Pernambuco | QUEBRADO |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/ouvidoria-do-mp` | Ministério Público do Estado de Pernambuco | QUEBRADO |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/atendimento` | Ministério Público do Estado de Pernambuco | QUEBRADO |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/corregedoria` | Ministério Público do Estado de Pernambuco | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppe/tac-ambiental-2025.pdf` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Pernambuco | QUEBRADO |
-| ✅ OK | `https://www.mppe.mp.br/atuacao/saude/acp-farmacia` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | OK |
+| ❌ QUEBRADO | `https://www.mppe.mp.br/atuacao/saude/acp-farmacia` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppe/acp-saude-2025.pdf` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppe/inspecao-cnmp-2025.pdf` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPPE | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppe/noticia-gaeco-2026.html` | Operação do GAECO do MPPE combate desvios em licitações de transporte público escolar | QUEBRADO |
@@ -11804,7 +11343,7 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppr/inspecao-cnmp-2025.pdf` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPPR | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mppr/noticia-gaeco-2026.html` | Operação do GAECO do MPPR combate desvios em licitações de transporte público escolar | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mprj.mp.br/corregedoria-geral-do-mp` | Ministério Público do Estado do Rio de Janeiro | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mprj.mp.br/centros-de-apoio-operacio` | Ministério Público do Estado do Rio de Janeiro | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.mprj.mp.br/centros-de-apoio-operacio` | Ministério Público do Estado do Rio de Janeiro | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.mprj.mp.br/gaeco` | Ministério Público do Estado do Rio de Janeiro | QUEBRADO |
 | ❌ QUEBRADO | `https://www.mprj.mp.br/ouvidoria-do-mp` | Ministério Público do Estado do Rio de Janeiro | QUEBRADO |
 | ✅ OK | `https://www.mprj.mp.br/atendimento` | Ministério Público do Estado do Rio de Janeiro | OK |
@@ -11858,9 +11397,15 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpsc/acp-saude-2025.pdf` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpsc/inspecao-cnmp-2025.pdf` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPSC | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpsc/noticia-gaeco-2026.html` | Operação do GAECO do MPSC combate desvios em licitações de transporte público escolar | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpse.mp.br/centros-de-apoio-operacio` | Ministério Público do Estado de Sergipe | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/corregedoria-geral-do-mp` | Ministério Público do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/centros-de-apoio-operacio` | Ministério Público do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/gaeco` | Ministério Público do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/ouvidoria-do-mp` | Ministério Público do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/atendimento` | Ministério Público do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/ouvidoria` | Ministério Público do Estado de Sergipe | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/corregedoria` | Ministério Público do Estado de Sergipe | INCONSISTENTE |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpse/tac-ambiental-2025.pdf` | Termo de Ajustamento de Conduta (TAC) para Recuperação Hídrica e Proteção Florestal em Sergipe | QUEBRADO |
-| ❌ QUEBRADO | `https://www.mpse.mp.br/atuacao/saude/acp-farmacia` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.mpse.mp.br/atuacao/saude/acp-farmacia` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | INCONSISTENTE |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpse/acp-saude-2025.pdf` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpse/inspecao-cnmp-2025.pdf` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPSE | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpse/noticia-gaeco-2026.html` | Operação do GAECO do MPSE combate desvios em licitações de transporte público escolar | QUEBRADO |
@@ -11888,6 +11433,7 @@
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpto/acp-saude-2025.pdf` | Ação Civil Pública para Fornecimento Contínuo de Medicamentos de Alto Custo no SUS | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpto/inspecao-cnmp-2025.pdf` | Relatório da Corregedoria Nacional do Ministério Público (CNMP) sobre o MPTO | QUEBRADO |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/mpto/noticia-gaeco-2026.html` | Operação do GAECO do MPTO combate desvios em licitações de transporte público escolar | QUEBRADO |
+| ↪️ REDIRECT | `https://portal.stf.jus.br/textos/verTexto.asp?servico=sobreStfComposicaoComposicao` | Supremo Tribunal Federal | REDIRECT |
 | ✅ OK | `https://portal.stf.jus.br/sessoes/` | Supremo Tribunal Federal | OK |
 | ✅ OK | `https://portal.stf.jus.br/ouvidoria/` | Supremo Tribunal Federal | OK |
 | ❌ QUEBRADO | `https://arquivos.controlepopular.com.br/justica/stf/relatorio-anual-2025.pdf` | Relatório de Gestão e Atividades Institucionais (STF 2025/2026) | QUEBRADO |
@@ -12675,6 +12221,7 @@
 | ❓ INCONSISTENTE | `https://balcaovirtual.tjmg.jus.br/unidade/varzea-da-palma` | Vara Única da Comarca de Várzea da Palma | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://balcaovirtual.tjmg.jus.br/unidade/aguas-formosas` | 1ª Vara Cível, Criminal e da Infância de Águas Formosas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://balcaovirtual.tjmg.jus.br/unidade/aguas-formosas-2` | 2ª Vara Cível e Criminal de Águas Formosas | INCONSISTENTE |
+| ❌ QUEBRADO | `https://balcaovirtual.tjac.jus.br/atendimento` | 1ª Vara Cível e Criminal da Comarca de Cruzeiro do Sul | QUEBRADO |
 | ❓ INCONSISTENTE | `https://balcaovirtual.trt14.jus.br/atendimento` | Vara do Trabalho de Rio Branco | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://balcaovirtual.tjal.jus.br/atendimento` | 1ª Vara Cível e Criminal da Comarca de Arapiraca | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://balcaovirtual.trt19.jus.br/atendimento` | Vara do Trabalho de Arapiraca | INCONSISTENTE |
@@ -12839,6 +12386,44 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=374995&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=179258&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=239891&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=284349&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=14136&sequencial=5&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=268450&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=272256&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=118952&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=166103&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=72861&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=156560&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=129992&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=71583&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=271732&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=243402&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=268019&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=331142&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=444630&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=302668&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=379886&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=363697&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=375078&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=375620&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=363689&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=268001&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=263512&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=156002&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=489557&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=500693&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=267916&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=444674&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=121479&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=78166&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=374672&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=49104&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=390837&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=476368&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=273310&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=334981&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=19504&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=26200&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=337407&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=300751&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=286590&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13048,19 +12633,19 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=381304&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=348334&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=300105&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=316438&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=6013&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=385494&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=494556&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=363833&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=493898&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=437923&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=376327&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=390638&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=234313&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=494165&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=238971&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=399846&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=316438&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=6013&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=385494&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=494556&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=363833&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=493898&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=437923&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=376327&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=390638&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=234313&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=494165&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=238971&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=399846&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=337458&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=332560&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=310079&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13158,7 +12743,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=264584&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=213861&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=444655&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=89962&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=409216&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=48715&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=471964&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13232,19 +12816,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=236916&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=258397&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=399431&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=213469&sequencial=5&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=423009&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=96264&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=436065&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=493265&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=41436&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=356682&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=275113&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=275429&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=19535&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=344007&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=153834&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=379163&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=6380&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=444524&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=357270&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13312,33 +12883,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=134887&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=356675&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=148357&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=456950&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=407671&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=357112&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=271740&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=332546&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=472594&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=48277&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=274765&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=503610&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=211434&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=275024&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=177625&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=17840&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=422282&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=266986&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=437830&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=245359&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=130621&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=10671&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=271768&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=19414&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=221825&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=379513&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=271400&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=213930&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=241807&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=404061&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=104476&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=594801&sequencial=4&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=302546&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13346,29 +12890,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=267433&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=273081&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=156559&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=152119&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=73625&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=399097&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=252358&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=286233&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=275002&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=302634&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=345996&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=303251&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=260306&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=392369&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=45029&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=391095&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=174368&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=278916&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=273558&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=48721&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=472947&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=474375&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=300017&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=423226&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=270151&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=244923&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=243551&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=16317&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=49454&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13405,26 +12926,8 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=366428&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=357379&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=358646&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=418389&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=354757&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=48262&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=275361&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=144564&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=422478&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=45567&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=340391&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=158557&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=209866&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=243494&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=247576&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=84021&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=274640&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=199366&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=38678&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=359940&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=428006&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=371319&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=363692&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=387794&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=349645&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=9141&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13730,7 +13233,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=349258&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=244422&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=331433&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=409934&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=207970&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=380992&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=357467&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13793,8 +13295,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=155472&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=379753&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=351321&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=87880&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=23395&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=313295&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=330623&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=200910&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -13805,6 +13305,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=331412&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=204766&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=379347&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=409934&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=130628&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=154053&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=374961&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -14017,9 +13518,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=175965&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=500635&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=214063&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=472639&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=38555&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=224245&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=222438&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=444567&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=139856&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -14156,40 +13654,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=77205&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=262576&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=178589&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=376558&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=208389&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=90037&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=374981&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=163691&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=416515&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=300513&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=567847&sequencial=4&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=420807&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=139457&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=308501&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=363717&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=86828&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=263838&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=404378&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=376706&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=49021&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=152343&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=450399&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=357261&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=438045&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=262878&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=207778&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=163659&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=249991&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=477342&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=327046&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=370735&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=242377&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=341500&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=26&codigoOrigem=0&inteiroTeor=true&numero=123020&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=394952&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=379878&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=422561&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=222388&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=363769&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=381851&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -15843,28 +15307,28 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=19091&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=374905&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=449980&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=21648&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=420347&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=497144&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=457417&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=464350&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=321443&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=435811&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=417440&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=462774&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=394560&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=398431&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=355339&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=466917&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=79716&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=391368&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=270542&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=102456&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=483604&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=203001&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=403313&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=478863&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=517247&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=21648&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=420347&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=497144&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=457417&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=464350&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=321443&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=435811&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=417440&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=462774&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=394560&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=398431&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=355339&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=466917&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=79716&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=391368&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=270542&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=102456&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=483604&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=203001&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=403313&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ↪️ REDIRECT | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=478863&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | REDIRECT |
+| ❓ INCONSISTENTE | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=517247&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=380794&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=351680&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=489689&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -17581,6 +17045,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=215261&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=214169&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=212476&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=212266&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=211836&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=128201&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=485961&sequencial=4&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -17744,7 +17209,10 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=28227&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=27921&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=25823&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=241872&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=217286&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=393&inteiroTeor=true&numero=1835&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=336597&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=251631&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=229047&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=258764&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -18131,6 +17599,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=47065&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=278582&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=13992&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=168661&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=277203&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=94638&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=82076&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -18708,6 +18177,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=260647&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=260611&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=260500&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=260160&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=260119&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=260063&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=104670&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -18811,6 +18281,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=42100&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=202606&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=202604&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=200059&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=199234&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=199002&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=197558&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -18846,6 +18317,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=185446&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=185403&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=185392&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=184518&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=183993&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=183066&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=181538&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -18893,6 +18365,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=141846&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=141412&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=140189&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=12&codigoOrigem=24&inteiroTeor=true&numero=139081&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=138918&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=138659&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=138290&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -19121,7 +18594,9 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=20840&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=4091&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=584036&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=150589&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=23&codigoOrigem=0&inteiroTeor=true&numero=674&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=123&inteiroTeor=true&numero=366&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=122222&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=75611&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=95238&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -19138,6 +18613,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=3259&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=228117&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=190747&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=18&codigoOrigem=0&inteiroTeor=true&numero=100524&sequencial=5&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=583164&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=249984&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=10918&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -19353,6 +18829,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=244916&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=66478&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=61645&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=2753&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=64650&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=150730&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=222723&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -19734,6 +19211,10 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=2886&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=2803&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=22&codigoOrigem=0&inteiroTeor=true&numero=2702&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=396&inteiroTeor=true&numero=2242&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=18&codigoOrigem=64&inteiroTeor=true&numero=545&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=17&codigoOrigem=0&inteiroTeor=true&numero=107951&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=10745&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=603745&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=603661&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=603015&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -19791,12 +19272,6 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=583329&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=582565&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=582501&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=538720&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=582237&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=580655&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=580643&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=580617&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
-| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=578836&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=578253&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=576693&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=576686&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -19835,6 +19310,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=71972&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=533332&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=528589&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=20309&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=516586&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=513268&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=537021&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20004,6 +19480,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=531351&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=217877&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=64306&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=18&codigoOrigem=0&inteiroTeor=true&numero=52535&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=509830&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=209971&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=490429&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20034,6 +19511,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=452843&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=231372&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=230660&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=24&inteiroTeor=true&numero=227284&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=225552&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=220422&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=219484&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20242,6 +19720,8 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=37305&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=36479&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=36042&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=35337&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=5&codigoOrigem=34&inteiroTeor=true&numero=35084&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=34064&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=32732&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=32517&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20264,6 +19744,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=25458&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=25053&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=25051&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=313&inteiroTeor=true&numero=24699&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=23923&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=23911&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=23907&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20324,6 +19805,9 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=6778&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=6425&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=5494&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=21&codigoOrigem=0&inteiroTeor=true&numero=36076&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=327&inteiroTeor=true&numero=1605&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=400&inteiroTeor=true&numero=377&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=568964&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=563886&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=563849&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20397,6 +19881,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=514532&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=513586&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=513580&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=62406&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=512413&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=509830&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=508728&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20410,6 +19895,7 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=489416&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=490603&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=481564&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=81214&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=497929&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=494754&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=494581&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20456,11 +19942,14 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=163300&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=160618&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=149875&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=147137&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=146745&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=133243&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=407&inteiroTeor=true&numero=2202&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=16103&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=108847&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=108783&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=245&inteiroTeor=true&numero=14716&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=79901&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=78681&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=78675&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20471,8 +19960,11 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=71199&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=71144&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=71119&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=111164&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=111183&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=68197&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=66548&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=65043&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=61243&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=55783&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=52883&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20480,8 +19972,10 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=52693&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=52686&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=46541&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=45551&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=88113&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=40752&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=9&codigoOrigem=400&inteiroTeor=true&numero=38384&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=38338&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=35720&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=32797&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
@@ -20493,13 +19987,61 @@
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=14454&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=66340&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=12073&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=13&codigoOrigem=342&inteiroTeor=true&numero=10310&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=9882&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=20&codigoOrigem=0&inteiroTeor=true&numero=8430&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=79&inteiroTeor=true&numero=8304&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=13&codigoOrigem=400&inteiroTeor=true&numero=3758&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=400&inteiroTeor=true&numero=1976&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=135845&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=19002&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=65364&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=109096&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=11&codigoOrigem=707&inteiroTeor=true&numero=15883&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=90&inteiroTeor=true&numero=183&sequencial=3&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=8593&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=8537&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=0&inteiroTeor=true&numero=8431&sequencial=0&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=19&codigoOrigem=90&inteiroTeor=true&numero=183&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=15&codigoOrigem=611&inteiroTeor=true&numero=3928&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=611&inteiroTeor=true&numero=3438&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=15&codigoOrigem=570&inteiroTeor=true&numero=2561&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=611&inteiroTeor=true&numero=2083&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=2034&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=2010&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1682&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1681&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1556&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1555&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=16&codigoOrigem=611&inteiroTeor=true&numero=1279&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1235&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=17&codigoOrigem=486&inteiroTeor=true&numero=1172&sequencial=2&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1148&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1018&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1017&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1016&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=1015&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=14&codigoOrigem=611&inteiroTeor=true&numero=984&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=982&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=981&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=980&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=955&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=954&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=953&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=952&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=919&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=918&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=917&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=916&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=915&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=914&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=858&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=857&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=856&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=855&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=854&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=853&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
+| ✅ OK | `https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=10&codigoOrigem=432&inteiroTeor=true&numero=852&sequencial=1&sequencialAcordao=0&ttriCodigo=1` | Geral | OK |
 | ✅ OK | `https://www.stf.jus.br/arquivo/cms/jurisprudenciaSumula/anexo/Enunciados_Sumulas_STF_1_a_736_Completo.pdf` | Geral | OK |
 | ✅ OK | `https://www.tst.jus.br/documents/d/guest/livrointernet-12-pdf` | Geral | OK |
 | ✅ OK | `https://scon.stj.jus.br/docs_internet/VerbetesSTJ.pdf` | Geral | OK |
@@ -20510,12 +20052,10 @@
 | ❌ QUEBRADO | `https://www.almg.gov.br/deputados/conheca-os-deputados/deputado/?id=28882` | Bella Gonçalves | QUEBRADO |
 | ❌ QUEBRADO | `https://www.almg.gov.br/deputados/conheca-os-deputados` | Bruno Engler | QUEBRADO |
 | ✅ OK | `https://www.al.sp.gov.br/deputado/?matricula=300524` | André do Prado | OK |
-| ❌ QUEBRADO | `https://www.al.sp.gov.br/deputado/todos` | Paula da Bancada Feminista | QUEBRADO |
 | ✅ OK | `https://www.al.ac.leg.br/transparencia` | Geral | OK |
 | ✅ OK | `https://www.al.ac.leg.br/deputados/luiz-gonzaga` | Luiz Gonzaga | OK |
 | ✅ OK | `https://www.al.ac.leg.br/deputados/edvaldo-magalhaes` | Edvaldo Magalhães | OK |
 | ✅ OK | `https://www.al.al.leg.br/transparencia` | Geral | OK |
-| ❌ QUEBRADO | `https://www.al.al.leg.br/deputado/marcelo-victor` | Marcelo Victor | QUEBRADO |
 | ✅ OK | `https://www.al.ap.leg.br/transparencia` | Geral | OK |
 | ❌ QUEBRADO | `https://www.al.ap.leg.br/deputados/alliny-serrao` | Alliny Serrão | QUEBRADO |
 | ✅ OK | `https://www.aleam.gov.br/transparencia` | Geral | OK |
@@ -20523,26 +20063,21 @@
 | ❓ INCONSISTENTE | `https://www.al.ba.gov.br/deputados/deputado-estadual/adolfo-menezes` | Adolfo Menezes | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.al.ba.gov.br/deputados/deputado-estadual/rosemberg-pinto` | Rosemberg Pinto | INCONSISTENTE |
 | ✅ OK | `https://www.al.ce.gov.br/deputados/evandro-leitao` | Evandro Leitão | OK |
-| ❌ QUEBRADO | `https://www.cl.df.gov.br/deputados/wellington-luiz` | Wellington Luiz | QUEBRADO |
-| ❌ QUEBRADO | `https://www.cl.df.gov.br/deputados/chico-vigilante` | Chico Vigilante | QUEBRADO |
 | ✅ OK | `https://www.al.es.gov.br/transparencia` | Geral | OK |
 | ❌ QUEBRADO | `https://portal.al.go.leg.br/deputados/bruno-peixoto` | Bruno Peixoto | QUEBRADO |
 | ✅ OK | `https://www.al.mt.gov.br/transparencia` | Geral | OK |
-| ❌ QUEBRADO | `https://www.al.mt.gov.br/deputados/eduardo-botelho` | Eduardo Botelho | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.al.ms.leg.br/transparencia` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.al.ms.leg.br/deputados/gerson-claro` | Gerson Claro | INCONSISTENTE |
 | ✅ OK | `https://www.alepa.pa.gov.br/transparencia` | Geral | OK |
 | ❌ QUEBRADO | `https://www.alepa.pa.gov.br/deputados/chicao` | Chicão (Francisco Melo) | QUEBRADO |
 | ✅ OK | `https://www.al.pb.leg.br/transparencia` | Geral | OK |
 | ✅ OK | `https://www.al.pb.leg.br/deputados/adriano-galdino` | Adriano Galdino | OK |
-| ❌ QUEBRADO | `https://www.assembleia.pr.leg.br/deputados/alexandre-curi` | Alexandre Curi | QUEBRADO |
 | ❌ QUEBRADO | `https://www.assembleia.pr.leg.br/deputados/arilson-chiorato` | Arilson Chiorato | QUEBRADO |
-| ✅ OK | `https://www.alepe.pe.gov.br/parlamentar/alvaro-porto` | Álvaro Porto | OK |
+| ❓ INCONSISTENTE | `https://www.alepe.pe.gov.br/parlamentar/alvaro-porto` | Álvaro Porto | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.alepi.pi.gov.br/transparencia` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.alepi.pi.gov.br/deputados/franze-silva` | Franzé Silva | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.alerj.rj.gov.br/transparencia` | Geral | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.alerj.rj.gov.br/deputados/perfil/rodrigo-bacellar` | Rodrigo Bacellar | QUEBRADO |
-| ❌ QUEBRADO | `https://www.alerj.rj.gov.br/deputados/perfil/renata-souza` | Renata Souza | QUEBRADO |
 | ❌ QUEBRADO | `https://www.al.rn.leg.br/deputados/ezequiel-ferreira` | Ezequiel Ferreira | QUEBRADO |
 | ❓ INCONSISTENTE | `https://ww4.al.rs.gov.br/transparencia` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://ww4.al.rs.gov.br/deputado/vilmar-zanchin` | Vilmar Zanchin | INCONSISTENTE |
@@ -20553,19 +20088,17 @@
 | ❌ QUEBRADO | `https://www.al.to.leg.br/deputados/amelio-cayres` | Amélio Cayres | QUEBRADO |
 | ✅ OK | `https://alerjln1.alerj.rj.gov.br/scpro.nsf/Formularios/PProp` | Geral | OK |
 | ✅ OK | `https://www.assembleia.pr.leg.br/` | Geral | OK |
-| ✅ OK | `https://lexcultccjf.trf2.jus.br/index.php/LexCult/pt_BR/about/submissions` | Geral | OK |
-| ✅ OK | `https://lexcultccjf.trf2.jus.br/index.php/LexCult/pt_BR/index` | Geral | OK |
-| ✅ OK | `https://lexcultccjf.trf2.jus.br/index.php/revistasjrj/pt_BR/about/submissions` | Geral | OK |
-| ✅ OK | `https://lexcultccjf.trf2.jus.br/index.php/revistasjrj/pt_BR/index` | Geral | OK |
-| ❌ QUEBRADO | `http://monitoramento.semas.pa.gov.br/simlam/Login.aspx?Msg=Voc%c3%aa%20n%c3%a3o%20est%c3%a1%20logado%20no%20sistema&UrlRetorno=/simlam/ListarEmpreendimento.aspx` | Geral | QUEBRADO |
+| ✅ OK | `https://ces.rs.gov.br/inicial` | Geral | OK |
+| ✅ OK | `https://esmat.tjto.jus.br/noticias/116-institucional/7901-maysa-vendramini-rosal-assume-presidencia-do-tjto-com-proposta-de-justica-transparente-e-eficaz` | Geral | OK |
 | ✅ OK | `https://www.gov.br/iphan/pt-br` | Geral | OK |
+| ✅ OK | `https://revista.stm.jus.br/index.php/periodicos` | Geral | OK |
 | ✅ OK | `https://sistemas.al.ma.leg.br/ouvidoria/public/index.html;jsessionid=8GNk9DDJTpKGIa_KU3yk8YpwIXbOJCL698s15d-L.sistemas?dswid=9912` | Geral | OK |
 | ✅ OK | `https://sistemas.ipaam.am.gov.br/portal-ipaam/` | Geral | OK |
 | ✅ OK | `https://www.betim.mg.gov.br/portal/secretarias-paginas/87/plano-diretor/` | Geral | OK |
-| ❌ QUEBRADO | `https://www.ba.gov.br/educacao/reda` | Geral | QUEBRADO |
 | ✅ OK | `https://www.ief.mg.gov.br/w/car-cadastro-ambiental-rural` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/inema/` | Geral | OK |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/autenticidade` | Geral | INCONSISTENTE |
+| ✅ OK | `https://saude.es.gov.br/contato_ces` | Geral | OK |
 | ✅ OK | `https://www.camara.leg.br/noticias/402093-ccj-aprova-anistia-a-sem-terras-e-policiais-do-massacre-de-corumbiara` | Geral | OK |
 | ✅ OK | `https://www.agenciaminas.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://al.rr.leg.br/2021/07/15/ouvidoria-da-ale-rr-anuncia-novidades-para-expandir-servicos/` | Geral | OK |
@@ -20581,9 +20114,9 @@
 | ✅ OK | `https://www.aracaju.se.gov.br//transparencia/conselhos` | Geral | OK |
 | ✅ OK | `https://www.aracaju.se.gov.br/transparencia` | Geral | OK |
 | ✅ OK | `https://auniao.pb.gov.br/` | Geral | OK |
-| ✅ OK | `https://www.tjac.jus.br/` | Geral | OK |
 | ✅ OK | `https://balcaojus.trf2.jus.br/balcaojus/` | Geral | OK |
 | ✅ OK | `https://prefeitura.belem.pa.gov.br/` | Geral | OK |
+| ✅ OK | `https://boavista.rr.gov.br/noticias/2024/6/saude-conselho-municipal-promove-1a-conferencia-de-gestao-do-trabalho-e-educacao-em-saude-de-boa-vista` | Geral | OK |
 | ✅ OK | `https://www.campogrande.ms.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.campogrande.ms.gov.br//cmdca` | Geral | OK |
 | ✅ OK | `https://www.campogrande.ms.gov.br/transparencia` | Geral | OK |
@@ -20593,6 +20126,7 @@
 | ❓ INCONSISTENTE | `https://www.cearasemfome.ce.gov.br/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.cetesb.sp.gov.br/cetesb` | Geral | OK |
 | ✅ OK | `https://acl.ac.gov.br/login/sistema?return=compras` | Geral | OK |
+| ✅ OK | `https://www.comprasnet.gov.br/seguro/loginPortal.asp` | Geral | OK |
 | ✅ OK | `https://www.compras.ma.gov.br/portal/` | Geral | OK |
 | ✅ OK | `https://www.compras.rn.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.compras.rs.gov.br/` | Geral | OK |
@@ -20600,15 +20134,17 @@
 | ✅ OK | `https://www.cuiaba.mt.gov.br/noticias/conselho-municipal-cmde` | Geral | OK |
 | ✅ OK | `https://www.dados.pr.gov.br/` | Geral | OK |
 | ✅ OK | `http://dadosabertos.almg.gov.br/documentacao/index` | Geral | OK |
+| ✅ OK | `https://www.almg.gov.br/index.html` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/instituicao_unidade/defensoria-publica-do-estado-de-minas-gerais-dpmg` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/egba/` | Geral | OK |
 | ✅ OK | `https://diariooficial.prefeitura.sp.gov.br/md_epubli_controlador.php?acao=inicio` | Geral | OK |
 | ✅ OK | `https://revistaeletronica.pge.rj.gov.br/index.php/pge/article/view/262` | Geral | OK |
-| ✅ OK | `https://escola.mpu.mp.br/publicacoescientificas/index.php/boletim/pt_BR/article/view/769` | Geral | OK |
+| ❓ INCONSISTENTE | `https://escola.mpu.mp.br/publicacoescientificas/index.php/boletim/pt_BR/article/view/769` | Geral | INCONSISTENTE |
 | ✅ OK | `https://e.ambiente.sp.gov.br/login/` | Geral | OK |
 | ✅ OK | `https://educacao.rs.gov.br/inicial` | Geral | OK |
 | ✅ OK | `https://falabr.cgu.gov.br/web/home` | Geral | OK |
 | ✅ OK | `https://urbanismoemeioambiente.fortaleza.ce.gov.br/infocidade/380-conselho-municipal-de-meio-ambiente-comam` | Geral | OK |
+| ✅ OK | `https://fortalezaembairros.fortaleza.ce.gov.br/fortaleza` | Geral | OK |
 | ✅ OK | `https://www.fortaleza.ce.gov.br/institucional/tag/conselho municipal de saúde` | Geral | OK |
 | ✅ OK | `https://www.betim.mg.gov.br/portal/secretarias/98/procuradoria-adjunta-de-licitacoes-e-contratos` | Geral | OK |
 | ✅ OK | `https://www.goiania.go.gov.br/sedhs/o-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-de-goiania-cmdca/` | Geral | OK |
@@ -20617,8 +20153,8 @@
 | ✅ OK | `https://guara.sema.ma.gov.br/portal/login.view` | Geral | OK |
 | ✅ OK | `https://hubdeprojetos.bndes.gov.br/pt/index.html` | Geral | OK |
 | ✅ OK | `https://www2.ima.al.gov.br/` | Geral | OK |
-| ✅ OK | `https://informacoes.anatel.gov.br/legislacao/` | Geral | OK |
-| ✅ OK | `https://inlabs.in.gov.br/acessar.php` | Geral | OK |
+| ✅ OK | `https://informacoes.anatel.gov.br/aviso/manutencao-sistemas.html` | Geral | OK |
+| ❌ QUEBRADO | `https://inlabs.in.gov.br/acessar.php` | Geral | QUEBRADO |
 | ✅ OK | `https://itabuna.ba.gov.br/noticias/cmdca-de-itabuna-fecha-analise-de-propostas-ao-chamamento-publico-das-organizaco-14170/` | Geral | OK |
 | ✅ OK | `https://itabuna.ba.gov.br/noticias/diario-oficial-eletronico-de-itabuna-publica-decretos-de-nomeacao-de-secretarios-15713/` | Geral | OK |
 | ✅ OK | `https://itabuna.ba.gov.br/noticias/conselho-municipal-de-meio-ambiente-de-itabuna-inicia-suas-atividades-em-2026-17487/` | Geral | OK |
@@ -20626,6 +20162,7 @@
 | ✅ OK | `https://www.joaopessoa.pb.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.joaopessoa.pb.gov.br/servico/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
 | ✅ OK | `https://www.joaopessoa.pb.gov.br/servico/conselho-municipal-do-meio-ambiente/` | Geral | OK |
+| ✅ OK | `https://turismo.joaopessoa.pb.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.joaopessoa.pb.gov.br/servico/conselhos-tutelares/` | Geral | OK |
 | ✅ OK | `https://www.joaopessoa.pb.gov.br/transparencia/` | Geral | OK |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/` | Geral | INCONSISTENTE |
@@ -20633,14 +20170,20 @@
 | ✅ OK | `https://leis.alesc.sc.gov.br/legislativo` | Geral | OK |
 | ✅ OK | `https://portalelegis.alesc.sc.gov.br/proposicoes/processo-legislativo` | Geral | OK |
 | ✅ OK | `https://macapa.ap.gov.br/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-tem-nova-presidencia/` | Geral | OK |
+| ✅ OK | `https://macapa.ap.gov.br/secretario-da-semam-assume-presidencia-da-comissao-de-defesa-do-meio-ambiente/` | Geral | OK |
 | ✅ OK | `https://macapa.ap.gov.br/portal/wp-content/uploads/2020/06/diario-oficial-1.png` | Geral | OK |
 | ✅ OK | `https://macapa.ap.gov.br/conselhos-municipais/` | Geral | OK |
 | ✅ OK | `https://macapa.ap.gov.br/portal/wp-content/uploads/2021/09/transparencia.jpeg` | Geral | OK |
 | ✅ OK | `https://maceio.al.gov.br/p/semdes/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente` | Geral | OK |
+| ✅ OK | `https://maceio.al.gov.br/noticias/alurb/conselho-de-protecao-do-meio-ambiente-retoma-atividades` | Geral | OK |
+| ✅ OK | `https://digital.maceio.al.gov.br/` | Geral | OK |
 | ✅ OK | `https://maceio.al.gov.br/p/semdes/conselho-municipal-de-assistencia-social` | Geral | OK |
+| ✅ OK | `https://siat.maceio.al.gov.br/dsf_mcz_portal/inicial.do?evento=montaMenu&acronym=EXTRATO` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/meioambiente/` | Geral | OK |
 | ✅ OK | `https://goias.gov.br/meioambiente/` | Geral | OK |
 | ✅ OK | `https://www.mpmg.mp.br/portal/` | Geral | OK |
+| ✅ OK | `https://natal.rn.gov.br/semurb/conplam` | Geral | OK |
+| ✅ OK | `https://cacoal.ro.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/ouvidoria/` | Geral | OK |
 | ✅ OK | `https://ouvidoria.mpmg.mp.br/ouvidoria/` | Geral | OK |
 | ✅ OK | `https://www.ouvidoria.mt.gov.br/` | Geral | OK |
@@ -20649,6 +20192,7 @@
 | ✅ OK | `https://www.palmas.to.gov.br/core/noticias/conselho-municipal-de-meio-ambiente-realiza-reuniao-ordinaria-no-aterro-sanitario-de-palmas/` | Geral | OK |
 | ✅ OK | `https://portal2013.palmas.to.gov.br/servicos/conselho-municipal-de-saude/202/` | Geral | OK |
 | ✅ OK | `https://palmas.to.gov.br/core/noticias/novos-membros-do-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-tomam-posse-nesta-quarta-13/` | Geral | OK |
+| ✅ OK | `https://www.pmf.sc.gov.br/` | Geral | OK |
 | ✅ OK | `https://e-ouv.al.gov.br/` | Geral | OK |
 | ✅ OK | `https://alegodigital.al.go.leg.br/spl/?tipo=1001&ano_proposicao=2026` | Geral | OK |
 | ✅ OK | `https://alegodigital.al.go.leg.br/` | Geral | OK |
@@ -23651,12 +23195,17 @@
 | ✅ OK | `https://portal.trf6.jus.br/presidencia-do-trf6-empossa-desembargadores-em-orgaos-estrategicos-da-corte/` | Geral | OK |
 | ✅ OK | `https://portal.trf6.jus.br/portal-da-transparencia/ouvidoria/` | Geral | OK |
 | ✅ OK | `https://portal.trt3.jus.br/internet` | Geral | OK |
+| ✅ OK | `https://www.camarapoa.rs.gov.br/noticias/aprovada-alteracao-na-composicao-do-conselho-municipal-do-meio-ambiente` | Geral | OK |
+| ✅ OK | `https://www2.portoalegre.rs.gov.br/portal_pmpa_sitespmpa/` | Geral | OK |
+| ✅ OK | `https://ces.rs.gov.br/nota-publica-do-conselho-municipal-de-saude-de-porto-alegre` | Geral | OK |
 | ✅ OK | `https://www.portovelho.ro.gov.br/` | Geral | OK |
 | ✅ OK | `https://sema.portovelho.ro.gov.br/pagina/conselho-municipal-de-defesa-do-meio-ambiente` | Geral | OK |
 | ✅ OK | `https://semusa.portovelho.ro.gov.br/pagina/conselho-municipal-de-saude-de-porto-velho` | Geral | OK |
+| ✅ OK | `https://www.portovelho.ro.gov.br/noticias` | Geral | OK |
 | ✅ OK | `https://rbc.inca.gov.br/index.php/revista` | Geral | OK |
 | ✅ OK | `https://rbc.inca.gov.br/index.php/revista/instrautores` | Geral | OK |
 | ✅ OK | `https://revistaseduc.educacao.go.gov.br/index.php/rec` | Geral | OK |
+| ✅ OK | `https://doweb.rio.rj.gov.br/` | Geral | OK |
 | ✅ OK | `https://salvador.ba.gov.br/cmdca-da-posse-a-nova-presidente-para-bienio-2024-2026/` | Geral | OK |
 | ✅ OK | `https://secis.salvador.ba.gov.br/politica-municipal-de-meio-ambiente/` | Geral | OK |
 | ✅ OK | `https://salvador.ba.gov.br/diario-oficial/` | Geral | OK |
@@ -23669,7 +23218,7 @@
 | ✅ OK | `https://www.saude.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://saude.rs.gov.br/inicial` | Geral | OK |
 | ✅ OK | `https://semias.portovelho.ro.gov.br/noticias/c-o-m-u-n-i-c-a-d-o-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-de-porto-velho` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br/site/index.php/sem-virtual` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.sema.mt.gov.br/site/index.php/sem-virtual` | Geral | OK |
 | ✅ OK | `https://sicg.iphan.gov.br/sicg/login` | Geral | OK |
 | ❓ INCONSISTENTE | `https://sca-auth-site.anm.gov.br/usuario/entrar?ReturnUrl=https%3A%2F%2Fsca-auth-api.anm.gov.br%2Fconnect%2Fauthorize%2Fcallback%3Fclient_id%3Dapi_sigbm%26redirect_uri%3Dhttps%253A%252F%252Fsigbm.anm.gov.br%252Fsignin-oidc%26response_type%3Dcode%26scope%3Dopenid%2520profile%2520api_sigbm%26code_challenge%3D9NBnrdOVuT4n9qvofhst_AGcw2K7JcrMpZ3FpSWlGDs%26code_challenge_method%3DS256%26state%3DOpenIdConnect.AuthenticationProperties%253DRmjEXh8uk2sWnkljgDB05opzM03of84YNefTg1D-fkhpK4MHsdDt2Rz52_02WRC8k6te6ZB7hVkDQSl1LB1mAMVXzWs-wUPnDgVe9lAC7QiMNKzJPMmHu5kkWvmjMKZNosalDiSnlT_yxDDqNGTIkI9GREJ8fZZQtmzng-FJWQZTqRAoayZ7D3kdUp4WkEKH7kPaggvA7rOKgLOV3nqLi085yj1Xi0IPHDXtMqgvWOtxFBtjptQVWJnE4A9EiUr-AVMxjQ%26x-client-SKU%3DID_NET472%26x-client-ver%3D6.35.0.0` | Geral | INCONSISTENTE |
 | ✅ OK | `https://sistemas.al.ma.leg.br/transparencia/pagina.html;jsessionid=khkJ_aewbv5-WsDbSe3O-pojeyJX2YOna53B-hAX.sistemas?p=diario-oficial&dswid=-5701` | Geral | OK |
@@ -23677,6 +23226,7 @@
 | ✅ OK | `https://www.gov.br/anm/pt-br/assuntos/processos/consulta-de-processos` | Geral | OK |
 | ✅ OK | `http://sistemas.meioambiente.mg.gov.br/licenciamento/site/login` | Geral | OK |
 | ❓ INCONSISTENTE | `https://antigo.pmt.pi.gov.br/2026/03/03/semjuv-presidira-o-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-de-teresina-cmdcat/` | Geral | INCONSISTENTE |
+| ✅ OK | `https://dte.teresina.pi.gov.br/dec/paginas/login/login.jsf` | Geral | OK |
 | ✅ OK | `https://www.teresina.pi.gov.br/semcaspi/conselho-municipal-de-assistencia-social-de-teresina-cmas/` | Geral | OK |
 | ✅ OK | `https://transparencia.al.pi.leg.br/control_publicados/` | Geral | OK |
 | ✅ OK | `https://www.transparencia.am.gov.br/` | Geral | OK |
@@ -23692,10 +23242,10 @@
 | ✅ OK | `https://www.vitoria.es.gov.br/cidadao/conselho-da-crianca-e-do-adolescente` | Geral | OK |
 | ✅ OK | `https://www.vitoria.es.gov.br/cidadao/coselho-municipal-de-defesa-do-meio-ambiente` | Geral | OK |
 | ✅ OK | `https://m.vitoria.es.gov.br/semus/conselho-municipal-de-saude` | Geral | OK |
-| ✅ OK | `https://web.arapiraca.al.gov.br/2008/05/conselho-municipal-de-saude/` | Geral | OK |
-| ✅ OK | `https://web.arapiraca.al.gov.br/a-prefeitura/casa-dos-conselhos/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
 | ✅ OK | `https://abaetetuba.pa.gov.br/` | Geral | OK |
+| ✅ OK | `https://abaetetuba.pa.gov.br/o-governo/` | Geral | OK |
 | ✅ OK | `https://www.rj.gov.br/agenersa/` | Geral | OK |
+| ✅ OK | `https://www.al.al.leg.br/transparencia/orcamento-e-financas/viap-verba-indenizatoria-de-atividade-parlamentar/2024/marcelo-victor` | Geral | OK |
 | ✅ OK | `https://www.al.al.leg.br/ao-vivo` | Geral | OK |
 | ✅ OK | `https://al.ap.gov.br/transparencia/index.php?pg=ouvidoria` | Geral | OK |
 | ✅ OK | `https://www.al.ap.leg.br/` | Geral | OK |
@@ -23714,6 +23264,7 @@
 | ✅ OK | `https://www.al.ma.leg.br/sitealema/tv-alema/` | Geral | OK |
 | ✅ OK | `https://al.ms.gov.br/ouvidoria` | Geral | OK |
 | ✅ OK | `https://al.ms.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.al.mt.gov.br/midia/texto/deputado-eleito-jose-eduardo-botelho/visualizar` | Geral | OK |
 | ✅ OK | `https://www.al.mt.gov.br/institucional/ouvidoria-geral` | Geral | OK |
 | ✅ OK | `https://www.al.mt.gov.br/institucional/tv` | Geral | OK |
 | ✅ OK | `https://www.al.pb.leg.br/espaco-do-cidadao/ouvidoria` | Geral | OK |
@@ -23725,6 +23276,7 @@
 | ✅ OK | `https://www.al.rn.leg.br/tvs` | Geral | OK |
 | ✅ OK | `https://transparencia.al.ro.leg.br/Diario/` | Geral | OK |
 | ✅ OK | `https://al.se.leg.br/` | Geral | OK |
+| ✅ OK | `https://www.al.sp.gov.br/deputado/?matricula=300678` | Geral | OK |
 | ✅ OK | `https://www.al.sp.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.al.sp.gov.br/propositura/100000325` | Geral | OK |
 | ✅ OK | `https://www.al.sp.gov.br/propositura/100001825` | Geral | OK |
@@ -23736,6 +23288,7 @@
 | ✅ OK | `https://www.al.sp.gov.br/propositura/100050426` | Geral | OK |
 | ✅ OK | `https://www.al.sp.gov.br/propositura/100078925` | Geral | OK |
 | ✅ OK | `https://www.al.sp.gov.br/propositura/100089025` | Geral | OK |
+| ✅ OK | `https://servicos.sp.gov.br/` | Geral | OK |
 | ✅ OK | `http://www.transparencia.sp.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.al.to.leg.br/ouvidoria/relatorio/2026` | Geral | OK |
 | ✅ OK | `https://www.al.to.leg.br/` | Geral | OK |
@@ -23751,9 +23304,9 @@
 | ✅ OK | `https://www.alesc.sc.gov.br/aviso-periodo-eleitoral/` | Geral | OK |
 | ✅ OK | `https://www.alesc.sc.gov.br/portal-da-transparencia/` | Geral | OK |
 | ✅ OK | `https://www.alesc.sc.gov.br/tv/` | Geral | OK |
-| ✅ OK | `https://www.almg.gov.br/comunicacao/noticias/arquivos/acervo/2006/06/Not_590862.html` | Geral | OK |
 | ✅ OK | `https://www.almg.gov.br/atividade-parlamentar/projetos-de-lei/` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/instituicao_unidade/assembleia-legislativa-do-estado-de-minas-gerais-alemg` | Geral | OK |
+| ✅ OK | `https://www.almg.gov.br/servicos/biblioteca/livraria-do-legislativo/obra/Regimento-Interno-da-ALMG-18-Edicao/` | Geral | OK |
 | ✅ OK | `https://www.almg.gov.br/apps/fale-com` | Geral | OK |
 | ✅ OK | `https://www.almg.gov.br/comunicacao/noticias/` | Geral | OK |
 | ✅ OK | `https://www.almg.gov.br/transparencia/inicial/` | Geral | OK |
@@ -23772,13 +23325,25 @@
 | ✅ OK | `https://www.gov.br/anatel/pt-br` | Geral | OK |
 | ✅ OK | `https://www.apucarana.pr.gov.br/site/` | Geral | OK |
 | ✅ OK | `https://www.apucarana.pr.gov.br/site/apucarana-apresenta-novos-membros-do-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
+| ✅ OK | `https://www.apucarana.pr.gov.br/site/orgaos-da-administracao/meio-ambiente/` | Geral | OK |
+| ✅ OK | `https://www.apucarana.pr.gov.br/site/orgaos-da-administracao/assistencia-social/conselho-tutelar/` | Geral | OK |
+| ✅ OK | `https://antigo.araguaina.to.gov.br/Conteudo/CMDCA.aspx` | Geral | OK |
 | ✅ OK | `https://araguaina.to.gov.br/noticias/2018/conselho-municipal-de-defesa-do-meio-ambiente-elege-diretoria` | Geral | OK |
+| ✅ OK | `https://www.araguaina.to.gov.br/insufficient-privileges` | Geral | OK |
+| ✅ OK | `https://araguaina.to.gov.br/` | Geral | OK |
+| ✅ OK | `https://transparencia.araguaina.to.gov.br/transparencia/conselho-de-saude` | Geral | OK |
 | ✅ OK | `https://web.arapiraca.al.gov.br/` | Geral | OK |
+| ✅ OK | `https://web.arapiraca.al.gov.br/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
 | ✅ OK | `https://web.arapiraca.al.gov.br/tipo-de-arquivo/codigo-municipal-de-meio-ambiente/` | Geral | OK |
+| ✅ OK | `https://web.arapiraca.al.gov.br/conselho-municipal-de-saude/` | Geral | OK |
 | ✅ OK | `https://araraquara.sp.gov.br/noticias/geral/solenidade-marca-a-posse-do-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-comcriar` | Geral | OK |
 | ✅ OK | `http://www.araraquara.sp.gov.br/secretarias/meio-ambiente/comdema-meio-ambiente/conselho-municipal-de-defesa-do-meio-ambiente` | Geral | OK |
+| ✅ OK | `https://www.araraquara.sp.gov.br/` | Geral | OK |
+| ✅ OK | `http://www.cedca.pe.gov.br/conselhos-tutelares-lista/41-conselhos/conselhos-tutelares/1533-araripina` | Geral | OK |
+| ✅ OK | `https://araripina.pe.gov.br/` | Geral | OK |
 | ✅ OK | `https://araxa.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://araxa.mg.gov.br/oops/404` | Geral | OK |
+| ✅ OK | `https://www.assembleia.pr.leg.br/deputados/perfil/alexandre-curi` | Geral | OK |
 | ✅ OK | `https://www.al.pr.leg.br/ouvidoria` | Geral | OK |
 | ✅ OK | `https://transparencia.assembleia.pr.leg.br/servicos/dados-abertos` | Geral | OK |
 | ✅ OK | `https://www.assembleia.pr.leg.br/comunicacao/tv-assembleia` | Geral | OK |
@@ -23788,14 +23353,20 @@
 | ✅ OK | `https://www1.barbacena.mg.gov.br/portal/secretarias/50/conselho-municipal-de-defesa-e-conservacao-do-meio-ambiente---codema/` | Geral | OK |
 | ✅ OK | `https://www1.barbacena.mg.gov.br/portal/transparencia` | Geral | OK |
 | ✅ OK | `https://www2.bauru.sp.gov.br/` | Geral | OK |
+| ✅ OK | `https://www2.bauru.sp.gov.br/materia.aspx?n=48513` | Geral | OK |
+| ✅ OK | `https://www2.bauru.sp.gov.br/materia.aspx?n=26620` | Geral | OK |
+| ✅ OK | `https://www.blumenau.sc.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.blumenau.sc.gov.br/secao/conselho-municipal-meio-ambiente` | Geral | OK |
 | ✅ OK | `https://www.bndes.gov.br/wps/portal/site/home` | Geral | OK |
 | ✅ OK | `https://prefeitura.pbh.gov.br/ouvidoria` | Geral | OK |
-| ✅ OK | `https://www.brusque.sc.gov.br/subportal/fundacao-municipal-do-meio-ambiente-fundema` | Geral | OK |
-| ✅ OK | `https://oficial.cacoal.ro.gov.br/` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.brusque.sc.gov.br/subportal/fundacao-municipal-do-meio-ambiente-fundema` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.brusque.sc.gov.br/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://oficial.cacoal.ro.gov.br/wp-content/uploads/2023/12/cmdca.png` | Geral | OK |
 | ✅ OK | `https://caico.rn.gov.br/informa/1259/novos-membros-do-conselho-municipal-dos-direitos-d` | Geral | OK |
+| ✅ OK | `https://caico.rn.gov.br/` | Geral | OK |
+| ✅ OK | `https://sapl.caico.rn.leg.br/comissao/` | Geral | OK |
 | ✅ OK | `https://www.cajazeiras.pb.gov.br/informa/3358/conselho-do-meio-ambiente-de-cajazeiras-empossa-no` | Geral | OK |
+| ✅ OK | `https://www.cajazeiras.pb.gov.br/index` | Geral | OK |
 | ✅ OK | `https://www.camacari.ba.gov.br/cmdca-apresenta-candidatos-a-eleicao-do-conselho-tutelar/` | Geral | OK |
 | ✅ OK | `https://www.camacari.ba.gov.br/estao-abertas-as-inscricoes-para-eleicao-do-conselho-municipal-de-meio-ambiente/` | Geral | OK |
 | ✅ OK | `https://www.camacari.ba.gov.br/documentos/diario-oficial-157-de-01-a-07-de-julho-de-2006/` | Geral | OK |
@@ -23806,16 +23377,29 @@
 | ✅ OK | `https://www2.camara.leg.br/atividade-legislativa/legislacao/regimento-interno-da-camara-dos-deputados` | Geral | OK |
 | ✅ OK | `https://camarabarbacena.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://camarabarbacena.mg.gov.br/transparencia/` | Geral | OK |
+| ✅ OK | `https://camaracatalao.go.gov.br/` | Geral | OK |
+| ✅ OK | `https://camaracorumba.ms.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.camaracrateus.ce.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.camaracrato.ce.gov.br/home/` | Geral | OK |
+| ✅ OK | `https://www.camaracriciuma.sc.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.camaradourados.ms.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.erechim.rs.leg.br/` | Geral | OK |
+| ✅ OK | `https://www.formosa.go.leg.br/` | Geral | OK |
 | ✅ OK | `https://camaraiguatu.ce.gov.br/` | Geral | OK |
 | ✅ OK | `https://camaraiguatu.ce.gov.br/transparencia/` | Geral | OK |
+| ✅ OK | `https://camaraniteroi.rj.gov.br/site/` | Geral | OK |
 | ✅ OK | `https://camaraparagominas.pa.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.camarapassos.mg.gov.br/` | Geral | OK |
 | ✅ OK | `http://camarapatos.pb.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.camarapiracicaba.sp.gov.br/` | Geral | OK |
 | ✅ OK | `https://camaraquixada.ce.gov.br/` | Geral | OK |
 | ✅ OK | `https://camaraquixada.ce.gov.br/transparencia/` | Geral | OK |
 | ✅ OK | `https://www.camarasantos.sp.gov.br/onepage` | Geral | OK |
+| ✅ OK | `https://www.camarasobral.ce.gov.br/` | Geral | OK |
+| ✅ OK | `https://camarasousa.pb.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.camarataubate.sp.gov.br/portal` | Geral | OK |
 | ✅ OK | `https://www.camaratucurui.pa.gov.br/site/index.php` | Geral | OK |
+| ✅ OK | `https://camaratucurui.pa.gov.br/site/` | Geral | OK |
 | ✅ OK | `https://portal.camarauberaba.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://varginha.mg.leg.br/` | Geral | OK |
 | ✅ OK | `https://canoas.rs.gov.br/` | Geral | OK |
@@ -23826,35 +23410,53 @@
 | ✅ OK | `https://canoas.rs.gov.br/transparenciadeimoveis/` | Geral | OK |
 | ✅ OK | `http://carapicuiba.sp.gov.br/departamento/view/14/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-cmdca` | Geral | OK |
 | ✅ OK | `http://carapicuiba.sp.gov.br/departamento/view/16/conselho-municipal-de-defesa-do-meio-ambiente-comdema` | Geral | OK |
+| ✅ OK | `https://www.carapicuiba.sp.gov.br/portal` | Geral | OK |
+| ✅ OK | `https://www.carapicuiba.sp.gov.br/portal/secretarias/46/conselho-municipal-de-saude---cms/` | Geral | OK |
 | ✅ OK | `https://caruaru.pe.gov.br/` | Geral | OK |
+| ✅ OK | `http://www.cedca.pe.gov.br/conselhos-de-direitos-lista/34-conselhos/conselhos-de-direitos/1391-caruaru` | Geral | OK |
 | ✅ OK | `https://bcr.iphan.gov.br/organizacoes/conselho-municipal-de-defesa-e-conservacao-do-meio-ambiente-de-caruaru/` | Geral | OK |
 | ✅ OK | `https://diariooficial.caruaru.pe.gov.br/` | Geral | OK |
 | ✅ OK | `https://caruaru.pe.gov.br/arbbrthemecategory/transparencia/` | Geral | OK |
-| ❓ INCONSISTENTE | `https://caruaru.pe.gov.br/portal-da-transparencia/conselhos-municipais/` | Geral | INCONSISTENTE |
+| ✅ OK | `https://caruaru.pe.gov.br/portal-da-transparencia/conselhos-municipais/` | Geral | OK |
 | ✅ OK | `https://prefa.cascavel.pr.gov.br/` | Geral | OK |
 | ✅ OK | `https://prefa.cascavel.pr.gov.br/cidadao/pagina/9-conferencia-municipal-dos-direitos-da-crianca-e-do-adolescente` | Geral | OK |
 | ✅ OK | `https://prefa.cascavel.pr.gov.br/subportal/secretaria-municipal-de-meio-ambiente` | Geral | OK |
 | ✅ OK | `https://prefa.cascavel.pr.gov.br/transparencia/item/conselho-municipal-de-saude` | Geral | OK |
-| ✅ OK | `https://castanhal.pa.gov.br/` | Geral | OK |
-| ✅ OK | `https://castanhal.pa.gov.br/meio-ambiente/` | Geral | OK |
+| ❓ INCONSISTENTE | `https://castanhal.pa.gov.br/` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://castanhal.pa.gov.br/meio-ambiente/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://catalao.go.gov.br/meio-ambiente` | Geral | OK |
 | ✅ OK | `https://catalao.go.gov.br/conselho-municipal-de-saude` | Geral | OK |
 | ✅ OK | `https://www.cdhu.sp.gov.br/cdhu` | Geral | OK |
 | ❓ INCONSISTENTE | `https://www.ce.gov.br/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.cl.df.gov.br/inicio` | Geral | OK |
+| ✅ OK | `https://www.cl.df.gov.br/chico-vigilante` | Geral | OK |
+| ✅ OK | `https://www.cl.df.gov.br/wellington-luiz-2011-2014` | Geral | OK |
 | ✅ OK | `https://www.cl.df.gov.br/web/tv-camara-distrital` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.cmbh.mg.gov.br/transparencia-principal` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.cmbh.mg.gov.br/transparencia-principal` | Geral | OK |
 | ✅ OK | `https://www.tjac.jus.br/2025/07/tjac-recebe-inspecao-da-corregedoria-geral-do-conselho-nacional-de-justica-em-agosto/` | Geral | OK |
+| ✅ OK | `https://justicaaberta.cnj.jus.br/?d=index&a=index&f=Principal` | Geral | OK |
 | ✅ OK | `https://www.cnj.jus.br/posse/` | Geral | OK |
+| ✅ OK | `https://justicaaberta.cnj.jus.br/` | Geral | OK |
 | ✅ OK | `https://www.cnj.jus.br/transparencia-cnj/` | Geral | OK |
 | ✅ OK | `https://www.cnmp.mp.br/portal/` | Geral | OK |
 | ✅ OK | `https://cnmp.mp.br/portal/institucional/84-institucional/corregedoria` | Geral | OK |
+| ✅ OK | `https://www.cnmp.mp.br/portal/relatorio-de-correicoes-e-inspecoes` | Geral | OK |
 | ✅ OK | `https://compras.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://site.coruripe.al.gov.br/` | Geral | OK |
 | ✅ OK | `https://transparencia.coruripe.al.gov.br/controle-social/conselho-municipal-da-crianca-e-do-adolescente` | Geral | OK |
 | ✅ OK | `https://transparencia.coruripe.al.gov.br/controle-social/conselho-municipal-de-meio-ambiente` | Geral | OK |
+| ✅ OK | `https://transparencia.coruripe.al.gov.br/orgaos/secretaria-municipal-de-governo` | Geral | OK |
 | ✅ OK | `https://transparencia.coruripe.al.gov.br/controle-social/conselho-municipal-de-saude` | Geral | OK |
+| ✅ OK | `https://www.crateus.ce.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.crato.ce.gov.br/informa.php?id=3012` | Geral | OK |
+| ✅ OK | `https://crato.ce.gov.br/informa.php?id=5467` | Geral | OK |
+| ✅ OK | `https://crato.ce.gov.br/` | Geral | OK |
+| ✅ OK | `https://camaracrato.ce.gov.br/home/` | Geral | OK |
+| ↪️ REDIRECT | `https://www.gov.br/senappen/pt-br/composicao/cnpcp/relatorios-de-inspecao/2015/8 - RELATORIO DE INSPECAO EM ESTABELECIMENTOS PENAIS DO ESTADO DA BAHIA.pdf/view` | Geral | REDIRECT |
+| ✅ OK | `https://www.al.ce.gov.br/paginas/defensoria-publica-do-ceara?menu=161` | Geral | OK |
 | ✅ OK | `https://goias.gov.br/administracao/defensoria-publica-do-estado-de-goias/` | Geral | OK |
+| ↪️ REDIRECT | `https://www.gov.br/senappen/pt-br/composicao/cnpcp/relatorios-de-inspecao/2019/2 - RELATORIO DE INSPECAO EM ESTABELECIMENTOS PENAIS DO ESTADO DE GOIAS.pdf/view` | Geral | REDIRECT |
+| ✅ OK | `https://www.pa.gov.br/orgao?id_orgao=53` | Geral | OK |
 | ✅ OK | `https://portal.diadema.sp.gov.br/` | Geral | OK |
 | ✅ OK | `https://portal.diadema.sp.gov.br/cmdca/` | Geral | OK |
 | ✅ OK | `https://portal.diadema.sp.gov.br/conselho-de-defesa-do-meio-ambiente/` | Geral | OK |
@@ -25466,10 +25068,20 @@
 | ✅ OK | `https://diariooficial.ma.gov.br/sgc/modulos/sgc_00/00/src/2026/09/TE20260910.png` | Geral | OK |
 | ✅ OK | `https://diariooficial.ma.gov.br/sgc/modulos/sgc_00/00/src/2026/09/TE20260916.png` | Geral | OK |
 | ✅ OK | `https://www.divinopolis.mg.gov.br/portal/noticias/0/3/3006/conselho-municipal-dos-direitos--da-crianca-e-do-adolescente-ganha-site` | Geral | OK |
+| ✅ OK | `https://www.divinopolis.mg.gov.br/` | Geral | OK |
+| ✅ OK | `https://portal.dourados.ms.gov.br/index.php/cmdca/` | Geral | OK |
+| ✅ OK | `https://portal.dourados.ms.gov.br/index.php/imam-instituto-do-meio-ambiente-de-dourados/` | Geral | OK |
+| ✅ OK | `https://www.dourados.ms.gov.br/` | Geral | OK |
+| ↪️ REDIRECT | `http://www.dpu.gov.br/` | Geral | REDIRECT |
 | ✅ OK | `https://www.ba.gov.br/educacao/` | Geral | OK |
-| ❌ QUEBRADO | `https://www.educacao.pr.gov.br/desvio/` | Geral | QUEBRADO |
+| ✅ OK | `https://www.educacao.pr.gov.br/desvio/` | Geral | OK |
 | ✅ OK | `https://www.embasa.ba.gov.br/embasa/canais/ouvidoria` | Geral | OK |
 | ✅ OK | `https://www.energy.gov/EDF` | Geral | OK |
+| ✅ OK | `https://www.pmerechim.rs.gov.br/secretaria/15/secretaria-municipal-de-meio-ambiente` | Geral | OK |
+| ✅ OK | `https://www.pmerechim.rs.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.pmerechim.rs.gov.br/pagina/665/conselho-municipal-de-saude` | Geral | OK |
+| ✅ OK | `https://www.mg.gov.br/instituicao_unidade/secretaria-de-estado-de-fazenda-sef?page=1` | Geral | OK |
+| ✅ OK | `https://www.mg.gov.br/instituicao_unidade/secretaria-de-estado-de-fazenda-sef` | Geral | OK |
 | ✅ OK | `https://www.fepam.rs.gov.br/inicial` | Geral | OK |
 | ✅ OK | `https://formosa.go.gov.br/` | Geral | OK |
 | ✅ OK | `https://formosa.go.gov.br/estrutura/secretaria-municipal-de-meio-ambiente/` | Geral | OK |
@@ -25483,14 +25095,20 @@
 | ✅ OK | `https://garanhuns.pe.gov.br/secretarias-e-orgaos/conselhos-municipais/conselho-municipal-de-defesa-do-meio-ambiente-codema/` | Geral | OK |
 | ✅ OK | `https://garanhuns.pe.gov.br/secretarias-e-orgaos/conselhos-municipais/conselhos-fundeb-cae-cemeg/` | Geral | OK |
 | ✅ OK | `https://www.gov.br/aneel/pt-br` | Geral | OK |
-| ✅ OK | `https://www.gov.br/cvm/pt-br/canais_atendimento/servico-de-ouvidoria` | Geral | OK |
+| ✅ OK | `https://dadosabertos.aneel.gov.br/pt_BR/organization/about/agencia-nacional-de-energia-eletrica` | Geral | OK |
+| ✅ OK | `https://www.gov.br/aneel/pt-br/composicao/fiscalizacao-conformidade-regulatoria/superintendencia-de-fiscalizacao-tecnica-dos-servicos-de-energia-eletrica-sft` | Geral | OK |
+| ✅ OK | `https://www.gov.br/aneel/pt-br/composicao/regulacao-setor-eletrico/superintendencia-de-regulacao-dos-servicos-de-transmissao-e-distribuicao-de-energia-eletrica-sdt` | Geral | OK |
 | ✅ OK | `https://www.gov.br/fnde/pt-br` | Geral | OK |
+| ✅ OK | `https://www.gov.br/igualdaderacial/pt-br/composicao/secretaria-executiva-1/renata-cruz-souza` | Geral | OK |
 | ✅ OK | `https://www.gov.br/incra/pt-br` | Geral | OK |
 | ✅ OK | `https://www.gov.br/iphan/pt-br/acesso-a-informacao/editais-e-selecoes` | Geral | OK |
 | ✅ OK | `https://www.gov.br/iphan/pt-br/acesso-a-informacao/transparencia-e-prestacao-de-contas` | Geral | OK |
+| ✅ OK | `https://www.gov.br/iphan/pt-br/acesso-a-informacao/institucional/estrutura/centro-nacional-de-arqueologia-cna` | Geral | OK |
 | ✅ OK | `https://www.gov.br/iphan/pt-br/composicao/departamento-de-patrimonio-material-e-fiscalizacao-depam` | Geral | OK |
+| ✅ OK | `https://www.gov.br/iphan/pt-br/patrimonio-cultural/patrimonio-imaterial/departamento-de-patrimonio-imaterial-dpi-1` | Geral | OK |
 | ✅ OK | `https://www.gov.br/mulheres/pt-br/composicao/conselho-nacional-dos-direitos-da-mulher` | Geral | OK |
 | ✅ OK | `https://www.gov.br/transportes/pt-br` | Geral | OK |
+| ✅ OK | `https://dados.transportes.gov.br/organization/transportes` | Geral | OK |
 | ✅ OK | `https://goias.gov.br/governo` | Geral | OK |
 | ✅ OK | `https://www.governo.sp.gov.br/sec_governo_relacoes` | Geral | OK |
 | ✅ OK | `https://guarapuava.pr.gov.br/` | Geral | OK |
@@ -25506,27 +25124,35 @@
 | ✅ OK | `https://gurupi.to.gov.br/2013/04/conselhos-de-assistencia-social-e-de-seguranca-alimentar-de-gurupi-realizam-reuniao-nesta-terca/` | Geral | OK |
 | ✅ OK | `https://www.ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf` | Geral | OK |
 | ✅ OK | `https://www.ief.mg.gov.br/w/concursos-publicos` | Geral | OK |
+| ✅ OK | `https://www.mg.gov.br/instituicao_unidade/diretoria-de-conservacao-e-recuperacao-de-ecossistema-dcre` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/instituicao_unidade/diretoria-de-unidades-de-conservacao` | Geral | OK |
 | ✅ OK | `https://www.ief.mg.gov.br/organograma` | Geral | OK |
+| ✅ OK | `https://idesisema.meioambiente.mg.gov.br/geonetwork/srv/api/records/2c817aa1-80f7-4472-81bb-b1199d810be7` | Geral | OK |
 | ✅ OK | `https://www.ief.mg.gov.br/w/transparencia-ief` | Geral | OK |
 | ✅ OK | `https://www.ief.mg.gov.br/w/relatorio-de-gestao` | Geral | OK |
+| ✅ OK | `https://www.ief.mg.gov.br/w/plano-de-manejo-parque-estadual-serra-do-brigadeiro` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/iepha` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/iepha/periodo-eleitoral` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/instituicao_unidade/diretoria-de-conservacao-e-restauracao-0` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/iepha/pagina/uncategorised/quem-e-quem` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/iepha/pagina/tombamento-e-registro` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/iepha/pagina/lei-de-acesso-a-informacao` | Geral | OK |
+| ✅ OK | `https://igam.mg.gov.br/w/monitoramento-da-qualidade-das-aguas-superficiais-do-rio-doce-no-estado-de-minas-gerais` | Geral | OK |
 | ✅ OK | `https://imperatriz.ma.gov.br/` | Geral | OK |
 | ❌ QUEBRADO | `https://imperatriz.ma.gov.br/portal/conselho-municipal-da-crianca-e-do-adolescente/locais-de-votacao.html` | Geral | QUEBRADO |
+| ✅ OK | `https://imperatriz.ma.gov.br/pmi/commam/` | Geral | OK |
+| ✅ OK | `https://imperatriz.ma.gov.br/pmi/cmsi/` | Geral | OK |
 | ✅ OK | `https://www.gov.br/imprensanacional/pt-br` | Geral | OK |
-| ❌ QUEBRADO | `https://www.in.gov.br/consulta/` | Geral | QUEBRADO |
-| ✅ OK | `https://www.inea.rj.gov.br/eia-rima-2022-2/` | Geral | OK |
+| ✅ OK | `https://www.in.gov.br/consulta/` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/inema/disque-denuncia` | Geral | OK |
+| ✅ OK | `https://www.mg.gov.br/instituicao_unidade/diretoria-de-regulacao` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/inema/sites/site-inema/files/2025-08/ORGANOGRAMA-PESSOAL-1 (1).pdf` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/inema/transparencia` | Geral | OK |
 | ✅ OK | `https://www.ipaam.am.gov.br/portal-de-servicos/` | Geral | OK |
+| ✅ OK | `https://transparencia.ipatinga.mg.gov.br/detalhe-da-materia/info/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/109082` | Geral | OK |
 | ✅ OK | `https://transparencia.ipatinga.mg.gov.br/detalhe-da-materia/info/conselho-municipal-de-defesa-do-meio-ambiente/109080` | Geral | OK |
-| ✅ OK | `https://www.ipea.gov.br/portal/coluna-5/central-de-conteudo/busca-publicacoes` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www.ipea.gov.br/portal/coluna-5/central-de-conteudo/busca-publicacoes` | Geral | INCONSISTENTE |
+| ✅ OK | `https://portal.itabaiana.pb.gov.br/prefeitura/` | Geral | OK |
 | ✅ OK | `https://itabuna.ba.gov.br/` | Geral | OK |
 | ✅ OK | `https://itabuna.ba.gov.br/transparencia/` | Geral | OK |
 | ✅ OK | `https://itacoatiara.am.gov.br/` | Geral | OK |
@@ -25536,6 +25162,7 @@
 | ✅ OK | `https://transparencia.itacoatiara.am.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.itaipu.gov.br/contatos/ouvidoria` | Geral | OK |
 | ✅ OK | `https://www.itaituba.pa.gov.br/meio-ambiente` | Geral | OK |
+| ✅ OK | `https://www.itaituba.pa.gov.br/comissao` | Geral | OK |
 | ✅ OK | `https://itajai.sc.gov.br/` | Geral | OK |
 | ✅ OK | `https://itajai.sc.gov.br/cmdca` | Geral | OK |
 | ✅ OK | `https://itajai.sc.gov.br/conselhos/codema` | Geral | OK |
@@ -25552,12 +25179,15 @@
 | ✅ OK | `https://www.jatai.go.gov.br/meio-ambiente/` | Geral | OK |
 | ✅ OK | `https://www.jatai.go.gov.br/secretaria-de-desenvolvimento-social/conselhos-municipais-controle-social/` | Geral | OK |
 | ✅ OK | `https://www.jequie.ba.gov.br/noticias/2017/11/prefeitura-de-jequie-nomeia-membros-do-conselho-municipal-de-defesa-do-meio-ambiente` | Geral | OK |
+| ✅ OK | `https://www.jequie.ba.gov.br/` | Geral | OK |
+| ✅ OK | `http://www2.saude.ba.gov.br/cib/conselho_municipal.asp?CodCMS=636` | Geral | OK |
 | ✅ OK | `https://ji-parana.ro.gov.br/` | Geral | OK |
 | ❌ QUEBRADO | `https://ji-parana.ro.gov.br/noticias/cmdca-da-posse-a-novos-conselheiros-e-elege-mesa-diretora/` | Geral | QUEBRADO |
 | ✅ OK | `https://ji-parana.ro.gov.br/secretarias/secretaria-municipal-de-meio-ambiente/` | Geral | OK |
 | ✅ OK | `https://ji-parana.ro.gov.br/transparencia-teste/` | Geral | OK |
 | ✅ OK | `https://www.joinville.sc.gov.br/institucional/sas/cmdca/` | Geral | OK |
 | ✅ OK | `https://www.joinville.sc.gov.br/publicacoes/resolucoes-conselho-municipal-do-meio-ambiente-comdema/` | Geral | OK |
+| ✅ OK | `https://www.joinville.sc.gov.br/splash/` | Geral | OK |
 | ✅ OK | `https://www.joinville.sc.gov.br/servicos/acessar-portal-da-transparencia/` | Geral | OK |
 | ✅ OK | `https://www.joinville.sc.gov.br/noticias/conselhos-municipais-de-educacao-e-alimentacao-escolar-comemoram-aniversarios-em-evento-especial/` | Geral | OK |
 | ✅ OK | `https://www.juazeiro.ba.gov.br/cmdca-apresenta-candidatos-ao-conselho-tutelar-de-juazeiro/` | Geral | OK |
@@ -25575,12 +25205,11 @@
 | ✅ OK | `https://portal.londrina.pr.gov.br/` | Geral | OK |
 | ✅ OK | `https://blog.londrina.pr.gov.br/?tag=conselho-municipal-dos-direitos-da-crianca-e-do-adolescente` | Geral | OK |
 | ✅ OK | `https://repositorio.londrina.pr.gov.br/index.php/conselho-meio-ambiente` | Geral | OK |
-| ✅ OK | `https://luziania.go.gov.br/` | Geral | OK |
-| ✅ OK | `https://luziania.go.gov.br/conselhos-municipais/conselho-municipal-de-defesa-do-meio-ambiente/` | Geral | OK |
-| ✅ OK | `https://luziania.go.gov.br/conselhos-municipais/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
-| ✅ OK | `https://luziania.go.gov.br/conselhos/` | Geral | OK |
-| ✅ OK | `https://luziania.go.gov.br/diario-oficial` | Geral | OK |
-| ✅ OK | `https://luziania.go.gov.br/transparenciafiscal/` | Geral | OK |
+| ❓ INCONSISTENTE | `https://saude.londrina.pr.gov.br/index.php/legislacao-cms/90-transparencia/conselho-municipal-de-saude.html` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.luziania.go.gov.br/conselhos-municipais/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
+| ✅ OK | `https://www.luziania.go.gov.br/conselhos-municipais/conselho-municipal-de-defesa-do-meio-ambiente/` | Geral | OK |
+| ✅ OK | `https://www.luziania.go.gov.br/transparenciafiscal/` | Geral | OK |
+| ✅ OK | `https://www.luziania.go.gov.br/conselhos/` | Geral | OK |
 | ✅ OK | `https://www.ma.gov.br/inicio` | Geral | OK |
 | ✅ OK | `https://macae.rj.gov.br/conteudo/leitura/titulo/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente` | Geral | OK |
 | ✅ OK | `https://macaiba.rn.gov.br/` | Geral | OK |
@@ -25590,8 +25219,13 @@
 | ✅ OK | `https://maraba.pa.gov.br/cmdca-conferencia-municipal-350-criancas-2026/` | Geral | OK |
 | ✅ OK | `https://maraba.pa.gov.br/topicos/meio-ambiente/` | Geral | OK |
 | ✅ OK | `https://www.marilia.sp.gov.br/portal/noticias/0/3/10197/empossado-o-novo-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
+| ✅ OK | `https://www.marilia.sp.gov.br/portal/noticias/0/3/14913/conselho-municipal-de-meio-ambiente-realiza-primeira-reuniao-de-2025-e-define-novas-diretrizes` | Geral | OK |
+| ✅ OK | `https://www.marilia.sp.gov.br/` | Geral | OK |
 | ✅ OK | `https://www2.marilia.sp.gov.br/conselho/` | Geral | OK |
 | ✅ OK | `https://www.maringa.pr.gov.br/404` | Geral | OK |
+| ✅ OK | `https://www.gov.br/transportes/pt-br/ouvidoria/novo-maua` | Geral | OK |
+| ✅ OK | `https://meioambiente.mg.gov.br/` | Geral | OK |
+| ✅ OK | `https://sema.ac.gov.br/conselho-estadual-de-meio-ambiente-e-floresta/` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/pro-brumadinho/pagina/transferencia-aos-853-municipios` | Geral | OK |
 | ✅ OK | `https://mineiros.go.gov.br/` | Geral | OK |
 | ✅ OK | `https://mineiros.go.gov.br/cmdca` | Geral | OK |
@@ -25609,19 +25243,23 @@
 | ✅ OK | `https://www.mpac.mp.br/ouvidoria-do-mpac-busca-em-salvador-experiencias-para-ampliar-escuta-ao-cidadao/` | Geral | OK |
 | ✅ OK | `https://www.mpal.mp.br/?page_id=2517` | Geral | OK |
 | ✅ OK | `https://www.mpal.mp.br/?page_id=1746` | Geral | OK |
+| ✅ OK | `https://www.mpam.mp.br/comunicacao/noticias/alberto-rodrigues-do-nascimento-junior-e-reconduzido-ao-cargo-de-procurador-geral-de-justica-do-amazonas` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/atendimento-de-pacientes-com-autismo-na-rede-municipal-de-fortaleza-e-tema-de-audiencia-publica/` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/institucional/centros-de-apoio-operacional/` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/corregedoria-do-cnmp-apresenta-carta-de-brasilia-membros-e-servidores-do-mpce/` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/corregedoria-geral-do-mp-do-ceara-visita-gaeco-e-promotorias-de-justica-de-limoeiro-do-norte-morada-nova-quixada-e-ocara-na-proxima-semana/` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/institucional/orgaos-de-investigacao/gaeco/` | Geral | OK |
+| ✅ OK | `https://mpce.mp.br/promotor-de-justica-haley-filho-e-nomeado-novo-procurador-geral-de-justica-para-o-bienio-2024-2025/` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/ouvidoria-da-mulher-e-lancada-em-evento-realizado-pelo-mpce/` | Geral | OK |
 | ✅ OK | `https://mpce.mp.br/ouvidoria-do-mp-do-ceara-prestara-atendimento-durante-semana-nacional-do-registro-civil-registre-se/` | Geral | OK |
+| ✅ OK | `https://mpce.mp.br/tag/termo-de-ajustamento-de-conduta-tac/` | Geral | OK |
 | ✅ OK | `https://www.mpdft.mp.br/portal/` | Geral | OK |
 | ✅ OK | `https://www.mpdft.mp.br/site/ouvidoria/` | Geral | OK |
 | ✅ OK | `https://www.mpf.mp.br/atuacao/como-e-a-atuacao-do-mpf/casos-de-destaque` | Geral | OK |
 | ✅ OK | `https://www.mpf.mp.br/atuacao/como-e-a-atuacao-do-mpf/casos-de-destaque/caso-samarco/documentos` | Geral | OK |
-| ✅ OK | `https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr` | Geral | OK |
+| ✅ OK | `https://www2.mppa.mp.br/noticias/cnpg-prestigia-a-posse-de-paulo-gonet-no-cargo-de-procurador-geral-da-republica.htm` | Geral | OK |
+| ✅ OK | `https://www.mpf.mp.br/servicos/falar-com-o-mpf/salas-de-atendimento-ao-cidadao` | Geral | OK |
 | ✅ OK | `https://www.mpgo.mp.br/portal/` | Geral | OK |
 | ✅ OK | `https://goias.gov.br/administracao/ministerio-publico/` | Geral | OK |
 | ✅ OK | `https://goias.gov.br/administracao/ministerio-publico-do-estado-de-goias/` | Geral | OK |
@@ -25667,20 +25305,16 @@
 | ✅ OK | `https://www.mprn.mp.br/noticias/ouvidoria-do-mprn-e-namvid-iniciam-projeto-dandara-em-ceara-mirim/` | Geral | OK |
 | ✅ OK | `https://www.mpro.mp.br/pages/nossos-contatos/ouvidoria/contato` | Geral | OK |
 | ✅ OK | `https://www.mprr.mp.br/page/o-ministerio-publico-em-roraima-` | Geral | OK |
+| ✅ OK | `https://www.mprs.mp.br/noticias/56699/` | Geral | OK |
 | ✅ OK | `https://www.mpsc.mp.br/atendimento-ao-cidadao` | Geral | OK |
 | ✅ OK | `https://www.mpsc.mp.br/documents/d/guest/guia-do-ministerio-publico-de-santa-catarina` | Geral | OK |
-| ✅ OK | `https://www.mpse.mp.br/atendimento-a-mulher-no-interior-mpse-participa-da-inauguracao-do-cram-em-maruim/` | Geral | OK |
-| ✅ OK | `https://www.mpse.mp.br/corregedoria-divulga-edital-de-correicoes-para-os-meses-de-fevereiro-marco-e-abril/` | Geral | OK |
-| ✅ OK | `https://www.mpse.mp.br/corregedoria-geral-do-mp-realiza-mais-visitas-ao-interior-do-estado/` | Geral | OK |
-| ✅ OK | `https://www.mpse.mp.br/gaeco-chefe-da-faccao-do-pcc-de-sergipe-e-presa-em-roraima-durante-operacao-flashback/` | Geral | OK |
-| ✅ OK | `https://www.mpse.mp.br/ouvidoria-da-mulher/` | Geral | OK |
-| ✅ OK | `https://www.mpse.mp.br/ouvidoria-do-mp-ampliacao-renovacao-e-mais-qualidade-no-atendimento-a-populacao/` | Geral | OK |
+| ✅ OK | `https://www.mpsc.mp.br/w/gaeco-deflagra-operação-vértice-e-apura-fraude-em-licitações-do-transporte-escolar-no-oeste-catarinense` | Geral | OK |
 | ✅ OK | `https://www.mpto.mp.br/portal/` | Geral | OK |
 | ✅ OK | `https://www.mpto.mp.br/subprocuradoria-geral-de-justica/perfil/luciano-cesar-casaroti/` | Geral | OK |
 | ✅ OK | `https://portal.mt.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.mulher.rs.gov.br/inicial` | Geral | OK |
 | ✅ OK | `https://www.mulher.sp.gov.br/sec_mulheres` | Geral | OK |
-| ✅ OK | `https://natal.rn.gov.br/cmen/index` | Geral | OK |
+| ↪️ REDIRECT | `https://www.natal.rn.gov.br/cmen/index` | Geral | REDIRECT |
 | ✅ OK | `https://niteroi.rj.gov.br/` | Geral | OK |
 | ✅ OK | `https://conselhos.niteroi.rj.gov.br/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-cmdca/` | Geral | OK |
 | ✅ OK | `https://conselhos.niteroi.rj.gov.br/conselho-municipal-de-meio-ambiente-coman/` | Geral | OK |
@@ -25690,26 +25324,36 @@
 | ✅ OK | `https://osasco.sp.gov.br/cmdca/` | Geral | OK |
 | ✅ OK | `https://osasco.sp.gov.br/osasco-empossa-integrantes-do-conselho-municipal-de-defesa-do-meio-ambiente/` | Geral | OK |
 | ✅ OK | `https://osasco.sp.gov.br/conselhos-tutelares-e-cmdca/` | Geral | OK |
+| ✅ OK | `http://www.cedca.pe.gov.br/conselhos-tutelares-lista/41-conselhos/conselhos-tutelares/1326-ouricuri` | Geral | OK |
+| ✅ OK | `https://ouricuri.pe.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.palmas.to.gov.br/core/noticias/fma-da-inicio-ao-processo-eleitoral-para-conselho-municipal-de-meio-ambiente/` | Geral | OK |
+| ✅ OK | `https://www.palmas.to.gov.br/core/noticias/governo-federal-empenha-mais-de-r-9-milhoes-em-obras-para-palmas/` | Geral | OK |
 | ✅ OK | `https://paragominas.pa.gov.br/` | Geral | OK |
-| ❌ QUEBRADO | `https://paragominas.pa.gov.br/paragominas-recebe-a-viii-conferencia-municipal-dos-direitos-da-crianca-e-adolescente/` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://paragominas.pa.gov.br/mapa-do-site/conselhos-municipais/` | Geral | QUEBRADO |
+| ✅ OK | `https://paragominas.pa.gov.br/paragominas-recebe-a-viii-conferencia-municipal-dos-direitos-da-crianca-e-adolescente/` | Geral | OK |
+| ✅ OK | `https://paragominas.pa.gov.br/mapa-do-site/conselhos-municipais/` | Geral | OK |
+| ✅ OK | `https://parana.to.gov.br/estrutura/secretaria-de-assistencia-social/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-cmdca/` | Geral | OK |
 | ✅ OK | `https://www.parceriaseminvestimentos.sp.gov.br/sec-parcerias-investimentos` | Geral | OK |
 | ✅ OK | `https://www.passos.mg.gov.br/portal/noticias/0/3/1591/o-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente-de-passos` | Geral | OK |
+| ✅ OK | `https://www.passos.mg.gov.br/portal/secretarias/16/secretaria-municipal-de-meio-ambiente-agropecuaria-e-abastecimento` | Geral | OK |
+| ✅ OK | `https://www.passos.mg.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.passos.mg.gov.br/portal/secretarias-paginas/155/conselho-municipal-de-saude/` | Geral | OK |
 | ✅ OK | `https://patos.pb.gov.br/servicos/diario-oficial/p16_sectionid/336` | Geral | OK |
+| ✅ OK | `http://patos.pb.gov.br/` | Geral | OK |
 | ✅ OK | `https://patos.pb.gov.br/noticias/conselho-municipal-de-a14115.html` | Geral | OK |
 | ✅ OK | `https://www.pelotas.rs.gov.br/` | Geral | OK |
 | ✅ OK | `https://pesqueira.pe.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.pesqueira.pe.leg.br/noticia/18/Camara-Municipal-de-Pesqueira-aprova-alteracoes-no-Conselho-Municipal-de-Meio-Ambiente-e-Sustentabilidade` | Geral | OK |
 | ✅ OK | `https://pesqueira.pe.gov.br/transparencia-e-responsabilidade-gestao-municipal-apresenta-metas-fiscais-em-audiencia-publica/` | Geral | OK |
-| ❌ QUEBRADO | `https://petrolina.pe.gov.br/` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://petrolina.pe.gov.br/secretarias/agencia-municipal-de-meio-ambiente/` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://petrolina.pe.gov.br/diario-oficial/` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://petrolina.pe.gov.br/arbbrthemecategory/transparencia/` | Geral | QUEBRADO |
-| ❌ QUEBRADO | `https://petrolina.pe.gov.br/portal-da-transparencia/secretaria-de-educacao/conselhos-educacao/` | Geral | QUEBRADO |
+| ✅ OK | `https://petrolina.pe.gov.br/` | Geral | OK |
+| ✅ OK | `https://petrolina.pe.gov.br/secretarias/agencia-municipal-de-meio-ambiente/` | Geral | OK |
+| ✅ OK | `https://petrolina.pe.gov.br/diario-oficial/` | Geral | OK |
+| ✅ OK | `https://petrolina.pe.gov.br/arbbrthemecategory/transparencia/` | Geral | OK |
+| ✅ OK | `https://petrolina.pe.gov.br/portal-da-transparencia/secretaria-de-educacao/conselhos-educacao/` | Geral | OK |
 | ✅ OK | `https://www.petropolis.rj.gov.br/ccm/index.php/conselhos/comdema-conselho-municipal-de-meio-ambiente.html` | Geral | OK |
 | ✅ OK | `https://www.pi.gov.br/home2/` | Geral | OK |
 | ✅ OK | `https://www2.picos.pi.gov.br/geral/semam-realiza-reuniao-extraordinaria-do-conselho-municipal-de-meio-ambiente/` | Geral | OK |
+| ✅ OK | `https://www.picos.pi.gov.br/secretaria-municipal-de-educacao-seme/` | Geral | OK |
+| ✅ OK | `https://www2.picos.pi.gov.br/` | Geral | OK |
 | ✅ OK | `https://piracicaba.sp.gov.br/` | Geral | OK |
 | ✅ OK | `https://piracicaba.sp.gov.br/noticias/cmdca-abre-inscricoes-para-bienio-2016-2018/` | Geral | OK |
 | ✅ OK | `https://piracicaba.sp.gov.br/servicos/conselho-municipal-de-defesa-do-meio-ambiente-comdema/` | Geral | OK |
@@ -25717,7 +25361,10 @@
 | ✅ OK | `https://piracicaba.sp.gov.br/noticias/transparencia-informacao-fiscal-de-piracicaba-e-destaque-em-ranking-de-municipios/` | Geral | OK |
 | ✅ OK | `https://piracicaba.sp.gov.br/noticias/conselhos-tutelares-atendem-normalmente/` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/pontesalvadoritaparica/` | Geral | OK |
+| ✅ OK | `https://quixada.ce.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.quixada.ce.gov.br/acessoainformacao.php` | Geral | OK |
 | ✅ OK | `https://redencao.pa.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.redencao.ce.gov.br/` | Geral | OK |
 | ✅ OK | `https://portaltransparencia.redencao.pa.gov.br/conselho-municipal-de-saude` | Geral | OK |
 | ✅ OK | `https://www.rondonopolis.mt.gov.br/noticias/entidades-podem-apresentar-propostas-para-termo-de-fomento-com-o-conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/` | Geral | OK |
 | ✅ OK | `https://www.rondonopolis.mt.gov.br/orgaos-municipais/secretaria-municipal-de-meio-ambiente/` | Geral | OK |
@@ -25725,7 +25372,6 @@
 | ✅ OK | `https://transparencia.rondonopolis.mt.gov.br/rondonopolis` | Geral | OK |
 | ✅ OK | `https://www.rs.gov.br/inicial` | Geral | OK |
 | ✅ OK | `https://goias.gov.br/administracao/saneamento-de-goias-saneago/` | Geral | OK |
-| ✅ OK | `https://santahelenademinas.mg.gov.br/transparencia` | Geral | OK |
 | ✅ OK | `https://santana.ap.gov.br/` | Geral | OK |
 | ✅ OK | `https://santana.ap.gov.br/diario-oficial/` | Geral | OK |
 | ✅ OK | `https://www.santos.sp.gov.br/?q=portal/cmdca` | Geral | OK |
@@ -25734,16 +25380,19 @@
 | ✅ OK | `https://www.santos.sp.gov.br/?q=portal/transparencia` | Geral | OK |
 | ✅ OK | `https://www.santos.sp.gov.br/?q=institucional/cmsbs-conselho-municipal-de-saneamento-basico-de-santos` | Geral | OK |
 | ✅ OK | `https://www.sp.gov.br/sp` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.saude.am.gov.br/ces-am-realiza-primeira-reuniao-deliberativa-do-ano-apos-eleicoes-suplementares/` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.saude.al.gov.br/conselho-estadual-de-saude/` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.saude.am.gov.br/ces-am-realiza-primeira-reuniao-deliberativa-do-ano-apos-eleicoes-suplementares/` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/saude/?s=Conselho+Estadual+de+Sa%C3%BAde` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www5.saude.ba.gov.br/portalces/` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www5.saude.ba.gov.br/portalces/` | Geral | OK |
 | ❓ INCONSISTENTE | `https://www.ce.gov.br/saude/` | Geral | INCONSISTENTE |
 | ✅ OK | `https://saude.df.gov.br/conselho-de-saúde-do-distrito-federal` | Geral | OK |
 | ✅ OK | `https://saude.es.gov.br/ces` | Geral | OK |
 | ✅ OK | `https://goias.gov.br/saude/` | Geral | OK |
 | ✅ OK | `http://vigilancia.saude.mg.gov.br/index.php/boletim-epidemiologico-da-secretaria-de-estado-de-saude-de-minas-gerais/` | Geral | OK |
-| ❓ INCONSISTENTE | `https://portal.pi.gov.br/sesapi/` | Geral | INCONSISTENTE |
-| ✅ OK | `https://www.saude.rn.gov.br/link-inicial/ces/` | Geral | OK |
+| ✅ OK | `https://ces.saude.ms.gov.br/` | Geral | OK |
+| ✅ OK | `https://ces.saude.ms.gov.br/conselho/` | Geral | OK |
+| ✅ OK | `https://portal.saude.pe.gov.br/servico/conselho-estadual-de-saude-de-pernambuco/` | Geral | OK |
+| ✅ OK | `https://portal.pi.gov.br/sesapi/` | Geral | OK |
 | ✅ OK | `https://saude.rr.gov.br/ces-conselho-estadual-de-saude/` | Geral | OK |
 | ✅ OK | `https://www.saude.sc.gov.br/index.php/pt/` | Geral | OK |
 | ✅ OK | `https://saude.se.gov.br/atas-reunioes-ordinarias/` | Geral | OK |
@@ -25753,25 +25402,35 @@
 | ✅ OK | `https://www.agricultura.pr.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.seop.pa.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.ba.gov.br/sedur/` | Geral | OK |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br/` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://sema.mt.gov.br/site/index.php/sema/quem-somos/organograma` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://sema.mt.gov.br/site/index.php/unidades-administrativas/ouvidoria` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://sema.mt.gov.br/site/index.php/portal-da-transparencia` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.sema.mt.gov.br/` | Geral | OK |
+| ✅ OK | `https://sema.mt.gov.br/site/index.php/sema/quem-somos/organograma` | Geral | OK |
+| ✅ OK | `https://sema.mt.gov.br/site/index.php/unidades-administrativas/ouvidoria` | Geral | OK |
+| ✅ OK | `https://sema.mt.gov.br/site/index.php/portal-da-transparencia` | Geral | OK |
 | ✅ OK | `https://portal-servicos-sistemas.semas.pa.gov.br/denuncias-ambientais` | Geral | OK |
 | ✅ OK | `https://www.semas.pa.gov.br/?s=diário+oficial+de+belém+pa` | Geral | OK |
+| ✅ OK | `https://www.novohamburgo.rs.gov.br/smmadu/diretoria-licenciamento-ambiental` | Geral | OK |
 | ✅ OK | `https://semas.pa.gov.br/Home/Page/EstruturaOrganizacional/` | Geral | OK |
 | ✅ OK | `https://semas.pa.gov.br/Home/Institucional/Ouvidoria/` | Geral | OK |
 | ✅ OK | `https://portaldatransparencia.semas.pa.gov.br/` | Geral | OK |
 | ✅ OK | `https://www12.senado.leg.br/hpsenado` | Geral | OK |
+| ✅ OK | `https://www25.senado.leg.br/web/atividade` | Geral | OK |
 | ✅ OK | `https://www.serra.es.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.sinop.mt.gov.br/casa-dos-conselhos---direitos-da-crianca-e-do-adolescente---cmdca` | Geral | OK |
+| ✅ OK | `https://www.sinop.mt.gov.br/portal/secretarias/6/secretaria-de-meio-ambiente-e-desenvolvimento-sustentavel` | Geral | OK |
+| ✅ OK | `https://www.sinop.mt.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.sinop.mt.gov.br/conselho-tutelar-de-sinop` | Geral | OK |
 | ✅ OK | `https://www2.snirh.gov.br/cnarh/` | Geral | OK |
 | ✅ OK | `https://ama.sobral.ce.gov.br/noticias/principais/476-conselho-municipal-de-defesa-do-meio-ambiente-de-sobral-realiza-ultima-reuniao-de-2024` | Geral | OK |
+| ✅ OK | `https://social.mg.gov.br/direitos-humanos/conselhos-e-comites/conselhos/conselho-estadual-de-defesa-dos-direitos-humanos-conedh` | Geral | OK |
+| ✅ OK | `https://cidadania.sorocaba.sp.gov.br/cmdca/` | Geral | OK |
 | ✅ OK | `https://meioambiente.sorocaba.sp.gov.br/legislacao/conselho-municipal-de-desenvolvimento-do-meio-ambiente-comdema/` | Geral | OK |
 | ✅ OK | `https://transparencia.sorocaba.sp.gov.br/` | Geral | OK |
 | ✅ OK | `https://conselhos.sorocaba.sp.gov.br/conselho-municipal-de-assistencia-social-cmas/` | Geral | OK |
 | ✅ OK | `https://www.sousa.pb.gov.br/noticia/secretaria-de-assist-ncia-social-realiza-ix-confer-ncia-municipal-dos-direitos-da-crian-a-e-do-adolescente` | Geral | OK |
 | ✅ OK | `https://sousa.pb.gov.br/transparencia/conselho-municipal` | Geral | OK |
+| ✅ OK | `https://www.sousa.pb.gov.br/` | Geral | OK |
+| ✅ OK | `http://sousa.pb.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.cnj.jus.br/ministro-luis-roberto-barroso-toma-posse-na-presidencia-do-stf-e-do-cnj/` | Geral | OK |
 | ✅ OK | `https://transparencia.stj.jus.br/` | Geral | OK |
 | ✅ OK | `https://www.taubate.sp.gov.br/secretarias/governo-e-comunicacao/conselhos/conselho-dos-direitos-da-crianca-e-adolescente/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente` | Geral | OK |
 | ✅ OK | `https://taubate.sp.gov.br/secretarias/meio-ambiente-e-bem-estar-animal/conselho-de-meio-ambiente` | Geral | OK |
@@ -25779,43 +25438,61 @@
 | ✅ OK | `https://www.tce.ba.gov.br/noticias/tce-ba-envia-prestacao-de-contas-e-relatorio-de-atividades-de-2025-a-alba` | Geral | OK |
 | ✅ OK | `https://www.tce.mg.gov.br/noticia/Detalhe` | Geral | OK |
 | ✅ OK | `https://tefe.am.gov.br/` | Geral | OK |
+| ✅ OK | `https://tefe.am.gov.br/diario-oficial/materia/67053E32` | Geral | OK |
 | ✅ OK | `https://tefe.am.gov.br/diario-oficial` | Geral | OK |
 | ✅ OK | `https://www.tjac.jus.br/2020/07/corregedoria-acompanha-etapa-conclusiva-da-atualizacao-das-tabelas-processuais/` | Geral | OK |
 | ✅ OK | `https://www.tjac.jus.br/2009/07/escola-da-magistratura-da-continuidade-ao-curso-de-iniciacao-para-juizes-substitutos/` | Geral | OK |
+| ✅ OK | `https://www.tjam.jus.br/index.php/iniciativas/metas-apresentacao` | Geral | OK |
+| ✅ OK | `https://www.tjam.jus.br/index.php/menu/sala-de-imprensa/13266-desembargador-jomar-fernandes-toma-posse-como-presidente-do-tjam-para-bienio-2025-2026-em-sessao-solene-no-teatro-amazonas` | Geral | OK |
+| ✅ OK | `https://www.tjam.jus.br/index.php/publicacoes-documentos/resolucoes-publicacoes-doc/transparencia/relatorio-de-gestao-fiscal` | Geral | OK |
 | ✅ OK | `https://www.tjap.jus.br/portal/` | Geral | OK |
 | ✅ OK | `https://www.tjba.jus.br/portal/` | Geral | OK |
+| ✅ OK | `https://www.tjba.jus.br/portal/primeira-sessao-plenaria-com-a-desembargadora-cynthia-maria-pina-resende-como-presidente-elege-integrantes-do-orgao-especial/` | Geral | OK |
 | ✅ OK | `https://ouvidoria.tjba.jus.br/` | Geral | OK |
 | ✅ OK | `https://www.tjba.jus.br/transparencia/orcamentaria/gestao-fiscal/` | Geral | OK |
 | ✅ OK | `https://www.tjce.jus.br/institucional/custas-processuais/` | Geral | OK |
 | ✅ OK | `https://www.tjce.jus.br/noticias/escola-da-magistratura-abre-curso-sobre-direitos-humanos/` | Geral | OK |
 | ✅ OK | `https://www.tjce.jus.br/noticias/ouvidoria-geral-atende-via-whatsapp-e-mensagem-de-texto/` | Geral | OK |
 | ✅ OK | `https://www.tjes.jus.br/emes/` | Geral | OK |
+| ✅ OK | `https://www.tjes.jus.br/desembargador-samuel-meira-brasil-junior-e-o-novo-presidente-do-tribunal-de-justica-do-espirito-santo/` | Geral | OK |
 | ✅ OK | `https://www.tjes.jus.br/portal-transparencia/ouvidoria/` | Geral | OK |
 | ✅ OK | `https://www.tjes.jus.br/institucional/presidencia-2/` | Geral | OK |
 | ✅ OK | `https://www.tjes.jus.br/gestao-fiscal/` | Geral | OK |
 | ✅ OK | `https://www.tjmg.jus.br/portal-tjmg/` | Geral | OK |
 | ✅ OK | `https://www.mg.gov.br/instituicao_unidade/tribunal-de-justica-do-estado-de-minas-gerais-tjmg` | Geral | OK |
+| ✅ OK | `https://www.tjmg.jus.br/portal-tjmg/hotsites/relatorio-de-gestao-2026/metas-nacionais.htm` | Geral | OK |
 | ✅ OK | `https://www.tjmt.jus.br/` | Geral | OK |
 | ✅ OK | `https://www.tjpa.jus.br/PortalExterno/` | Geral | OK |
 | ✅ OK | `https://www.tjpe.jus.br/tjpeatende/` | Geral | OK |
+| ✅ OK | `https://portal.tjpe.jus.br/-/última-sessão-do-des.-ricardo-paes-barreto-como-presidente-do-tjpe-é-marcada-por-homenagens` | Geral | OK |
+| ✅ OK | `https://portal.tjpe.jus.br/web/transparencia/gestao/estatistica/metas-nacionais` | Geral | OK |
+| ✅ OK | `https://portal.tjpe.jus.br/web/transparencia/gestao-orcamentaria-e-financeira/relatorio-de-gestao-fiscal` | Geral | OK |
 | ✅ OK | `https://www.tjpr.jus.br/concursos/magistrado` | Geral | OK |
 | ✅ OK | `https://www.tjpr.jus.br/web/corregedoria-geral` | Geral | OK |
+| ✅ OK | `https://www.tjpr.jus.br/estatistica/-/asset_publisher/P9zPBWoB8TPZ/content/metas-nacionais/31704` | Geral | OK |
 | ✅ OK | `https://ouvidoria.tjpr.jus.br/` | Geral | OK |
 | ✅ OK | `https://www.tjpr.jus.br/institucional-presidencia` | Geral | OK |
 | ✅ OK | `https://www.tjpr.jus.br/relatorio-de-gestao-fiscal` | Geral | OK |
 | ✅ OK | `https://www.cnj.jus.br/poder-judiciario/tribunais/tribunal-de-justica-do-rio-grande-do-norte-tjrn/` | Geral | OK |
+| ✅ OK | `https://tjrn.jus.br/vice-presidencia/relatorio-de-gestao/` | Geral | OK |
+| ✅ OK | `https://www.tjro.jus.br/noticias/mais-noticias/desembargador-alexandre-miguel-e-eleito-presidente-do-tjro-para-bienio-2026-2027` | Geral | OK |
 | ✅ OK | `https://www.tjro.jus.br/ouvir/` | Geral | OK |
 | ✅ OK | `https://etransparente.tjro.jus.br/` | Geral | OK |
 | ✅ OK | `https://www.tjrs.jus.br/novo/` | Geral | OK |
 | ✅ OK | `https://www.tjsc.jus.br/web/corregedoria-geral-da-justica` | Geral | OK |
 | ✅ OK | `https://www.tjsc.jus.br/web/ouvidoria` | Geral | OK |
 | ✅ OK | `https://www.cnj.jus.br/tribunal-de-justica-do-estado-de-sergipe-2/` | Geral | OK |
+| ✅ OK | `https://www.tjse.jus.br/portal/servicos/judiciais/guias/recolhimento-judicial/itemlist/category/43-tabela-de-custas-e-emolumentos` | Geral | OK |
+| ✅ OK | `https://www.tjse.jus.br/portal/transparencia/acesso-a-informacao/acoes-desenvolvidas/item/7-iolanda-santos-guimaraes` | Geral | OK |
+| ✅ OK | `https://agencia.tjse.jus.br/noticias/item/16057-gestores-do-tjse-e-corregedoria-geral-discutem-cumprimento-das-metas-nacionais` | Geral | OK |
 | ✅ OK | `https://www.tjse.jus.br/sic/` | Geral | OK |
 | ✅ OK | `https://www.tjsp.jus.br/Error/NotFound?aspxerrorpath=/1a-vice-presidencia` | Geral | OK |
 | ✅ OK | `https://www.tjsp.jus.br/Error/NotFound?aspxerrorpath=/custas-processuais` | Geral | OK |
 | ✅ OK | `https://www.tjsp.jus.br/Error/NotFound?aspxerrorpath=/escola-da-magistratura` | Geral | OK |
 | ✅ OK | `https://www.tjsp.jus.br/Error?aspxerrorpath=/ouvidoria` | Geral | OK |
 | ✅ OK | `https://www.tjsp.jus.br/Error/NotFound?aspxerrorpath=/ouvidoria-geral` | Geral | OK |
+| ✅ OK | `https://www.tjto.jus.br/comunicacao/noticias/tjto-apresenta-resultados-positivos-no-cumprimento-das-metas-nacionais` | Geral | OK |
+| ✅ OK | `https://www.toledo.pr.gov.br/municipio/conselhos_municipais/direitos_crianca_adolescente` | Geral | OK |
 | ✅ OK | `https://www.toledo.pr.gov.br/municipio/conselhos_municipais/meio_ambiente/sobre-conselho` | Geral | OK |
 | ✅ OK | `https://www.tst.jus.br/web/corregedoria` | Geral | OK |
 | ✅ OK | `https://tucurui.pa.gov.br/` | Geral | OK |
@@ -25824,10 +25501,10 @@
 | ✅ OK | `https://www.uberaba.mg.gov.br/portal/principal` | Geral | OK |
 | ✅ OK | `https://portal.uberaba.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://www.uberaba.mg.gov.br/portal/conteudo,37737` | Geral | OK |
-| ✅ OK | `https://www.uberlandia.mg.gov.br/prefeitura/secretarias/desenvolvimento-social/conselhos/cmdca/` | Geral | OK |
-| ✅ OK | `https://www.uberlandia.mg.gov.br/prefeitura/orgaos-municipais/procuradoria-geral-do-municipio/diario-oficial-uberlandia/diario-oficial-anos-anteriores/` | Geral | OK |
-| ✅ OK | `https://www.uberlandia.mg.gov.br/prefeitura/secretarias/aresan/transparencia-aresan/` | Geral | OK |
-| ✅ OK | `https://www.uberlandia.mg.gov.br/prefeitura/secretarias/agronegocio/conselhos/` | Geral | OK |
+| ✅ OK | `https://www.umuarama.pr.gov.br/` | Geral | OK |
+| ✅ OK | `https://www.varginha.mg.gov.br/portal/editais/0/3/30895/` | Geral | OK |
+| ✅ OK | `https://www.varginha.mg.gov.br/portal/secretarias/14/secretaria-municipal-de-meio-ambiente---semea` | Geral | OK |
+| ✅ OK | `https://www.varginha.mg.gov.br/` | Geral | OK |
 | ✅ OK | `https://vilhena.ro.gov.br/` | Geral | OK |
 | ✅ OK | `https://vilhena.ro.gov.br/cmdca-promove-1a-capacitacao-sobre-escuta-especializada-de-criancas-e-adolescentes-vitimas-de-violencia/` | Geral | OK |
 | ✅ OK | `https://vilhena.ro.gov.br/transparencia-e-inovacao-fiscal-vilhena-se-torna-referencia-regional-com-o-programa-minha-nota-tem-valor/` | Geral | OK |
@@ -26826,8 +26503,8 @@
 | ✅ OK | `https://www2.mppa.mp.br/data/files/5E/A6/35/5C/15E2C910085F01C9180808FF/TAC%20SAJ%20n.%2002.2025.00039594-0.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/F6/01/C7/89/D6989810F7967688180808FF/TAC%20_%204%20Adtivos%20-%20Protocolo%20n%203253-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/35/01/95/89/D6989810F7967688180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%203253-2020.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/0E/D6/48/CC/44AFA610DE5A9EA6180808FF/TAC%20-%20protocolo%20n%2023991-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/F7/E6/09/9D/54AFA610DE5A9EA6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2023991-2019.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/0E/D6/48/CC/44AFA610DE5A9EA6180808FF/TAC%20-%20protocolo%20n%2023991-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/F7/E6/09/9D/54AFA610DE5A9EA6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2023991-2019.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/8E/F6/37/01/19F9C9100652C8C9180808FF/TAC%20SAJ%20n.%2002.2025.00043796-8%20ADITIVOS.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/38/D0/F7/41/96989810F7967688180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%203255-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/E7/F0/CE/AE/B6989810F7967688180808FF/TAC%20_%205%20Adtivos%20-%20Protocolo%20n%203247-2020.pdf` | Geral | OK |
@@ -26873,78 +26550,78 @@
 | ✅ OK | `https://www2.mppa.mp.br/data/files/37/F0/45/74/EB6047101E6CBC27180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2011277-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/50/21/FD/38/FD0A37101E6CBC27180808FF/TAC%20-%20Protocolo%20n%207736-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/C9/D4/DB/10/7E5517107E4491F6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%207736-2020.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/98/97/25/4F/646DA61098F34E96180808FF/TAC_Altamira.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/26/F7/A0/10/256DA61098F34E96180808FF/TAC%20Extato%20Altamira.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/98/97/25/4F/646DA61098F34E96180808FF/TAC_Altamira.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/26/F7/A0/10/256DA61098F34E96180808FF/TAC%20Extato%20Altamira.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/53/14/16/BA/7109381088F0AD18180808FF/TAC%20_%201%20Aditivo%20-%20Protocolo%20n.%206303-2022.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/15/14/61/CA/7109381088F0AD18180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n.%206303-2022.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/B5/10/DE/AF/4BBAD6109302DEC6180808FF/TAC%20-%20protocolo%20n%2026704-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/8D/10/4B/9F/5BBAD6109302DEC6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2026704-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/E8/33/42/CC/4622A61098F34E96180808FF/TAC-%20protocolo%20n%2011105-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/FC/77/15/1B/56A4A61098F34E96180808FF/Extrato%20de%20TAC-%20protocolo%20n%2011105-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/9D/61/CE/35/7A0D6610E63C6C66180808FF/Tac%20Minibox%20amigao.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/95/71/9F/13/8A0D6610E63C6C66180808FF/Extrato%20Miniboxamigao.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/CF/90/C2/2A/42FFA610DE5A9EA6180808FF/TAC%20Acara.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/11/B0/77/84/62FFA610DE5A9EA6180808FF/TAC%20Acara_Extrato.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/E8/33/42/CC/4622A61098F34E96180808FF/TAC-%20protocolo%20n%2011105-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/FC/77/15/1B/56A4A61098F34E96180808FF/Extrato%20de%20TAC-%20protocolo%20n%2011105-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/9D/61/CE/35/7A0D6610E63C6C66180808FF/Tac%20Minibox%20amigao.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/95/71/9F/13/8A0D6610E63C6C66180808FF/Extrato%20Miniboxamigao.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/CF/90/C2/2A/42FFA610DE5A9EA6180808FF/TAC%20Acara.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/11/B0/77/84/62FFA610DE5A9EA6180808FF/TAC%20Acara_Extrato.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/90/F2/A5/B0/EF6FF910B60703D918238204/TAC%20SAJ%20n.%2002.2025.00067930-9.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/76/F2/C9/69/EF6FF910B60703D918238204/Extrato%20SAJ%20n.%2002.2025.00067930-9.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/B1/02/66/CF/070307107E4491F6180808FF/TAC%20-%20Protocolo%20n%2052260-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/28/94/5E/F3/9F11A61098F34E96180808FF/TAC-%20Poder%20Executivo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/00/A4/0C/EE/9F11A61098F34E96180808FF/Extrato%20de%20TAC-%20Poder%20Executivo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/57/70/EA/00/68CBA61098F34E96180808FF/TAC%20-%20PJ%20Maraba.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/EF/70/E9/B6/68CBA61098F34E96180808FF/Extrato%20-%20TAC%20Maraba.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/28/94/5E/F3/9F11A61098F34E96180808FF/TAC-%20Poder%20Executivo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/00/A4/0C/EE/9F11A61098F34E96180808FF/Extrato%20de%20TAC-%20Poder%20Executivo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/57/70/EA/00/68CBA61098F34E96180808FF/TAC%20-%20PJ%20Maraba.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/EF/70/E9/B6/68CBA61098F34E96180808FF/Extrato%20-%20TAC%20Maraba.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/3F/A0/5B/9C/3890B610DE5A9EA6180808FF/TAC%20-%20protocolo%20n%2020132-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/F0/B0/F1/AC/3890B610DE5A9EA6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2020132-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/D6/12/05/54/4349E61060960BD6180808FF/TAC-%20Hotel%20DRafael_%20Hotel%20Vanessa%20e%20Hotel%20Evelin%20-%20Protocolo%20n%2042940-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/1C/12/D9/69/4349E61060960BD6180808FF/Extrato%20de%20TAC-%20Hoteis%20-%20Protocolo%20n%2042940-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/01/50/13/F8/03D6C610ABE824C6180808FF/TAC%20-%20protocolo%20n%2030636-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/67/50/12/2F/03D6C610ABE824C6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2030636-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/02/F6/D0/34/B7B7A61098F34E96180808FF/TAC%20Benevides%20-%20protocolo%20n%2019368-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/8A/F6/D8/02/D7B7A61098F34E96180808FF/Extrato%20TAC%20Benevides%20-%20protocolo%20n%2019368-2019.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/02/F6/D0/34/B7B7A61098F34E96180808FF/TAC%20Benevides%20-%20protocolo%20n%2019368-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/8A/F6/D8/02/D7B7A61098F34E96180808FF/Extrato%20TAC%20Benevides%20-%20protocolo%20n%2019368-2019.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/81/B2/6C/8B/E449E61060960BD6180808FF/TAC-%20Poder%20Executivo%20e%20Legislativo%20de%20Picarra%20-%20Protocolo%20n%2042940-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/48/B2/83/F5/F449E61060960BD6180808FF/Extrato%20de%20TAC-%20Poder%20Executivo%20e%20Legislativo%20de%20Picarra%20e%20Sao%20Geraldo%20do%20Araguaia%20-%20Protocolo%20n%2042940-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/B8/E2/0B/2A/8549E61060960BD6180808FF/Extrato%20de%20TAC-%20Poder%20Executivo%20e%20Legislativo%20de%20Picarra%20e%20Sao%20Geraldo%20do%20Araguaia%20-%20Protocolo%20n%2042940-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/46/A0/23/F6/4BFAF6107E4491F6180808FF/TAC-%20Protocolo%20n%201854-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/BB/A0/81/FC/4BFAF6107E4491F6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%201854-2020.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/27/B6/18/88/C36CA61098F34E96180808FF/TAC%20MONTE%20ALEGRE.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/00/20/38/CB/B7CBA61098F34E96180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2015352-2019.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/27/B6/18/88/C36CA61098F34E96180808FF/TAC%20MONTE%20ALEGRE.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/00/20/38/CB/B7CBA61098F34E96180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2015352-2019.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/67/63/21/0C/1414381088F0AD18180808FF/TAC%20-%20Protocolo%20n.%207069-2022.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/95/63/C6/FB/1414381088F0AD18180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n.%207069-2022.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/7F/06/A4/B5/AFC047101E6CBC27180808FF/TAC%20002-2018%20-%20Protocolo%20n%2016237-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/80/36/BB/B4/20D047101E6CBC27180808FF/TAC%20003-2018%20-%20Protocolo%20n%2016237-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/D4/21/B5/55/CA5FF7106B208DF7BA618204/TAC%20_%201%20Aditivo%20-%20Protocolo%20n.%2026570-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/96/21/EE/55/CA5FF7106B208DF7BA618204/Extrato%20de%20TAC%20-%20Protocolo%20n.%2026570-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/01/75/73/83/11FE961098F34E96180808FF/TAC%20-%20Prot.%2029126.2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/D2/75/B6/83/11FE961098F34E96180808FF/Extrato%20-%20Prot.%2029126.2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/D6/81/DD/43/CA0D6610E63C6C66180808FF/TAC%20SECRETARIA%20DE%20SAUDE.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/9D/81/D3/07/DA0D6610E63C6C66180808FF/Extrato%20Secretaria%20de%20saude.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/0D/60/C0/E8/21F0A61098F34E96180808FF/TAC-%20protocolo%20n%2013655-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/50/80/08/4C/41F0A61098F34E96180808FF/Extrato%20de%20TAC-%20protocolo%20n%2013655-2019.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/01/75/73/83/11FE961098F34E96180808FF/TAC%20-%20Prot.%2029126.2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/D2/75/B6/83/11FE961098F34E96180808FF/Extrato%20-%20Prot.%2029126.2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/D6/81/DD/43/CA0D6610E63C6C66180808FF/TAC%20SECRETARIA%20DE%20SAUDE.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/9D/81/D3/07/DA0D6610E63C6C66180808FF/Extrato%20Secretaria%20de%20saude.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/0D/60/C0/E8/21F0A61098F34E96180808FF/TAC-%20protocolo%20n%2013655-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/50/80/08/4C/41F0A61098F34E96180808FF/Extrato%20de%20TAC-%20protocolo%20n%2013655-2019.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/74/73/7C/D8/7D2FC6109302DEC6180808FF/TAC%20-%20protocolo%20n%2027686-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/2C/73/DE/9F/7D2FC6109302DEC6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2027686-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/29/F0/3C/41/D8AAF6107E4491F6180808FF/TAC%20-%20Protocolo%20n%201539-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/67/F0/F7/41/D8AAF6107E4491F6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%201539-2020.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/C9/55/81/1E/1C047610B51B1176180808FF/TAC%20%20-%20Prot.%2052888-2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/28/55/E6/0E/1C047610B51B1176180808FF/Extrato%20-%20Prot.%2052888-2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/E6/34/40/1B/32B5A61098F34E96180808FF/TAC%20Castanhal_protocolo%20n%2029559-2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/7D/34/FA/09/42B5A61098F34E96180808FF/Extrato%20de%20TAC%20Castanhal%20-%20protocolo%20n%2029559-2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/B4/41/D7/06/E90D6610E63C6C66180808FF/TAC%20RESTAURANTE%20SABIA.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/AB/41/36/19/F90D6610E63C6C66180808FF/EXTRATO%20RESTAURANTE%20SABIA.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/C9/55/81/1E/1C047610B51B1176180808FF/TAC%20%20-%20Prot.%2052888-2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/28/55/E6/0E/1C047610B51B1176180808FF/Extrato%20-%20Prot.%2052888-2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/E6/34/40/1B/32B5A61098F34E96180808FF/TAC%20Castanhal_protocolo%20n%2029559-2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/7D/34/FA/09/42B5A61098F34E96180808FF/Extrato%20de%20TAC%20Castanhal%20-%20protocolo%20n%2029559-2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/B4/41/D7/06/E90D6610E63C6C66180808FF/TAC%20RESTAURANTE%20SABIA.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/AB/41/36/19/F90D6610E63C6C66180808FF/EXTRATO%20RESTAURANTE%20SABIA.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/F5/07/50/1A/EA6AB710907A45B7BA618204/TAC%20_%201%20Aditivo%20-%20Protocolo%20n.%206526-2021.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/34/07/EC/0A/EA6AB710907A45B7BA618204/Extrato%20de%20TAC%20-%20Protocolo%20n.%206526-2021.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/08/96/EC/C2/78ED37101E6CBC27180808FF/TAC%20-%20Protocolo%20n%2010141-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/46/96/07/C2/78ED37101E6CBC27180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2010141-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/15/B6/37/CF/6C8A381088F0AD18180808FF/TAC%20-%20Protocolo%20n.%208003-2022.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/8C/B6/AB/C7/7C8A381088F0AD18180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n.%208003-2022.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/67/E0/27/BF/092AA61098F34E96180808FF/TAC%20-%20Prot.%2023975.2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/29/E0/FC/BF/092AA61098F34E96180808FF/Extrato%20-%20Prot.%2023975.2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/9D/B1/21/A0/638C76104AE42B76180808FF/TAC%2012%20-%20Prot.%2050588.2018_Sebastiao%20Soares%20Barbosa.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/52/07/66/34/A6DC76104AE42B76180808FF/Extrato%2012%20-%20Prot.%2050588.2018_Sebastiao%20Soares.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/64/D2/83/81/F58C76104AE42B76180808FF/TAC%2028%20-%20Prot.%2050588.2018_Jean%20da%20Silva.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/10/C0/8F/41/FCDC76104AE42B76180808FF/Extrato%2028%20-%20Prot.%2050588.2018_Jean.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/5F/27/8E/EC/D2237610B51B1176180808FF/TAC%20-%20Prot.%2051556.2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/82/47/E2/C6/E2237610B51B1176180808FF/Extrato%20-%20Prot.%2051556.2018.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/B8/A4/BE/7E/AF11A61098F34E96180808FF/TAC-%20Poder%20Legislativo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/9E/A4/CA/94/BF11A61098F34E96180808FF/Extrato%20de%20TAC-%20Poder%20Legislativo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/67/E0/27/BF/092AA61098F34E96180808FF/TAC%20-%20Prot.%2023975.2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/29/E0/FC/BF/092AA61098F34E96180808FF/Extrato%20-%20Prot.%2023975.2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/9D/B1/21/A0/638C76104AE42B76180808FF/TAC%2012%20-%20Prot.%2050588.2018_Sebastiao%20Soares%20Barbosa.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/52/07/66/34/A6DC76104AE42B76180808FF/Extrato%2012%20-%20Prot.%2050588.2018_Sebastiao%20Soares.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/64/D2/83/81/F58C76104AE42B76180808FF/TAC%2028%20-%20Prot.%2050588.2018_Jean%20da%20Silva.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/10/C0/8F/41/FCDC76104AE42B76180808FF/Extrato%2028%20-%20Prot.%2050588.2018_Jean.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/5F/27/8E/EC/D2237610B51B1176180808FF/TAC%20-%20Prot.%2051556.2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/82/47/E2/C6/E2237610B51B1176180808FF/Extrato%20-%20Prot.%2051556.2018.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/B8/A4/BE/7E/AF11A61098F34E96180808FF/TAC-%20Poder%20Legislativo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/9E/A4/CA/94/BF11A61098F34E96180808FF/Extrato%20de%20TAC-%20Poder%20Legislativo%20-%20I.C.%2004-2017-MP-PJJ.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/26/92/00/B2/23530A10B60703D918238204/TAC%20SAJ%20N.%2002.2026.00056037-1.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/8A/92/AE/EB/23530A10B60703D918238204/EXTRATO%20SAJ%20N.%2002.2026.00056037-1.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/7F/22/3B/82/9349E61060960BD6180808FF/TAC-%20Hotel%20Araguaia_%20Hotel%20Rio%20Araguaia%20II_%20Hotel%20Plaza%20e%20Hotel%20Central-%20Protocolo%20n%2042940-2019.pdf` | Geral | OK |
@@ -27004,11 +26681,11 @@
 | ✅ OK | `https://www.mppa.mp.br/data/files/F1/87/52/6E/E27BD61060960BD6180808FF/Extrato%20de%20TAC%20-%20Benevides%202.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/13/64/62/0F/6AEFD61060960BD6180808FF/TAC%20-%20protocolo%20n%2044684-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/59/64/95/B6/7AEFD61060960BD6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2044684-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/18/61/82/62/54379610CAF18596180808FF/TAC%20-%20Protocolo%208520-2019_Clemilson.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/56/61/7F/52/54379610CAF18596180808FF/Extrato%20TAC%20-%20Protocolo%208520-2019_Clemilson.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/51/71/F4/40/64379610CAF18596180808FF/Extrato%20de%20TAC%20-%20Protocolo%208520-2019_Joao.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/D5/17/FB/5C/58B7A61098F34E96180808FF/TAC%20Castanhal-%20protocolo%20n%2019258-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/2F/17/97/31/78B7A61098F34E96180808FF/Extrato%20TAC%20Cas%20-%20protocolo%20n%2019258-2019.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/18/61/82/62/54379610CAF18596180808FF/TAC%20-%20Protocolo%208520-2019_Clemilson.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/56/61/7F/52/54379610CAF18596180808FF/Extrato%20TAC%20-%20Protocolo%208520-2019_Clemilson.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/51/71/F4/40/64379610CAF18596180808FF/Extrato%20de%20TAC%20-%20Protocolo%208520-2019_Joao.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/D5/17/FB/5C/58B7A61098F34E96180808FF/TAC%20Castanhal-%20protocolo%20n%2019258-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/2F/17/97/31/78B7A61098F34E96180808FF/Extrato%20TAC%20Cas%20-%20protocolo%20n%2019258-2019.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.mppa.mp.br/data/files/E9/84/E3/82/27EBC610ABE824C6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2032866-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/C6/A3/01/40/83F207107E4491F6180808FF/TAC%20-%20Protocolo%20n%204466-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/3E/A3/F7/A8/83F207107E4491F6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%204466-2020.pdf` | Geral | OK |
@@ -27039,8 +26716,8 @@
 | ✅ OK | `https://www.mppa.mp.br/data/files/AF/F5/ED/CF/0A7047101E6CBC27180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2011691-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/83/A0/31/D2/ED2047101E6CBC27180808FF/TAC%20-%20Protocolo%20n%2011692-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/2A/A0/D3/9A/ED2047101E6CBC27180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2011692-2020.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/89/33/FA/C5/D85517107E4491F6180808FF/TAC%20-%20Protocolo%20n%202564-2020.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/4B/33/10/D5/D85517107E4491F6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%202564-2020.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/89/33/FA/C5/D85517107E4491F6180808FF/TAC%20-%20Protocolo%20n%202564-2020.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/4B/33/10/D5/D85517107E4491F6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%202564-2020.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.mppa.mp.br/data/files/15/E2/60/66/BCDDC610ABE824C6180808FF/TAC%20-%20protocolo%20n%2038431-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/4B/E2/E1/FC/BCDDC610ABE824C6180808FF/Extrato%20de%20TAC%20-%20protocolo%20n%2038431-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/17/C5/80/9D/79B4E61060960BD6180808FF/TAC%20-%20Protocolo%20n%2045940-2019.pdf` | Geral | OK |
@@ -27064,8 +26741,8 @@
 | ✅ OK | `https://www.mppa.mp.br/data/files/96/F4/B2/E1/19FF4710E0A59E47180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2017466-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/88/91/CE/AA/9891F6107E4491F6180808FF/Acordo%20TIM%20-%20Protocolo%20n%2042574-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/D2/A1/BA/B4/A891F6107E4491F6180808FF/Extrato%20-%20protocolo%20n%2042574-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/31/23/B7/FB/0622A61098F34E96180808FF/TAC%20Salvaterra_protocolo%20n%2016095-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/F9/23/C8/BB/1622A61098F34E96180808FF/Extrato%20TAC%20Salvaterra%20-%20protocolo%20n%2016095-2019.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/31/23/B7/FB/0622A61098F34E96180808FF/TAC%20Salvaterra_protocolo%20n%2016095-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/F9/23/C8/BB/1622A61098F34E96180808FF/Extrato%20TAC%20Salvaterra%20-%20protocolo%20n%2016095-2019.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.mppa.mp.br/data/files/F5/95/0A/35/106517107E4491F6180808FF/TAC%20-%20Protocolo%20n%202880-2020.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/EC/F1/AC/24/EABD9810F7967688180808FF/TAC%20_%201%20Aditivo%20-%20Protocolo%20n.%2037604-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/AE/F1/23/34/EABD9810F7967688180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n.%2037604-2019.pdf` | Geral | OK |
@@ -27101,8 +26778,8 @@
 | ✅ OK | `https://www.mppa.mp.br/data/files/FA/97/6E/4A/18ABC610ABE824C6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2036857-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/8F/F4/5F/97/9FAEE610C64BCAE6180808FF/TAC%20_Autoposto%20Tropical.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/87/05/6D/52/AFAEE610C64BCAE6180808FF/Extrato%20de%20TAC_Auto%20posto%20tropical.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/77/61/CC/00/4222A61098F34E96180808FF/TAC-%20protocolo%20n%2015189-2019.pdf` | Geral | OK |
-| ✅ OK | `http://www.mppa.mp.br/data/files/ED/61/61/DC/4222A61098F34E96180808FF/Extrato%20de%20TAC-%20protocolo%20n%2015189-2019.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/77/61/CC/00/4222A61098F34E96180808FF/TAC-%20protocolo%20n%2015189-2019.pdf` | Geral | INCONSISTENTE |
+| ❓ INCONSISTENTE | `http://www.mppa.mp.br/data/files/ED/61/61/DC/4222A61098F34E96180808FF/Extrato%20de%20TAC-%20protocolo%20n%2015189-2019.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www.mppa.mp.br/data/files/4D/F1/27/0C/C0AAC610ABE824C6180808FF/TAC%20-%20protocolo%20n%2032350-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/23/02/A4/92/D0AAC610ABE824C6180808FF/Extrato%20de%20TAC%20-%20Protocolo%20n%2032350-2019.pdf` | Geral | OK |
 | ✅ OK | `https://www.mppa.mp.br/data/files/E5/F3/BE/BB/1C2BB910E35BE9B9180808FF/TAC%20SAJ%20n.%2002.2025.00057598-2.pdf` | Geral | OK |
@@ -27271,7 +26948,7 @@
 | ✅ OK | `https://www2.mppa.mp.br/data/files/58/20/C4/AB/98D2E8102F73B3D8180808FF/Extrato%20de%20TAC%20-%20SIP%20n.%205356-2023.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/29/15/C7/A2/5917B810F7967688180808FF/TAC%20-%20SIP%20n.%2014996-2023.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/67/15/33/A2/5917B810F7967688180808FF/Extrato%20-%20SIP%20n.%2014996-2023.pdf` | Geral | OK |
-| ✅ OK | `https://www2.mppa.mp.br/data/files/4E/33/77/ED/7538C8104C0D28C8180808FF/TAC%20-%20SIP%20n.%2018055.2023.pdf` | Geral | OK |
+| ❓ INCONSISTENTE | `https://www2.mppa.mp.br/data/files/4E/33/77/ED/7538C8104C0D28C8180808FF/TAC%20-%20SIP%20n.%2018055.2023.pdf` | Geral | INCONSISTENTE |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/00/43/9B/ED/7538C8104C0D28C8180808FF/Extrato%20de%20TAC%20-%20SIP%20n.%2018055.2023.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/42/47/09/F0/E940191002E18109180808FF/TAC%20_%201%20Aditivo%20-%20SIP%20n.%2016320.2023.pdf` | Geral | OK |
 | ✅ OK | `https://www2.mppa.mp.br/data/files/65/B5/80/FF/98F5C810F7967688180808FF/Extrato%20de%20TAC%20-%20SIP%20n.%2016320.2023.pdf` | Geral | OK |
@@ -27575,167 +27252,130 @@
 | ✅ OK | `https://ec.europa.eu/commission/presscorner` | Refinaria de Níquel e Cobalto de São Miguel Paulista (Projeto Estratégico UE-Brasil) | OK |
 | ✅ OK | `https://www.gov.br/antt/pt-br` | Concessão Ferroviária da Malha Oeste e Ferrogrão (Disputa Internacional) | OK |
 | ✅ OK | `https://www.gov.br/inpe/pt-br` | Satélite Sino-Brasileiro CBERS-6 com Radar Orbital para Amazônia | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjROZUtYX0dtQ1prY0ExcnNkLUNENk1lNmJ0NnlQWlpYSkNVczFaV1NiWXl1NG11ZFV1T2l3T2tDM2NjaXQ2bEFUMnI2SmxwLVlveEN4S2xuV09Vc25NeGVBdEpMOWZhVHhKM011ZGlybVhucnk0TU01M3pXZGtGaTc1anVsc2wweFJLQ3dHMl8weDZ0TDYwakFRd01kWGZZQzNFUmdWaGtFdTVn?oc=5` | Vale vê contradição em decisão de Fachin e pede fim dos repasses de novo auxílio aos atingidos de Brumadinho - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2wFBVV95cUxPVzRMbW13c01CUVhaYmo4UmswQ0ttY29yUE9IdW95aUo1RUVGRzVhbU9qSWFYWk5PME41V054U1Y0QlVlcUZVSnIzWTViWmZjc2hkUXZIcDhFTUJ3Q0pwN1JtY09kM1JISFBqZE11WVY3TmlsMFhOMUV6RFBydS1SamVxdFJqbUV6MzlNV1dYMG9nN1h6RmNjbmQ2SkhteWVtT0VjcmFxRkZ4YWt1bHhBU093VzFsM3VqOW1MeXB2UFBSZUp4SENDWEFpVlJmNk42dFN2Z3ZCUWg0clU?oc=5` | Engenheiros que atestaram estabilidade de barragem da Vale em Brumadinho serão ouvidos na Alemanha - O Tempo | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMijgFBVV95cUxQX2VYWnRDLUFVZU1QUHJ2SnlnY3VDcGR4dEJTUGtVZzB1ZkNwLXNUTEdHUndpREFFdGJLdEtNU1JoLXQzRngyVW4zVm5vX05DbEV5UHFCMnA5eUFUWUNZSk5VZFVoOU5pN2pySGxYN0lCZks5MlJJMURnekhHVkEzUHRzMHprWi02NkhtbmZn?oc=5` | Multa de R$ 86 milhões à Vale por Brumadinho vai a julgamento presencial no STF - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMilgFBVV95cUxQTmdDTThGR01pQVhWVnpJajBVRXJYYXhjbGYtaEkzSUFneUd3LW4zR0JUSjdRazFEN01sMktHNFVXX21HeFFmNkk3d1luM3N2UDRGVlFyNUMxQnV6VEplVzY0bDY1SGo0SHhCeEFDeW1fQVVDVXM4NEdxdUVranJ1QU9lX3JGWVphV0NpRVBac2ROOTNNdkE?oc=5` | Ibram fala em erro na decisão de presidente do STF e pede suspensão de auxílio da Vale a atingidos de Brumadinho - O Fator | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/30/11-anos-do-crime-no-rio-doce-ato-politico-reafirma-a-luta-por-reparacao-integral-no-es/?utm_source=rss&utm_medium=rss&utm_campaign=11-anos-do-crime-no-rio-doce-ato-politico-reafirma-a-luta-por-reparacao-integral-no-es` | 11 anos do crime no Rio Doce: ato político reafirma a luta por reparação integral no ES | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxONm9oRlN4YnJSV2VmSkNYakZ0Q0I3bF9CdHBrQWVjYUNkS3B6anZSUHRvNWtTeEJaN0wyQmhXUGwwbnZqLWROcHFWcHVCc2VFdzFNRGxIVnlBOW1YbUxsTFVMQ0ZyemhvcVlnMmt3dVBIVW9DZWdvTURIblluMEM4TVAzLS10RHltUzdVYnFDU0FvalVGeWJkVVktdVh0N1FJby16QWxveElBMmFwMEpn?oc=5` | Sem Censura: arte, saúde ocular e luta por justiça em Brumadinho - TV Brasil | | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4AFBVV95cUxOSWIyY2JxUkE1dGhlZ3I4V1hiTmwwbDQwdk5PVllFMGx4UUxvZVBZU2V4dnk3TlFRVEUyR3NoeVN4dDcxcWxLNUNSVDJ6cjN2UVZUSVZtOGl1R2Q1RVF5ZEV2UkxoZDRvNXd0dFdUcG0yc25wTm9kaWRyVS1xZU1tMHBNNU8wcUY4SGZHc0lTSHhJQ083RTlrcHJMRXVWbGZIYlBWcFpQWUJNSXRKeWl0M2xvd1pRa1RkWUwzS3BMODQ0VlRGbERBUUFvUkl2dkNlQ0lCSXdSRWlvb0hnZjJneg?oc=5` | Editorial: Super El Niño: o Alto Paraopeba sente os efeitos e cobra respostas das autoridades - Correio da Cidade | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/27/crise-climatica-volta-a-atingir-o-rs-desastre-em-tupancireta-deixa-20-mil-desalojados/?utm_source=rss&utm_medium=rss&utm_campaign=crise-climatica-volta-a-atingir-o-rs-desastre-em-tupancireta-deixa-20-mil-desalojados` | Crise climática volta a atingir o RS: desastre em Tupanciretã deixa 20 mil desalojados | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiowFBVV95cUxNaV9yMDE5ZVN2SUsydTVZbHlUUDluUW5XbUlNbFF5T2NDVVFiSnZGcDVhVWhoZWNKZ3FCS2d3VWQybDl5aWcwT1dWbkFPMF9XOUh6clBocGxiUDNCdGV1ZE5VcUpxNjNEZnJXMlc1a0JqYUpFRWx0Wjg0cnotV0N4bDczRThyTjNLeTE4SkliMFhvVUZsYU5hQ19aTk9RMl9kV3g0?oc=5` | Auxílio de Brumadinho volta a ser pago nesta sexta (27); veja quem tem direito - Minas Informa | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMijwFBVV95cUxQODNsaE85by1Bc3I1SXJOVnFNT1lwOVQtdUpLc0l4eEdjQjlvbmVlU3gtcG5lR1h6bUc4T00zeTI0bk5PM3JWekVfZUdEcVhCSHo4NDkzeEVUOW94RU9oMkZ1T3RMTjJvY0FSRjRlWFYwSl9IMDVPdnd2M2FtZDNieTgxSVhueEJYNDdNMHhwQdIBlAFBVV95cUxQSEMxSVQ5NllSUTctRS1GTFhhRHNsamRTSWZtZXhxSnROaWtvd1dpTTktZHladEhWbDBUaXVoZXFUZXVoTFZxUm5pTHhzRlNKS1RjZC1iVWdNTW5aYzQyNFdTRHhkbENMS1NGLXhfZ0ZETHlOSjY5aVJFaE5XYjVJVVRURTdwdVJWSDM1VkZ6SFJFX3dE?oc=5` | Auxílio de Brumadinho volta a ser pago nesta sexta (27); veja valores e quem tem direito - Portal UAI | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivwFBVV95cUxPLVJ6ZjNNem5STUk2ckl2eFFMeGxzbFl3MElJR01RaGRvUXF5bEpBUU9rZDQ3MHUydldtTmx3WEdDMWdBTWJKUnRnZXJMaVVENDBoeU56SDFPbGlTYS03M21iNnA4aG1qZFZZS1lmcHhFamlHcHhtdEtyN1dLbGwwX0dVdENkckZOckxvTnBXVG54LTBlWk9XVUtqbEY0R19sMkw5Ukt2TVBwblp6MURCOU5VUDZYRk5Sb3hySTA4MA?oc=5` | Como foi nova audiência entre Samarco, MPs e municípios atingidos por tragédia de Mariana - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi5gFBVV95cUxPT3BTTExkdmpOMGFsLXpFUFo5ZkJoWHlLS2JjVlBtZy1qckZRWVg0NjBBU0lMSHQ0cjR5ckVicUpXM015QlRoaWI0MHhPOG03cnFpVnh4RVNuelJnRVF3N0NCYzZ1R1Z4bkdGekZFb0djVkJTTlcyMHBjUXNkeFZtaW1kQW9LQUtxT1A0SHMwU1hiUTZTVFVrVDhVc3F0d1NQN2l6RG10R2tYeUZRWGhMd0NfT19STVpMb3dFVlM5Qm5RbGNTRC1KWmFxclpiOWtXci1BbDZXZkVLTDZpejV2OU16SWo0d9IB9AFBVV95cUxNamFCRmJZT2ZHQWYtakw5X3dVdFVpM1BTWUtwQmFobUVsNHplRkNZZ3NUYXdFblNQQ2hMVXNSTmJmYXJyVnBCd0x1bWNXT3M1Q3VyNWlIamFoemRYcWhZc3o2SHZCNTVsOGJOeTV4VFJYMGNEZ190ZTEzMVdFTHNHbWRoQUJ6eW9vUGx1bGVYQ1A4eklqeVVoSjczN3hSZEN1LVNmUlVzUkV1aERySTcwVUhrX1E3eHVaTmdoVl84ZHlsZXVHZUJEUmh2SkdxZ1lNMGNVOEJ2em9ibmtqRjJPdXlYeE5GcjJRVWowalc4ajFDSF9m?oc=5` | Auxílio emergencial de Brumadinho volta a ser pago nesta sexta; veja valores e quem recebe - G1 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMizwFBVV95cUxQcmFrNC1VZWU2b042VGdpa2ZUdlRfSUFDTXNXNGVnQWI3VlN2SHkxZ1VZMGh0ZzhCcXpmRDhhNEZ6NjZXVy1Sd09oeVRSOS1uSXBqamppLWZNakg4RVcyNlBnd21LdEVEcVlJY1RNNkFsWUJ1TWFkQndiRFc3aGtZOXAzbS1lQmpPcW1pWHpKdGg1Wnc5UDJqQU5ab0VuVEVkb2NGODdFVHcxNUpxeHRLYldoTTNPUGljWVkxLUJrX0NJeGhmOWY4THNkRFlkMGM?oc=5` | 164 mil vítimas da tragédia de Brumadinho voltam a receber auxílio emergencial. #JR24H #Shorts - R7 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0wFBVV95cUxQcDJpR0pyMzBmcHV1UVRSNURQV2o2WVBpU293WTJoTEdMcldQN0lfSzRIQkhhWTZUQzBFeFQ3cXpqalRVUUpZQTVzYVRGdWlSeThKejRuNE1GVkZPZUFyVUpqajlXQ1lHYXRpTWxLd0VocW9YS0Y5dm1lWFVwR3owUjk4THo2Q3BPMndPZXJxOUhFZWVRaV8xekpNUEpCNGpiWDE0d0lqQTV3U2NXbVdmZlh4SnRFaVkwZFJIWmc5a183U2d0ektka3lWY3AzUG1xV1o4?oc=5` | 164 mil vítimas da tragédia ambiental de Brumadinho voltam a receber auxílio emergencial - R7 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0gFBVV95cUxPLTNibTFEZlJndWlCc0dZOF96Y3VKUUYzTHc5c1k2MjJSQ1hBaTJpMHpIalpMa3NZR3k5NVkwZjUwREtjb2s1M05VbnM5QTVaZGhramJCRGFkZGVaWk1UUTRVcWRwZnJvc0pzRW8xX1RMXzNya2xyQ1E0UE1oM2ZrWUtMZkZJc21Kczh3TDJXZE91amdBLVBhQy1NQWRNQkhxcnhXVzFvX0JTOHJSMnZyc3llT0JaMGUxMmo3bmhMaGlmVkhCSUtXc3pUZk1vd2R3R3c?oc=5` | Atingidos por tragédia de Brumadinho voltam a receber auxílio - Agência Brasil | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi9gFBVV95cUxPTFZZOUhxTHR0WC0zXzltWE5mRnlsU01HLUVzUmFwZ2N4Z2lCbmgzS2l1c2F2c0tEbTIyMzNjX2wyLVRfOE50eGdCSGxLa2N2Uzdyd1BuQ0pxTk1KdUlEdExhRV9wTGxIcS1sMXQ3Y19sM1lKMUxyZ1VLV1EwTjUzR0c5MVJWYzRPNXdrVkNvYVhTUERzNlpKYlZ6ZmVhYWc4WGtjbjdwTlI4UHIwRDFkRDRsMzQzZ003RVdDY0pEQmxTVXM1NVBXaF96Z2JkYkpfaVdmWTY3cUdfeGhGSGxlYUF5VkJqVlNydnd0MUdnLW5XT1R2V2c?oc=5` | Novo Acordo Rio Doce: resultado definitivo do credenciamento de comunidades tradicionais e indígenas para a IMPS - Ministério Público Federal | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi7AFBVV95cUxQUVlWMWdLVDhHWG9kdzVwME0yU1dhMHdXZG1RamdiQWVyMDhINVhMeTg3VWgxM2xDR29DYllMTGRHSlhvdGFlOVNTUEhSZDZDMzA4TGhDNDNVbG9IR1M2WUsyVlVNZHJXeXFHNjB1U3pmNzNHTnFYVmVCWERBNzU2OE9La0dqdG5OdF9NbmRMUFc3VU5VU19OZ1hDbVMxNG9KSGRjZzdERVRzdjM0VktHTGNWN0I5V1U2UlFQdUJxaDhpd1JodG15NmZ0YzRVdnpIV0R5VDMzeUxSQnZES3BVdDkxNWZZWHVYQjI0Z9IB-wFBVV95cUxQOEl1dWVadWlwX1pDbGRCNGVMVzl5MzZjeDMxZHI2WWVvYzkwRmV1bHVPWXliOUhIeGpRVXhaNkNYa1A0N19GMWpVVUg5cURKZWpxLTlyVHRzbzhnWklIZmhPQnJHN2pYMjZ1OXc5b0ppcS1xSzVzRllsaThzcWZrdUNWYy1FTzhxWWF4Y21NRko1cFZscklBa3AyOTFVSDhlQWs5aGsxSjB2WFFNTkRPVUxvZHJyR0tqbHNsN0t0ZkhHcHlQYTN5M29pSUlkSmV6N3FkMWRENHNwQktxTW1sb1JoTktPV3F2N0hzcnYwdFZXSmJ4NlFjUUJZdw?oc=5` | Famílias terão auxílio emergencial referente ao rompimento da barragem de Brumadinho - G1 | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/26/movimento-internacional-de-atingidos-intensifica-organizacao-e-define-estrategia-para-os-proximos-anos/?utm_source=rss&utm_medium=rss&utm_campaign=movimento-internacional-de-atingidos-intensifica-organizacao-e-define-estrategia-para-os-proximos-anos` | Movimento Internacional de Atingidos intensifica organização e define estratégia para os próximos anos | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi_wFBVV95cUxPMmNGUmFuc2I2V3dGSTFmTFpDVDVTcUFPZm9nRzhFdU94U0tfY3REbjBjdE9Eakh3Z0Q5bFQ3RWxqWnh1QjNzQzJjTXowVklqX2RGbUNESkV0dDdUMzRYTmFEMWpKM0JrVEtmeFFZMGVXekFaVi1jTGRyTDN0TGFnNHNVamp1R2s1YjNzdVc2elZRR0tOWnVPOXBqaXRNYXEtQUU0N19JSWcwNG9VUGpRM3Y1MG94QXhSYTVtRHpSZ09xTVBHMlRlQ3JSV2hXVGRoblNnOHBpb0JibEl2X1NxU2tLZ0VzX1RWOE1jLURleXB1N1hKQWhRbWlscjJnVmPSAY4CQVVfeXFMTmRxOGFZU2pOWlNjOGZJQk4xN3ctZGcxbXluTlJSWi1rMmN3V2NreGJWNjl5VkR3ZVpBb0JtSGZ5bFlUWDY5VVVoM094LTRjODVHR0JCeElkVHpBMUhiaXZPa0l2akpyYjdfWUY1ckF5WFhqcUFvT2NKR0ZRU0FPU05kR25yakxvdEFsaUtUdjFoMWNtbnlfMHZUc3JtQlJNY1I0QkNzSWFsMHctUnN1bmpGRjB1NFNPWF80T2NEUjZVZlZqdlJPZHlFTmVRTW0xQ1hjLTBOSnFjRm9OeVhKcHVfNC1CbVZPXzJZN3RBUlUyZy1oSkl6QnJqRlc0R01FX3FTUzJ5RUlYSEhBZ0xR?oc=5` | Auxílio emergencial a atingidos pelo rompimento de barragem em Brumadinho volta a ser pago nesta sexta-feira - G1 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUS1uUEg0SzF2NmFFNW1Sb0t4Rnl6V2dGZkVxUDNuVGVGMFdCNGRoNHJ2RFpJM19xc3doUjFvaDdKTm1lZWY2ZDUxcnl1VGdOTnFhUkp1WnRELXVyQm1fZlVqMTV5S1hXUWhMMU1oOGJFWFpMR2RTYmlkZVZLN01xNkZ1d3BPRmh0WG9Ba1BaUVUzNlMxZ0tPR1UwT25zRUlfOTdTZXBkSGtmTlFqcWlxTEt0TUtZY2c3UlQtMjkybkdZSVU?oc=5` | Auxílio Emergencial será pago na próxima sexta-feira aos atingidos - Folha de Brumadinho | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTlpSWG9LU3lpQ0MxZWRvUkhSbG9QNHkzMkJZMzdIdUNvdUVqbFJJY19wSVZFRVdZZFFmUkZiX1ZxOC1RSGEtd3dyVDE5MnQwYkFJVk5xVE5vSWo3X0F0VzNieUdwV0JMRW8yLTBQcG9XSXpZV0pGS1IwZW9DZmpoODhiREdRcEZtVGgxd0U5SnQ1Wm5GZnZQN2FfdTJ4akZuaGt4YmlndXk0UU1fZDlGLTNXQW1jd2JSQURj?oc=5` | Tragédia de Brumadinho: auxílio emergencial tem data para voltar a ser pago - O Tempo | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisAFBVV95cUxOTFVwbnFnemNMdllXZ0lSS044TnQ3bGp6VnhVek5rWDBkcGtOV2FjWUdLT0IwLVlPaEo4Z3VSdmI3bFF0U1BGN1pSQy1ET2NRNkM2WmZRWnQ4TDB0SDBCcXg3LTNkVUctSnVCa01Za0NaVFU0NWtaSzBob3FmYWtkeWNXSlZmS1F3RjJGbTNEZ1I3Y1V3VXVVRHZJMVc4MEdFUkxwemZiVmN5bzRJTldKeQ?oc=5` | Novo Acordo do Rio Doce completa dois anos com R$ 44,3 bilhões executados - Band | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/25/do-extremismo-ao-trabalho-invisivel-25-de-novembro-expoe-as-varias-camadas-da-violencia-de-genero/?utm_source=rss&utm_medium=rss&utm_campaign=do-extremismo-ao-trabalho-invisivel-25-de-novembro-expoe-as-varias-camadas-da-violencia-de-genero` | Do extremismo ao trabalho invisível: 25 de novembro expõe as várias camadas da violência de gênero | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMizAFBVV95cUxQMDVwaGw3d2RmVTlSQTVFY3RYTW5WdjFoQUp3OGVlSkhtQ185SlpyMy1hVnk5MG1oS2RUSDJDSTh5WXdRTnU3elpscGZNTDZzalFsTThYNUg2T0VUYVE4UTZzNWphckhISzhncjk4R3RScUh0b1FIX3F0b3lqaWpIdWg5NEEwVXlUelh3TFhYWEFvNzlqeGhHNGRZamJVX2ctMU9aNHhsV0llZDk2QTF5S1dSQnFqUDRFa2dIT08wT1ZfMVVoRV9BSkN0VHE?oc=5` | Justiça autoriza retomada de auxílio às vítimas de Brumadinho - www.correiodamanha.com.br | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiygFBVV95cUxOQVNvS2pqTHRPQUhZaUNKX0stbE84Y1YxZFY2ZDF6Q3lPX2NkanFGV1h3RnV0bFRYZnZ3aUVKQ3liQUkyUWExVXFRWGs0NzZjb1BPRERFOEc4bTRXeXRLdFhPNlg4TjBjeGF4a3l1M016OXhjd09QbmhjYVVmWDZsQ2FQeDhSaExTcFE0YUh5S2ZRUFBKUElQYk1oZFBwT2VmWTNyenUxV0owX0UySmZ6WkN4S1hCNVY1Y21US3BQWTlPTDlyelRlbGVR?oc=5` | Fachin suspende decisão do STJ que impedia repassar auxílio emergencial às famílias de Brumadinho - Jovem Pan | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRXVweHYyR052ZVdhTkVXaFdLWjluYnV2dUxTQTA0bWZpYmFBb2U4SGdvdjVzZnBOMkxkbk5PODBjaTJOYkdFU2Rwc3ZzNEZ4TzMyc3FXSS1OaElOYTZkcFJVRnZjdFVteXZDU3ZZTEJYVVd2LUtIQTQ0VU93OUFpOE5mT1phWVgzcTRDeHRtRXRFQTFfMW03ci1FbEx0aU1mdi1VejZzZ0RjSU9kWXRwblkwdFZoS1ByM3hrS1Q0Qjk?oc=5` | STF retoma auxilio às famílias atingidas pela tragédia de Brumadinho - TV Brasil | | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisAFBVV95cUxPVU16QzRiX1ZtZi1yNHYzN2VQQzJvWHFvdE5MM1dkWUN2WTJwaXRDZUx0TFdfcFhUNEZxV1Y3SGVzejNDMEpOVzdzdkQ3ZUtKUHpRVVBlQ0M5b0V1ZlBHc3ROWHFpakxRYldLNWVaVHRmdTZpaGJhU2RyencwT1hPTlR5cjY4WXQ4Sk5tamZEaVpnQVpRVDI4OTdnYmQzNkpxSGNCaW9HVGNVaDVaZW0wMQ?oc=5` | STF determina retomada de auxílio emergencial a vítimas de Brumadinho - CartaCapital | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisAFBVV95cUxQNkR0ZVpQM2lzenVPUjZQbUo1R29QdkItUW5mQ1RReDlzX1BYMk52SndoMUhLZDJhelc1UHM3OTRBWU5QZ3BGYzR5SjkwaFY0d2didkRNUUJTeDdVVWNhX2RTYjB2b2VaNUJPYngyTl80eEN0a2R1cW01ajJLTGh1M0xHLUhTVEtjMi14cXhqRC1VUVNGLXFvVHpoX2duSm11bHpwQUhMNHJFTzRjODBsMA?oc=5` | Ibram pede ao STF que tire o MPMG da ação sobre auxílio da Vale em Brumadinho - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiywFBVV95cUxOc0lvZHR6Z1FQd2tLQWxDXzc5YzVaS1lCc3lNWEpSVFluaDNGdFhNLWxkRmtoR2tHWU0zUDU1WEhrT29Nd3lKallzZkVwOU9kSEFHc283YWZxejIyOV9qLU8tczdPaGlSU0p2Mnk5SGpQYkdVdi1rZ29ZaEZKRXNLYTZwenNTVkdyYlozWTZWNnhuNHpwQjJCT2twZjVBbE11YXBacGRUVUdSQzZHMTdTWl9ZbTk2Wnd2MUVDdGFVb2t6dzRsb1pscDBkYw?oc=5` | STF autoriza retomada de auxílio emergencial para atingidos pela tragédia de Brumadinho - Impactto News | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimAFBVV95cUxPT1k1ZnpERW12cW0wZk9ybWFsRzZfRlRJWVNVaDB0bXRNMi1BdzhYMnNTRzhHNmVCU0RUN3ZFVV9VN2pTdnBnd21NMDh2ejZjay1OQ2pwZ3hKUjVIeGEtX2k5Z01UdHpORzQwQi1HYU11Z3R6SzUwWGpMWnItbjFRaVdxczJZdUR1bGN5Z0hhdFdoVUhqOGMtaw?oc=5` | Acordo histórico acelera reparação do Rio Doce - Tribuna Online | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4wFBVV95cUxOQUV2ZE5zRHYtTmIzSTRZeENmNG5vWU16LW1iT2MyaTdyX2RDbE1ZNG45ZWJ2LU5JamtULVZCQlAxa0xrWS1OOUZqVGh5WWRVemNaby1nZlM2Z2E5TVlSSTcxVUpCLXlXcTZWRWZNaTdKbGhoMmJiS3VwdFl2cmVCclBaaHhwMzhiZ3RWdzkzekhJbXdiQlFXSXE0LVJkV3JoNkZUcG1veDkzMWk0b3pxU2l6UkIySFh2RnVkYmRvR0lBbE8zbF9LbHFKekFuVi00WFVKV3Mtc2ViYmNJNmtQcVpHRQ?oc=5` | Fachin suspende decisão do STJ que impedia repasse de auxílio emergencial às famílias de Brumadinho - Estadão | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMigAJBVV95cUxQaW41ZnRIWjhnWW5RSmc2RTljY3NzbFplSENOLUpaMjlXUkNlSkp5eUlfVFo1eEd3ZVpaRU16WUcwV2hZVDZ5eTdncHZ6eXVpQ3c4Q081M0JHcUZwdkI4TjFkUHdmN3JuWlRvSTNGRWp6aHp2ZWlWb2MyakVWbkJLR1NmMWdvZmsxcVpGYUdDOEwwTEwwWFRRREN1T0hvLTItaGhtNmZ5RjNJa0VFZjh5MmRsUWwtRFczYkRXZnFvYjBwbHFiV2tGY2F2SjhOenlXRGZpajNMRUxYOHVKVFdFemFqZVFxQWJPQ3ozOVFfUFNBbVpCN1RLNnhPUmZKa19Y?oc=5` | Acordo de Brumadinho: Governo de Minas e Instituições de Justiça realizam mais uma visita à região atingida na Bacia do Paraopeba - Agência Minas | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimwJBVV95cUxNNnZLQ3pERmluVkc2elUzWDljSW43aXZtalNpMGdERWpuUW5COTVCeU5aYTF5QThEMjhaY01HQWdCRzRWNlVVNEdvTE1NZkFqVFFlSlU3UWFwM0Npa09zUzlQejdDQ0diUC04XzJRSDcxMDhJNm1yYkxhVGpHMDJPbjFyUTZzeEhZalBiRmZxcUJMZkgwcVozeEFvUjlrQ1VYMndPMXVZcjJQQXJwMnZ6dXZ5VVBETGgxM0xXbDhhZWxVdzNNalZsaTFBQmVjTnh1c1hISU9MTGh2VFJWTmRMOTdVQ3VnY2FJQnBsUlNkZU51cW9faHRaZDBKTlpkMXVsd0d6ZUxBSGdsMUJnSUg0TUN0Vnh1LVJBMUVB?oc=5` | MPMG e demais instituições do Colegiado de Compromitentes do Acordo de Brumadinho realizam visita à Região 3 da Bacia do Paraopeba | Portal - MPMG | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/23/mab-fortalece-articulacao-internacional-e-leva-pautas-dos-atingidos-a-cop31-e-a-cupula-dos-povos/?utm_source=rss&utm_medium=rss&utm_campaign=mab-fortalece-articulacao-internacional-e-leva-pautas-dos-atingidos-a-cop31-e-a-cupula-dos-povos` | MAB fortalece articulação internacional e leva pautas dos atingidos à COP31 e à Cúpula dos Povos | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaUNBNVN0UnVNTDNPdmZ1RDMxY1lTOHhDRkNlbUhjTmhfcmpuaHBLZlkyU2hXX1VZdXhEUzQtYUNDTkRIc25teW9HeWEzZlpyeVNORk1ZY19tQnhlem03blJ4d0hIY0pZZUR3d0JuYmk3SUhFOF91T0VRX2l2RlJYS3JraWhkQ2YtNldGWnJGWDQxVmN6LXlVYmdSZVBkQlFkOS1naUwxZW8?oc=5` | Fórum debate avanços e desafios do Novo Acordo do Rio Doce - Tribuna Online | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMitAFBVV95cUxPd0RWcjRLa0l2VWJPZGE1ajhjbTFOZDhOdXNkRWNFRDV6eHFiZ3lyNVpPVnVpMWFPQjZpeFYteFM2TnowMlZWaGdPZF9ncHh5OWJUVVhweGlLU3p5bTYzWVVXTkRBYnViODBmNVNrMWJjYldHOWNzUzFVTHdLdnNDblh6cC1fM1lUM2lndjdWTExVeVVZcHh6eVJtbGtEdjF3Y1BZcWxwYnEtb092dFRNdkszSG0?oc=5` | STF autoriza retomada de auxílio emergencial a vítimas de Brumadinho (MG) - stf noticias | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi8AFBVV95cUxQZS1LRFR2RXA0ZHo5eUE5bVd5MDJNdFJ5QVJPYmY1Z3hlckRUaEl0YnBHMGVMNnVRa0FpNVcxWjR4UGREODJSdjFTQWNSOE8tcjEzZWYwMkQwUWliTkdwMFNxUi04U1hHMjBKZFJFT3FScXlBb3RMaGRrRjhDRVIwY0VEd19RSTJDODZ1VWNVUnJXb05fakVjTnc1ZUNQMzUxZkRsNWRkbl9MalpzTjduVEpMWHAtbHlzSkZDR081ZlhwdjM1Z0RoTlk5REZEc09Oa2U3NkVtdk42UFc5Wk03VG5PcmFjem1BNkFSS0xIOVY?oc=5` | Após MPMG defender retomada do Novo Auxílio Emergencial, STF restabelece pagamentos em Brumadinho - MPMG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipwFBVV95cUxOdUtFSlpFdDIzTmRRTmFFVUNkRG04SFNxZXBqWkNiNThDcFowYzZiLUhtbVAwYUw2blNlQXUzY3BFc3RUNE1fLU1lV1RFN1ZzWjQ3YURVMGlEQmZPOXNTaGZ6bmhOTjg5YUdBREpfUlJQX3YzUzFBbjlGMk5fdkNNTEVPZ19nQjJ5dW51TDRFZnM5RnZTZ2dzTFNxRHJkUEdCUlpMVHFIQQ?oc=5` | Fachin libera auxílio emergencial a atingidos pela barragem de Brumadinho - Migalhas | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1AFBVV95cUxQOF8yUjZrMUVsbW4tOW5Jdi1jVS1XT2I3SjE4eDc5WEpkZU9rWjhiS1BIOWF3VUFTelhQVWdRQWhQZkprUkdaUlBHbGlsMFE4SnZxV0s1X1BleEVhaFhIYVZJeHZRMHZqQ2Q2N2NlSnhodU80RnhSQ1p1Mk5MOFZ1ZWE3VWV4UDM5amVsRVYzVTg3bG80d2ZTTnUyaWs2d1pwT3M3SVFlaHA4Q0JaSmFHcVlEUHdOMGcxWWZEQlEyZ2ZyWF9OaV9KdEEwM0tBX29WQjgzVg?oc=5` | Fachin autoriza retomada de auxílio emergencial para atingidos por tragédia em Brumadinho - Rádio Metrópole | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi-AFBVV95cUxOaXhRU2dGcXN3U1BiUFJ0X0g2OG9ITHUtM2tDdEpiRnJCdjBXYUlSVFJTWEtUWGFicGwwaV9XMWU2OTJJTk1vZ3NGZGNZMlhOWUlCRTdpMjJPNFo1eFRGaVV1cVlNOVhpQ0ZKdDlxYmpqSXViVWtQMmdaTENnTzhKakdyRmt3dnBacG5OZzlBb0k0SU9uQmx6QlItWVpZbkRISTlQb1VFSjZtWEVQckRGT0E3UG5Fdlo5QThTdWtlSFFFdVFGUVpCbHJGZnR5NHZMODMweE16TDQ0ODVITFRyX2Y1c0VIZ19TMWlNSlVnaGhCYjIxbTRzNtIBhwJBVV95cUxQVy1oMVNHOENNMWFKTC1aRWlsdF9ELUo4aUpGd1RqT3dMdmtBa0x5cFRrZzhvcTVHT0VPaXBhZjBlOTNoV1pUVE1Kc25JS2RoYkQyb1hZY1gzM05YWFhlLXJrYmcxWXpQNnhYYXVJdkxqUjF2SGlkUnJqdWZkcWxTNzQ0Qzc5UUd4S1Z4c2hFUHAyN0x0OWNTdnFIYUtkajZwazNjVXBaOU1qaTN3b09QOW1sTzhvckl6TmtSOEhTWjVkUnQ0MUR5MXdmcEpQWXMzWWx1NFZscjZ3Y3l2Wk1FS2JPcnpZbWNmYlp5U2ZRemIwUEE4LWptZHNRQU9YcWwxOEFfY3ZqOA?oc=5` | Auxílio de Brumadinho: entenda quem recebe e quanto deve ser pago após STF liberar retomada de pagamento - G1 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1wFBVV95cUxQZVR1NkJvUkh3OXVUNk5NQllrZ2NjN2tUeGQ4SnhESWZtaVhTYXNBOEJ0WkladEJieUlMeHBDNmcwMDZsODU0Tk1aaUpkYmx3dG1Sc1AyZlJ0SXNJajNiRGhyVkVVWmFKVFZxUXR1N0l2bFpPQXNZcEpzbGpLRUhDZjNBY05Fd1AtNW1BSV9PQmZZUWdYdVBWZHoxcU5NRVEtV2hLSVBZSzc1d2FFQzdBREVzLTFkOGM4eHhIVEx3TmVhYmpWT3ZGM2ZDYzZ4VWFhUXNKUExJVQ?oc=5` | STF aprova retomada do novo auxílio emergencial para pessoas atingidas por tragédia em Brumadinho - R7 | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/20/artigo-20-de-novembro-relembrar-lutar-e-esperancar/?utm_source=rss&utm_medium=rss&utm_campaign=artigo-20-de-novembro-relembrar-lutar-e-esperancar` | Artigo | 20 de Novembro: Relembrar, lutar e esperançar! | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMixAFBVV95cUxPbUZTLXNKNXJfb2lrSUdYUGdvdmRLOEI4NjJEbHd3bEFWOHctQWEyM05Ya1BJc3libWRfeTJaXzdYam9URTZCNHJYaHhEeFVMX3YxRXU5LTc4TDZiSTR0QThKZzFobHJobTVsRjVBOTlKWS1xZ3B6d0ozN0pGVGQwZ3RQSUdmOEp1S0U4aEI1V3JlaXZBcGZGdE5hOVJmV1hlQUlWeDJNVmMyWWs3ZlNydldDdThDNnVNcDEwWEIybWdsVzNz?oc=5` | STF determina retomada de auxílio emergencial a atingidos por tragédia de Brumadinho - Rede 98 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4wFBVV95cUxPV19Ka3ZzWjJyb0pJY3Z0SzJEWDdHdWdGdVVDbnI4b0FQYnhUNW9KQjk3S1BUUFN1eEVvTmQyU2NZR0psemVrVVlsYXFxVVdQVHo1a0lUeUhIV0x6NW9KUTFOTE5DaGVTUFY2UDk0ZHprRnBKNnFGRWtxd3d1UGlWVExuVVh0Q3NLeURwYklXRkF3Tm9RQ18zUHVpSHBoeGFJcUFCYmRDVFZYckxBYlhRSnhDYnFOWmV2LXNtd2wyUlZINDNvUmJHNjkya2dnWHYzMkFtNkhNWTNGWHB0R3RmZTlQVdIB8gFBVV95cUxNN3c5eVNoQTY3anFmS0RSLTJZeWcwUXctSUc3V19CemxabDZwaGRscjBVbVFrd0l5VC0xODl2MVJDMjE1TDRJNVpYUENpVEhwRGNjZkJqZGk3dzIzZzhEeTNrR1BGdjNqd3ZhaElDLVpZZk40LUNseVFhU0NXdkZDb2RGdFdnMVZ6alpNRFFMV0xLR0VGVGs3TjVuY0xmend4U2U3RG9nbmJFc2xINlBkQXprcXNzTGlYMGNkdXpYbFN0ekpJYkg1SV9hOUdXZkFMLUVCSmdpSjVuZ2h6bm1sRlBUa19pWXlUTTdSM3EtSmppdw?oc=5` | STF libera retomada de auxílio emergencial a atingidos por rompimento de barragem em Brumadinho - CBN | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiqAFBVV95cUxNZFdHOUcwbXo0OURnbG9STTJLY2tmQzVQLWlxOFdnZWV6QkNEbS1VQ1BUM2MtcXpYd3VBaXhGMmJIS29GOEtrLWtMOU12VU5UMmE3NUNKM0JCYVN3T1hfYWdDNmtVQ2QwMnRtLTB4UGRVMVo2RXdTcUhCTV9sVE5jd09PNlNXdHdkOGhNSmFNcExaM0d5c2E2bTloN1RjOWl2Z3EyUHh1RXU?oc=5` | STF manda retomar auxílio emergencial a atingidos pela barragem da Vale em Brumadinho - BHAZ | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivwFBVV95cUxOMHc4RkI0OHB3SHUxMGc2dHM0dEgwUnFOMzB3ZGMyRlhSNUVzdi1kcFVYbjBOdXhRS1hubm9GTWFqUzl0VU5pY2YydGdKQnNURHlDVl9IV0NoNDFPSWJFZm13OHFDdXhidTcwSGE0THhjYzAtOVRQdTl2UjdGck8zQ1dZVjVvZXhTT0pZZEpjQnJrZWVfckZiTkJsalFpOTVhbXV5YWZUak4zLUFjTWxpSlJ4cW96NWo0YmRoUWtuUQ?oc=5` | Edson Fachin derruba decisão do STJ sobre o auxílio emergencial - Folha de Brumadinho | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivgFBVV95cUxOODBlMktkZ1QtbmpVeTR2UUIzWWd3ZWFCLWE3NHFwT3FVT3FqM05YX05oY3FBckVGVTVlY21yZ2FmZW9TXy1OeTRnZHV1endveUQtdmRGdGRva1ZrVS1hVXNMX0pMNEhBc1BIRk9FbC11cHJ4LW5XcTROOWJPRDFlQTI1N251T04zMGNvcUg1U2RYR2Q5MHBETjN3ZENHNk84TGozcmlYbG5ORkhUOVpfeWk2TWRBdGVGU05BcmxR?oc=5` | Atingidos da Bacia do Paraopeba fazem jornada de luta em Brasília pelo Auxílio Emergencial - MAB - Movimento dos Atingidos por Barragens | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/19/atingidos-da-bacia-do-paraopeba-fazem-jornada-de-luta-em-brasilia-pelo-auxilio-emergencial/?utm_source=rss&utm_medium=rss&utm_campaign=atingidos-da-bacia-do-paraopeba-fazem-jornada-de-luta-em-brasilia-pelo-auxilio-emergencial` | Atingidos da Bacia do Paraopeba fazem jornada de luta em Brasília pelo Auxílio Emergencial | OK |
-| ✅ OK | `https://mab.org.br/2026/11/19/mab-retoma-negociacoes-com-governo-lula-e-cobra-regulamentacao-da-pnab-ainda-em-2026/?utm_source=rss&utm_medium=rss&utm_campaign=mab-retoma-negociacoes-com-governo-lula-e-cobra-regulamentacao-da-pnab-ainda-em-2026` | MAB retoma negociações com governo Lula e cobra regulamentação da PNAB ainda em 2026 | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdzNQSjRHSkVpOEUxTVYwR1RUX0ZwcE94THEzSlhxVHBnbnVzckdwVTR0ZFBvWDBKeXpMZHFVR0RpNGhzMkt6T18yQ0hVYW5zaFVNcXFLcGtwaGNIa0JtSTJSSWF2Z0VEMG50WHN4ZEJ4OHB6QXdWOE4yNnRxanNxWVdBZnNHMkx0YnA2a1I4MXc5V2Ewc09DcHJEaVBhWHhzbktYSEVnbDV2dGxEeVFpQ1FfU1Bxd1MxWWVxcU5MMTNhM1JWbUZhQkRyMm1sSGw4Nk0yVWpxNEZGT03SAeoBQVVfeXFMTnFWTTNVbHJiLXV0bFc5Vml4M0szWU91TWlzUk8wWDhoam5VWlJsX09WTlFTWDZYbURwaVR5a191NnpSaUxJbEY1RjZDUGVfZ2xkN0prWk11ME9MbGJwYkVJd2R1SFAwcGw0TnRCZ2lWbW1Ccy0zRFJycFcxTlZxQUVZZFJTanNqbUtNVXJzTVZPOGNkVTM1RVRlZXBxRlZ2dHVMY19XTzU5aUk0RnJEMG1YNXNUeHlGb2JlYTk4RDVLUUUyOG5vNWlmM25ycGt6Z2dJWmQ0bmpISnY3NmRUVG8wQWhwTlRMWUt3?oc=5` | STF libera retomada de auxílio emergencial a atingidos por tragédia de Brumadinho - G1 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMihAJBVV95cUxOVDZsWTNGeWpOdEh4YTd5MFJlSjlRMWI4QkN1dk9SYkZFOWg2c05LTk91MlhFTUl0ejZzckZ2Z3cxVl90SUVuWVhpSWxHRG5wQ1oxbm1hMXJOM3VHbGNBZEF2MUJfTjV3VE83YkM5TkRlOE5uZFVpR1FkOGE2XzNIWG9BMzlOV0F1aC1mUWlESXZmaTIwLVpjVmFieEVvNnBYTGdVUXdOTTAtNmR4R2JTYXotMUI4cGRjYldTeXNzUU9lRnRpRi1OMEFLWlRoWWlWQzVGeFRreHgybHg4bm92YVZuR20tTzJtSF9kNF9qVzFwTGVTa2pONUtBbHFOSFVpSXVIMw?oc=5` | Conclusão de novos projetos com recursos do Acordo de Reparação de Brumadinho beneficiaram 16 municípios da Bacia do Rio Paraopeba - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMingFBVV95cUxOelctMzRVVlR2X1B5LVk5Y0dzek90V041UEVYX3J0OERuRXE2SGtSTVgtUUxFUV92N1oxUXJhN3BuLW9RMW1lOTJ4cjNUUEZzXzZKak1rZFJWbW96Ny1vZWQtUkFPeVFqdnFMekowcFRlMjJzRTc5NXNOVG1QV0lWQkZxODQxcEN0TWdmY3VXQjU0S3Q2OVBjRV9JajhUQQ?oc=5` | Fachin derruba decisão do STJ e libera continuidade do pagamento do auxílio da Vale em Brumadinho - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZ3ZfM05FSHFXUmNjV0pTS0tWYWhEeDlZWGM2QURLZHh1c0pyUkdJY2tLRkEwLTJRUVBodDJQS0lxSEtxZlViVW00d2VwS1FPWF9zS3pvVHFQN1EtMl8tMkNFVWpPc1F3cEFCMWU3TGFLcEt2NlkxYVJxMHBTOU12VjRhcG5LMVk3ZXJLRzgtVW50cnE0eDlvem9YeDlwd3A2dG4talQ2blBPa1RoRjlwZ3JOLWM5d25JZURaSWRGcldCZTQ?oc=5` | Tragédia de Brumadinho: STF determina retomada do auxílio emergencial a atingidos - O Tempo | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiuwFBVV95cUxPekdWUWNPdThLSjh5UndXUzBWb0pQWVhRd2xidThRV2NhbkZJMDhpYVhVaFQwbDdRN3dUcDVLRFF6SWYyME1wX2JGbHM5SDM1YjU3ZGVXWURaTlpqemlZZkZRbzlGWndJTURLblFkSnVYOGRvRjNRb2ZsQUN0d0RqNFpQRUF0Zl9TSDVFeW0tRVNLNllLMkI3WTUwWVVSZUc3QXBPZlc3YnRHWEpfd2pLTnN4ZXBZX0FncTlz?oc=5` | STF libera retomada do auxílio emergencial de Brumadinho - TV Sim Brasil | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi5AFBVV95cUxQa19VbUF5Njd3UEJXdVAtTnRQMDYtWVRVamJwMVAzX2JfM0FJWjhabUk4dUFKSVN0U21fTDMyR0h0NmpmVzJGLUcwMjZFZ2cwYWhZTXFnNzNQd1pXTTVDc19EbzRqeXBfNS0xaDlmNEVVNS14MWljY2pUWkd3Q1NkWTk2cnJ4cnlYQW9leUFmWkpVcEM2NC02NlF5NnBTdjVKZldnamV6aWdrLXFLNFNUZ2RTR3EyaV9ydnRRcXJjY0JxWlQwSUJvYUhZXzY5UlhzRGNZOFZRbjVOLUpyRklWNjZrMnY?oc=5` | Audiência pública em Brasília debate continuação do auxílio emergencial para os atingidos - Folha de Brumadinho | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0wFBVV95cUxNMWpab19CaWUta0F0bXQ3RGNNZ0t4LTVBTnVfc3VqR2hCODc2X2RoejhMZmFOLTFJbzZWX3k4MjJvbXlVWjNqUzQ1QWxOMng3SmQ5M0FsZXpsTHJLeDZOcmxoZUREVkRHZjJBYmdSdXBCenRyaTBSWnRrNmx1YkVfS2ZXcHl2NzlHR1pBSU1vYW1YOHVPOHFzZkxadFVVbUROVG9FTHpYRi0wSWpmdmZEVlVGV2hsRFExRzhPY3diVDBCOFFnd3dvNVFNWjRubDlhNzRB?oc=5` | STF libera recursos do Novo Auxílio Emergencial e permite retomada dos pagamentos aos atingidos de Brumadinho - Portal Agita | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/11/18/mpmg-faz-nova-manifestacao-no-stf-em-defesa-do-novo-auxilio-emergencial/?utm_source=rss&utm_medium=rss&utm_campaign=mpmg-faz-nova-manifestacao-no-stf-em-defesa-do-novo-auxilio-emergencial` | MPMG faz nova manifestação no STF em defesa do Novo Auxílio Emergencial | OK |
-| ✅ OK | `https://mab.org.br/2026/11/18/acao-do-mab-e-koinonia-fortalece-apoio-as-familias-quilombolas-no-vale-do-ribeira-sp/?utm_source=rss&utm_medium=rss&utm_campaign=acao-do-mab-e-koinonia-fortalece-apoio-as-familias-quilombolas-no-vale-do-ribeira-sp` | Ação do MAB e KOINONIA fortalece apoio às famílias quilombolas no Vale do Ribeira (SP) | OK |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiZEFVX3lxTE00UGNEN190SHRUZ0h0dGk4S2xPeEtDYmpXbVdrb1R3TGF0QWp6OUhJU1NjckJlUFgzMEpvdkFqYjE5OTFqeEZYMnVOWGFxN3puaXZjdTdMOHFGUkJqU2I2dnFOaTA?oc=5` | Saneamento Básico | Rio Doce - - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSlZ3bER3ejhGb3IycGRmUUFfMThWNktqMTA4YW5BQW5RNzFLcHlET3oxYUhvaTl1SmRSU0hSX05Dek9zZWpTYXZYY0xYUDF2d0VCVDZ0UWlJZi1mYnRISHhzN2otREhKdWJMaHdHd2t5a2NnT3Z3TDBMQ3VxSmdKdkhfMkFGR0N4OFoxakxzVnBRM2ZhVXNkaEc0dDE2LUVGS0VkQVowN19Ud0lGT1VqcjJ1dXhTREVJcGdSNXd6bmVVcWkwR2lPamJkdDNRWWtQYV93TWUxOFA?oc=5` | Seminário Reparação e Legado irá debater ações e desafios dos Acordos de Brumadinho e do Rio Doce - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMilwFBVV95cUxQaXFxak8xTUNYTVFOZC1sOFJrOUp1MWJ5bDV4M29lWENzNnQ2QTJZUEJPLTJUS0lWQ3BCTkhiSkw3ZUtLaDg1Vkg2Z19uSmpqMGx4ZzdrOEpxbVFRQnBUZ2hxTnU3dFRqd1UzSTJtYnQ5dFlhWkswWjhSTjNXSHZkOVhHOU8wTk9NY043ei12WTBiY2tmc2xn?oc=5` | Vale vai ao STJ para frear depósito de R$ 133 milhões do auxílio emergencial a atingidos de Brumadinho - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisAFBVV95cUxPN1ZrV0hzY3lDX3U0bmp0cEVtQTJkaml2YlZwZFVBTFNrYnUxUE1oaDRuek5iTzFhV0JpelZJWHpMLWF4b1M3am9VZFU5a2hEX043M3FMZk9pMWJNaTVReWx4RDJJVVRNSnBVN1ZZMWZ1a1lRX1ZqR1paY0NZY1VaTEhaRFNOMmFSMkwwQTJIZXJFNFlvSDdMQVQwOUJuMk9CN0EyLWxXeThxeGl6VG00Sg?oc=5` | MPMG pede ao STF retomada de auxílio a atingidos por barragem em Brumadinho - Jornal Panorama Minas | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3wFBVV95cUxOQThkN3YwQ1VPLWVMQ0VmMDE0S09LbGtLQlNVd2hWWS1zQU9OblljVV9DQkc0VDhMdTdLbUxYU002d05XV2oxd1Q3S1BxZFRMVW8wbEZLb3MxTEVQekVZTEY0SlJSRmdpWVFFTHVIZHZ0cHgxcDVpS2dCX08wTm5lZ0F5dllPckwwODVhSTdRbFh0SWVSQ3lqbm1zRElBRDlQclU3V1VRSGxEOUNsNEdWai0yY0F5ZXF1a1VZQ0JrUHduU3ZCSlpxLTlnRDZGQW5YcThGQmlIbGZXTDFvdEJr?oc=5` | Prefeito de Brumadinho participa de audiência em defesa do auxílio emergencial e mostra água coletada no Rio Paraopeba - Portal Agita | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi6AFBVV95cUxOUUVQRmIyQkE1c1dhNWRQQVVwZWpDelZxb2QwWk0yUXU5ZERvWDFyOUw2UHVSSzQwN0JhV294R1pqcUNPNWVtZFZMR0VQYndyWlRHeWVDME1wa1dET21sUWtpQTM1VjhlWlk2alkxYm5VQURaR0lnTmlNNHBiTnhJN3FJcFprYWs5dWc1Zkd0U2ZYRm9IUHFZT1hXWldNYnhNQWtvLW96eHBEbWg2X0pzNUhwX19ReVMwckFlUkgtTzFNS1NFRDdZaVpCS3Jha3dqSmVLRzZZbk9jeGFCVlJJS25pdDdkQmZw?oc=5` | Caso Samarco: com atuação do MPF, contrato com a FGV viabiliza R$ 1,9 bilhão em pagamentos em Mariana (MG) - Ministério Público Federal | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiqwFBVV95cUxQX01NR25Nc2JTMGozdTFVVEV0MnRDanYtc2VGM3lxUXpxaGNlYW90cmYycXowY0pxd1c5Uy1VX0o0dklKSllJTENzbE05OTNTb3BmaXVMU3ZzcFhoU0FZZFUwYkZYVXUybzF6alJQZ0xXUU1ZV2hvWGI4SThWMlAxMkhCVzZhb0VteW5paVZEWHJoeHpWZjlPVGZFdlJCX284WHFWcGJLY2x5dGs?oc=5` | Acordo sobre tragédia de Brumadinho impede novo auxílio emergencial - Consultor Jurídico | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMijgFBVV95cUxONFRnMFQ3WDhqNlN6aFk5R05rYzBoUFVrM0s1MmlKM051WlZzdlBWc2Z3NEc4Q3M1RDF5TElnLWx4YkZVRXJHZ0R5NUd2WW5wVVdoYy1sbDVzVjBSSjNDVkg2OW8yWFowVUlwTThXaEhzYmpzRVFqaF9GUEFGb2locmJZZmR3ak96bUpLY3RR?oc=5` | Manual de Identidade Reparação Brumadinho - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi-AFBVV95cUxPRGpHSzN6ZFdRaU11b3g3Yk9ZaVZIa2R1ZENkQUlXeG8tRm5WaWhMRDNTVjd4SlZRY2U5ZG94WXEyYzdhMWx2dHhVYzltM2R1Ml9Xb2wtYm9KOExJNXpMZ0l0YV9nazd1SUIzLTN5UTdUNEM2dFJZYzMxbkRrQ1pkcGMwbG1Rd2ltNU92NVExVkZiTzNndlhwaHlaVlhDSGxuYXpLT0tfaWw3Yk9NeVh0Y1BZUU9PeTMydlBHZkJ0c0lJZlBMVUdDeGM0ckdqTHlfNmpTd1l4cXdoUktfM3Nra1VPYVE0eFJJMUlvOEFpTmlqcnh4QmhHSg?oc=5` | Reparação Brumadinho: Prestação de contas das iniciativas realizadas e concluídas pelo Governo do Estado de Minas Gerais - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxOQkNvQmIyQTliNy1td1FSbW0xNTRGZlJ6WjBacjVrOTktSmY0THhwZnB2V0JNUUQxZ0tYSEdXUnRjVXBDaFA3aFg0WXYySVBZZFQyUHE5OC1ldWRCVDVSWVdzZVo2NE56YkhoZzdKejYtc0hXWGVRcDdLSXZPZnhZSVZ1S2JaNlJOZjVsV01VV1BVRHA2OFZPRjdyX3RWQzJjNnliUEt5RjhzWVRhcEpR?oc=5` | Acordo de Reparação garante novo aparelho de raio-X para Brumadinho - Agência Minas | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMixgFBVV95cUxQZml6eWhoWnZVNGJlY0FXa0xqR0lXVHJEM1UtM3IwWURVSU4xUmFsQXo0VFFvYzZTS24zWFRZcndkaXdITTVVeEZ0d29TdVJPTnJMWHV1NHg1QlZXMXg4Zms3UFhLSjc1UVowcHZ4ek5fTVFsdWZ6ZXdjWG1vbXZzQkVGbkl1OTNCcC1oTHY0cHdQS1dwNjc4ZHI3VGxWNDV2bGs1cGdWbldpVjF4aFpMTzJYM1E4TF81SlRxaFl2M041VjN5YVE?oc=5` | Atingidos de Brumadinho vão a Brasília em ato para retomada do auxílio emergencial - O Tempo | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRlR5MF9lQ1JfVV9mWUNCbUVjcFhONkNUcmxUbHNUUGZtVWwxS2RDNzBVWmpDdG12dTFKTUpiMmJUWVZib3RDd2pZcEd2U1VPUW9UMHJEQ1F3ai1yZW5pVWFtdTFTV2tBd3lBNXB3aTF1dE9waENJRkl6aE1NaHV6dEZDX1JmaE5GUmFMN3B2dWp0YW1sdjYta1EzOXZxWnUxbnFCWjNzSlJYcktpMi1JOHlwcXJ2c2xHUjNOLUdlRWZNLU1tLUc2cE5fa2VocDY5?oc=5` | MPMG pede ao STF retomada de auxílio emergencial a atingidos pelo rompimento em Brumadinho - Rede 98 | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipgFBVV95cUxPbTVZV2Fld3NnVDRmQ0dhVjVsdnpjRkVsLWwwTXpCMFZMa3lnajRXNXFBWHdMeEtwQmp6QUEwT3dHYWlpMEdGMlhQR2R6d2NVWnZULXRMZjdWLVhNMjRMd1BHVy1GdnUtSXVNYUwxdW1PRFVvVTZGNl9TblpXVng2X3dneGtLTEZWcVA4SDFpZXJXTmQta1lKMkpkOVZzU1FwbzZTNUtn?oc=5` | MPMG aciona STF para garantir o Novo Auxílio Emergencial em Brumadinho - RCWTV | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipwFBVV95cUxNNm44S3F6RkJVT0R0d2w2NW9JQTdOY2NmSEkwdVQ4dkoxT0hHdnYxV3ZwYU9PdGtGOVJiU0l0a1ZKZUdLb2Z5aTdZYWNEU293UkN2X0JGdXF6bzkzdU5PeVNUQWNSQk9lX3J1cnRIUXlDS09YQnVycmtoX0JPTmlJZEZSbml0VmlzaXFRTEcxUlNhaXA0V1hzMmR2cmFvR0M0eHBMRG9pOA?oc=5` | PF recebe 30 viaturas como parte de reparação pela tragédia de Mariana - Agência iNFRA | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMihwJBVV95cUxOcGpsY0hMUkVZZWdBM2x6NVVSaWtHbnpKWmZISFpBNzlmWVZzLWJfSGlhaWt5a013azJPNDRWMmpKVlhiU0kxRm8yVHpSSXZhMFNaMGVPNmlwUnpJa3hJQ2xUcFVKbzl3cG5NQjdoc0IxQzVlU2wtUjFRbUxtYXFQMGNFWnFUWUR0NExLU1ZfMm5tREozZ3piNUlPbzFfSWFmZFNGRjh5TUJncTROVDdEZmdqUDFlcnlfdnNiNTVzSGVSTXE1UHBtU0p4LXlOVHRTQjFjMUtVTFJHSjNPWmJhZkpObWpBeWNBZDFNOVJjNmxTeDhldnltaG9aUkFlTk1uUUUyOVB2TQ?oc=5` | MPMG vai ao STF em defesa do Novo Auxílio Emergencial para mais de 161 mil atingidos pelo rompimento em Brumadinho - MPMG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMijAFBVV95cUxNZ2t4TVR6MkpzdzRkbDBoSUtWSENQOUcyX1RwZlRTcXk4ZVdkV1FHWEhyV3k0SmF1M0ROai0zeHMzN0E2cHBNV0c4SXZVaU9xeE5LclA1dlZjcUEzRFl2WjBHaXRlQUxZalIxRm1zVHRnWHFuWS1hTHA1ckFfelEtSzBvMHB6U0NKY3g1eQ?oc=5` | Brumadinho aponta ‘via transversa’ do Ibram no STF para suspender pagamentos da Vale aos atingidos - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivgFBVV95cUxQWmlVNGhwVHdkUXY0N3JwdEl1ZXdMTHZUd1AyajZITWIwZVM0SHc5UGdGbzduU082bGs0YkxnT1kzbFNHU0lkUFkxT3RnTXZYQmZfSjRlMVR5Y3ZFUHVFNkV1M05BN0R0ZU5XNFh6ckc5Wm9rTDNBNFhxYVgyOFJFanl6NTVaZmQ0UVZPa214akZ3THVnOFh0V2dDMmdtWHZJWC1YaWJaQlhiWlVFZHBJVVJCVkFORUtRMzJTcERn?oc=5` | MPMG aciona STF para retomar auxílio emergencial aos atingidos de Brumadinho - O Tempo | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMilAJBVV95cUxPY0lwQzF5bFp2UjJKNWtYdWxlRkVjcTBhWUNfQl84N25uVGNldGhhOWU4XzY2TDZFRmZXTmlYYllYN210ek5HdGw3bE9jd1lsTVRCQkQyT2lQXy1IWGJuZGM0Q283VUptV3VCY3BuLVFadThsSzZvaG1HUmFGUDlNaTEwVjdKSFpzNnkxY3NKZmFlQVowNUdaQzM5RUpwZkU3c1VFdUVTSlZJcjdFbEZtaDNYbjBMVk9McmxxQmRYLThTbk00WGUxelhzdHltRkI3a3V5UGVvSGRxOGp4OWk1cFY2d0JkRVh5cW5pcXcxRExSeGNSRHVMa0g5b0FwY2VzWHE2OTR3QzNlNkhuelU4STQyWVE?oc=5` | Acordo de Reparação do Rio Doce: Governo de Minas e Instituições de Justiça promovem assinatura de contrato para operacionalizar R$ 1,9 bilhão em pagamentos em Mariana - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiiwJBVV95cUxPZGIyR2dfUWctSjZVd0lrV3VqR0RfdVA4a19VZm1iRHFsX0QyXzFJQTRHenNFbnpVVkd2UzdfYThfdnRvLTBNcWpwM2IxQ2FiNHE3R1dKaFRYNnVkY19uZnVtOWJwbUdnZXh6MG1vbUFhWlVNc2JnS3hYREJYZjBLaHVPbVdSNlNBemhDRmthaWZFRmY2QTBKQ2t3TGVOUGN1NVJrTzhpbEpEOVYzMkFwR0FYcmFiNDFXQ09yQWZCZERFUmZmYXBkTGhNS2xiN0t3NEtGT0hZc25DWWlvTW1IY2xKend4X0tXNWxodlQtMk9TV3h6aFI5OEFCWkw0Z0FGUGNWREQyaEdPbkE?oc=5` | Projeto de Empregabilidade de Brumadinho forma primeiras turmas com apoio do MPMG - MPMG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivAFBVV95cUxNakVjVlRfanJuNzhqTE4wUF9qeDFrVDRReTNrallBc3ViQlZYT2doQzcwNEZJTTFSa29hQVE4aTRxRnF3Qk1lVHBWRGV2R21fSzh2TEd3UUxCcjJldkNYaF9wZjlEUjRQLWZJWHNTSVRvY1Q1b1lHMndWTnkyUVJNa3hvR3cxY0JXSUxkdjVGWTNQNUhZdkY5QUZ3RHZ5c0ZEOTR3VUpXOE0wbk1uY3IxQk55RF9EbVM5MVBtMQ?oc=5` | Pela volta do Auxílio Emergencial: quase 8 anos após Brumadinho, reparação segue incompleta - MAB - Movimento dos Atingidos por Barragens | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi8wFBVV95cUxOeUNPRW1MOGpxbXdNc0ZpRkd2SkRRX0NCazQ4bTZXYTFhc0Q4cDNvTWJFMGlMbDdkcTlCUjBiTVIyWk5LS016ZWhndTdfb2JrMW0wcm84S0d0YXUwYWRKdHRPc2hqd0pvdUo3dHlOczN6ZUprZ1lIQ1k3bGNUeFh6MEZabW1JWkpsMXd5VDEwSHJIS2txZHFFbW91c2Y3SDlTQjRnZDdHdjJqM1hfZi1rMm1mZEN3NHNoTjFOaHlORnM3a1o4ZWRON293akVfMVZyVmVxVnFMY0xGb2VyUVd2OHpMdE9OSEpDb24xU3NyblhqMlU?oc=5` | Consulta Popular, Reparação Brumadinho: Saiba tudo sobre o processo consultivo na região atingida da bacia do Paraopeba - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeF9EN1V1R29abUk4T0hPdFlhcGlyUjNZVnlySzNvblNNeEgwUEtOVi1lY1U3Nm1RWE5XNjlscEZxV3lBU3Z1ZGpmTWJEM2xKYnpmZDNyLTB3NnpDZDZ5RzZNN25VR05KMm5CR2R3eFZJcjJweVVZLVZCdzNfZkZ6RU14UmFBWFBsSlZwdFBmS1pLanFVam9Sek1NVmNyN01tQzNmUlpqSkFPUkFFMU9mZnlKN1hnRVpVdVdv?oc=5` | STJ mantém suspensão do pagamento Novo Auxílio Emergencial - Folha de Brumadinho | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiugFBVV95cUxNM254ZE05YlFFMkNMcWxmSjEwZGttZ1AxbnA5cUVfaUhkVUJCdzVtTVNsSXotMTcyQmZ1eUdlN09LVUdfZ1g1RXE2bmtXeWhjTDgyYk4yT3FFVjlaWUJKc3hVTXdxNkIxS3R2cWlDSDBvdHppVllCSTU3VWU0RGJ4VmE3TmFVQ1VWMWZwRDJCWHdKQWR6Y2lEcjVVTnBQQjRqRk5sVXFOMEVsVEpod04ycWUzaDQ5LWhBRFE?oc=5` | Prefeitura de Brumadinho vai ao STF para restabelecer repasse de auxílio emergencial - O Fator | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4gJBVV95cUxOZnRDcC01R3MtUkFjcjl3UjJ5NHdRZzJhczRlWUNTWktFVHowUDF6RmowWXZscjBzMFJyaVZKVDZ5dDB6ZTZSdXhfampTTTcxMDgtaGZSVk1xb0k5WksxLXZRYzhkaHByVHZtNG1GcGNNTHJGRG1YVTNPaE54LWV1Y2hVNjZyX20tS29Ja0ZNc3ltZUtqTHVZcnFzamg4aWpTRWY0ZFFDYnhyaER1SWlkaUJNekt6TzVQbDBLZlJfSkNBbWJFNFZPWWE0OWUwM1ZKSGRhbWtNVTItaU5EamY0cGJSM2JGMjhacm41MEUxUHJsMy1rbDF0SUs0RjVsOUczSzlLTTNBcThIeW9VeHhEUXNuWFU4dGxhUE9TV3hFSHNoZ3V3cnJaN2xWdER1a0ZPTkdJZktTNlFzbmstTHJXUG56UEItUk5rUXFxS25DVW5YbUtvVjVyLUh4MmM4TElBZ0E?oc=5` | Três iniciativas do MPMG voltadas à reparação de danos decorrentes do rompimento da barragem em Brumadinho e à transformação digital da instituição são vencedoras do Prêmio CNMP 2026 - MPMG | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2AFBVV95cUxON1RJRjhsWS1pbWtJZ0htcGJsQ2JWY2RoX2VNVmVlZGtScHlIeUlVYWR0WnItTlc0TU4yWFpPUTM0UVRCblQ1aG9pS3VlYTkwZ0NqeEs1TzZSelV6dXBGLV8zZXl3Sk10NGpENVRrd2VFYnRBNU9HYXVrekhzdjNJdVBWMUZTRGk4bjBMU2JZYWxqVGdUcFFZZlVveUFLWi1zVmNiQ1owLVVGT3BOWS1Oc0l0N1RRV0ZxZXVRd29hTHh3M3JVcmVlaENUangxOGtMZ2R1bHllZnY?oc=5` | STJ mantém suspensão de saques do Novo Auxílio Emergencial; Prefeitura de Brumadinho tenta reverter decisão no STF - Portal Agita | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi9wFBVV95cUxPVGNTTU1IRGwzOFV4cmZJTV9NRU1HRVNWcE9Gbk9tZXhuV21uNFlySkNlR0txY2hDTi1WZUJBOEZJWWJDbnFmZWFTV3lVbTBMTmxYNDh1ZTRDTjc5NW9jM1RKVWtFNllXZGpXNzZtS1B6bWprTkNvOWtNQXB5TVpCNUNMV1RIY21QN0ZmMzJ1N3c4ZlZseG85SUdxQ1Y2ZzRURFZtWVpzOUhCbnllc1RmTTVzNkNoNTZBb1ZRQURZRktWU2E4eHkwMy1abTl6TWxiLTZyRjVOVkx4NExrY05lZk1udnVDRkh6OXFjVzkwcWxhSmF3dnEw?oc=5` | Balanço 2023-2026: Acordos de Brumadinho e do Rio Doce promovem reparação e mudança de realidade nas comunidades atingidas - Agência Minas | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxNYWs4cWdMVTBOYzBzd3d6R29hNjUyd1JIWGl0T3QxNDNESWs1MHowSTVRSFNBNHpJWE0yaGdTR1pVM2ljUTRuVVRXWmluOGwxTUFFdzdhWUNQTFNJZnNlNVhVRnBibnM5SlpJTGhqbkxWT3gtN1RjVHU4YTJ4cXBTcmlfbFE1NXJqbU5oQkVKOE9aV0hmbDVaYXVRYWNuSXRVd25fSFdmc0FUNkktN2xV?oc=5` | Acordo do Rio Doce: recursos vão impulsionar agricultura familiar no ES - A Gazeta | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMitwFBVV95cUxORWRZYkpmYWl5RGotWFptaFFTUFdMNkR0OWFNSmxTeFdOYUQ3c0h0c1djaFAycmxFLTJ3RWUxOUp3dHh1UG1CaURLQ0lrSDJXbDNESkE3aDhsOUUzWDZOX3ZYX0dCYS1aVGJDcmR4VkhXRFNVd1hVczRuUm9ZQmE0X2JRWThJTV9udUZSaTc5V2NzVzh4QmpPUE1tWnNoamRxbnNMN2dUSzdkZUVEZDJSYmVQSzRQUlk?oc=5` | Auxílio à população de Brumadinho (MG) é suspenso e prefeito pede apoio da CNM - Confederação Nacional de Municípios (CNM) | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiswFBVV95cUxPaHRGZlZUVnZVNnZEWkVoMFhDZFF4a0FsaHppYmRERFE2S0VIMDdtaDdqUFozcVV5YzVIb25RSUJ4cEVPYkd1RkVtYkYwczJJRkRrdDVtcHhzUmphXzdqMWhCRGx3UTlybi1Ma2daNG9rWjBFMkVZeVdKTHJLSXBPbXBmZlFxS0dYcDZ1ODVEU2xlSVpXM253eEVzZEc3dVJlVnV5WUhySHRGTkhPTXFXS1FKcw?oc=5` | STJ referenda suspensão de saque de auxílio a atingidos por Brumadinho - Migalhas | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimwFBVV95cUxQc1k5RUY0WlEtM19Xd0lZNnlUSkZ1RlprWVlwSVlCM1VxVVM2V1BKaTJJWHRDUXlidDNPZmV0d1Z3MzdIbDZNZUM3Vm5CaTF1Slc5MUNEY2w1dFQxMjFUa0pQTXZ2X1pndl9uY1JTbTE0SHl3Y2t4MmthNUt1QmtFR2FHUlJxN2VRQXZzVEt4RFhpUnhYV1NVWFpqaw?oc=5` | Brumadinho, associações de pessoas atingidas e FGV se manifestam sobre suspensão do Novo Auxílio Emergencial - Instituto Guaicuy | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiwgFBVV95cUxON3hPelZZN2gzNG1FbGVITkJ1ckZCOXZ1YVBYd2hIOTlXVVpoOXZtUHoxTll5VzZmaXRmaTJFNmRDX1dYR2ZBaGdDSlltNGc2ZG9ZaC1wak16aWFHOEpvNW9lMDZoOUdibFIyODFTa1RPMGtiMUJkN3NuX01QdlQ4TWZMY3RqcjQtbUd0SU1COHJXekRvM3dPMzVkNVc2TlNCM2xNWVZ5ZXlSN3NuY3FuV0lZdnZ4RC1SMlRwNHBpN3pmZw?oc=5` | Memorial de Brumadinho cobra prevenção de tragédias na mineração durante a COP31 - O Tempo | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi5AFBVV95cUxPOFBoejhGdWFpOFJvNUYwTHBqUEJXb1FMcERmcUFsanVPSXNsX3Q2WkJ4dnA5VFltVW12QnVxRE8xcWN2aEREQVV4eExNdWF1WUg1d0dQLUR1c2otcnlPTGt3eGttQmI0VkliZmpYRnB3eUhFR1hTY1pMNDEycUo4Qmw5UGRjX2pzX1Rhc0FhOXRwS09ReUpDYXN4YXlBSEJfR0dHbkdtX0RueFQwdVRaNXBFamJUVUFTSGJKYm5LcFdvTkptOHh0cU0tTnF6VjQwRTYwN193SzFBdUh1QXV5NF93NknSAeoBQVVfeXFMTkpRZTNCT2NwLU0xSzRMNWpVSWZZcFB5a1FZVHdvc2swTmFkSlk5YUx2VW9mTVdxMEVmUUVxN1JlaHhLcklrbjZDQ2hkNVBzQ1dRcDVyM1JLaU96MGxQemIya2d4ODhjbE9OYkN5dXdfSTN2N1F2X0pNXzFGdHhhYjZGYl9od0o5Y3czQjVYVGZabnVvR2pIc28xdUkzVlhpMFZBSVdmZGViYWhsWVlfQ0xreXY2bDJIOUVKNmZ6V01oSHZfbHYxdDR0X2lTd3NqWWdLX3pSblBBYV91S2s3WDlRU1pPMjdRN1h3?oc=5` | Memorial de Brumadinho participa da COP31 e leva debate sobre prevenção de desastres e proteção ambiental à conferência - Portal UAI | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisAFBVV95cUxQWGNGOXI2aTRyRkVVUkwtUzlyTjNZUlVqZWdtc04tYlRjT0hQNUhLZ2RuWnlrclVmQl9ubmNpWEp5Vm81OHNBR3ZGSE43aDhZMTZDSHg5Mk1pbjRRRnZyU244MTk0UFZrRGZNU3dDY1BsNUF0bnN1OUhDU1ZlTjJGTDdSVy1jZmNxYlZsNC02eXYxU2ViTWJxdHJWdk42SmZta1dnOVRnWXVySTc0LWJzSA?oc=5` | Minas Gerais detalha avanços dos acordos de reparação de Brumadinho e Rio Doce - RCWTV | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMilwFBVV95cUxONzhlWUFleVZvbmN2WXNHbHlmSm00LTJBaVhxR2MyRUlKelBhak5IZzk5SklEbzViNzAzLUFQZGdTZjFTVTJabkhlZVA1T2JrUE91MTF6ZnQ3UHBXYnRkWkx0b0RETzAxVnQ4Nk9HOXVfdWxHZFBZN0laaHlPLVhuZ21xWl9jRUhiRzAxaTdWTHhta2xCTzg0?oc=5` | Romance resgata marcas do desastre-crime da Samarco em Mariana - Jornal Voz Ativa | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivAFBVV95cUxOUTF4OEVnN3N1TjBoTHdtM1piU0RkYk9WbTlNVTJELV9nTzdIU3lGVGd6S01yQ1ZPakZZMlpROGJKWkxiMTh3Mmp6cG9CWjh5Rlo1YWtCeEp5OG9uUWNGdWYycG1mVHY3ZEw4SmJIN1R6SVhIY0M5VUJkb0ZndnJrc05LSTVaS1E5a3Z5aE9sX2hKWGMydTdUT0VFYjZRQlQ4OU92bU4xMzlrWXNwOUVHZGI0ZWVIQXVSNjNFWg?oc=5` | Desastre de Mariana: entenda a tragédia e seus desdobramentos - Folha de S.Paulo | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiugFBVV95cUxNM254ZE05YlFFMkNMcWxmSjEwZGttZ1AxbnA5cUVfaUhkVUJCdzVtTVNsSXotMTcyQmZ1eUdlN09LVUdfZ1g1RXE2bmtXeWhjTDgyYk4yT3FFVjlaWUJKc3hVTXdxNkIxS3R2cWlDSDBvdHppVllCSTU3VWU0RGJ4VmE3TmFVQ1VWMWZwRDJCWHdKQWR6Y2lEcjVVTnBQQjRqRk5sVXFOMEVsVEpod04ycWUzaDQ5LWhBRFE?oc=5` | Prefeitura de Brumadinho vai ao STF para restabelecer repasse de auxílio emergencial - O Fator | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMigwFBVV95cUxPREJSaW9iTUxxTHEwNGZHbjVaSDBFLWQ4dlRiV0tDM00ydDQzbDRXeHpteTRhMnAyTTE3WXd2UkVRemtwMEhGa2tBU254bC1nZ0d1dVRpYlpkTmphRlQ4M1V6d245eHhOb1gwcHFyUmpHRmR4WmRIcklQRWR0bWhUVkF3QQ?oc=5` | Ferrovia da MRS é ocupada pelo segundo dia por atingidos da barragem da Vale em Brumadinho, que cobram a volta do auxílio suspenso pelo STJ - CPG Click Petróleo e Gás | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiuwFBVV95cUxPeF9EN1V1R29abUk4T0hPdFlhcGlyUjNZVnlySzNvblNNeEgwUEtOVi1lY1U3Nm1RWE5XNjlscEZxV3lBU3Z1ZGpmTWJEM2xKYnpmZDNyLTB3NnpDZDZ5RzZNN25VR05KMm5CR2R3eFZJcjJweVVZLVZCdzNfZkZ6RU14UmFBWFBsSlZwdFBmS1pLanFVam9Sek1NVmNyN01tQzNmUlpqSkFPUkFFMU9mZnlKN1hnRVpVdVdv?oc=5` | STJ mantém suspensão do pagamento Novo Auxílio Emergencial - Folha de Brumadinho | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3AFBVV95cUxOek9GS3lBTHJMV2N6T3J4ZXNPTkhrbUZoV3hrcmxZVm5YdHNaSnY0R29va2YxNFdCdkxXSmNnbEdoV3BFZUFiR1FrbkR5LVA2ZE1qTmFfTHJzMl9keVVGdXJHVlhsT3JzZkJZVUN3MGlQZFFVVm9aYW5NNEs0dkhjMXQ4MlpLQnduRjlFNk1oYTJ0NnRTNkRZbkV4LUMxakg2Rlk5QlRiM0RuaUtDeUFxUHN6cmxRbnAxSG04NHRzSHRzeThtWWc1ZjJXVXBfQTZYR2tsMmVpZS05anBT?oc=5` | Simulado de emergência provocará bloqueios no trânsito em vários pontos de Brumadinho - Folha de Brumadinho | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMingFBVV95cUxNbFo2bXlfMERkQWNJUEdCbC1OVkl0dTR5c0xrU0ltUEZaUXNiSXBOcHBYVjNjZ3MyYjh0aURDZUoyZHFLQzFOQkswS0hBdF9EWFpOMXpIWDZDNUo3VjdzS0s4QW5DRG1paXJwQlJyZEwtVW5QcEZCNjRPTzRrX0JnOFpZd25GamRJUmstSzlCZHp1Z0JQbTRpck4zSXdMZw?oc=5` | Romance resgata marcas do desastre de Mariana - tvlw.com.br | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/11/movimentos-sociais-encerram-ocupacao-no-dnit-em-altamira-pa/?utm_source=rss&utm_medium=rss&utm_campaign=movimentos-sociais-encerram-ocupacao-no-dnit-em-altamira-pa` | Movimentos sociais encerram ocupação no DNIT em Altamira (PA) | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMizgFBVV95cUxOMTV3WlhieXU2V2FRc3lpVklRbWFtaW9JT1RnWEp6UXNGbG54TkIzVzdNM2NTWHFvZjRRZ0NZUndtTS1OT3NiUzFOS25LU0x1ZUh2MmhPYWw3dFRYd2hpVnZ6ZTgzYWVkaXNTWEFFYXlQbkhld3RCc3AxbTlhd211NnhjN2J0MlBGcEE3R0V5dnRMZldrQ0xzT1hZMmx6SXcyallPNldwSkw0NXc0ZU1aamw4NXdoR1laa2hfRUViNGVWd0VYSGROWHJReWp0Zw?oc=5` | Brumadinho questiona decisão do STJ que manteve bloqueio do benefício - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3AFBVV95cUxPaXpLcjRpQ1FJcXpkYlk1LU9uU2ZZN3BtejNNR1M5Tk13WVYxZm5fSDhTUlZCUGpEYXN1Smc1MFFqQ2c5VzdfYmJFV0VVNnplZVdyUW9NY2plUXhWTUs5RkNmU2ZPTlFJb1Ryc2hxWHVaR3hCeDc4cnU3OEJ3bHlGQWJNV3pFNXpHWUZTVU4wc2ZkNjFhR2l0a1Y1ci1rclBBMm5zY2hQMmgxWEFyelp2U1RBS1FnbW9wNDJXVHNBQUtfRHBBVEo2bUFsb3VSLVJramp4b01wQ0JBazJa?oc=5` | Prefeitura de Brumadinho aciona STF para restabelecer auxílio emergencial; Vale e PGR têm 72 horas para se manifestar - Portal Agita | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1AFBVV95cUxQV3A5enZVM3BDT0NoVFRoelVfbVF2VGFLQXRodDFHTWlTWmVFZlpfeTBGOENKRDcxWm9ab0dPUWJXSEc1amR4aDN0SGNBTlFjUUNTUGhVSm9GX3pFNFlaMWhkVDliR3l0SFlZdXNySDNPaDVyWC1EUlJ6RjhjbDJZaWVRMFpYa2t1emh1eEV2ZXlMQjh2YURtQlhNMEZaUmlOVG10bjdTUDJUUkpyNVF0d2ctcnhwZ0Fidk81NkYwM3RhU1BfaXBLRTl4OWJGUjlsXzFlaQ?oc=5` | Manifestantes fecham vias em protesto contra a suspensão do Auxílio Emergencial - Folha de Brumadinho | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1wFBVV95cUxOSVU0bDFMeHJyckozU2dCd0FuRDA3ZWE2UW96dEQyM3JmT05LTFgyV2lQb0R6TURwd1FUaG5hUVN0UzVKbFZTZlhfNDJ4REJDZjFRcFJrMHN6XzFlTlR3d011cGhPcHQxOF9lR2g2Tzc3TTVJUnA3ZXJEbG5FeF9lSE5SYklqXy1OLWIxWHU0Z1ZrSkYxNUd3d1kza0w5UlFXY2NCYVJqeElJMEdpam9jdnhfOGVHQ2pnRkVUcnR3YmNjZmdOR3dna2pKSjNYTk9WNm1KS2s1OA?oc=5` | Prefeitura de Brumadinho leva ao STF pedido para restabelecer auxílio emergencial - Portal da Cidade - Brumadinho / MG | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiogFBVV95cUxQOFlqdXpCX1llYTU2by1MTThTajR2Q3lwc1dRU1dOVDdTX09qVTZhRU84MVpFb0dNVXRXVzhiSDR0UmxNZlFKbnVYWjMzblhlajczUEJ0NVRfWEtKbDE1a0dRdHE3Z0xQVXFUYkQ2LVlDd1BlTnBmTWxqc0IxQkt3Sk8wOFhfUTFjM2R3SW1wRThXcGhrRzBLbEFtT2lnMGRKUUE?oc=5` | STJ mantém suspensão de saques de novo auxílio a vítimas de Brumadinho - JOTA Info | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiswFBVV95cUxPaHRGZlZUVnZVNnZEWkVoMFhDZFF4a0FsaHppYmRERFE2S0VIMDdtaDdqUFozcVV5YzVIb25RSUJ4cEVPYkd1RkVtYkYwczJJRkRrdDVtcHhzUmphXzdqMWhCRGx3UTlybi1Ma2daNG9rWjBFMkVZeVdKTHJLSXBPbXBmZlFxS0dYcDZ1ODVEU2xlSVpXM253eEVzZEc3dVJlVnV5WUhySHRGTkhPTXFXS1FKcw?oc=5` | STJ referenda suspensão de saque de auxílio a atingidos por Brumadinho - Migalhas | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/10/entrevista-sonia-guajajara-aponta-a-luta-legislativa-como-chave-para-blindar-direitos-indigenas-e-ambientais/?utm_source=rss&utm_medium=rss&utm_campaign=entrevista-sonia-guajajara-aponta-a-luta-legislativa-como-chave-para-blindar-direitos-indigenas-e-ambientais` | Entrevista | Sônia Guajajara aponta a luta legislativa como chave para blindar direitos indígenas e ambientais | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2wFBVV95cUxOdHFHTlZ6NGRjMVR4UTExMTJsbEItLXRwN1J2cFIxaDdzTWsxWUlLUkF5aFFwczVRQ1F2dTR5VjZaNEt4NnVCYm5WR1VyZUtTMFozX2x2V3lsWmExUmhXd0hzZ1h0ZFpfeFA3eXV6QnpxUnRJNDVPdWlLaFdmcXJUd0d5SEFTVlZaeWo2NU1ncW5qRENmdjdOREJvMGl0VEEtajdMVGRTTnA5V0djeFRaYzFpSDhTM04tTC1ybHFsajlKR2w2LUdsYzctMms3YWsxX2xuT2VzR3dIZzg?oc=5` | Brumadinho e associações cobram manutenção dos depósitos do Novo Auxílio Emergencial - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimwFBVV95cUxQc1k5RUY0WlEtM19Xd0lZNnlUSkZ1RlprWVlwSVlCM1VxVVM2V1BKaTJJWHRDUXlidDNPZmV0d1Z3MzdIbDZNZUM3Vm5CaTF1Slc5MUNEY2w1dFQxMjFUa0pQTXZ2X1pndl9uY1JTbTE0SHl3Y2t4MmthNUt1QmtFR2FHUlJxN2VRQXZzVEt4RFhpUnhYV1NVWFpqaw?oc=5` | Brumadinho, associações de pessoas atingidas e FGV se manifestam sobre suspensão do Novo Auxílio Emergencial - Instituto Guaicuy | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMitwFBVV95cUxORWRZYkpmYWl5RGotWFptaFFTUFdMNkR0OWFNSmxTeFdOYUQ3c0h0c1djaFAycmxFLTJ3RWUxOUp3dHh1UG1CaURLQ0lrSDJXbDNESkE3aDhsOUUzWDZOX3ZYX0dCYS1aVGJDcmR4VkhXRFNVd1hVczRuUm9ZQmE0X2JRWThJTV9udUZSaTc5V2NzVzh4QmpPUE1tWnNoamRxbnNMN2dUSzdkZUVEZDJSYmVQSzRQUlk?oc=5` | Auxílio à população de Brumadinho (MG) é suspenso e prefeito pede apoio da CNM - Confederação Nacional de Municípios | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/10/mab-participa-da-cop31-na-turquia-e-reforca-articulacao-internacional-dos-atingidos/?utm_source=rss&utm_medium=rss&utm_campaign=mab-participa-da-cop31-na-turquia-e-reforca-articulacao-internacional-dos-atingidos` | MAB participa da COP31 na Turquia e reforça articulação internacional dos atingidos | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi9wFBVV95cUxPVGNTTU1IRGwzOFV4cmZJTV9NRU1HRVNWcE9Gbk9tZXhuV21uNFlySkNlR0txY2hDTi1WZUJBOEZJWWJDbnFmZWFTV3lVbTBMTmxYNDh1ZTRDTjc5NW9jM1RKVWtFNllXZGpXNzZtS1B6bWprTkNvOWtNQXB5TVpCNUNMV1RIY21QN0ZmMzJ1N3c4ZlZseG85SUdxQ1Y2ZzRURFZtWVpzOUhCbnllc1RmTTVzNkNoNTZBb1ZRQURZRktWU2E4eHkwMy1abTl6TWxiLTZyRjVOVkx4NExrY05lZk1udnVDRkh6OXFjVzkwcWxhSmF3dnEw?oc=5` | Balanço 2023-2026: Acordos de Brumadinho e do Rio Doce promovem reparação e mudança de realidade nas comunidades atingidas - Agência Minas | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2wFBVV95cUxNY1BuR2p6Nm1wT0dGX2ZBSW9vdFRKSnlWcXlJLVpzQVNtbkRGdG1nSmR2V2oyd29sQk9nTG4xN2N1aW9sUUk0OV85VWsyTEFOT1NiY2pic3p4ejJyeEdGQWtiQjVta2JtQlpjUHRHam0xVXg5dkdJMVdCcUtoZC00c21LQTZVaUE5dmdCVFhsN256Xzh0R2FXSEpvOFA3dk9qSEMtaFJ4OXYxV0RybXJ4cnFLMDdNRW5mTnlhbVZlNmFRck1xaU12bmw3VEIzUUdVUEZ4czJNZi1zczQ?oc=5` | Manifestação em Mário Campos cobra continuidade do auxílio emergencial aos atingidos - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxNYWs4cWdMVTBOYzBzd3d6R29hNjUyd1JIWGl0T3QxNDNESWs1MHowSTVRSFNBNHpJWE0yaGdTR1pVM2ljUTRuVVRXWmluOGwxTUFFdzdhWUNQTFNJZnNlNVhVRnBibnM5SlpJTGhqbkxWT3gtN1RjVHU4YTJ4cXBTcmlfbFE1NXJqbU5oQkVKOE9aV0hmbDVaYXVRYWNuSXRVd25fSFdmc0FUNkktN2xV?oc=5` | Acordo do Rio Doce: recursos vão impulsionar agricultura familiar no ES - A Gazeta | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/09/tecendo-resistencia-arpilleras-conectam-mariana-brumadinho-e-a-crise-climatica/?utm_source=rss&utm_medium=rss&utm_campaign=tecendo-resistencia-arpilleras-conectam-mariana-brumadinho-e-a-crise-climatica` | Tecendo resistência: Arpilleras conectam Mariana, Brumadinho e a crise climática | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4gFBVV95cUxNZXZsbXFwRUhnOWUzQ3R4WlMxU3JCR0FxRmdvdklrX3ZLY0RGZXVteVJQMHRJVVplOU1SMnpodTVua2s3ZmJtcTgxS09jWXFpZWh4YnBFQkhTeDZ1MWFVeUZDbDExWjU4c1M4TEpGN0NsZEpTeUhKTDZwZ3A5eUwtdHozb0EzaG9UT2dCdXdGSS1KVDNXY2p0a2dfRC1Jb29SemhBME1rcjhPU2paMjVUNldiRzhtdFRsdFdLdDBia3ZzN2QzZkZ1WGhNNENrUW5OWnlsX3JmTElvVHlFVUdENWVR?oc=5` | Motoristas terão novo desvio na BR-040 em Paraopeba a partir desta quarta-feira (11); veja os trechos em obras - Mega Cidade | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMikwFBVV95cUxOdHpxUUtGNzJvX2pEMG5jWjZrN3FPN1pPZ0draVFNMEpfNXI0XzhOMUtoeGQyRHAxQWtaYlB1cHBldmt3SHhiMldJS1VQMmFTU1R3dEZXVDFVUlRIVTktVml2SVFVVFp0MFU3WDNXTk15b1BwWl9oVnF2TTBXRlVIM083NGd1MHA1U1ZCem1KWi1fb1k?oc=5` | Acordo do Rio Doce soma R$ 1,2 bilhão em ações no Espírito Santo - Vitória News | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirgFBVV95cUxOYlR1NlVlZ2U1U1YwSGZRckpmR0kzQXFPSUhmclpSWUR1MWt2X0wyX3VyRUpadVkzcnI1Q2FjbW1UbGMwVGxZYmQzUGtiX3Q2ZjRFMVFPb0R3eGpHVERLSnY2WFF0eDItTFZfTllEZ2NYN0FiYmNwYWg2REZub3J5c1R3a0o0X2lURGNNWlF0cUVIXy1NRldXaEktVDZvTFM2WjhhSFNWVVN1aUlBVXc?oc=5` | Tecendo resistência: Arpilleras conectam Mariana, Brumadinho e a crise climática - MAB - Movimento dos Atingidos por Barragens | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMizAFBVV95cUxNQW1qVlNnWWE1RF9KMFoxaWgwdU16ak9RUTMtdFFWTTBGMVhNMWs4U0xrRVB6NzVteC1nRW05XzRxWVBTOHZtNWNZRXQ2b0hjS1hpOVpmRmU1X25iUkFPNmU5dmdhZEhGcmZyaVpLWWVLWjlYMF9hS3ZYT3BRSHRtd0JtdHNlcjROaDhwOGxyMVN4ZDBrT0JnTUJ4NktzUkEzZkhZN3Zjd0JReTg1RXJVSDl1VjQwME03M0hSV2FhNW1hRVB5eDVHaVp3OW8?oc=5` | Reparação Brumadinho | Projetos de fortalecimento dos serviços públicos para a Bacia do Paraopeba - Anexo I.3 - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMieEFVX3lxTE9rQUhtRHBWNHdUamVNTWRYN2VMaENmZzY5V2dnRTU4SGhGQWdDTDllc3RzV2lBSl9KbXlnWTkwSk5wdVVjMmtKYjBFMlh1dmoyN0ZKeXIxbnRVZVFpYTE4bnBmT2N2UEhGWlN0amxmcExlMkItV09iMQ?oc=5` | Acordo do Rio Doce soma R$ 3,7 bilhões e 55 projetos aprovados - ISTOÉ Independente | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMieEFVX3lxTE9rQUhtRHBWNHdUamVNTWRYN2VMaENmZzY5V2dnRTU4SGhGQWdDTDllc3RzV2lBSl9KbXlnWTkwSk5wdVVjMmtKYjBFMlh1dmoyN0ZKeXIxbnRVZVFpYTE4bnBmT2N2UEhGWlN0amxmcExlMkItV09iMQ?oc=5` | Acordo do Rio Doce completa dois anos com R$ 3,7 bilhões repassados - IstoÉ | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1gFBVV95cUxQLUpKbXUwTGhZZDc4RHJXNXdPWXNOQ1pEM1JBR1RQdllVSlA2LVUtS25mcVRQaERKZG41VUY4YmQ5SjFLV1J5am9fTWlrVnU5TFFGeUxiTzUzMUl3LVo5QnJfNHlvOFhVVHU0bDU0Q0Q3WVIyVVF4dk4zeU5TcFY0SldpdVNycm8tX2xDZGkwT0NWMWlhVUVTSlNSUmdHY1BuWDF2U3BMdEhsdmFZSGhlb2dsVG50bXMwcWxiU2lEQ3hYMVRqTGI5NzFVTUR1M21ndEtGT3BR?oc=5` | Onze anos após Crime da Samarco, Vale e BHP, atingidos lutam para decidir destino da reparação - Século Diário | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3wFBVV95cUxQUmdENi1ReGwyQmV3T3lGMGVBckpLUks5VHdGTnJWNzh6bjVtblctU2RRb1MxRlZVV0c1RGlCM2M0U2F3ZEJiaEZTUzd0bGM3eTNyclRLXzRYYXI4RVg5Vnd5NzlwZGU4dFlTSVlSTi1Mb0Y0REhqV21XbU01b0t5MVFwejRNZUZ6Q1AxZmFCQms0TDlUV3RKUVpab2gtY0VfLU5zME1fWUQxUkVPYnp0WTJoaTFGcXZPTHRyZjkyMXBaOUg1ZUZnY3lmZVoySGJGek82RWJTclZUdWFVTU1F?oc=5` | Em dois anos, Novo Acordo do Rio Doce destinou R$ 3,7 bi para reparação de atingidos — Secretaria-Geral - Governo Federal | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMizAFBVV95cUxQYWIzcHBoRjZEOVFrU2ZfcjFhNjhGekttYmNjUjFCLS1mQm1CcjZwS0g3bFExWnE2SDJlcWp4czR5WGdVT1hiU3NZZmFHMjZkbElTZ0RDYXgwYTl0ZkZqbFVfR1cxTXZwcW96MXhJYk1ESVFZREpRa2hyamppVjBlZUNoelE4S056Ry1GSnFuVTR6cTBLaGZOSFJ5MTNWaW9BMzdmbEMtaTkzSzAwLXJIQXFjQUhsMTZiUEFIUXdndVJBR0xxb0t3d2JIY0Y?oc=5` | Novo Acordo do Rio Doce completa dois anos de atuação junto às comunidades quilombolas - Agência Gov | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMikgJBVV95cUxPWjk5alowNGxmZ3lhM1hSdWdmUFhSYnN5V3dFZGpxek44STBKTDJBWWtzMm55SWNFUUxEZ18tbFZLRTg2bHhncmJkN0NCRGhEdjNaaEZyY3B1ZlRtb2JRX19sUmFRVGZlU0lSeXc0OE9zSXpXejBaYUV0c3pBVkQ4RUtldklCNGVVZFpHc19VQnE3Vi05NFd2cHgxVHdkVlYxQXVSWVdtQUlxM0dMb1pBNDR5ODNYdW5vOU9EeUtpQmxma1hySy1pYmZtRGJJSFdxYjI4dWo4eE9LbFM1bHN0cEY5Rk90eHZ0OGxiTVllcFhteUJ6a2t3ZnB6M2xTRkF0bzZ0NVV2OE1GbklJN05YbEhB?oc=5` | Governo do Brasil chega aos dois anos do Novo Acordo do Rio Doce com 55 projetos aprovados e repasse de R$ 3,7 bilhões - Governo Federal | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMinAFBVV95cUxPZHIzUlowLW1GNE01U3phTkM5OVhBTVF1X2h5UUpOTENIeTB1eXhCVHI3dVR6a1Vac0hmYzlVUDdWWVJSTFJGd2UyeWdfeUZVeTlZM215R3RkZjB2bzhVUGlzLVl2eGFPQzNabTc5c1pZUkZmVDhBSmktOHBmVTc2TkQzSHlRZng1cmlVRmpwRXQ5cF9rNHpGTDBtcVQ?oc=5` | Acordo do Rio Doce faz dois anos com foco em quilombolas - Agora Litoral | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirAFBVV95cUxQUXByblpFMUFKc3VkaTZzQXdQMERTVGs4cmlxRnJxeE1SdTBES1pGTm1kMUFmdzFWM1NQdEtmbXIyckZnMzZuMmlYS2c1anpFekZsWTNPdUV1R2k4akg3ZHo0bUVJdkZyc3lLQVluUUVUUTdLbHJSTlZTczlyNnpPU3lIZ2ltS1JPSUZOdnR3bGl2b1AxUlF5S082SFZjZzc1QUtYSnQ0MGgyaWUx?oc=5` | Bienal de Arquitetura premia projeto que cuida de Brumadinho - TV Sim Brasil | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiywFBVV95cUxOb2N1aWNCa2Vuc0k5dGxRLW5WN3FORUJPYWVrNFJMbzI5MUJzTG5PREtjdk9QVGxCQlNuMVNCOHRNZ1lQRU5zNDlqdFREZ1NKN0RqY21NVjcyMXhjV09mYS1RTmlGYzdVU3E4em5zQVJzNFdmbXFobDZyRVdrT1J2UGd1M3NSVmhjc1BQZE1aYXJXaVJ1MW43aldIbUtIWTBsd09nNHF5UjRDNm14S1ZNODdQVkJvUC1LRUI0UV9uWVlIVWwyOHVvVmM2Yw?oc=5` | Bienal de Arquitetura premia projeto que mira vida pós-tragédia em Brumadinho - Folha de S.Paulo | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi8gFBVV95cUxPMHhoWHlqcGt6TmtsSldPWW81bndYSDFSSGQyeUFVcFlTOWNNc3l3ZE94YkNiaENlVVBrX1E3UHZlcXVEbEg2TXJWN1J1cUR6aC1jcWw4TEJ5cm9ieDg4bkI3ejRnaU9iU09zSXdIaFhHVVB1b0ZVY2tqdENtenJPSUhyQmtLZFFsZEN1QXpoalJVZlFlQ1dZYlY1R2NRYkstZUZYaE5lNkhZVE1xQlEwWUItdjBjNUw4bTE1WldVdTd0THF0dzBiT21qOG5HR3BNOThfT1dENk5QNUpDWVZfeGpQYzVfSmJXa0stX1V1ZXBMQQ?oc=5` | Ministério Público recorre ao STJ e pede esclarecimentos sobre decisão que suspendeu auxílio emergencial aos atingidos de Brumadinho - Portal Agita | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYWRUVjIwT3p0NGFTbURsbjNUWjdER1gyRHVuNHEtNjZKSy1zaWtDTkNMU0ozZU5NSDVQSjJjc2tzOWYzOW1OUjBadmFuNDM1UUZ3MFA1d2ZFMVloQUJ6V01mV3VNa0JDVmgyNHZhMTdVRWxCMXI5RUhteE9xS2VBLUVVVmJYajBJZ2JrM3NjSWdxUTFhM2xCaUQyYkJuRmFicVlnRjNfcmJNZkZDY3VMQkNkOHpSRE1rUmRiU25IZndyT1JMMFFJemhsTi1fRGw00gHWAUFVX3lxTE1sV0p0dFFYR1NuWUlPcmc4M3UzSW0wRE9zZE1XbDBGU19XcEVSc1BHcnZXOU5IOXRMM25ZS2RnMlFyeXJMR3ptY0Zha3p6cUxESUFNR2tKNHdvRlVLMUlROTZuVHBOeFNkZ1kxcDR4eWEtMWpQdkZOS2IzTnV0dElWYzNPRTRwWklkT0IwM20tSWNjMXkxWmhxZkIwTmtreEthZHRuaExhSXFQQ2JfVTc4MGNabnA2bWQ5R2NRN2RwUWF5TUJmVmVyQWRGSHZGQ3ZlVHNtLUE?oc=5` | Pescadores capturam peixes com tumores, deformidades e anomalias 11 anos após desastre de Mariana - Estadão | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMilwFBVV95cUxNcExta2FnWWNXTWd1NDNLU3hibTAtVlBPcVJXcjlZU2pqN05IMlVrSjViWktMT3R3aEN0LXh1Z2JTd0Z0SHQwOVNGRlZrNGtsZDZZa0c4RFVqX3lJRkRoQzVrTzhMb3dwa2FwcVhlQlZPT0sxWTNLSUowNmhCRnZjTWdOdGwtUjVKQks2WDE2Y2U0WDMwanFz?oc=5` | Em dois anos de Acordo, Bacia do Rio Doce “volta a sonhar” - Portal MPA | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMieEFVX3lxTE44UUI1MHFwclZ2bTJLc2dGZDNWRDdmd01fLXpMOUJuT3cyd1RCaEtCM3FWU2JxbnhZcWdSNWpzLS10V3F5SlM5aWJ0eHN6OUFBMkg5ZUZjeXhrYkUzS1BGOXpCczNBbTBON2F0bml5REtxVWNKUEFFNw?oc=5` | Novo Acordo do Rio Doce — Ministério do Desenvolvimento Agrário e Agricultura Familiar - GOV.BR | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi9wFBVV95cUxNaFFjN2JMYnd2YTlrWml0bEd1NEpTRDU5WXJHVy1CYldnT3RmMl9qSThvcFppQmRGcGtyOGdkX2gzekdHMGh0cmlfZjVkV2h5M2FsTV9kNEdTWmNFRW1vYzNhM0xuSHZ4MVlWRTA4OHRRS1ZtcEg1dW0tMFJUQjZVblRvYnhoQnYtMnFJQmNFeE4wUWswX0ZaZGxWMG9RN0pFbkVmWDl1dXVLTFIwX1NlQko5X19xWkdjcDdGT3VSVlNiNEFiRWVjTHd4WEdDeGJjVk1zMWFDMGswS09aQnc3STVzbDZIMzBkdU5icWE5YloyUHlaaERv?oc=5` | Dois anos do Novo Acordo do Rio Doce: ações de saúde chegam R$ 825,6 milhões repassados a 49 municípios - Governo Federal | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/06/atingidos-ocupam-belo-horizonte-e-cobram-reparacao-integral-e-participacao-popular/?utm_source=rss&utm_medium=rss&utm_campaign=atingidos-ocupam-belo-horizonte-e-cobram-reparacao-integral-e-participacao-popular` | Atingidos ocupam Belo Horizonte e cobram reparação integral e participação popular | OK |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi-wFBVV95cUxPcGpGRWlZRTUtRUEwa2U4Z2kzVmZOWXhCdm5yWWdpenpFNmk5OG92Xy0yN2MxUzk4cndHdC0taG1yQWlyZ0E3S0hwakt4RzhjSmx2Wkk2V0ItZFg2WG1XWnFnc0p0T09QT0VDLU1QWGJnSFgzZzl1ZEhOUmNnMGsxYk5tNDEzcTNtZ3k1OENsMW9yeGp0MjVRX1FneWpMVU9YQ1ZpOVNzWlJ5al9RRDZDdVR0UjhSaG5xUHFGdkxlcDdkU04wR29ZSFhhTnc2SmY2MXpKMnFFclRPSVEtMTM2X0w0RGRaYVVxMm9mZDRWeTBTY05BR2V4b0Ewbw?oc=5` | Após dois anos do Novo Acordo do Rio Doce, Governo do Estado contempla 1,2 bilhão de investimentos nas cidades impactadas pelo desastre de Mariana - Governo ES | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMieEFVX3lxTE44UUI1MHFwclZ2bTJLc2dGZDNWRDdmd01fLXpMOUJuT3cyd1RCaEtCM3FWU2JxbnhZcWdSNWpzLS10V3F5SlM5aWJ0eHN6OUFBMkg5ZUZjeXhrYkUzS1BGOXpCczNBbTBON2F0bml5REtxVWNKUEFFNw?oc=5` | Novo Acordo do Rio Doce — Ministério do Desenvolvimento Agrário e Agricultura Familiar - www.gov.br | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi9wFBVV95cUxNaFFjN2JMYnd2YTlrWml0bEd1NEpTRDU5WXJHVy1CYldnT3RmMl9qSThvcFppQmRGcGtyOGdkX2gzekdHMGh0cmlfZjVkV2h5M2FsTV9kNEdTWmNFRW1vYzNhM0xuSHZ4MVlWRTA4OHRRS1ZtcEg1dW0tMFJUQjZVblRvYnhoQnYtMnFJQmNFeE4wUWswX0ZaZGxWMG9RN0pFbkVmWDl1dXVLTFIwX1NlQko5X19xWkdjcDdGT3VSVlNiNEFiRWVjTHd4WEdDeGJjVk1zMWFDMGswS09aQnc3STVzbDZIMzBkdU5icWE5YloyUHlaaERv?oc=5` | Dois anos do Novo Acordo do Rio Doce: ações de saúde chegam R$ 825,6 milhões repassados a 49 municípios - GOV.BR | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMitgFBVV95cUxNaVA4VXlxY2cxVnlQdUlSX3JxTUR1V0ladTRRX2J0TF84TFJkS3o1S09vZzRBb3EyTlpPMXVlNy1uSlFPazNRM05MQWNBV0RKZmVlMzN3ZlRzSjFHMUZlWWI4RkNadjFyZjdFN0tZTXNkSllHX29OWFplaVZ1Z3RyTUt1bU5xQ2U2ZmR4MlBGSkdlUnkxLWdKQ09ycjZKX2JDT29DRmJfWU53LWNacGI5aDNUd2ZRdw?oc=5` | Reparação Brumadinho | Projetos de fortalecimento dos serviços públicos para Brumadinho - Anexo I.4 - Portal MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMizgFBVV95cUxPTjUwVHkzMDBDbHJGWWRKYktjT3hpX0phelB4UG9MZVdTaFRYQ3FXRlpka1F0dmpBUmZhSnVKNGVjLXRfQWJoWndlczQ0dlVHdzhlRGJETDFqVjBpU3UtcG1pdHlod29mQkk1dGhOZk5LNVQwcVB3RGhHTV9zM0t1Qm5INDM5TFZwVXVUb2dDd3FQR2JOclExdmtGQzVUNlBLTFhoVzZ5eUhHeTVwQ1VVNkVPTnVKaFFVMnV5amN4b0J0MmtKdE0wQ3U1S2xkQQ?oc=5` | Novo Acordo do Rio Doce completa dois anos com 55 projetos aprovados e R$ 3,7 bilhões repassados - Rádio Itatiaia | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3wFBVV95cUxQUmdENi1ReGwyQmV3T3lGMGVBckpLUks5VHdGTnJWNzh6bjVtblctU2RRb1MxRlZVV0c1RGlCM2M0U2F3ZEJiaEZTUzd0bGM3eTNyclRLXzRYYXI4RVg5Vnd5NzlwZGU4dFlTSVlSTi1Mb0Y0REhqV21XbU01b0t5MVFwejRNZUZ6Q1AxZmFCQms0TDlUV3RKUVpab2gtY0VfLU5zME1fWUQxUkVPYnp0WTJoaTFGcXZPTHRyZjkyMXBaOUg1ZUZnY3lmZVoySGJGek82RWJTclZUdWFVTU1F?oc=5` | Em dois anos, Novo Acordo do Rio Doce destinou R$ 3,7 bi para reparação de atingidos — Secretaria-Geral - Governo Federal | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMilAFBVV95cUxQS0N2WWszdElYRWQ2YWhpdnpVMmpLODA3RVk0WnVVdnZlWmo1RTNQbU9BYmdTSDlyZ1RLVW0zdldDLUJ4ME1xeFZ3LXVOMmgzamZnNGJtSmIzWlJkRGpRcXhNTDNFMlZFNnB5ckplV0xXam1TQU02bk5Jak9QR3Z6TE9fNzJZS0taYjlrYVRWOWdBNXZQ?oc=5` | Onze anos depois, a reparação segue em disputa na Bacia do Rio Doce - Instituto Guaicuy | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1wFBVV95cUxOOE00QXdPUS1zUl95T3BHamdjVktrSGxjS2xreGMtdnBiRlluamFFV1lGaUlCOUY3cktBdjlQZjNqVEU3YW5WQnBfTmx3aHFXZ0J2aWttRE1XUHBEOE5IWjNoQWVnNnM3b0d6bkFVVV9obk5NQk9VbmgyczAwOXExRy16c3hHRkdmVkMyWkhVUHdTQW4wMmV0Wm9mQmpOUDctVm9ETEplTWx1cDlOUV9EU1Y5N3h6REtpYXJMOEtNaGJ6ckNMX0ZWTHEtNGpJX0ttRjUwU1RSWQ?oc=5` | MPMG contesta no STJ suspensão de auxílio a atingidos pela tragédia de Brumadinho - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMinwFBVV95cUxNeElrQkVmSzVWeEVCQ05EZlIzTDJJekQzdE5lR2xxUzE1Y1d5UXctTXNBZElYblR5ejFPQkFoaFkxRnY3cUhiWTlUOXVQQ0FodmIwejcxN1NnQzVudXRVVXZZTVIzWl8wbzAwRWxwa1ExZG5yeTNNT0xIcHNzNndqNl9IMFlBcEY2Vmw0RHNvdUtqYmF0Qll4MkliU3p2RjA?oc=5` | Acordo do Rio Doce atinge dois anos com R$ 3,7 bi repassados - Agora Litoral | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMinAFBVV95cUxQNlBXMFo5aGFXc1lrN1Q2Zm04TWZIMmwwckxidWtkU3lrY1YyVnBFVTItejhyZktDbGpWcGFPSXNXNlFBNUZyMzVGQmNwNTNpWmFDbEVVekgwTURyN0hnblc2dmdjb3B6WE9ITGo1M1lGaHVxSERkRndJTHFWU01RcldtZm9pRDFyb3lsSy1SVEF2dHZIajI0VFpyTDk?oc=5` | MPMG vai ao STJ contra suspensão de auxílio da Vale em Brumadinho e critica decisão por chamar atingidos de 'terceiros' - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimgFBVV95cUxOb1VISmRxWFUxVXJVZWF4ZHc1M0k1UlRncU12YWJRU3FuUVZKajZKbHQ5MUVGRGRhUjJjWElRRWFRT2xObTZORmtNdkpPODh3cUJ4WFMzdWxXVy1RQVhZRmNvV0pKOTVKZ1lscERtdWVjRTZnYTJsWF9aX3F6VTg0MmpaMXFtbHN0Zi02eDFKckx0enNmY0tQNlV3?oc=5` | Reparação Brumadinho | Compensação socioambiental dos danos já conhecidos - Anexo II.2 - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiowFBVV95cUxQWHRaVG1RWGEwQ09YR2xxcjBhSmNQV1c2LXdfV0g5ZW9PaHFpWndvX3puX0dQOG0yQ3hIVVQ4aGJ1elA4STRWZ1dYWDZyVnZTT01iM3pzZEt5aG83encycDVjR3ZQMDdfQlFyVWtOUWtOZVEyOVBmZTVkazFlaGtIRUw2cndZMlNOS2lUWXd3dFVVVW1EN2hwd2tNeUVId3VRbDI4?oc=5` | Reparação Brumadinho | Recuperação Socioambiental - Anexo II.1 - Portal MG | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipwFBVV95cUxOYTkwVHV4UmEyS3RlOGtCTXFsS0xsZV9rWXBQOHE5YWw2ZGVBZGdzajRUN0EtREZ0Q3NDckFqSHN0ai1aN1BnaTFUbzdtUFQ4ODFjLUVtajhBbHRwVERtRHZHUElrNC1RbTFFN2oyRDM4Vi1OWnVfbTF6TzR6WWVjYTRSQWRYWi1uUTlIZUtUZDJXYjRHRXdpSXZ2VnBpV1hESW9Wa0FKWQ?oc=5` | Reparação Brumadinho | Projetos de Segurança Hídrica - Anexo II.3 - Portal MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi9gFBVV95cUxPMUpzWFFNV0lUMEdqS3I0TDdldG1SM3FJZkpxSjRRS1NySWdDcFAxYms1Q1NEaEJaZUhMQnFJOTRhQ3pYemY5MmNCWDZMbG5xZi1ZcXpzR3FtMHAyT1hPUURxSmlwV2VfX0k0SzQzMUZPRzVic2RRMkhBY2xTRGY1WTdGR2J0dkNBaWdNMlFBbWRfbWozWW1wbzNzY19aX3FKMF9vVTY4WWtZTC14NGJnZWVFQ0lwN0Rrc0VnOWw4aTNEVGJsZlpwRFNnekxHdlN0d2ZPdi1xZGlSU2wyWTk2UVM4Q252VDlZOGN0X1htR3duaFc3RHc?oc=5` | Novo Acordo do Rio Doce completa dois anos com 55 projetos aprovados e repasse de R$ 3,7 bi - Agência Gov | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMibkFVX3lxTE1JaTZZRDA5SFRSWUtfc1RreU5tZnBQcG5Ld3NJZ1VteEV2cVZzN0RMUGdHUWlGNlcyT295OGpjNHh6QTFLMzRfSWJkaGcyVHhORFhVclJxOTl3Vmx3aUloVk90cUlnblVEWnVoV19n?oc=5` | Moradores temem desapropriação em Bento Rodrigues depois de 11 anos da tragédia em Mariana - ES Hoje | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4wFBVV95cUxQVHRySHdmTlFZZTQ4LS0zSVE1LWFVMkk0Z2NvQnVaLS1oa2ZLVDk4YXJHSmlkYUhpY2RUdld6SDdmandILTlkWU9uUC10ZG9fYmpKNUxnTGRfVU9jdkwwLVgwZnJzWV9LTTlnSUw5ZGFiLUNxVFV1aWNTZXJWaTBVTFNYc3pNdTJ4aGRMZmFuajZyN2lWb2k0RDdEbjhZN2tQOFp2WjhndzZIdF9EbktfMFBFYmppVkZpUF9KNWVJdFNPVXpFb2F1alZrY2dKanlvU2cwaG9sOUN4c1h3Sy02X3ctVQ?oc=5` | Prefeitura de Brumadinho afirma ser o único município na ação pela continuidade do auxílio - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3AFBVV95cUxPX3Q0cFBielJZNFV3UDBqRnJyc0ZycVlZalIyWll2T1BvWDBjdGluQndCQkVVNER5Rndvel9CVmo0NmRFVzVfLTI1MXlobjRXdGhxMncxWFRtOU45NmpqZWdEckxpaUdzX3UzSm8tTU1RTnI2aUF0N18zQWtmY3ZmWWgxWldfQWd1ckJOaHZwbUxMNnVQSHcwSC1iVmFsQ3dXcjJxa3Z1V0xaQV94SUJ5RlFXS2V5eVN1MWhWQ0U2NTBBdWZFd3BuOEl3eTBESE5xbElzQmZqd19rejEx?oc=5` | Moradores temem desapropriação em Bento Rodrigues depois de 11 anos da tragédia em Mariana - Folha de S.Paulo | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivAFBVV95cUxOeVpMd0pRS0prSm1RNnBHVVlDRmxvbEw1OHRmWVNWZlZPc1F4cVRhY3ZDbEVYcVdpZ3VwQlpyTHdmUzllUnRtTkVYUlM3SkFlbjBxYVdhc0RGVVVmdjY0c0liWE0wM0otUnZGbDVBMDdyYnBSVHY3cTduYVNHOGY1eFBVejY2ZFYyNEtiRm5xX0x5dGY1VW9TQ0JCWlBsUVROcklHSDZ5NlB3c0tiM0pvcndQTGswcmhaeGFyOA?oc=5` | Regência (ES): insegurança persiste 11 anos após desastre da Samarco; veja impacto na pesca - Diário do Estado | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiugFBVV95cUxNaDBKQ01xWUdBZ3hmRm11eS1ON0hSdG93RDBUT1VuZE5EdWxWTGFrR2poZ3RRSEpzQXd1M2lMYUo2T1ZycmVjakNSaW52SHRJbXAyX3AwLXJHSXFuQUVMSWtKMmdFTjg2V2U1VE9NOXJaTkZqbEc4ZUY4QXRGNm5jejZtZDVpTFJhemFkTVlrbU9NNDhuZ1gxOVpfNkVmSXQtc2xPR1NmYWtydHhPaUlvR1A1YmxFTk91Nmc?oc=5` | Crime ambiental 11 anos após rompimento da barragem de Mariana, comunidades seguem luta por reparação - Esquerda Diário | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipwFBVV95cUxON0RmM2tOZkpUSTdHRzQ0T0JEMTR2R0pkaG5odXh4d0wwQVc0UWI4Ti1tajlxdkVFRUE0YnJhR200RHR5TUx2cUJVaG84ZjBISTY1SXloRElfTlBLRl9MVkNCYkdZTjUweEdHRXRURzhsVlV1MEZLSFBnLUh1S3pxUHZscDliaVNMa210dXl1ZHBoZkQ3NXZITkZNaXVnWnJURTlCNUVXWQ?oc=5` | Mariana: a lama que atravessou dois estados - Aventuras na História | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxQcTVFYXkyUmI1Q0xLcUlOd2FyVlBZckZGM0VrMGx1YzN1aXVjZWU4UTdXV0ZzLVRyNDFIT3BvbUcwQlRoYWVNNHdZeHpYNGF6b1VtSDBELTgzVW1lajZkblRoSXYtNzQ4VEpzU0JXVXRwR1kxU0kzY2Izd0ZLXzd2R2Fqb3FBY09QOS1fcDB2RzVBZkN2aExjUGVaX3BPbEc1Zk0wQXBiODUwSmFfOFpn?oc=5` | Mariana (MG): rompimento de barragem completa 11 anos; veja status das reparações - Diário do Estado | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiogFBVV95cUxOdnBnd0kxT2VKUUxYUjd6b1ZSZTM1eE5ETU1QZE9mZHRLVk9vVXBKdlR1RUQzQzh5dHlGdl9NVi1lV04tZmZxOENsOFJ3NWxYX1JRczVndEY4emlpNVhkdVhlYUMzMWJRcTRMQUlQMjJ5VldRVjJ2ZmRXWkFpOElmbEpTME1UM1FlS1gwdFFVc2lRUWxSOUxwS3Mwd2tVVkg5aGc?oc=5` | Justiça cobra R$ 1,4 milhão de Tom Goodhead, do caso Mariana - Poder360 | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdWNwQUg0V0t6U1RnanRld0NOa0tHUEp6Z1hiUjQzLXVMd1ZreVZqT1hfbDZBQ2xvMXE5czFrMkJ2alRLV1REREtTT21YVERPZkRIb0ZLZEd6aUpMcDZCLUt4YlNuVGxCZHBIRDBHUFJRNHBHZzdZLUxGWVo0NTAwaFVQa2Z0OFl4LWpUTm5ieUlySVFEX2ktTm5ldk5WNWVIVmI5YjRhVFd3ZWt0NUozeXB3QXJKNUJ6LVhFUF9HeG1ZRS1tWEF0RQ?oc=5` | Atingidos voltam a protestar em Mariana: Samarco afirma cumprir o Novo Acordo do Rio Doce - Jornal O Espeto | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3wFBVV95cUxNVW5CWFZIRWtQcE02OGYxRUpvdk9BOWNfLUxVOFVkTFpRbTNOV0U5c3d4ak9wRzV6Z3RpdkY4TnlSOTBCMU1MczJUYjQ2X0IyRm0wTi1EZkNGZVFzVmJKSlZ2ekVQaTdjZ1RsS2dNcFV6OWplTUliN2ZEVUh3a0hVWjJtLW9OSy1JclpRelhNbThQTk9CWFRoV2hqTW9lSWtzNnhBZjdtYVZORkZqTWdwUDg4bXhhMExYYUYyeE5WRjNhUXVGUF9EV09oRGFyLVJHSmpGSUs5SHFmajRDc2Y4?oc=5` | Associações contestam decisão do STJ que suspendeu repasses do Novo Auxílio Emergencial - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxOTnlvM3lhZlMxNFlyMDVyb2VGQ0tnVk9valBGTmt4aWdZUDF2UHVDZ25QWDBCeUtteG1YOUtHajhhNGpSZ3NxZ3hGemdiNk1oSUpXdUJsN194R1RkZ1JaOVdRaDdZT251aFNYQkF2Z0phWHZIVWNyS3d5MHlRSTJtTC1MVmNuNUVzOUNRanB6YnhkekVJLUJaaEo1aTNsUi1uZGRlazV2VWdwZkhxOVJV?oc=5` | Atos marcam 11 anos do rompimento da barragem em Mariana - Correio do Povo Penedo | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimwFBVV95cUxQN1BrdmhnYWpOOWxWNm1KcW9GY2FlUW1raGZMU3dQZy1TQ2NrMFJJOEVlS0FCa2pvb0ZtYld5b3ZWWV92anc4S3p4TjY5YWJkbF85aGdrYlFIR09XZWpmYTF2VjBqMF9lNV9oQ010ejI0cG8xOERIN083cnI1VzgxUVdKcFFpeWxIbTlZY29qTHdfMmQyTzFXaTY1TQ?oc=5` | Caso Mariana, 11 anos: PGMBM está pronto para enfrentar BHP na fase que determinará valores de indenização aos atingidos - Colatina em Ação | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiywFBVV95cUxQc2c5aVZYMjZBVUZMYnNnSHNlQ2RWN2hkZnBLTlpVWXJQQUtWVkgyV3JOMzlZdDVVUEUtOUhKMkIzYnV3bEFnZnV0RGZXd0oyTElCb0VXZmZLY0JyODJ1M29kOGFab2NQTVBJc0hxcm8wd2otdEptUzlTSl9UOGNndXVIaTJqRlNWd0JLUW00SVoyeE5fWGZFYzNCaS1HQzdXc1ZjM1E0WmFyNVVaOVdfdURObE1LN1FUZEJZTHdJeGkwWEFrdXBNZ2lQUQ?oc=5` | 11 anos após o crime da Vale em Mariana (MG) atingidos cobram direitos e temem apagamento - Brasil de Fato | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMikAFBVV95cUxPV3BUZ1o2RW9vSXVrZGFIT0w3a1NOc1BrV0pvNzloVUVnSDdhc3RiYVZlV19Ib3huSjZrcWxreXJVUHNIb3oyOWtIX0R3V0Y2Z2ZDZzFvQzlfWjRrdEF1aDFkZXp1NHJTWFZsZ3k0ZklnemVfdWZpQWNscFFSYVJuVVk2WmpsbVJ5RGdxc2JiTVo?oc=5` | Vale usa decisão do STJ em duas frentes para frear continuidade do novo auxílio aos atingidos de Brumadinho - O Fator | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi5AFBVV95cUxQem9wNG5EWk9IOGtXQ2otUnYwMDdmUDFVdFZSOHR6VUxTRE9xSzBYeE1WemNlZHhVQ0FfbWQ1clFJejgzN202bHRIaVhHQzU3QU50Mjh3ZFRLUGJWYzJmVmFBVFFTckk3RG9QTHR1WEMtUTlnTk1GekNuV3M3TEY5UUlrMmdIYmNFVGZSRVlfRFdRYVlIZmoybHhITjFRVm1INFBWblcyQXhSNy1uc3AxZ004NjRGX3NaNl9jaWtkRmphMXYzSnN1STVhTTlTYjY2bUU1LUp1LUdxZHgydjRBcnVvb1rSAfMBQVVfeXFMT2QwSzlPSEdyblhGT1FqakJUT1hfUWtpTDZ0OHI4OW9NRlFhYXU2UmZpLVd3VWJUTjFoTUdfOS1HT216Z05sSXFWa0xjVGI5XzFRdlpuRUYtTVNKNjZxcGhReEotenJxdjFrZzgwUVN2YW1IbUF6cHpBQ3J2ek1PTnBFSlZNcXNGcEZwYV8yWjZSVnJZUnQ2V1NTUkMzSnJEZHpaeDAtNGVLTXFFRHFaWVlteVVyQjFTaS1jR3pQTm05ZkFYTzU1eG5IZ2o0a0dlbnEwVUV3dFZlUlRQU1czZHdNRzJwX2tTdl9wRmJ2bkN5ZHVv?oc=5` | Tragédia de Mariana: rompimento de barragem completa 11 anos com atos por reparação em MG - G1 | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi3AFBVV95cUxPS3BkeE9rVXlHM3ZwVHdKLWpRQ3dQcTcwZ3lnQTlwMGhqOVM5N0lXM1BDdDl6OUlEWTJ4R25Hc2JXcnh2SFpTUzM2dC1yUUp4SkRIVU1DenpYOUJtZllSdnZ2Y3BYaWRqV3NGRy1QT005YjVJY0lsYktGaFJSdmFhT1lfc29DcU5GQk5WOGNEd0pCTFpsTnZEQU9sd2tIMl9TSmd4TEgxWWZ5ZHlUNTJGazdzSTRSQWc1RnlDRDVyV0xHYzBWb0l3amV3WngyY1BaZnU5LTUzOXY4NjJi?oc=5` | Após 11 Anos do crime de Mariana, atingidos denunciam novo apagamento e falta de transparência em reparações - Jornal Voz Ativa | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiowFBVV95cUxQWHRaVG1RWGEwQ09YR2xxcjBhSmNQV1c2LXdfV0g5ZW9PaHFpWndvX3puX0dQOG0yQ3hIVVQ4aGJ1elA4STRWZ1dYWDZyVnZTT01iM3pzZEt5aG83encycDVjR3ZQMDdfQlFyVWtOUWtOZVEyOVBmZTVkazFlaGtIRUw2cndZMlNOS2lUWXd3dFVVVW1EN2hwd2tNeUVId3VRbDI4?oc=5` | Reparação Brumadinho | Recuperação Socioambiental - Anexo II.1 - Portal MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxPOUhEbmFfNWYwcl96R3lvUjFHeXJLSTlXQ2k3LW1URTNhSUVsa1FDTDRLZlBpS2RJdUVvdXpjT0NFTUljVE1WUFhpbkg3eDNaVFBvN2JHMlRxYkQ2MnFkQkM1Y0NyRjI1QlIyUGNWT3g2UTg3S0V0Q3l6LVNCV1hmLWtPT2Jsc1FYeEFaZHY3TF9OYmFXVHNsb01EdE1hV0phbl85TlpTZFNPZlUzYTM0?oc=5` | Restauração de capela resgata fé e história 11 anos após tragédia em Mariana - Santa Portal | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRDdhZlppaTJPY1pTRGpvS0ozaE5YZnNQOERFR085MmJBbjZsMjhicGJreUFwbnpCWjFfRUlqb0RmbndLNGxvVmQ3eDZQZC1SWlVXQVFjTS0yTTRnQnZza1Z6WUstQXJJNXVFU3RPbVQ5UnQ1N1Zja0REa01oeE9Ba3ZHbTFyUVptRjhsbXVqUW9ndmJOeE9FR1BKcUloMDZHMF9neGQ1akQwVDRWMFNVbzEyT1hHUEF6X2hKWUxpRkVSTllET005SVNtTDdBd1NaNnpHRGZkNGlrakpDdUFDNA?oc=5` | Dois anos após Novo Acordo do Rio Doce, Samarco revela números bilionários da reparação pelo desastre de Mariana - Jornal Norte Capixaba | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipwFBVV95cUxPYVB2Sk1UNldwSGZpNUxVbGVfUlR2OWRxek56ajBZZVF5UU5rZEVDWXVyNEp4OGtuVkE3bnJYNmxMMGZBR2x3OVNETUxyeUluTnJJR3Ryc2lHWnZyczRBc1FuS0puUl9CbFZuc2FJb3pFMVl4SzNROFlPRXFNamRaNUJIY1ktOVY5ajZMWmtNc3AyTmZ0RzZnem54VE9DemthVElDRDlGUQ?oc=5` | Município de Brumadinho pede ao STJ que restabeleça os pagamentos do Novo Auxílio Emergencial - Instituto Guaicuy | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/03/missao-josue-de-castro-compoe-alianca-entre-campo-e-cidade-para-alimentar-a-populacao/?utm_source=rss&utm_medium=rss&utm_campaign=missao-josue-de-castro-compoe-alianca-entre-campo-e-cidade-para-alimentar-a-populacao` | Missão Josué de Castro compõe aliança entre campo e cidade para alimentar a população | OK |
+| ✅ OK | `https://mab.org.br/2026/11/03/11-anos-do-crime-de-mariana-atingidos-realizam-jornada-por-soberania-reparacao-e-direitos/?utm_source=rss&utm_medium=rss&utm_campaign=11-anos-do-crime-de-mariana-atingidos-realizam-jornada-por-soberania-reparacao-e-direitos` | 11 anos do crime de Mariana: atingidos realizam jornada por soberania, reparação e direitos | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMikgFBVV95cUxNdkpHVDVtTVBWclRVSWNvaXpVcGN4YmhBMXlsb0xLUkM4eURtbFV0em0xeUdZRk9KZDRCTVBuQWdEalFUOE41bGh2Zm5vOUw0MlNqUGh1T0pGWEFRMnhaUDlDNzgycm9YTWJRWlg5Z3dQOG1oLThMbnB6WlZzbG9yOHl2N0ZjXzk0RmRMaXVlcGpsdw?oc=5` | PGR rebate Gilmar e defende multa de R$ 86 milhões à Vale por Brumadinho; STF retoma julgamento - O Fator | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiywFBVV95cUxPVy0waEdDOFRNSE5KR3M3UFllSlpMU1gtSTJTNVZHWmhZV0Npb0dtTHNLeHpoZGF0S0V4djB0RDFySHhKQ3BIUEVCdW5xLUpUZFQwUEp2VnBMaFJUeHhuTFZ2czlGZ2xtSFkzaWZMMl82RV80SDFYakNmUEY3eXJiSUJscHZQLURJOU1xLUUtWXNqRGpJS3A1RWZqQ3B5ZlhaYjZoM2Y3TXptWGI1U0I0TlBkVDZhQU9rOTc5dU01TTVSX2E1VDluRDhEbw?oc=5` | STJ suspende saque de novo auxílio a atingidos em Brumadinho - www.correiodamanha.com.br | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivwFBVV95cUxQeU9kbzdKY1N1MTVzSkhsLTJSeTZSX05lN2huWGU3bFQ2bUxmbDJERWswUkhfXy0wUjk0RXhQNGhlSVpQSjUzZG1NbXpwWFU4OS05XzFmT0ZCT1ZHN29USU1oeGRUSGxuSkx5cmo1d2xHaFlPcWprWEptZUdCaGFTOUVZZXdFSzl4ck00aTNYTGJIOGlkQVE1cHlSOFlMRmZWYy03T3FEbUdCRmZqZFh4V09NOGVQakVvdkxaa2g5cw?oc=5` | STJ suspende saque de novo auxílio a vítimas de Brumadinho após recurso da Vale - R7 | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/10/30/mab-participa-de-jornada-internacional-em-genebra-pelo-avanco-do-tratado-dos-povos-na-onu/?utm_source=rss&utm_medium=rss&utm_campaign=mab-participa-de-jornada-internacional-em-genebra-pelo-avanco-do-tratado-dos-povos-na-onu` | MAB participa de jornada internacional em Genebra pelo avanço do Tratado dos Povos na ONU | OK |
+| ✅ OK | `https://mab.org.br/2026/10/30/entrevista-anderson-pedrini-as-pessoas-toparam-enfrentar-o-fascismo-nas-ruas/?utm_source=rss&utm_medium=rss&utm_campaign=entrevista-anderson-pedrini-as-pessoas-toparam-enfrentar-o-fascismo-nas-ruas` | Entrevista | Anderson Pedrini: “As pessoas toparam enfrentar o fascismo nas ruas” | OK |
+| ✅ OK | `https://mab.org.br/2026/10/29/nota-atingidos-da-bacia-do-paraopeba-em-luta-pela-continuidade-do-auxilio-emergencial/?utm_source=rss&utm_medium=rss&utm_campaign=nota-atingidos-da-bacia-do-paraopeba-em-luta-pela-continuidade-do-auxilio-emergencial` | NOTA | Atingidos da Bacia do Paraopeba em luta pela continuidade do Auxílio Emergencial | OK |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiywFBVV95cUxQQ0V6TDFkUkxuZnZiUjl2Wms2bXZfSVRMUk1xNTVzSExxdC04T0N6dHhjLU41bE1zb3BkVmRhMGRzcTdmeUV3aFpZTjRON2Z3LWQ5R09nNVRjcVE4ZkNyNXRBQlNiMGN3Qks2OFVUYWh5REZUWFpSSFhhcE9Ja0poSmJUbmdEbm9LbHN0V2xCejdWY0U0TE81NG5GOS1YdUFsZTUwTVhhRnYxeEZ0S01IbG5KMERMcE9Hc0kzSDBobVpOUjFXX0haNkJ1SQ?oc=5` | Novo Acordo do Rio Doce completa dois anos com mais de R$ 44,3 bilhões executados na reparação - BHP | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipwFBVV95cUxPNDFIUHRzbGQ2NHFwSWwycVl5NjRjZFRqUWRRUnhqQXJidTE0a0N3czB5YXdYRFByVVlmZDNhakhidHBGaXNfeE81LVFIaEY0VERIOUNuR3RHSUVPV19IRWNqdnY4MV9pNVMzRktNX2oxbVpucFJtckNSbTNYYUI0aW16dkF1NFBpUEh0aHFPUkg2cC1VM2c3a1hCdmt2SWJlYjV2WjJkcw?oc=5` | Entenda o processo de recuperação das florestas da Bacia do Rio Doce - Superinteressante | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMinwJBVV95cUxQVElRZnFHQ0M3azl0bFprVmRBd2hpR0l6V2NfV09PMU5zTWJFSHdfOFhyRXQ0UGpjSzlPOWQ4eVlxLU5lYmpjS0NKM2FnN0s1QWQ0bEJSemJWc2xIc3p1RHgzUmE4VXYwYkVrUVJfUVpnd0t6UHl2eDN1Zk9qZkR2Ml9sUXpkeHRhNndFRUY2R1NkdXBndTBKSktjam5sUFpyVmV6czdnSDRpMDBlYlBWb3BBUWduLVBhRU0wYi1mSUlBUEVaMWpOY1d3N2I0OGZvdmxQS2FrSE5RdXNRYklqZjM0MGtKNHhSVF9fTUFEVkNsbjBmRmhQNmM0Nlo4cHdkT0I4UFRPQnFPX1JhdTMyYzZqRDM4djZ0bWFYelJ5SQ?oc=5` | STJ suspende saque de novo auxílio em Brumadinho até julgar recurso - STJ | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisgFBVV95cUxOQ1A3UWZKWmlGeXBfMlpsd3VXYVlIdDVRTlF2bFlITTFLaGVKczhCTkNETFBpb1NENzZKaGctZVg4Tm9fN1JObmV2cFdFZGtJUHNjYjBVYkxTLV9ZQnZySWpoTEprTFQ4RjZOMXZ5SVZJNzlLcWhfSkduLXZfX093QXJjMGxRWHBkNnhidl82NkRveG1pWjNSd0pCaGpPY2U4ai1DMkNEVnVyWDFLNEd4akZ3?oc=5` | Brumadinho: STJ suspende saques de novo auxílio da Vale até julgamento de recurso - Migalhas | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi-gFBVV95cUxNS3E3LTZaWkUydTdkZGZELV83SUFORE4zdTQtRmo2cTJkc2lfS1VFa3l4SEVpaE03UUZWdmdVZWd5UGtsVDdBeW9ORDgxT2JtOFBhNjFOQTZhMmNEQXhRR2tqTFpraVBTMGpCQ1ZKVjVDdTFsY0gxOVAyMGw1SmQ0YnZTQlBrbjdOUVZhbVgxd2xTOWl3UkdyYi1xOG1MUlRZaW9LV2JzQ0laWWwtRjBCdkdiR0J0bF80QnZBOXFlWHkwd3NYaFE5VnMyVFZkVTVWTWNfeDZ5Y1I2LVB6QTh2Q1MxekNfSURYQlJDSC1DdEd1RDhNM01BbTlB?oc=5` | Acordo de Brumadinho: Governo de Minas amplia prazo de submissão de projetos do Programa de Saneamento da Bacia do Paraopeba - Agência Minas | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMirwFBVV95cUxPNV9zV3NTSGZrY2hOZ2ZUZ0FIWmhjeVZULWxmXzM2TTAySXdob2Y0V2tQVDVZOHhyYU5KbEtVeUpFTFlCS0pHTTZldHlQWkhMdjFWOUFieHhsTGFmRE92bEZSSjdhYk5YT1dIZWtCMVZrN1lBZ2JmTVgwMFpPcFlJdng0d1gtRzduYU9Id1JkdWZCenB3WnUwM3VBT05nQ1R2V01uRXYzMl9NelpJZnlv?oc=5` | Ministra do STJ suspende novo auxílio emergencial a atingidos de Brumadinho - Consultor Jurídico | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMipgFBVV95cUxNWlhna1h1cHcwVldoWFJhUjJRWkJfcTFsLS04dldWRldnWVludV9xTnNub1JqZ1NBclVEbl9HY1cwTXdlSkF3aHhKdmtXdFhZd0N2YnlKMXdFY1ZVejdTb2xlWnlabGJ6RTJhX2RLTGxjOHZlYTZ2dkNNWjE0WGxYdXhMZDVQM05Ya2dHSllXUDFjZVNCbUlEVWt6RXBISW9xeEY1dUh3?oc=5` | Prefeitura de Brumadinho recorre ao STJ para liberar auxílio da Vale aos atingidos - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMingFBVV95cUxOTEpfSUNYQVBqUnVGT1Uxa3FNTm9MV2g1eVV3RzJZV0dnUV9vQk1YT1pMZjl6OVNMZHVQMi1yakhxTi03T2E2dkFTS3VVRGlCeWpfVldHU29EeHIzNlVTQkVGMXNSVnVpWjcwZFZaNXlXNVE2U3ptdVdmZDMwNWdRUTRTcDlWX0xUUlR1UlpiOEgtQkIwaTRkYmtsa29WUQ?oc=5` | STJ suspende novo auxílio emergencial a atingidos de Brumadinho - Jornal GGN | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiugFBVV95cUxPTnVEWGRMSTJnaDdGUDREcHJLcnUwRGxqUzNuME1RQ3R4Nm1vSzl5Q1dpZS13SkRURDNwS2tKUnFzVm9UWi1zNlFRTWlhQUYtTGNDU24xaTNoUzJLSkU5anBFUk1YekJ4dWxvWnp1UGoxUXJLRGt1UmRvVzIxOFNuWUJXOGNxVVFJMmdMX0dxUG4zYWhSX0MxQjJRMWJobHVPTGtlSHlPNmhiaGZ4X0Fnd21NNzF5d0c4MVE?oc=5` | STJ suspende auxílio emergencial pago a atingidos de Brumadinho até julgar recurso da Vale - Jurinews | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi_gFBVV95cUxQMXJCMWMyNUltckJPUzlXT3VHWVRFZ3V3Qy0zYy1QUnN1dzdnWVRrNTgxbWFuaHczN2dFcEZDQ1R0NDJfb19CQVdVRVAyWG5DOEdvWVBZeU93b1FLQUt0QW1rOHktcTVISEl1QTBSd2lHdmpqeFZVMXBsUUxxU19BVDBDREdxc0ZXT1NnM0plWXBiT3JCaG5kazFSbEtBLXZwLS1QbmFzbmhiQTVlcDVaWnFWWmd0MXhpMHFCN051MGY1d2ZwRlNiM3M5bFY2OGpMRURSQkthM2VVWFl3TF83QVM5RXRIam5PVWFnTUpMeVVSMWhyVXNtVGtxc2Vjdw?oc=5` | Governo do Brasil inicia desembolso para projetos aprovados no Edital Rio Doce Participativo e Comunitário - Governo Federal | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMijAFBVV95cUxNU0hrbThpd2YwNjR2ekxtZ3VSWWdaNTR1SUYtZDZSSDFEb3J3cjN6akx4elRWb0ZoeFBsb2dYREwxWnc3TUxWT0EwU0lpVUhjRFhpN09BOXJRWlQ5ZXAwc0p3dmZWOUsyenp5RzVzSVJkSjBkUjFQR2R0d2xRTGNhcURDOWV0czBwZ1VuSQ?oc=5` | Ibram usa decisão do STJ para reforçar pedido a Gilmar contra auxílio da Vale em Brumadinho - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimgFBVV95cUxOYzFqZlZ0MWlEOUVYYUZqSFBDbVFGS28yZlZmWmhlemtHY2FnYVhPYjFoX2k4N2FzMEd6QkRqVWVMNG14dDNvMGU5TmctOVRqMGJFcXZiOEVaOFVLd01QbjdZa1I4S0o2YXZlWFpWTnlZVUIyeEpMS05LaUFKNkc5SGRiVzI5cTJ0T2pnMWwtU3p2eW4tSDlUSk9n?oc=5` | Reparação do Rio Doce exige continuidade e compromisso - A Gazeta | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi7AFBVV95cUxNSHlRcFpQR2owQnVPbG9NUFJOZFRUTlplRjY4Tnh3NEhiQm9STFFaOU9scU11bVcwR2dCWGdVN3ljN2J2cFNrSTgxOVR4Qjc1ZkRpTy1oblE4SnluZGFROHFrM3BBVlVVTy1RVkJpT0VoZDgwZ0xBejNFRnhTeENQZGphVXdKbTlleVN3OGRYa25DTGY3Q3VmNkRnUmZRY2JzM1ExMVVlbzNyX2VISjJ2UVlhSnFwR0tzdjAxMWdlRmtudVRYb3lNRmNRazNxM3hsRms2SF90WEtlRXp1X0htSHQ5QlBWb3ZrdmlOWg?oc=5` | Perto de completar dois anos, Novo Acordo do Rio Doce transforma compromissos em entregas concretas para as pessoas e os territórios - Samarco Mineração | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2wFBVV95cUxOb3V0cjkyV19FMDkwUXlDOVJKX0NRS0x5S3dzUTY1NnR2SHlKemR2Qm5LakZyYkY0cFZlTl82b0k1VWN1eDl1bjZVTXQ1OXNWcWZOS1ljM2RpZWx5T1lha1UxTzZRLUtWZ09Lc1hHMGFYVjVpUmFGQS1KRlA1bXdHaV9oLTZzVlFWbG16WV9nSnE2cUNyTmVhU0Z6VWVEbFJtdDFTMWJWaEt0cDhhSW1FS08teUpudF83Qm5YY3hhX0JTWkhVbjVPbjJDSjJQR2dUSUVFMWtoLVp5TUnSAeoBQVVfeXFMUFAzMVlXcldKSlpma1Q5TkphMjBGbmsxSkNIUEtZRDhtWkxxTnBBYmZnSzNNTXJQaDdZUnRqd1ZSdEkxdmZnV1ZDZTBfdDJ5d1dCSERZaGhNczd6V053R0IwYU9BYjBTdVVUNzhXU3BXZW9INDU1LVJKVFNFN0lXamQtdHFnNFJtWVJodUNBSzNtdjFXSldNUExNWGVoTGFGQnlPa0h3LTNrVDNhZjhCU1VMaXpxRW1LeTZxb1N2bGRHMDdJcHk4a2lvTkQ2T3pDaHNERUlFLXhRRmtPY3B5QjZSU1B3UVJ4eGJ3?oc=5` | STJ suspende pagamento de novo auxílio da Vale a atingidos por tragédia em Brumadinho - G1 | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1ZHlvMVRqT0t5MjV4dFdCRVFxUlA3SWlQdnZ1YWxBMHZuUG1ydV9JZm5TNjZnWl9yWXBpRHlfbU1PTzNZTzJPSXlZQWhBTHd4MjRPSw?oc=5` | Pesca | Rio Doce - - Portal MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi2wFBVV95cUxOb3V0cjkyV19FMDkwUXlDOVJKX0NRS0x5S3dzUTY1NnR2SHlKemR2Qm5LakZyYkY0cFZlTl82b0k1VWN1eDl1bjZVTXQ1OXNWcWZOS1ljM2RpZWx5T1lha1UxTzZRLUtWZ09Lc1hHMGFYVjVpUmFGQS1KRlA1bXdHaV9oLTZzVlFWbG16WV9nSnE2cUNyTmVhU0Z6VWVEbFJtdDFTMWJWaEt0cDhhSW1FS08teUpudF83Qm5YY3hhX0JTWkhVbjVPbjJDSjJQR2dUSUVFMWtoLVp5TUnSAeoBQVVfeXFMUFAzMVlXcldKSlpma1Q5TkphMjBGbmsxSkNIUEtZRDhtWkxxTnBBYmZnSzNNTXJQaDdZUnRqd1ZSdEkxdmZnV1ZDZTBfdDJ5d1dCSERZaGhNczd6V053R0IwYU9BYjBTdVVUNzhXU3BXZW9INDU1LVJKVFNFN0lXamQtdHFnNFJtWVJodUNBSzNtdjFXSldNUExNWGVoTGFGQnlPa0h3LTNrVDNhZjhCU1VMaXpxRW1LeTZxb1N2bGRHMDdJcHk4a2lvTkQ2T3pDaHNERUlFLXhRRmtPY3B5QjZSU1B3UVJ4eGJ3?oc=5` | STJ suspende pagamento de novo auxílio da Vale a atingidos por tragédia em Brumadinho - G1 | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimwFBVV95cUxNLVdjMmo5VUgwNlV6QWY3X3h3eVhBaEVDMjRSOGIxVE5KcUE1UnJnd1BQR001ekVHVkVtOUtFZ1FvMHBtV1ZQeGtXWWRDelk1Z2E1aGM1TDJUOFo5STNzVkhnUUVGRlNyTVpHTjNEdW1DSlJzWnhiTUs1Q212LVluaEFseGZoVEhfVXVmZ0poTjJocm9TbjN2ZkdFYw?oc=5` | STJ suspende repasse do novo auxílio da Vale aos atingidos pelo desastre de Brumadinho - O Fator | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiygFBVV95cUxPenJ4VHBscjVfek1BOG1FaDhrc1pHMVp3TmFWRUFLNzdieENOVDQzdmZUM19qYjl2dE5VZjZUbWhuLURzbWxadFJZZXpYbTNwX0xVcXlWQW1ZcHFRRWVROUplSE5XRDBsVkNoWmdkMW13RVU2TFlxUjdZZnFpSW5iU3ZQSVVxM1JkbGctNXBFYUR4czV2QmJaOHQzM1RYbmtMemVtN1BIZU5fd2ZGUlk2YlQwOU83ZUtRcDFFdXN4R0ZiVDBuVlVlLTBR?oc=5` | Novo Acordo do Rio Doce chega aos dois anos com 646 mil pessoas indenizadas - O Tempo | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMigwFBVV95cUxNRmlJWUFoUXpPa1hDNy1aZ3kxVUh3RHV5RVRzc2hMY19PQXExQkFlTXZrVzdLMFk3aU1yOU5WYlVpNTlaVlFYTXFMUlpIcjZ4aFp4MThHWFJmREdhNm5Xb2V4MkJ6N2ZUZmRrVHdyeWxyTHpSc2p0eU5uQjlYa1RnczMxRQ?oc=5` | Acordo de Brumadinho destina R$ 43,49 milhões à segurança hídrica da Grande BH - Diário do Comércio | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbEtkVUxUdUVfSC01WWVFa09QbV9SUVozX3JEaXlOYnowNFlxa2loM2cxQkFvWVRLbFZDbGtSNVZZQkhoOWFyQzZHdlRsZGVmN01CQWdYbXQ4M2VqZ3lwSlFabEJsWFdiU3piUXJlemZoMVFCZ2YzaXl5MUhYMWtGUHdaU0FhbUJNRlZfRDNyZWRDeXgzZjJxMmxWUkhjNmtOUmxqbXFMZ1NjeXBNTFhSRnRsOEp4NXdIMzNJRTNPeXBFbW9zUF84dFpud2pQT2tfZTlBQ2tIbw?oc=5` | Dois anos após o Novo Acordo do Rio Doce, indenizações chegam a 648 mil pessoas - A Gazeta | REDIRECT |
-| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi-gFBVV95cUxNV0dfVjBHTm9Mdk5XVEttekdMcThpamhTNXBiWHplcG91LU5uNUdmVFp2bU5jM3h6QUkxREFhWVNmSmpxaWxmTzFXb2hCTFhjYkpxSWxNSGxBdFRrU2VkNEo3T21QdVZoeDBhRWxZNk5lVXRPeVpQSklSVGZnNjBoWUNxS2RMMU9CVHhTVEpQbFBhaEZkODBuYTNWMmVLSmxlZ2VrdDBLTTZlMXBqbUxPRGp6eHB6MFRUeXZ6azRzMjM2Y0Z1VGlXcU1oVzVMenEyTW1fLW11RjBVUTFXdHN5WURtYTQ0TUpUd1lEYzRBclRZNWdYVzhZaER3?oc=5` | MPF acompanha avanço de projeto que prevê doação de terreno para entreposto comercial de atingidos em Paraopeba (MG) - Ministério Público Federal | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbzUxMFpBV0lGT3BUb0lPWjR1TERWWWkyd2x3aGNUdkRodmZibU4zcFJORDVoYzcxSlBDT2lKNWlQWnJ5bmlMdWRqNHJUeWx2RjhhQzNGSDllMndhel9PMHdTWW1lejJoZkFFSmRZWmdMeThGSDlNQVotd29RLWNlRWpFd21RMmpwbWFqNU5tVzFHTVBDVTlEcmozNjJtaV9EbWp1UEIzVmRjTGlIRFdCLUVyUDNnOFozWmxGblFONzFOc0JadTJhZWJzSVFadVJYQTdkTFR3LUVlVmlEc242ZzNpRdIB8gFBVV95cUxQMFpvdEJtczVlbUhBdmJvNGs5U1QwUzd5ekhlUVlVbzl3NDB1Q0xzU3NKWWppcHlmaHYyQkVmYXBTTnEyYWtnRExZWXF3V0JBR2R5ajJvd2dScE5VWlVXVHdPNUl6azctdDJGc1Rxc0ViaWFPWXVRcC1FTTVseWZEOGxyekZ6NlJPWW5JTkpJZGVRWHp4SndVWmcwZTZfalVudFBEQV9HeFk3dUNiMEtOeWliV29GZUM1ZE5GYTdITzkwalQ1WHpLZy1PVVhtUDhPVkJYLXNkR3p3UVl5cWdzSWJQT0M2STJ0NEVZc1VNTlF6Zw?oc=5` | Dois anos do Novo Acordo do Rio Doce: números mostram avanços na reparação - G1 | REDIRECT |
-| ✅ OK | `https://mab.org.br/2026/12/03/feira-solidaria-reune-atingidos-de-mais-de-15-estados-e-valoriza-a-producao-popular/?utm_source=rss&utm_medium=rss&utm_campaign=feira-solidaria-reune-atingidos-de-mais-de-15-estados-e-valoriza-a-producao-popular` | Feira Solidária reúne atingidos de mais de 15 estados e valoriza a produção popular | OK |
-| ✅ OK | `https://mab.org.br/2026/12/03/crise-climatica-tem-culpados-mab-exige-investimento-publico-direto-na-prevencao-de-desastres/?utm_source=rss&utm_medium=rss&utm_campaign=crise-climatica-tem-culpados-mab-exige-investimento-publico-direto-na-prevencao-de-desastres` | Crise climática tem culpados: MAB exige investimento público direto na prevenção de desastres | OK |
-| ✅ OK | `https://adaibrasil.org.br/oficina-2-peabp/?utm_source=rss&utm_medium=rss&utm_campaign=oficina-2-peabp` | Anexo II.1: Oficinas do PEABP sobre os projetos Coletivo Jovem de Meio Ambiente e Coletivo Educador Municipal | OK |
-| ✅ OK | `https://guaicuy.org.br/instituto-guaicuy-conquista-o-design-for-a-better-world-award-2026/` | Instituto Guaicuy conquista o Design for a Better World Award 2026 | OK |
-| ✅ OK | `https://adaibrasil.org.br/justicamg-autoriza-remanejamento-recursos-acordo-reparacao/?utm_source=rss&utm_medium=rss&utm_campaign=justicamg-autoriza-remanejamento-recursos-acordo-reparacao` | PARAOPEBA: Justiça de Minas Gerais autoriza remanejamento de saldo do PTR para projetos do Anexo I.1 | OK |
-| ✅ OK | `https://adaibrasil.org.br/adai-paraopeba-realiza-rodada-de-reunioes-com-comunidades-da-regiao-2/?utm_source=rss&utm_medium=rss&utm_campaign=adai-paraopeba-realiza-rodada-de-reunioes-com-comunidades-da-regiao-2` | Adai Paraopeba realiza rodada de reuniões com as comunidades da Região 2 | OK |
-| ✅ OK | `https://adaibrasil.org.br/por-onde-anda-a-reparacao-27-11-2026/?utm_source=rss&utm_medium=rss&utm_campaign=por-onde-anda-a-reparacao-27-11-2026` | Por Onde Anda a Reparação? | Giro Semanal R2: reuniões comunitárias, fortalecimento dos Conselhos, formações nas escolas, retorno do NAE, oficinas do PEABP e mais | OK |
-| ✅ OK | `https://guaicuy.org.br/ijs-solicitam-remanejamento-dinheiro-contas-acordo/` | Instituições de Justiça solicitam remanejamento de dinheiro entre contas do Acordo Judicial | OK |
-| ✅ OK | `https://guaicuy.org.br/guaicuy-apresenta-prestacao-de-contas-trimestral-as-instancias-regionais-4-e-5/` | Guaicuy apresenta prestação de contas trimestral às Instâncias Regionais 4 e 5 | OK |
-| ✅ OK | `https://guaicuy.org.br/seminario-debate-desenvolvimento-nas-comunidades-atingidas-pela-mineracao/` | Seminário “Reparação e Legado” debate desenvolvimento nas comunidades atingidas pela mineração | OK |
-| ✅ OK | `https://adaibrasil.org.br/manifestacao-ijs-propoe-organizar-recursos-da-reparacao/?utm_source=rss&utm_medium=rss&utm_campaign=manifestacao-ijs-propoe-organizar-recursos-da-reparacao` | Manifestação das Instituições de Justiça propõe organizar recursos da reparação às pessoas atingidas | OK |
-| ✅ OK | `https://adaibrasil.org.br/adai-divulga-videos-peabp-juatuba-mateusleme/?utm_source=rss&utm_medium=rss&utm_campaign=adai-divulga-videos-peabp-juatuba-mateusleme` | Adai divulga vídeos das Consultas Públicas do Programa de Educação Ambiental em Juatuba e Mateus Leme (MG) | OK |
-| ✅ OK | `https://guaicuy.org.br/justica-determina-pagamento-do-novo-auxilio-emergencial-de-novembro/` | Justiça determina pagamento do Novo Auxílio Emergencial de novembro | OK |
-| ✅ OK | `https://guaicuy.org.br/7o-encontro-de-comissoes-regiao-5/` | Região 5 organiza atuação pela reparação socioambiental no 7º Encontro de Comissões | OK |
-| ✅ OK | `https://adaibrasil.org.br/justica-determina-pagamento-nae/?utm_source=rss&utm_medium=rss&utm_campaign=justica-determina-pagamento-nae` | Justiça determina retomada do pagamento do Novo Auxílio Emergencial aos atingidos pelo rompimento em Brumadinho | OK |
-| ✅ OK | `https://adaibrasil.org.br/reuniao-comissoes-r2-17112026/?utm_source=rss&utm_medium=rss&utm_campaign=reuniao-comissoes-r2-17112026` | Adai realiza reunião com as Comissões de atingidas e atingidos da Região 2 da Bacia do Paraopeba | OK |
-| ✅ OK | `https://adaibrasil.org.br/stf-determina-retorno-do-auxilio-emergencial/?utm_source=rss&utm_medium=rss&utm_campaign=stf-determina-retorno-do-auxilio-emergencial` | Vitória da luta do povo atingido: STF determina o retorno do pagamento do Auxílio Emergencial aos atingidos | OK |
-| ✅ OK | `https://adaibrasil.org.br/atingidos-da-regiao-2-participam-de-seminario-de-meliponicultura-e-agroecologia-na-ufmg/?utm_source=rss&utm_medium=rss&utm_campaign=atingidos-da-regiao-2-participam-de-seminario-de-meliponicultura-e-agroecologia-na-ufmg` | Atingidos da Região 2 participam de seminário de Meliponicultura e Agroecologia na UFMG | OK |
-| ✅ OK | `https://guaicuy.org.br/stj-referenda-decisao-que-suspendeu-pagamentos-do-novo-auxilio-emergencial/` | Quarta Turma do STJ referenda decisão que suspendeu os pagamentos do Novo Auxílio Emergencial | OK |
-| ✅ OK | `https://guaicuy.org.br/mpmg-defende-auxilio-no-stf/` | MPMG defende Novo Auxílio Emergencial no STF | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiogJBVV95cUxNdjE2WDF1RG5rS3RmNHNGVTJFSFkzOEhxRnA0RFc1aEJwYjZGV2NXOW0zSnNUZkV2QlFhM2trTzBOZ05DeG9tUkJWZHh6QzRBVjljSFBkOUdtNDRKNktzXzJlOW11SXI5ZkdCTkVMZzgteFRFbFMwZjBFUDB1eW10TzN6bUYtYm9mNl8wcUc5QlJLSTlJVVFCbmVkUzhtQWF6TVo2VDlWTXJPRnJjdERXc0RaTXlJZWZFcEMxS0xYMmxLV0ZBMkZKM3dXUExka2NDYzFGV0NXemZQWnZQeXZvdms5cVFySFV2Sk5QeWxDVzNXeDBSbXVvTnVobEJ6MTRqZldUVkJrdDl4Y2FjRGxVSjZXQWxTQUJfeWZReW1QckVRUQ?oc=5` | Novo acordo do Rio Doce: instituições divulgam novo cronograma para escolha de representantes de povos tradicionais na gestão social da reparação - Ministério Público Federal | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiZEFVX3lxTE00UGNEN190SHRUZ0h0dGk4S2xPeEtDYmpXbVdrb1R3TGF0QWp6OUhJU1NjckJlUFgzMEpvdkFqYjE5OTFqeEZYMnVOWGFxN3puaXZjdTdMOHFGUkJqU2I2dnFOaTA?oc=5` | Saneamento Básico | Rio Doce - - Portal MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMihAJBVV95cUxQeVg1VHM4d3lRaEpldVMzSjZvMXhTM2xwTEFfLWFDNXNXOEVpVjZzc3RBdDl6Z25YR2t3R3UtZHpoZUVkX2NudmVhOHpWUGhzLW9sQjFMUk1OeWdCSTdEZ1VKN3hnWFpxUGIya0Z4ZE9tNnB0Sjd6LTJ3M1pRMlQ5bEFsdkd4a0FMNHlZbHVzOWIxeTdKZDV4OWhLWDQ3eGQwcWdGRzBmd2g1M1A0cnU2SlNBY2JGN3JpOWw5R3g0dTdwSzVPcEVIWjdzeVNNLWVucFNvQ1E4S2tVNTFleXhtaTNHMUN2eUxPM3VEWW9SS1RaLWZodndScDMtX0tibTI3SGo5Mg?oc=5` | Novo Acordo do Rio Doce: Instituições de Justiça divulgam entidades pré-selecionadas para executar o Programa para Mulheres - Ministério Público Federal | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMitgFBVV95cUxNaVA4VXlxY2cxVnlQdUlSX3JxTUR1V0ladTRRX2J0TF84TFJkS3o1S09vZzRBb3EyTlpPMXVlNy1uSlFPazNRM05MQWNBV0RKZmVlMzN3ZlRzSjFHMUZlWWI4RkNadjFyZjdFN0tZTXNkSllHX29OWFplaVZ1Z3RyTUt1bU5xQ2U2ZmR4MlBGSkdlUnkxLWdKQ09ycjZKX2JDT29DRmJfWU53LWNacGI5aDNUd2ZRdw?oc=5` | Reparação Brumadinho | Projetos de fortalecimento dos serviços públicos para Brumadinho - Anexo I.4 - Portal MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMikgJBVV95cUxPRS1XbWFrejZVY0tjYkJfRlJleDJkN1l2eWcyMVVYM19wR1FCLVEzS2VqcDVrUVQ3NHI2RTJXV2RtYWJWWGpUZF9jMEZRLXJuekN1YXBjSUctRXU2ZTJGNlJuS3hSaktfQVVsQjZUQ2J5b3FkcFBNRjVkWUdiaXVsQS10Ti0yNGpmSU5rVDhvdlhNWnpFR1hKanphRDNKM2tzUElJX3FUdkdOTUxReERKMzlkS28weWlsNm9XNEdfZC0zWWM5eFJReXBxUGFXaHREcTN4Y1d6MkZSZjNCSVlHSVVWTGdCdUUzT1JjWHVxN3NsZmtFdnFsYXNxZndhYnU3cWQxazlqSmM1dU5SRHd4YS13?oc=5` | Novo acordo do Rio Doce: Instituições de Justiça divulgam resultado preliminar da pré-seleção para execução do Programa para Mulheres - Ministério Público Federal | REDIRECT |
+| ✅ OK | `https://adaibrasil.org.br/nae-entenda-suspensao-e-mobilizacao-dos-atingidos/?utm_source=rss&utm_medium=rss&utm_campaign=nae-entenda-suspensao-e-mobilizacao-dos-atingidos` | Novo Auxílio Emergencial: entenda a suspensão dos pagamentos e a mobilização em Brasília para garantia do direito | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivwFBVV95cUxObGZBbk1TMk9lMGRvOE5zQWJkZDA1SGJHeXNBS3VVRjdVcWJpZElWNnliNWQ5NGxBUUdEejdZeVQ3bksyUWZuckJGMW1WQl9uVldYUDlURHdjVzY3cTNBSGJNeTJsNWVaS29GSGpZOUJpTExSMG95VEtxbVMxTWZPWUl3TDA3dTNZLUNwSEQtN1RTcEJQaERvZ25aTUV4VC1idnpuUmxXZkFDUFU3emEteC1pVFA0aW9ZT1lQSm11Zw?oc=5` | Atingidos por rompimento em Brumadinho cobram retomada de auxílio suspenso pelo STJ - BH 24 Horas | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiqwFBVV95cUxQX01NR25Nc2JTMGozdTFVVEV0MnRDanYtc2VGM3lxUXpxaGNlYW90cmYycXowY0pxd1c5Uy1VX0o0dklKSllJTENzbE05OTNTb3BmaXVMU3ZzcFhoU0FZZFUwYkZYVXUybzF6alJQZ0xXUU1ZV2hvWGI4SThWMlAxMkhCVzZhb0VteW5paVZEWHJoeHpWZjlPVGZFdlJCX284WHFWcGJLY2x5dGs?oc=5` | Acordo sobre tragédia de Brumadinho impede novo auxílio emergencial - Consultor Jurídico | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/17/nota-decisao-da-justica-federal-reabre-discussao-sobre-r-15-bilhoes-do-funrigs-para-rodovias/?utm_source=rss&utm_medium=rss&utm_campaign=nota-decisao-da-justica-federal-reabre-discussao-sobre-r-15-bilhoes-do-funrigs-para-rodovias` | NOTA | Decisão da justiça federal reabre discussão sobre R$ 1,5 bilhões do Funrigs para rodovias | OK |
+| ✅ OK | `https://mab.org.br/2026/11/17/feira-do-mab-construindo-agroecologia-e-economia-solidaria-em-rondonia/?utm_source=rss&utm_medium=rss&utm_campaign=feira-do-mab-construindo-agroecologia-e-economia-solidaria-em-rondonia` | Feira do MAB: Construindo Agroecologia e Economia Solidária em Rondônia | OK |
 | ✅ OK | `https://guaicuy.org.br/ufmg-prorrogacao-termo-pericias/` | UFMG pede prorrogação do Termo de Cooperação Técnica para a execução das perícias | OK |
+| ✅ OK | `https://mab.org.br/2026/11/17/nota-cinco-motivos-por-que-devemos-lutar-para-baixar-os-juros-no-brasil/?utm_source=rss&utm_medium=rss&utm_campaign=nota-cinco-motivos-por-que-devemos-lutar-para-baixar-os-juros-no-brasil` | NOTA | Cinco motivos por que devemos lutar para baixar os juros no Brasil | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRlR5MF9lQ1JfVV9mWUNCbUVjcFhONkNUcmxUbHNUUGZtVWwxS2RDNzBVWmpDdG12dTFKTUpiMmJUWVZib3RDd2pZcEd2U1VPUW9UMHJEQ1F3ai1yZW5pVWFtdTFTV2tBd3lBNXB3aTF1dE9waENJRkl6aE1NaHV6dEZDX1JmaE5GUmFMN3B2dWp0YW1sdjYta1EzOXZxWnUxbnFCWjNzSlJYcktpMi1JOHlwcXJ2c2xHUjNOLUdlRWZNLU1tLUc2cE5fa2VocDY5?oc=5` | MPMG pede ao STF retomada de auxílio emergencial a atingidos pelo rompimento em Brumadinho - Rede 98 | REDIRECT |
+| ✅ OK | `https://mab.org.br/2026/11/16/mitos-e-verdades-do-ajuste-fiscal-por-que-cortar-investimentos-sociais-nao-resolve-a-divida-do-brasil/?utm_source=rss&utm_medium=rss&utm_campaign=mitos-e-verdades-do-ajuste-fiscal-por-que-cortar-investimentos-sociais-nao-resolve-a-divida-do-brasil` | Mitos e verdades do ajuste fiscal: por que cortar investimentos sociais não resolve a dívida do Brasil | OK |
+| ✅ OK | `https://mab.org.br/2026/11/14/mab-celebra-formatura-da-6a-turma-do-curso-energia-e-sociedade-no-capitalismo-contemporaneo/?utm_source=rss&utm_medium=rss&utm_campaign=mab-celebra-formatura-da-6a-turma-do-curso-energia-e-sociedade-no-capitalismo-contemporaneo` | MAB celebra formatura da 6ª turma do curso Energia e Sociedade no Capitalismo Contemporâneo | OK |
+| ✅ OK | `https://mab.org.br/2026/11/13/pela-volta-do-auxilio-emergencial-quase-8-anos-apos-brumadinho-reparacao-segue-incompleta/?utm_source=rss&utm_medium=rss&utm_campaign=pela-volta-do-auxilio-emergencial-quase-8-anos-apos-brumadinho-reparacao-segue-incompleta` | Pela volta do Auxílio Emergencial: quase 8 anos após Brumadinho, reparação segue incompleta | OK |
+| ✅ OK | `https://adaibrasil.org.br/por-onde-anda-a-reparacao-13-11-2026/?utm_source=rss&utm_medium=rss&utm_campaign=por-onde-anda-a-reparacao-13-11-2026` | Por Onde Anda a Reparação? Giro Semanal R2: Formação nas Escolas, reuniões com Conselhos Locais, troca de saberes, movimentações do NAE, lançamento da Revista RepareR2 e mais | OK |
+| ✅ OK | `https://adaibrasil.org.br/reparacao-socioambiental-regiao-2-adai-acompanha-reuniao-da-aecom-e-destaca-atualizacoes/?utm_source=rss&utm_medium=rss&utm_campaign=reparacao-socioambiental-regiao-2-adai-acompanha-reuniao-da-aecom-e-destaca-atualizacoes` | Reparação socioambiental na Região 2: Adai Paraopeba acompanha reunião da Aecom e destaca atualizações | OK |
+| ✅ OK | `https://adaibrasil.org.br/programa-de-saneamento-da-bacia-do-paraopeba-tem-prazos-ampliados-para-apresentacao-de-projetos/?utm_source=rss&utm_medium=rss&utm_campaign=programa-de-saneamento-da-bacia-do-paraopeba-tem-prazos-ampliados-para-apresentacao-de-projetos` | Programa de saneamento da Bacia do Paraopeba tem prazos ampliados para apresentação de projetos | OK |
+| ✅ OK | `https://mab.org.br/2026/11/13/amazonia-pede-socorro-queimadas-se-intensificam-e-avancam-por-milhares-de-hectares/?utm_source=rss&utm_medium=rss&utm_campaign=amazonia-pede-socorro-queimadas-se-intensificam-e-avancam-por-milhares-de-hectares` | Amazônia pede socorro: queimadas se intensificam e avançam por milhares de hectares | OK |
 | ✅ OK | `https://guaicuy.org.br/7-encontro-de-comissoes-regiao-4/` | Comissões da Região 4 definem prioridades sobre reparação ambiental no 7º Encontro de Comissões | OK |
-| ✅ OK | `https://www.oabmg.org.br/` | OAB Minas Gerais | OK |
-| ✅ OK | `https://encontrolenirlivre.pages.dev` | 30º Encontro Nacional da RENAP — site oficial | OK |
-| ✅ OK | `https://www.renap.org.br/post/nota-p%C3%BAblica-opera%C3%A7%C3%A3o-engodo-pela-imediata-revoga%C3%A7%C3%A3o-da-pris%C3%A3o-da-advogada-popular-lenir-correia` | Nota pública da RENAP sobre a prisão de Lenir Correia | OK |
-| ✅ OK | `https://anovademocracia.com.br/godos-lenir-correia-luta-pela-terra-abrapo/` | A Nova Democracia — reportagem sobre a Operação Godos | OK |
-| ✅ OK | `https://ipdms.org.br/xi-sn-ipdms/` | XI Seminário Nacional do IPDMS | OK |
-| ✅ OK | `https://sigeventos.ufpb.br/eventos/public/evento/SNIPDMS` | SIGEventos/UFPB — inscrições do encontro | OK |
-| ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm` | Código de Defesa do Consumidor (Lei 8.078/1990) | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm` | Código Civil (Lei 10.406/2002) | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://sistemas.tjes.jus.br/ediario/` | TJES — Consulta de jurisprudência | INCONSISTENTE |
-| ✅ OK | `https://processo.stj.jus.br/processo/pesquisa/?aplicacao=processos.ea&tipoPesquisa=tipoPesquisaGenerica&termo=REsp%202124701` | STJ — REsp 2124701/MG | OK |
+| ✅ OK | `https://guaicuy.org.br/fabula-vento-sumiu/` | Fábula: O dia em que o vento sumiu | OK |
+| ✅ OK | `https://guaicuy.org.br/juiz-determina-que-vale-deposite-auxilio/` | Juiz determina que Vale deposite valor do Novo Auxílio, sob pena de multa | OK |
+| ✅ OK | `https://mab.org.br/2026/11/12/projeto-leva-energia-solar-e-quintais-produtivos-a-familias-atingidas-no-rs/?utm_source=rss&utm_medium=rss&utm_campaign=projeto-leva-energia-solar-e-quintais-produtivos-a-familias-atingidas-no-rs` | Projeto leva energia solar e quintais produtivos a famílias atingidas no RS | OK |
+| ✅ OK | `https://adaibrasil.org.br/justica-determina-que-vale-deposite-auxilio-de-novembro/?utm_source=rss&utm_medium=rss&utm_campaign=justica-determina-que-vale-deposite-auxilio-de-novembro` | Justiça determina que Vale deposite R$ 133,1 milhões para o auxílio de novembro | OK |
+| ✅ OK | `https://mab.org.br/2026/11/12/artigo-um-ano-do-iv-encontro-internacional-de-comunidades-atingidas-por-barragens-e-pela-crise-climatica/?utm_source=rss&utm_medium=rss&utm_campaign=artigo-um-ano-do-iv-encontro-internacional-de-comunidades-atingidas-por-barragens-e-pela-crise-climatica` | Artigo | Um ano do IV Encontro Internacional de Comunidades Atingidas por Barragens e pela Crise Climática | OK |
+| ✅ OK | `https://adaibrasil.org.br/revista-reparer2-ed1/?utm_source=rss&utm_medium=rss&utm_campaign=revista-reparer2-ed1` | Adai Paraopeba lança a Revista RepareR2 com o lema “Participação, transparência e reparação” | OK |
+| ✅ OK | `https://guaicuy.org.br/mpmg-pede-vale-parcela-de-novembro/` | MPMG pede que Vale seja intimada a depositar parcela de novembro do Novo Auxílio Emergencial | OK |
+| ✅ OK | `https://adaibrasil.org.br/adai-realiza-formacao-de-fortalecimento-dos-conselhos-locais-da-regiao-2/?utm_source=rss&utm_medium=rss&utm_campaign=adai-realiza-formacao-de-fortalecimento-dos-conselhos-locais-da-regiao-2` | Adai promove formação para o fortalecimento dos Conselhos Locais da Região 2 | OK |
+| ✅ OK | `https://adaibrasil.org.br/formacoes-escolas-anexoi-1-proposicao-projetos/?utm_source=rss&utm_medium=rss&utm_campaign=formacoes-escolas-anexoi-1-proposicao-projetos` | Adai realiza formação em proposição de projetos “O Paraopeba que a gente quer” nas escolas da Região 2 | OK |
+| ✅ OK | `https://guaicuy.org.br/regioes-4-e-5-pedem-ao-stj-manutencao-do-novo-auxilio-emergencial/` | Comunidades atingidas pela Vale nas Regiões 4 e 5 pedem ao STJ a manutenção do Novo Auxílio Emergencial | OK |
+| ✅ OK | `https://guaicuy.org.br/brumadinho-associacoes-e-fgv-manifestam-sobre-suspensao-do-novo-auxilio/` | Brumadinho, associações de pessoas atingidas e FGV se manifestam sobre suspensão do Novo Auxílio Emergencial | OK |
+| ✅ OK | `https://guaicuy.org.br/confira-os-materiais-de-apoio-do-7o-encontro-de-comissoes/` | Confira os materiais de apoio do 7º Encontro de Comissões | OK |
+| ✅ OK | `https://adaibrasil.org.br/entidade-gestora-publica-estudo-que-baseou-decisao-das-ijs-sobre-conselho-inter-regional/?utm_source=rss&utm_medium=rss&utm_campaign=entidade-gestora-publica-estudo-que-baseou-decisao-das-ijs-sobre-conselho-inter-regional` | Entidade Gestora publica estudo que baseou decisão das IJs sobre divisão das cadeiras do Conselho Inter-Regional | OK |
+| ✅ OK | `https://adaibrasil.org.br/atingidos-por-barragens-realizam-dia-de-luta-pelos-11-anos-do-desastre-crime-em-mariana/?utm_source=rss&utm_medium=rss&utm_campaign=atingidos-por-barragens-realizam-dia-de-luta-pelos-11-anos-do-desastre-crime-em-mariana` | Atingidos por barragens realizam dia de luta pelos 11 anos do desastre-crime em Mariana | OK |
+| ✅ OK | `https://guaicuy.org.br/mp-indenizacao-conselheiros/` | Ministério Público pede indenização para conselheiros | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMivwFBVV95cUxQRUxXUHpaNk02WHFzNGNEMmQ4Z2pWS3ZqT2E2U3dxcHg3d2pWU0UzSldnYmF2YW1uRVJXWFFIb3J1TUNXRHZRMVF0YjNuTTl6LWJjT0wyUDFqd0hFdG5yejEwUnU0anhsUmg5SFdsMVRqLWE4eHpYWWRVWUh5LTI0amZUU0NrSnp5aUZYNzJUY251cHUxRV8wWGNleWM2RG0wY01ncVE0Q0drZWdzT0xnQWxwQWJlZVFwZHJXaGtPWQ?oc=5` | Barragem B1A, em Brumadinho, tem nível de emergência reduzido de 2 para 1 — Agência Nacional de Mineração - www.gov.br | REDIRECT |
 | ✅ OK | `https://www.scielo.br/` | SciELO — Biblioteca Eletrônica Científica Online | OK |
 | ✅ OK | `https://www.cnj.jus.br/` | Conselho Nacional de Justiça (CNJ) | OK |
 | ✅ OK | `https://semad.mg.gov.br/` | SEMAD — Secretaria de Estado de Meio Ambiente (MG) | OK |
@@ -27765,7 +27405,6 @@
 | ✅ OK | `https://www.confaz.fazenda.gov.br` | Conselho Nacional de Política Fazendária (Confaz) | OK |
 | ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/assuntos/leiloes-de-transmissao` | Agência Nacional de Energia Elétrica (ANEEL - Leilões) | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.ppi.gov.br` | Programa de Parcerias de Investimentos (PPI) | INCONSISTENTE |
-| ❌ QUEBRADO | `https://compras.dados.gov.br` | Portal de Compras do Governo Federal (Compras.gov.br) | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm` | Lei Geral de Proteção de Dados (Lei nº 13.709/2018) | INCONSISTENTE |
 | ✅ OK | `https://adaptabrasil.mcti.gov.br` | AdaptaBrasil / MCTI | OK |
 | ✅ OK | `https://www.cnj.jus.br/sirenejud` | SIRENEJud / CNJ | OK |
@@ -27795,6 +27434,10 @@
 | ✅ OK | `https://agenciabrasil.ebc.com.br/economia/noticia/2026-08/rn-vai-abrigar-supercomputador-brasileiro-de-inteligencia-artificial` | Agencia Brasil - RN vai abrigar supercomputador de IA; edital no DOU (EBC) | OK |
 | ✅ OK | `https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/plano-brasileiro-de-inteligencia-artificial` | Plano Brasileiro de Inteligencia Artificial - PBIA (gov.br MCTI) | OK |
 | ✅ OK | `https://voto.social.mg.gov.br` | Plataforma Virtual de Eleições da SEDESE (inscrição e votação) | OK |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-16` | Diário Oficial Eletrônico de Minas Gerais (Jornal Minas Gerais) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-17` | Diário Oficial Eletrônico de Minas Gerais (Jornal Minas Gerais) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-18` | Diário Oficial Eletrônico de Minas Gerais (Jornal Minas Gerais) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-19` | Diário Oficial Eletrônico de Minas Gerais (Jornal Minas Gerais) | INCONSISTENTE |
 | ✅ OK | `https://www.transparencia.mg.gov.br/contratos` | Portal da Transparência do Estado de Minas Gerais — Contratos | OK |
 | ↪️ REDIRECT | `https://controlepopular.com.br/ambiental/ppp` | Concessões e PPP de Minas Gerais — Controle Popular | REDIRECT |
 | ↪️ REDIRECT | `https://controlepopular.com.br/ambiental/autorizacoes` | Destinações de Imóveis da União — Controle Popular | REDIRECT |
@@ -27815,15 +27458,10 @@
 | ✅ OK | `https://mines.nrs.gov.bc.ca/p/58851197aaecd9001b8227cc/overview` | Mount Polley — BC Ministry of Energy and Mines | OK |
 | ↪️ REDIRECT | `https://controlepopular.com.br/canada/mineracao` | Mineração Canadá-Brasil — Controle Popular | REDIRECT |
 | ✅ OK | `https://www.foia.gov` | FOIA.gov (U.S. Department of Justice) | OK |
-| ✅ OK | `https://natural-resources.canada.ca/our-natural-resources/minerals-mining/mining-policy-taxation-industry/extractive-sector-transparency-measures-act/18188` | NRCan — Extractive Sector Transparency Measures Act (ESTMA) | OK |
+| ❌ QUEBRADO | `https://natural-resources.canada.ca/our-natural-resources/minerals-mining/mining-policy-taxation-industry/extractive-sector-transparency-measures-act/18188` | NRCan — Extractive Sector Transparency Measures Act (ESTMA) | QUEBRADO |
 | ↪️ REDIRECT | `https://controlepopular.com.br/transparencia-internacional` | Transparência Internacional — Controle Popular | REDIRECT |
-| ✅ OK | `https://www.uemg.br/component/phocadownload/category/5286-edital-n-43-2026-unidade-ituiutaba?download=29878:edital-n-43-2026-unidade-ituiutaba` | Edital 43/2026 — UEMG Ituiutaba (PDF) | OK |
-| ✅ OK | `https://www.uemg.br/component/phocadownload/category/5286-edital-n-43-2026-unidade-ituiutaba?download=29926:retificacao-n-1` | Retificação nº 1 do edital 43/2026 (PDF) | OK |
-| ✅ OK | `https://www.uemg.br/component/phocadownload/category/5290-edital-n-47-2026-unidade-diamantina?download=29882:edital-n-47-2026-unidade-diamantina` | Edital 47/2026 — UEMG Diamantina (PDF) | OK |
-| ✅ OK | `https://www.uemg.br/component/phocadownload/category/5290-edital-n-47-2026-unidade-diamantina?download=29930:retificacao-01` | Retificação nº 1 do edital 47/2026 (PDF) | OK |
-| ✅ OK | `https://uemg.br/gestao/recrutamento-e-selecao/pss` | UEMG — Processo Seletivo Simplificado (página oficial) | OK |
-| ✅ OK | `https://pss.uemg.br/auth/login` | Sistema de inscrição do PSS | OK |
-| ✅ OK | `https://www.uemg.br/component/phocadownload/category/5145-editais-2027` | UEMG — lista de editais do PSS 2027 | OK |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-30` | Diário Oficial Eletrônico de Minas Gerais (Jornal Minas Gerais) | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-01` | Diário Oficial Eletrônico de Minas Gerais (Jornal Minas Gerais) | INCONSISTENTE |
 | ✅ OK | `https://www.tjes.jus.br/presidente-do-tjes-desembargador-sergio-luiz-teixeira-gama-recebe-secretario-de-direitos-humanos-do-municipio-de-serra/` | Presidente do TJES, Desembargador Sérgio Luiz Teixeira Gama, recebe Secretário de Direitos Humanos do Município de Serra | OK |
 | ✅ OK | `https://www.tjmg.jus.br/portal-tjmg/noticias/conhecendo-o-judiciario-promove-edicao-sobre-direitos-de-povos-indigenas.htm` | "Conhecendo o Judiciário" promove edição sobre direitos de povos indígenas | OK |
 | ✅ OK | `https://www.tjes.jus.br/webinario-sobre-procedimentos-de-confirmacao-complementar-a-autodeclaracao-de-pessoas-indigenas-e-quilombolas-acontece-nesta-quarta-feira-28/` | Webinário sobre Procedimentos de Confirmação Complementar à Autodeclaração de Pessoas Indígenas e Quilombolas acontece nesta quarta-feira, 28 | OK |
@@ -27871,11 +27509,14 @@
 | ✅ OK | `https://radarmineracao.com.br/mineracao-usiminas-registra-ebitda-de-r-19-milhoes-no-3t26/` | Mineração Usiminas ajusta produção e registra Ebitda de R$ 19 milhões no terceiro trimestre | OK |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiuwFBVV95cUxPc0MtZWR2Y0RuRU5NeHZrWmtiUXJRdmNrdDBma1NnWkhCQXRKT3dlT05MTzhrUzBQS2xxUjlJRlhicS1aOW1fOS1jUHdzRTVsRkJWWFJyRzFQUVd6NnN5WEJ6SlA4WkVWSk9rZ1BfNGJwS1ZGX0lseEFVVXhZQWduejF5MDNIM2ZoVlJVMXhISDZyUWR4VThjTVhTYjFieW5IUGxFS1FOb2ljUlo5dHU3VllMMXpVc2x5Szl3?oc=5` | Ofício ao STJ pede retomada do auxílio emergencial para atingidos por Brumadinho - BH 24 Horas | REDIRECT |
 | ✅ OK | `https://radarmineracao.com.br/vale-tem-alta-de-66-no-resultado-do-cobre-no-terceiro-trimestre/` | Vale tem alta de 66% no resultado do cobre e avança para cumprir projeções de produção em todos os negócios | OK |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMingFBVV95cUxOTEpfSUNYQVBqUnVGT1Uxa3FNTm9MV2g1eVV3RzJZV0dnUV9vQk1YT1pMZjl6OVNMZHVQMi1yakhxTi03T2E2dkFTS3VVRGlCeWpfVldHU29EeHIzNlVTQkVGMXNSVnVpWjcwZFZaNXlXNVE2U3ptdVdmZDMwNWdRUTRTcDlWX0xUUlR1UlpiOEgtQkIwaTRkYmtsa29WUQ?oc=5` | STJ suspende novo auxílio emergencial a atingidos de Brumadinho - Jornal GGN | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiZEFVX3lxTE1zWTNfUG5rc1VpcHVzOUtNN2hoSTMtWkpsMWRLbk0yMmhtSEtJd2VsclRReG9JbmJQVWxDQk5RVGVmakhTUXByVFVnQi1RaUF3Z2YwQ2lKLWhLbzZ4R2dRbnlOalU?oc=5` | Vale diz que não vai depositar auxílio de novembro - Instituto Guaicuy | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4gFBVV95cUxNRzJjYmhiNzFMaUFVbVA2b1RTX2NXbjJpbXFaSHI5eFlTZ1lZRmlwZ0Y0QU45d1paRHJBMUR2T0VrYjM1XzdfT1dGckJpQ0c2RHR4azVWMXZuS0h1OVh6REVQa0g2N3o5enhZWk1QRnEwNmNQRmxnVmJXbURaLWZwUmV2YjRHVjk1UHVlRWo5T3JwZGVKckwxUWY5TDE3VlVhQ3BBSzlhRU5oYk5tNVZrbFhmeDhpbkdicGFOU1F5VThhc281QWljRXN0STBaeExqR3R2RU5wbHdZNU1YcW1kV3F3?oc=5` | STJ suspende valores destinados a novo auxílio para atingidos pela tragédia de Brumadinho - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMisgFBVV95cUxOQ1A3UWZKWmlGeXBfMlpsd3VXYVlIdDVRTlF2bFlITTFLaGVKczhCTkNETFBpb1NENzZKaGctZVg4Tm9fN1JObmV2cFdFZGtJUHNjYjBVYkxTLV9ZQnZySWpoTEprTFQ4RjZOMXZ5SVZJNzlLcWhfSkduLXZfX093QXJjMGxRWHBkNnhidl82NkRveG1pWjNSd0pCaGpPY2U4ai1DMkNEVnVyWDFLNEd4akZ3?oc=5` | Brumadinho: STJ suspende saques de novo auxílio da Vale até julgamento de recurso - Migalhas | REDIRECT |
 | ✅ OK | `https://radarmineracao.com.br/leandro-rossi-inovar-nao-e-o-problema-o-desafio-e-ganhar-escala/` | Leandro Rossi: inovar na mineração não é o problema; o desafio é ganhar escala | OK |
 | ✅ OK | `https://radarmineracao.com.br/do-que-e-feito-o-celular-minerais-brasileiros/` | Do que é feito o celular? Conheça os minerais presentes nos smartphones | OK |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi4AFBVV95cUxPWklObDB4V3RYRFBVdkljeU1JdkRnTW50QmRWSHUwUG51SmZteDhSZFBEc2I0SWxSX3FheVVSSjM5aFBrQWFmbUEza3UxZDYxc2tkbGNMdUNsYTlsMUJnQ0xwcmFWbFZra094emF3RWdWeWZxMEZnb2VVelZEVzNFVDFJZHBrN2xoS1pJd1o2TkZyMVhMVUJ0bG1ubnVXUWpOYWoxbW5Db0pZeVR0OFE1Z1N4dWhYa25pYTI4eDk4TlFmVF9OWVpNTHdFam9pbWZWWnJMRVQzUnd6QlFGS2VpRg?oc=5` | Auxílio a atingidos de Brumadinho: Ibram volta a pressionar STF contra pagamentos da Vale - Portal da Cidade - Brumadinho / MG | REDIRECT |
+| ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMijAFBVV95cUxNU0hrbThpd2YwNjR2ekxtZ3VSWWdaNTR1SUYtZDZSSDFEb3J3cjN6akx4elRWb0ZoeFBsb2dYREwxWnc3TUxWT0EwU0lpVUhjRFhpN09BOXJRWlQ5ZXAwc0p3dmZWOUsyenp5RzVzSVJkSjBkUjFQR2R0d2xRTGNhcURDOWV0czBwZ1VuSQ?oc=5` | Ibram usa decisão do STJ para reforçar pedido a Gilmar contra auxílio da Vale em Brumadinho - O Fator | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMizgFBVV95cUxNMU1uaHAtQlpmV0xCWk10U2JGNTFhZnI5SmdjMnpuZW9PQ1V3MngteTVzMTNMSE5RMkJrdlpMYkxrZ1ZwS081bDJzU2oyMXc0RnN2NUtZVUtXaUh6YXlrSWhKNk5VYmtrU29tOUphcE8xSFVtbFUtRGZSeE1pOTBFdWpDWmlGY0xoNF9kWjg2ZDhjN1dEbWRBdTBqaERwODE5Z0xhMjVxVmtRaXdKNnFybkVwMlNhN05VdHBmR0V5cWRWRGx2YXR5VWJkVjh2dw?oc=5` | STJ suspende repasse de novo auxílio da Vale aos atingidos pela barragem de Brumadinho - Rádio Itatiaia | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMixgFBVV95cUxORnFwbVp5RFRINUlsMEhNUTZFUmdlZGxieHlaUm9mdGFJajcyck55akVSUWt2YjRMRkJGcHNNWGlSYS11Ty1fdmZ5RnM3X1ZmY2dTUC1pdXA3UTdjN3pGRVBjLW1qcVQxVE9UVEQwLTFId2hEV1pWdXhFN0JtdnhFMGR3bV9laDBxcnhSMGtmOFRranlCUDk5UHgtRlptZ0hFNzlPZHRhS2VoSjhadE9BaElTcjRlYm9wcHg0UWhTREhEb2k4c3c?oc=5` | Decisão do STJ bloqueia acesso ao novo auxílio emergencial da Vale - Folha de Brumadinho | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMimgFBVV95cUxPZElKUnpnRjg2TzhQdUZXa2dVVHVJMWxoWFV2RDU3YjNvV2dNTFRsaDhHb3FuRGxvbkphV1RTcHFZQlYtMlZYUmxHbWtyZHpJVnBsNmo5S3ppSmtmNkpmSFR3VmxRM09SVHFvUkdhU0pkdWhaOUJmZjlkaGpVcm5lMGk0Z1EtRGFFNThVaEloc3c5LWFZSlQ1b0JB?oc=5` | Novo Auxílio Emergencial: Vale informa depósito para pagamento de outubro - Instituto Guaicuy | REDIRECT |
@@ -27916,180 +27557,7 @@
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiUkFVX3lxTE5VREFybUtsU2JUeXRqelBzZDQxWjNyZjdoWkJTaTFFbEtYOFZEOXVUV1BxM25NREhXeV9zbVlYbS1jdHRxV1NkU083TGd6RkFra0E?oc=5` | Andamento processual: rompimento da barragem da Vale em Brumadinho - Instituto Guaicuy | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMiygFBVV95cUxNMk9uSXJNcEhIcndpeDZvVUViQ01KUzZzMjVyNzUzMk52WDd1VVBSS2tlQTJHbHBKYXNkUmRXYTRvUjQxVHZKTWlXN2JRcFVkSDlpN1NncGxaLUFzSV9hNVRzRThzWEFGUEZveW5CRDhHeDJSRFVRVnlQZHVmd3RkZmRBZGlaY3JSWC1peDAxdkk2dGNqQUVudWw2OXY4SHNQZFgzZ1l3UGRhUXdQNndoSXRhSWp3OFRfWnU2VWNiOUI1YllPVEwtTFVn?oc=5` | Funcionário garante que engenheira da Vale conhecia problemas da barragem em Brumadinho - Portal da Câmara dos Deputados | REDIRECT |
 | ↪️ REDIRECT | `https://news.google.com/rss/articles/CBMi0gFBVV95cUxQV3lmVS10MVZqZDFVREh6WWV0WEFXeWRPQk1YV2RhNTdaa21sZ2pqbDNWZU51SDhEOVVYalBpV3N4MFEtTDFnWGRHUC1TaVI1WUVJRzFNaVZzRFloTklNbU5GTnh4X0lvNDB5cGdycEJ4X3lpZWZYM1piTVBIdHdMZlFyZExJbjlQcERsNU9EVzVSZm80a2o1ZDZQbk9BQ2tXcXhOdkF3WGo0YjNCc1U0cnRlMVlzejBqanpReXVLV2M2N3JCMjBmejVIbkxPSG9MN1E?oc=5` | Brumadinho: há provas para incriminar Vale e funcionários, diz Ministério Público - Senado | REDIRECT |
-| ✅ OK | `https://dados.ons.org.br/` | Geral | OK |
-| ✅ OK | `https://dados.ons.org.br/api/3/action/package_list` | Geral | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ambiente-colaborativo` | Ambiente Colaborativo - GITHUB | OK |
-| ↪️ REDIRECT | `http://www.opendefinition.org/licenses/cc-by` | Creative Commons Attribution | REDIRECT |
-| ✅ OK | `https://dados.ons.org.br/dataset/balanco-energia-subsistema` | Balanço de Energia nos Subsistemas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/capacidade-transformacao` | Capacidade de Transformação da Rede Básica | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/capacidade-geracao` | Capacidade Instalada de Geração | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/carga-energia` | Carga de Energia Diária | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/carga-mensal` | Carga de Energia Mensal | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/carga-energia-programada` | Carga de Energia Programada | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/carga-energia-verificada` | Carga de Energia Verificada | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/cargaglobal-roraima` | Carga global de Roraima | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/cmo-semanal` | CMO Semanal | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/cmo-semi-horario` | CMO Semi-Horário | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/bacia_contorno` | Contornos das Bacias Hidrográficas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/curva-carga` | Curva de Carga Horária | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/cvu-usitermica` | CVU das Usina Térmicas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/classificacao-evt` | Dados de Classificação EVT | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/disponibilidade_usina` | Dados de Disponibilidade de Usinas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/grandezas_fluviometricas` | Dados de Grandezas Fluviométricas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/intercambio_modalidade` | Dados de Intercâmbio de Energia por Modalidade | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/restricao_coff_eolica_usi` | Dados de Restrição de Operação por Constrained-off de Usinas Eólicas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/restricao_coff_eolica_detail` | Dados de Restrição De Operação Por Constrained-off de Usinas Eólicas - Detalhamento Por Usinas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/coff_eolica_usi_intrasemihora` | Dados de Restrição de Operação por Constrained-off de Usinas Eólicas Intra SemiHora | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/restricao_coff_fotovoltaica` | Dados de Restrição de Operação por Constrained-off de Usinas Fotovoltaicas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/restricao_coff_fotovoltaica_detail` | Dados de Restrição De Operação Por Constrained-off de Usinas Fotovoltaicas - Detalhamento Por Usinas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/coff_fotovoltaica_intrasemihora` | Dados de Restrição de Operação por Constrained-off de Usinas Fotovoltaicas Intra SemiHora | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/descontinuado-dados-do-historico-de-despacho-de-energia-de-01-2021-a-09-2024` | Dados do Histórico de Despacho de Energia de Janeiro/2021 A Setembro/2024 | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/usina_conjunto` | Dados do Relacionamento Entre Conjuntos e Usinas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/usina_pqu` | Dados do Relacionamento Entre Grupos de Pequenas Usinas e Usinas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_atls` | Dados dos indicadores de confiabilidade da rede básica: ATLS – atendimento aos limites sistêmicos | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_ccal` | Dados dos indicadores de confiabilidade da rede básica: CCAL – controle de carregamento de linhas de transmissão | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_ccat` | Dados dos indicadores de confiabilidade da rede básica: CCAT – controle de carregamento de transformadores | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_providencia_ecpa_pcpa` | Dados dos indicadores de cumprimento de providências: ECPA E PCPA | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_qualid_dfd_meano` | Dados dos indicadores de qualidade de energia da rede básica: DFD – desempenho da frequência em distúrbios - mensal e anual | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_qualid_dfd_evento` | Dados dos indicadores de qualidade de energia da rede básica: DFD – desempenho da frequência em distúrbios – por evento | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_qualid_dfp_regime` | Dados dos indicadores de qualidade de energia da rede básica: DFP – desempenho da frequência em regime permanente | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/programacao_fluxo_controlado` | Dados dos Programados dos Elementos de Fluxo Controlado | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/programacao_x_previsao` | Dados dos Valores da Previsão Versus Programado - Eólicas e Solares | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/programacao_diaria` | Dados dos Valores da Programação Diária | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/res_volumeespera` | Dados Hidrológicos - Volume de Espera Recomendado | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/deprec_hidro` | Dados Hidrológicos Depreciados de Reservatórios | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/dados-hidrologicos-res` | Dados Hidráulicos por Reservatório – Base diária | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/dados_hidrologicos_ho` | Dados Hidráulicos por Reservatório – Base horária | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/demanda_maxima_di` | Demanda Máxima Diária por Subsistema | OK |
-| ❓ INCONSISTENTE | `https://dados.ons.org.br/dataset/balanco_dessem_detalhe` | DESSEM - Balanço de Energia Detalhado | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://dados.ons.org.br/dataset/balanco_dessem_geral` | DESSEM - Balanço de Energia Geral | INCONSISTENTE |
-| ✅ OK | `https://dados.ons.org.br/dataset/ear-diario-por-bacia` | EAR Diário por Bacia | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ear-diario-por-ree-reservatorio-equivalente-de-energia` | EAR Diário por REE - Reservatório Equivalente de Energia | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ear-diario-por-reservatorio` | EAR Diário por Reservatório | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ear-diario-por-subsistema` | EAR Diário por Subsistema | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ena-diario-por-bacia` | ENA Diário por Bacia | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ena-diario-por-ree-reservatorio-equivalente-de-energia` | ENA Diário por REE - Reservatório Equivalente de Energia | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ena-diario-por-reservatorio` | ENA Diário por Reservatório | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ena-diario-por-subsistema` | ENA Diário por Subsistema | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/energia-vertida-turbinavel` | Energia Vertida Turbinável | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/equipamento-controle-reativo` | Equipamentos de Controle de Reativos | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/fator-capacidade-2` | Fator de Capacidade de Geração Eólica e Solar | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/geracao-exportacao-internacional` | Geração Comercial Para Exportação Internacional | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/geracao_itaipu` | Geração de Itaipu Binacional - Base horária | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/geracao-usina-2` | Geração por Usina em Base Horária | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/geracao-termica-despacho-2` | Geração Térmica por Motivo de Despacho | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/deprec_fluv` | Grandezas Fluviométricas Depreciadas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/importacaoenergia-comercial-2` | Importação de Energia na Modalidade Comercial por Bloco | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_ciper` | Indicadores de Confiabilidade da Rede Básica: CIPER – Carga Interrompida por Perturbações | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_dreq_freq` | Indicadores de Confiabilidade da Rede Básica: DREQ, FREQ | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_energianaosuprida` | Indicadores de Confiabilidade da Rede Básica: ENS – Energia Não Suprida | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_robustez` | Indicadores de Confiabilidade da Rede Básica: Robustez – RMAL, RMCS, RRB e RRBCS | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_confiarb_severidade` | Indicadores de Confiabilidade da Rede Básica: SM - Severidade das Perturbações | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_disponibilidade_fgeracao_uge_anual` | Indicadores de Desempenho das Funções Geração por Unidade Geradora em Base Anual | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_disponibilidade_fgeracao_uge_mensal` | Indicadores de Desempenho das Funções Geração por Unidade Geradora em Base Mensal | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind-disponibilidade-geracao-sin` | Indicadores de Disponibilidade de Função Geração para o SIN – Base Mensal | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_disponibilidade_ft_conversor` | Indicadores de Disponibilidade de Função Transmissão – Conversores | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_disponibilidade_ft_reativo` | Indicadores de Disponibilidade de Função Transmissão – Equipamentos de Controle de Reativo | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ind_disponibilidade_ft_trlt` | Indicadores de Disponibilidade de Função Transmissão – Linhas de Transmissão e Transformadores | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/intercambio-internacional` | Intercâmbio do SIN com Outros Países | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/intercambio-nacional` | Intercâmbios Entre Subsistemas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/interrupcao_carga` | Interrupção de Carga | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/linha-transmissao` | Linhas de Transmissão da Rede de Operação | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/modalidade-usina` | Modalidade de Operação de Usinas | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/oferta_respostademanda` | Oferta - Resposta à Demanda | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/ofertapreco-importacao` | Ofertas de Preço para Importação | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/precipitacao-estacao` | Precipitação Diária Observada | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/res_cotaareavolume` | Reservatório - tabelas cota x area x volume | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/reservatorio` | Reservatórios | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/subestacao` | Subestação da Rede de Operação | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/taxa_teif_teip` | Taxas TEIFa e TEIP | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/taxa_teif_teip_parametro` | Taxas TEIFa E TEIP - Parâmetros | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/taxa_teif_teip_oper` | Taxas TEIFa Oper e TEIP Oper | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/uge_opera_csi` | Unidade Geradora em Operação como Compensador Síncrono | OK |
-| ✅ OK | `https://dados.ons.org.br/dataset/usi_servicoancilar_sandbox` | Usinas prestando serviço ancilar de reativo conforme PRIMEIRO SANDBOX | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2000.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2001.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2002.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2003.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2004.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2005.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2006.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2007.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2008.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2009.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2010.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2011.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2012.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2013.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2014.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2015.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2016.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2017.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2018.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2019.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2020.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2021.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2022.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2023.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2024.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2025.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2026.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2000.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2001.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2002.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2003.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2004.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2005.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2006.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2007.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2008.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2009.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2010.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2011.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2012.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2013.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2014.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2015.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2016.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2017.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2018.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2019.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2020.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2021.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2022.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2023.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2024.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2025.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/carga_energia_di/CARGA_ENERGIA_2026.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2000.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2001.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2002.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2003.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2004.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2005.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2006.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2007.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2008.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2009.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2010.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2011.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2012.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2013.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2014.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2015.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2016.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2017.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2018.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2019.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2020.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2021.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2022.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2023.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2024.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2025.csv` | Norte | OK |
-| ✅ OK | `https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/ear_subsistema_di/EAR_DIARIO_SUBSISTEMA_2026.csv` | Norte | OK |
 | ✅ OK | `https://www.transparencia.mg.gov.br/canais-de-atendimento` | Geral | OK |
-| ❌ QUEBRADO | `https://www.ief.mg.gov.br/institucional/diretoria-de-conservacao-e-recuperacao-de-ecossistemas` | Diretoria de Conservação e Recuperação de Ecossistemas | QUEBRADO |
 | ❌ QUEBRADO | `https://www.ief.mg.gov.br/institucional/diretoria-de-controle-monitoramento-e-geotecnologia` | Diretoria de Controle, Monitoramento e Geotecnologia | QUEBRADO |
 | ❌ QUEBRADO | `https://www.ief.mg.gov.br/institucional/diretoria-de-gestao-regional` | Diretoria de Gestão Regional | QUEBRADO |
 | ✅ OK | `https://www.transparencia.mg.gov.br/estado-pessoal/despesa-com-pessoal` | Portal da Transparência MG — Despesa com Pessoal Ativo IEF | OK |
@@ -28114,8 +27582,6 @@
 | ❓ INCONSISTENTE | `https://www.feam.mg.gov.br/institucional/organograma` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.feam.mg.gov.br/institucional/concursos` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://barragens.feam.mg.gov.br` | Geral | INCONSISTENTE |
-| ❌ QUEBRADO | `https://www.gov.br/iphan/pt-br/composicao/cna` | Centro Nacional de Arqueologia | QUEBRADO |
-| ❌ QUEBRADO | `https://www.gov.br/iphan/pt-br/composicao/dpi` | Departamento de Patrimônio Imaterial | QUEBRADO |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br/servidores` | Painel Estatístico de Pessoal (PEP) — Ministério da Gestão / SIAPE | INCONSISTENTE |
 | ✅ OK | `https://pesquisa.apps.tcu.gov.br` | Relatório de Gestão e Prestação de Contas Ordinária IPHAN | OK |
 | ✅ OK | `https://www12.senado.leg.br/orcamento/sigabrasil` | Orçamento da União (SIAFI / Siga Brasil) | OK |
@@ -28131,8 +27597,6 @@
 | ✅ OK | `https://www.gov.br/ana/pt-br/acesso-a-informacao/concursos-e-selecoes` | Geral | OK |
 | ❓ INCONSISTENTE | `https://snirh.gov.br` | Geral | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/composicao/scg` | Superintendência de Concessões e Autorizações de Geração | QUEBRADO |
-| ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/composicao/sfg` | Superintendência de Fiscalização dos Serviços de Geração | QUEBRADO |
-| ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/composicao/srt` | Superintendência de Regulação dos Serviços de Transmissão | QUEBRADO |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.gov.br/orgaos/32210` | Orçamento da União — Agência Nacional de Energia Elétrica | INCONSISTENTE |
 | ✅ OK | `https://www.gov.br/aneel/pt-br/acesso-a-informacao` | Geral | OK |
 | ✅ OK | `https://www.gov.br/aneel/pt-br/composicao` | Geral | OK |
@@ -28171,48 +27635,25 @@
 | ✅ OK | `https://www.gov.br/anm/pt-br/acesso-a-informacao/acoes-e-programas/relatorios-de-gestao` | Geral | OK |
 | ✅ OK | `https://www.gov.br/anm/pt-br/acesso-a-informacao/concursos-e-selecoes` | Geral | OK |
 | ❌ QUEBRADO | `https://www.transparencia.sp.gov.br/remuneracao.html` | Portal da Transparência SP — Quadro Funcional CETESB | QUEBRADO |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br/institucional/salrh` | Secretaria Adjunta de Licenciamento Ambiental e Recursos Hídricos | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br/institucional/samcgf` | Secretaria Adjunta de Mudanças Climáticas e Gestão Florestal | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br/institucional/saf` | Secretaria Adjunta de Fiscalização | INCONSISTENTE |
+| ❌ QUEBRADO | `https://www.sema.mt.gov.br/institucional/salrh` | Secretaria Adjunta de Licenciamento Ambiental e Recursos Hídricos | QUEBRADO |
+| ❌ QUEBRADO | `https://www.sema.mt.gov.br/institucional/samcgf` | Secretaria Adjunta de Mudanças Climáticas e Gestão Florestal | QUEBRADO |
+| ❌ QUEBRADO | `https://www.sema.mt.gov.br/institucional/saf` | Secretaria Adjunta de Fiscalização | QUEBRADO |
 | ✅ OK | `https://www.transparencia.mt.gov.br/pessoal` | Portal da Transparência de Mato Grosso — Despesa com Pessoal SEMA | OK |
 | ✅ OK | `https://www.tce.mt.gov.br/processos` | Relatório de Gestão e Prestação de Contas SEMA-MT ao TCE-MT | OK |
 | ❌ QUEBRADO | `https://www.transparencia.mt.gov.br/orcamento` | LOA — Orçamento Geral do Estado de Mato Grosso | QUEBRADO |
-| ❓ INCONSISTENTE | `https://www.sema.mt.gov.br/transparencia` | Geral | INCONSISTENTE |
+| ✅ OK | `https://www.sema.mt.gov.br/transparencia` | Geral | OK |
 | ❓ INCONSISTENTE | `https://simcar.sema.mt.gov.br` | Geral | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.semas.pa.gov.br/institucional/sagra` | Secretaria Adjunta de Gestão e Regularidade Ambiental | QUEBRADO |
-| ❌ QUEBRADO | `https://www.semas.pa.gov.br/institucional/dla` | Diretoria de Licenciamento Ambiental | QUEBRADO |
 | ❌ QUEBRADO | `https://www.semas.pa.gov.br/institucional/difisc` | Diretoria de Fiscalização Ambiental | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.transparencia.pa.gov.br/servidores` | Portal da Transparência do Pará — Servidores SEMAS | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.tcepa.tc.br/processos` | Prestação de Contas Anual SEMAS-PA ao TCE-PA | QUEBRADO |
 | ❓ INCONSISTENTE | `https://www.transparencia.pa.gov.br/orcamento` | LOA — Orçamento do Estado do Pará | INCONSISTENTE |
 | ✅ OK | `https://car.semas.pa.gov.br` | Geral | OK |
-| ❌ QUEBRADO | `https://www.inema.ba.gov.br/institucional/diretoria-de-regulacao` | Diretoria de Regulação | QUEBRADO |
 | ❌ QUEBRADO | `https://www.inema.ba.gov.br/institucional/diretoria-de-recursos-hidricos` | Diretoria de Recursos Hídricos e Monitoramento Ambiental | QUEBRADO |
 | ❌ QUEBRADO | `https://www.inema.ba.gov.br/institucional/diretoria-de-fiscalizacao` | Diretoria de Fiscalização e Monitoramento | QUEBRADO |
-| ❌ QUEBRADO | `https://www.transparencia.ba.gov.br/Pessoal` | Portal da Transparência da Bahia — Servidores INEMA | QUEBRADO |
-| ✅ OK | `https://www.transparencia.ba.gov.br/Orcamento` | LOA — Orçamento Geral do Estado da Bahia | OK |
+| ❓ INCONSISTENTE | `https://www.transparencia.ba.gov.br/Pessoal` | Portal da Transparência da Bahia — Servidores INEMA | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.transparencia.ba.gov.br/Orcamento` | LOA — Orçamento Geral do Estado da Bahia | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://cefir.inema.ba.gov.br` | Geral | INCONSISTENTE |
-| ✅ OK | `https://pntp.atricon.org.br/dados-abertos/` | PNTP/Atricon — índice de transparência dos entes públicos de Minas Gerais | OK |
-| ✅ OK | `https://cdn.atricon.org.br/2026/08/dados_pntp_2022.zip` | PNTP/Atricon — índice de transparência dos entes públicos de Minas Gerais | OK |
-| ✅ OK | `https://cdn.atricon.org.br/2026/08/dados_pntp_2023.zip` | PNTP/Atricon — índice de transparência dos entes públicos de Minas Gerais | OK |
-| ✅ OK | `https://cdn.atricon.org.br/2026/08/dados_pntp_2024.zip` | PNTP/Atricon — índice de transparência dos entes públicos de Minas Gerais | OK |
-| ✅ OK | `https://cdn.atricon.org.br/2026/08/dados_pntp_2025.zip` | PNTP/Atricon — índice de transparência dos entes públicos de Minas Gerais | OK |
-| ❌ QUEBRADO | `https://api.queridodiario.org.br` | Querido Diário (Open Knowledge Brasil) | QUEBRADO |
-| ✅ OK | `https://docs.queridodiario.ok.org.br/pt-br/latest/utilizando/api-publica.html` | Querido Diário (Open Knowledge Brasil) | OK |
-| ✅ OK | `https://data.queridodiario.ok.org.br/3106705/2026-11-10/961f04fe43ab4b4e764137247be6ceeff5f8a92e.pdf` | Betim | OK |
-| ✅ OK | `https://data.queridodiario.ok.org.br/3106705/2026-11-13/2d13b96919f0368567d78c9831dc194f63d8ad92.pdf` | Betim | OK |
-| ✅ OK | `https://data.queridodiario.ok.org.br/3118601/2026-11-10/febddec928f124af5a69b9d464204d0d3bf36d72.pdf` | Contagem | OK |
-| ✅ OK | `https://data.queridodiario.ok.org.br/3118601/2026-11-13/dde9bc7587a4ccd1254977769a6d2cebcee9b717.pdf` | Contagem | OK |
-| ✅ OK | `https://data.queridodiario.ok.org.br/3170107/2026-11-10/d8ab54239bd877607c6d59aa9a0b077b228e0163.pdf` | Uberaba | OK |
-| ✅ OK | `https://data.queridodiario.ok.org.br/3170107/2026-11-13/d31d90bdeb8373af9e634185bf6b7b1b18cd500c.pdf` | Uberaba | OK |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-12-01` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-12-02` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-16` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-17` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-18` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-19` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-09-30` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-01` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-02` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-03` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-06` | Geral | INCONSISTENTE |
@@ -28224,9 +27665,6 @@
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-17` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-20` | Geral | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-10-21` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-07` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-10` | Geral | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dataPublicacao=2026-11-11` | Geral | INCONSISTENTE |
 | ✅ OK | `https://normas.leg.br/?urn=urn:lex:br:federal:constituicao:1988-10-05;1988` | Constituição da República Federativa do Brasil | OK |
 | ✅ OK | `https://normas.leg.br/?urn=urn:lex:br:federal:ato.internacional:2013-06-05;convencao.interamericana.contra.o.racismo..a.discriminacao.racial.e.formas.correlatas.de.intolerancia` | Convenção Interamericana contra o Racismo, a Discriminação Racial e Formas Correlatas de Intolerância | OK |
 | ✅ OK | `https://normas.leg.br/?urn=urn:lex:br:federal:decreto.lei:1969-10-21;1008` | Decreto-Lei nº 1.008 de 21/10/1969 | OK |
@@ -33059,17 +32497,16 @@
 | ✅ OK | `https://normas.leg.br/?urn=urn:lex:br:federal:medida.provisoria:2020-08-25;996` | Medida Provisória nº 996 de 25/08/2020 | OK |
 | ✅ OK | `https://normas.leg.br/?urn=urn:lex:br:federal:medida.provisoria:2020-09-01;998` | Medida Provisória nº 998 de 01/09/2020 | OK |
 | ❓ INCONSISTENTE | `https://jurisprudencia.tjes.jus.br/` | TJES —  Habeas Corpus Criminal  — 5001539-48.2022.8.08.0000 | INCONSISTENTE |
-| ✅ OK | `https://www.oas.org/pt/cidh/relatorios/pdfs/Brasil2021-pt.pdf` | Situação dos Direitos Humanos no Brasil | OK |
-| ✅ OK | `https://www.oas.org/es/cidh/informes/pdfs/EmpresasDDHH.pdf` | Empresas e Direitos Humanos: Padrões Interamericanos | OK |
-| ✅ OK | `https://www.oas.org/en/iachr/indigenous/docs/pdf/AncestralLands.pdf` | Direitos dos Povos Indígenas e Tribais sobre suas Terras Ancestrais e Recursos Naturais | OK |
-| ✅ OK | `https://www.oas.org/en/sare/publications/AfDes2021_ENG.pdf` | Pessoas Afrodescendentes na América Latina: Reconhecimento, Justiça e Desenvolvimento | OK |
-| ✅ OK | `https://www.oas.org/es/cidh/informes/pdfs/PrisionPreventiva.pdf` | Medidas para Reduzir a Prisão Provisória e Combate à Tortura nos Estabelecimentos Penais | OK |
+| ❓ INCONSISTENTE | `https://www.oas.org/pt/cidh/relatorios/pdfs/Brasil2021-pt.pdf` | Situação dos Direitos Humanos no Brasil | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.oas.org/es/cidh/informes/pdfs/EmpresasDDHH.pdf` | Empresas e Direitos Humanos: Padrões Interamericanos | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.oas.org/en/iachr/indigenous/docs/pdf/AncestralLands.pdf` | Direitos dos Povos Indígenas e Tribais sobre suas Terras Ancestrais e Recursos Naturais | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.oas.org/en/sare/publications/AfDes2021_ENG.pdf` | Pessoas Afrodescendentes na América Latina: Reconhecimento, Justiça e Desenvolvimento | INCONSISTENTE |
+| ❓ INCONSISTENTE | `https://www.oas.org/es/cidh/informes/pdfs/PrisionPreventiva.pdf` | Medidas para Reduzir a Prisão Provisória e Combate à Tortura nos Estabelecimentos Penais | INCONSISTENTE |
 | ✅ OK | `https://documents.un.org/doc/undoc/gen/g16/143/84/pdf/g1614384.pdf` | Relatório da Missão ao Brasil: Direitos Humanos à Água Potável e ao Saneamento | OK |
 | ✅ OK | `https://www.ohchr.org/en/documents/country-reports/ahrc4512add2-visit-brazil-report-special-rapporteur-human-rights-implications` | Relatório sobre Gestão Ecológica de Substâncias Tóxicas e Violações nas Barragens de Mineração | OK |
 | ✅ OK | `https://www.gov.br/mdh/pt-br/acesso-a-informacao/participacao-social/conselho-nacional-de-direitos-humanos-cndh/relatorios` | Relatório da Missão do CNDH sobre Violações de Direitos Humanos nas Bacias do Rio Doce e Paraopeba | OK |
 | ✅ OK | `https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/estatistica/dados-nacionais-1/base-de-dados-e-notas-metodologicas-dos-gestores-estaduais-sinesp-vde-2022-e-2023` | Geral | OK |
 | ✅ OK | `https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/estatistica/download/dnsp-base-de-dados/bancovde-2025.xlsx/@@download/file` | Geral | OK |
-| ✅ OK | `https://servicos.semace.ce.gov.br/consultaProcesso` | Geral | OK |
 | ✅ OK | `https://portaldatransparencia.semas.pa.gov.br/portal-da-transparencia-api/api/v1/documentos` | Geral | OK |
 | ❓ INCONSISTENTE | `https://portaldatransparencia.semas.pa.gov.br/portal-da-transparencia-api/api/v1/documentos/download/{id}` | Geral | INCONSISTENTE |
 | ✅ OK | `https://portaldatransparencia.semas.pa.gov.br/#/visao-publica` | Geral | OK |
@@ -33250,7 +32687,7 @@
 | ✅ OK | `https://portaldatransparencia.semas.pa.gov.br/portal-da-transparencia-api/api/v1/documentos/download/5228` | Geral | OK |
 | ✅ OK | `https://sigmalithiumcorp.com` | Geral | OK |
 | ↪️ REDIRECT | `https://ir.sigmalithiumcorp.com` | Geral | REDIRECT |
-| ❌ QUEBRADO | `https://www.linkedin.com/company/sigma-lithium-resources/` | Geral | QUEBRADO |
+| ✅ OK | `https://www.linkedin.com/company/sigma-lithium-resources/` | Geral | OK |
 | ✅ OK | `https://twitter.com/SigmaLithium` | Geral | OK |
 | ✅ OK | `https://www.instagram.com/sigmalithium/` | Geral | OK |
 | ✅ OK | `https://www.youtube.com/@sigmalithiumresources9649` | Geral | OK |
@@ -33384,6 +32821,7 @@
 | ✅ OK | `https://pa.equatorialenergia.com.br/` | Geral | OK |
 | ✅ OK | `https://www.cosanpa.pa.gov.br/` | Geral | OK |
 | ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-social | https://www.gov.br/aneel/pt-br/canais_atendimento/fale-com-a-sua-distribuidora | https://www.cosanpa.pa.gov.br/` | Geral | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.cagepa.pb.gov.br/` | Geral | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-social | https://www.gov.br/aneel/pt-br/canais_atendimento/fale-com-a-sua-distribuidora | https://www.cagepa.pb.gov.br/` | Geral | QUEBRADO |
 | ↪️ REDIRECT | `https://www.copel.com/` | Geral | REDIRECT |
 | ✅ OK | `https://www.sanepar.com.br/` | Geral | OK |
@@ -33417,27 +32855,6 @@
 | ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-social | https://www.gov.br/aneel/pt-br/canais_atendimento/fale-com-a-sua-distribuidora | https://www.deso-se.com.br/` | Geral | QUEBRADO |
 | ✅ OK | `https://www.brkambiental.com.br/` | Geral | OK |
 | ❌ QUEBRADO | `https://www.gov.br/aneel/pt-br/assuntos/tarifas/tarifa-social | https://www.gov.br/aneel/pt-br/canais_atendimento/fale-com-a-sua-distribuidora | https://www.brkambiental.com.br/` | Geral | QUEBRADO |
-| ↪️ REDIRECT | `https://huggingface.co/LNCC` | Manacá-1B | REDIRECT |
-| ↪️ REDIRECT | `https://modelcontextprotocol.io/` | Model Context Protocol (MCP) | REDIRECT |
-| ❌ QUEBRADO | `https://mcp.dados.tiago.ons.org.br/` | MCP TIAGO — ONS Dados Abertos | QUEBRADO |
-| ❌ QUEBRADO | `https://playwright.dev/docs/coding-agents` | Playwright | QUEBRADO |
-| ✅ OK | `https://reactbits.dev/` | React Bits | OK |
-| ✅ OK | `https://github.com/Jakubantalik/thinking-orbs` | thinking-orbs | OK |
-| ✅ OK | `https://www.fontshare.com/` | Fontshare | OK |
-| ✅ OK | `https://github.com/VoltAgent/awesome-design-md` | awesome-design-md | OK |
-| ✅ OK | `https://gsap.com/` | GSAP | OK |
-| ↪️ REDIRECT | `https://lenis.darkroom.engineering/` | Lenis | REDIRECT |
-| ✅ OK | `https://www.vantajs.com/` | Vanta.js | OK |
-| ✅ OK | `https://skiper-ui.com/` | Skiper UI | OK |
-| ✅ OK | `https://componentry.dev/` | Componentry | OK |
-| ✅ OK | `https://github.com/acamposuribe/p5.brush` | p5.brush | OK |
-| ✅ OK | `https://strudel.cc/` | Strudel | OK |
-| ✅ OK | `https://coveryourtracks.eff.org/` | Cover Your Tracks (EFF) | OK |
-| ✅ OK | `https://github.com/Crosstalk-Solutions/project-nomad` | Project N.O.M.A.D. | OK |
-| ✅ OK | `https://github.com/cloudflare/quiche` | quiche (Cloudflare) | OK |
-| ✅ OK | `https://github.com/Kablex/ComfyUI-Ref2VA-VSA` | ComfyUI-Ref2VA-VSA | OK |
-| ✅ OK | `https://github.com/kaankiziltug/logo-design-skill` | Logo Design Skill | OK |
-| ❓ INCONSISTENTE | `https://chaseai.io/` | JARVIS OS 2.0 | INCONSISTENTE |
 | ✅ OK | `https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/cadastro_de_empregadores.txt` | Geral | OK |
 | ✅ OK | `https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/areas-de-atuacao/combate-ao-trabalho-escravo-e-analogo-ao-de-escravo` | Geral | OK |
 | ✅ OK | `https://atos.cnj.jus.br/files/resolucao_127_15032011_11102012184854.pdf` | Resolução CNJ nº 127, de 2011-03-15 | OK |
@@ -33466,9 +32883,9 @@
 | ❓ INCONSISTENTE | `https://www.couto-de-magalhaes-de-minas.mg.gov.br/transparencia` | Couto de Magalhães de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Fel%C3%ADcio%20dos%20Santos&uf=MG` | Felício dos Santos | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.felicio-dos-santos.mg.gov.br/transparencia` | Felício dos Santos | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Gouveia&uf=MG` | Gouveia | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Gouveia&uf=MG` | Gouveia | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.gouveia.mg.gov.br/transparencia` | Gouveia | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Presidente%20Kubitschek&uf=MG` | Presidente Kubitschek | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Presidente%20Kubitschek&uf=MG` | Presidente Kubitschek | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.presidente-kubitschek.mg.gov.br/transparencia` | Presidente Kubitschek | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=S%C3%A3o%20Gon%C3%A7alo%20do%20Rio%20Preto&uf=MG` | São Gonçalo do Rio Preto | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.sao-goncalo-do-rio-preto.mg.gov.br/transparencia` | São Gonçalo do Rio Preto | INCONSISTENTE |
@@ -33478,7 +32895,7 @@
 | ❌ QUEBRADO | `https://www.carbonita.mg.gov.br/transparencia` | Carbonita | QUEBRADO |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Itamarandiba&uf=MG` | Itamarandiba | OK |
 | ❌ QUEBRADO | `https://www.itamarandiba.mg.gov.br/transparencia` | Itamarandiba | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Veredinha&uf=MG` | Veredinha | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Veredinha&uf=MG` | Veredinha | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.veredinha.mg.gov.br/transparencia` | Veredinha | QUEBRADO |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Capelinha&uf=MG` | Capelinha | OK |
 | ❓ INCONSISTENTE | `https://www.capelinha.mg.gov.br/transparencia` | Capelinha | INCONSISTENTE |
@@ -33488,11 +32905,11 @@
 | ❌ QUEBRADO | `https://www.aricanduva.mg.gov.br/transparencia` | Aricanduva | QUEBRADO |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Datas&uf=MG` | Datas | INCONSISTENTE |
 | ✅ OK | `https://www.datas.mg.gov.br/transparencia` | Datas | OK |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Alvorada%20de%20Minas&uf=MG` | Alvorada de Minas | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Alvorada%20de%20Minas&uf=MG` | Alvorada de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.alvorada-de-minas.mg.gov.br/transparencia` | Alvorada de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Coluna&uf=MG` | Coluna | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.coluna.mg.gov.br/transparencia` | Coluna | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Rio%20Vermelho&uf=MG` | Rio Vermelho | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Rio%20Vermelho&uf=MG` | Rio Vermelho | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.rio-vermelho.mg.gov.br/transparencia` | Rio Vermelho | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Serra%20Azul%20de%20Minas&uf=MG` | Serra Azul de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.serra-azul-de-minas.mg.gov.br/transparencia` | Serra Azul de Minas | INCONSISTENTE |
@@ -33500,7 +32917,7 @@
 | ❌ QUEBRADO | `https://www.serro.mg.gov.br/transparencia` | Serro | QUEBRADO |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Santo%20Ant%C3%B4nio%20do%20Itamb%C3%A9&uf=MG` | Santo Antônio do Itambé | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.santo-antonio-do-itambe.mg.gov.br/transparencia` | Santo Antônio do Itambé | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Ara%C3%A7ua%C3%AD&uf=MG` | Araçuaí | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Ara%C3%A7ua%C3%AD&uf=MG` | Araçuaí | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.aracuai.mg.gov.br/transparencia` | Araçuaí | QUEBRADO |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Coronel%20Murta&uf=MG` | Coronel Murta | OK |
 | ❓ INCONSISTENTE | `https://www.coronel-murta.mg.gov.br/transparencia` | Coronel Murta | INCONSISTENTE |
@@ -33512,13 +32929,13 @@
 | ❓ INCONSISTENTE | `https://www.francisco-badaro.mg.gov.br/transparencia` | Francisco Badaró | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Itinga&uf=MG` | Itinga | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.itinga.mg.gov.br/transparencia` | Itinga | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Jenipapo%20de%20Minas&uf=MG` | Jenipapo de Minas | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Jenipapo%20de%20Minas&uf=MG` | Jenipapo de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jenipapo-de-minas.mg.gov.br/transparencia` | Jenipapo de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Jos%C3%A9%20Gon%C3%A7alves%20de%20Minas&uf=MG` | José Gonçalves de Minas | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.jose-goncalves-de-minas.mg.gov.br/transparencia` | José Gonçalves de Minas | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Medina&uf=MG` | Medina | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Medina&uf=MG` | Medina | OK |
 | ❌ QUEBRADO | `https://www.medina.mg.gov.br/transparencia` | Medina | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Ponto%20dos%20Volantes&uf=MG` | Ponto dos Volantes | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Ponto%20dos%20Volantes&uf=MG` | Ponto dos Volantes | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.ponto-dos-volantes.mg.gov.br/transparencia` | Ponto dos Volantes | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Virgem%20da%20Lapa&uf=MG` | Virgem da Lapa | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.virgem-da-lapa.mg.gov.br/transparencia` | Virgem da Lapa | INCONSISTENTE |
@@ -33530,55 +32947,55 @@
 | ❓ INCONSISTENTE | `https://www.leme-do-prado.mg.gov.br/transparencia` | Leme do Prado | INCONSISTENTE |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Pedra%20Azul&uf=MG` | Pedra Azul | OK |
 | ❓ INCONSISTENTE | `https://www.pedra-azul.mg.gov.br/transparencia` | Pedra Azul | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Cachoeira%20de%20Paje%C3%BA&uf=MG` | Cachoeira de Pajeú | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Cachoeira%20de%20Paje%C3%BA&uf=MG` | Cachoeira de Pajeú | OK |
 | ❓ INCONSISTENTE | `https://www.cachoeira-de-pajeu.mg.gov.br/transparencia` | Cachoeira de Pajeú | INCONSISTENTE |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Comercinho&uf=MG` | Comercinho | OK |
 | ❌ QUEBRADO | `https://www.comercinho.mg.gov.br/transparencia` | Comercinho | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Itaobim&uf=MG` | Itaobim | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Itaobim&uf=MG` | Itaobim | OK |
 | ✅ OK | `https://www.itaobim.mg.gov.br/transparencia` | Itaobim | OK |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Padre%20Para%C3%ADso&uf=MG` | Padre Paraíso | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Padre%20Para%C3%ADso&uf=MG` | Padre Paraíso | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.padre-paraiso.mg.gov.br/transparencia` | Padre Paraíso | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Almenara&uf=MG` | Almenara | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Almenara&uf=MG` | Almenara | OK |
 | ❌ QUEBRADO | `https://www.almenara.mg.gov.br/transparencia` | Almenara | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Bandeira&uf=MG` | Bandeira | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Bandeira&uf=MG` | Bandeira | OK |
 | ↪️ REDIRECT | `https://www.bandeira.mg.gov.br/transparencia` | Bandeira | REDIRECT |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Divis%C3%B3polis&uf=MG` | Divisópolis | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Divis%C3%B3polis&uf=MG` | Divisópolis | OK |
 | ❌ QUEBRADO | `https://www.divisopolis.mg.gov.br/transparencia` | Divisópolis | QUEBRADO |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Felisburgo&uf=MG` | Felisburgo | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.felisburgo.mg.gov.br/transparencia` | Felisburgo | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Jacinto&uf=MG` | Jacinto | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Jacinto&uf=MG` | Jacinto | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.jacinto.mg.gov.br/transparencia` | Jacinto | QUEBRADO |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Jequitinhonha&uf=MG` | Jequitinhonha | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.jequitinhonha.mg.gov.br/transparencia` | Jequitinhonha | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Joa%C3%ADma&uf=MG` | Joaíma | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Joa%C3%ADma&uf=MG` | Joaíma | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.joaima.mg.gov.br/transparencia` | Joaíma | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Jord%C3%A2nia&uf=MG` | Jordânia | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Jord%C3%A2nia&uf=MG` | Jordânia | OK |
 | ❌ QUEBRADO | `https://www.jordania.mg.gov.br/transparencia` | Jordânia | QUEBRADO |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Mata%20Verde&uf=MG` | Mata Verde | OK |
 | ❓ INCONSISTENTE | `https://www.mata-verde.mg.gov.br/transparencia` | Mata Verde | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Monte%20Formoso&uf=MG` | Monte Formoso | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.monte-formoso.mg.gov.br/transparencia` | Monte Formoso | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Palm%C3%B3polis&uf=MG` | Palmópolis | INCONSISTENTE |
-| ✅ OK | `https://www.palmopolis.mg.gov.br/transparencia` | Palmópolis | OK |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Rio%20do%20Prado&uf=MG` | Rio do Prado | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Palm%C3%B3polis&uf=MG` | Palmópolis | OK |
+| ❌ QUEBRADO | `https://www.palmopolis.mg.gov.br/transparencia` | Palmópolis | QUEBRADO |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Rio%20do%20Prado&uf=MG` | Rio do Prado | OK |
 | ❓ INCONSISTENTE | `https://www.rio-do-prado.mg.gov.br/transparencia` | Rio do Prado | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Rubim&uf=MG` | Rubim | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Rubim&uf=MG` | Rubim | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.rubim.mg.gov.br/transparencia` | Rubim | QUEBRADO |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Salto%20da%20Divisa&uf=MG` | Salto da Divisa | OK |
 | ❓ INCONSISTENTE | `https://www.salto-da-divisa.mg.gov.br/transparencia` | Salto da Divisa | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Santa%20Maria%20do%20Salto&uf=MG` | Santa Maria do Salto | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Santa%20Maria%20do%20Salto&uf=MG` | Santa Maria do Salto | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://www.santa-maria-do-salto.mg.gov.br/transparencia` | Santa Maria do Salto | INCONSISTENTE |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Santo%20Ant%C3%B4nio%20do%20Jacinto&uf=MG` | Santo Antônio do Jacinto | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Santo%20Ant%C3%B4nio%20do%20Jacinto&uf=MG` | Santo Antônio do Jacinto | OK |
 | ❓ INCONSISTENTE | `https://www.santo-antonio-do-jacinto.mg.gov.br/transparencia` | Santo Antônio do Jacinto | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=%C3%81guas%20Formosas&uf=MG` | Águas Formosas | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.aguasformosas.mg.gov.br/transparencia` | Águas Formosas | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Atal%C3%A9ia&uf=MG` | Ataléia | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Atal%C3%A9ia&uf=MG` | Ataléia | OK |
 | ✅ OK | `https://www.ataleia.mg.gov.br/transparencia` | Ataléia | OK |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Campan%C3%A1rio&uf=MG` | Campanário | OK |
-| ❌ QUEBRADO | `https://www.campanario.mg.gov.br/transparencia` | Campanário | QUEBRADO |
+| ❓ INCONSISTENTE | `https://www.campanario.mg.gov.br/transparencia` | Campanário | INCONSISTENTE |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Cara%C3%AD&uf=MG` | Caraí | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.carai.mg.gov.br/transparencia` | Caraí | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Carlos%20Chagas&uf=MG` | Carlos Chagas | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Carlos%20Chagas&uf=MG` | Carlos Chagas | OK |
 | ✅ OK | `https://www.carloschagas.mg.gov.br/transparencia` | Carlos Chagas | OK |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Catuji&uf=MG` | Catuji | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.catuji.mg.gov.br/transparencia` | Catuji | QUEBRADO |
@@ -33586,12 +33003,12 @@
 | ❌ QUEBRADO | `https://www.franciscopolis.mg.gov.br/transparencia` | Franciscópolis | QUEBRADO |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Frei%20Gaspar&uf=MG` | Frei Gaspar | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.freigaspar.mg.gov.br/transparencia` | Frei Gaspar | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Fronteira%20dos%20Vales&uf=MG` | Fronteira dos Vales | INCONSISTENTE |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Itaip%C3%A9&uf=MG` | Itaipé | OK |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Fronteira%20dos%20Vales&uf=MG` | Fronteira dos Vales | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Itaip%C3%A9&uf=MG` | Itaipé | INCONSISTENTE |
 | ✅ OK | `https://www.itaipe.mg.gov.br/transparencia` | Itaipé | OK |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Itambacuri&uf=MG` | Itambacuri | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.itambacuri.mg.gov.br/transparencia` | Itambacuri | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Ladainha&uf=MG` | Ladainha | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Ladainha&uf=MG` | Ladainha | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.ladainha.mg.gov.br/transparencia` | Ladainha | QUEBRADO |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Machacalis&uf=MG` | Machacalis | OK |
 | ✅ OK | `https://www.machacalis.mg.gov.br/transparencia` | Machacalis | OK |
@@ -33609,12 +33026,13 @@
 | ❌ QUEBRADO | `https://www.ouroverdedeminas.mg.gov.br/transparencia` | Ouro Verde de Minas | QUEBRADO |
 | ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Pav%C3%A3o&uf=MG` | Pavão | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.pavao.mg.gov.br/transparencia` | Pavão | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Pescador&uf=MG` | Pescador | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Pescador&uf=MG` | Pescador | OK |
 | ❌ QUEBRADO | `https://www.pescador.mg.gov.br/transparencia` | Pescador | QUEBRADO |
-| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Pot%C3%A9&uf=MG` | Poté | INCONSISTENTE |
+| ✅ OK | `https://pncp.gov.br/app/contratos?q=Pot%C3%A9&uf=MG` | Poté | OK |
 | ❌ QUEBRADO | `https://www.pote.mg.gov.br/transparencia` | Poté | QUEBRADO |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=Santa%20Helena%20de%20Minas&uf=MG` | Santa Helena de Minas | OK |
-| ✅ OK | `https://pncp.gov.br/app/contratos?q=S%C3%A3o%20Jos%C3%A9%20do%20Divino&uf=MG` | São José do Divino | OK |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=Santa%20Helena%20de%20Minas&uf=MG` | Santa Helena de Minas | INCONSISTENTE |
+| ❌ QUEBRADO | `https://www.santahelenademinas.mg.gov.br/transparencia` | Santa Helena de Minas | QUEBRADO |
+| ❓ INCONSISTENTE | `https://pncp.gov.br/app/contratos?q=S%C3%A3o%20Jos%C3%A9%20do%20Divino&uf=MG` | São José do Divino | INCONSISTENTE |
 | ❌ QUEBRADO | `https://www.saojosedodivino.mg.gov.br/transparencia` | São José do Divino | QUEBRADO |
 | ✅ OK | `https://pncp.gov.br/app/contratos?q=Serra%20dos%20Aimor%C3%A9s&uf=MG` | Serra dos Aimorés | OK |
 | ❓ INCONSISTENTE | `https://www.serradosaimores.mg.gov.br/transparencia` | Serra dos Aimorés | INCONSISTENTE |
@@ -33644,12 +33062,76 @@
 
 ## Propostas de Correção com Trilha de Auditoria
 
-- **URL Original:** https://www.tefe.am.gov.br/transparencia
-  → **URL Proposta:** https://transparencia.tefe.am.gov.br/
+- **URL Original:** https://www.natal.rn.gov.br/
+  → **URL Proposta:** https://natal.rn.gov.br/
   - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
   - Estratégia de busca: redirect
-- **URL Original:** https://natal.rn.gov.br/transparencia
-  → **URL Proposta:** https://transparencia.natal.rn.gov.br/
+- **URL Original:** https://www.mpf.mp.br/pgr
+  → **URL Proposta:** https://www.mpf.mp.br/o-mpf/unidades/procuradoria-geral-da-republica-pgr
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://portal.stf.jus.br/textos/verTexto.asp?servico=sobreStfComposicaoComposicao
+  → **URL Proposta:** https://portal.stf.jus.br/erro-404/
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=376327&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=234313&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=494165&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=238971&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=462774&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=398431&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=355339&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=466917&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=25&codigoOrigem=0&inteiroTeor=true&numero=79716&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=391368&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=483604&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=203001&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=403313&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www5.tjmg.jus.br/jurisprudencia/relatorioEspelhoAcordao.do?ano=24&codigoOrigem=0&inteiroTeor=true&numero=478863&sequencial=1&sequencialAcordao=0&ttriCodigo=1
+  → **URL Proposta:** https://www8.tjmg.jus.br/error/server_error.html
+  - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
+  - Estratégia de busca: redirect
+- **URL Original:** https://www.natal.rn.gov.br/cmen/index
+  → **URL Proposta:** https://natal.rn.gov.br/cmen/index
   - Critérios validados: redirect-declarado-pelo-servidor, dominio-oficial, destino-verificado-vivo
   - Estratégia de busca: redirect
 

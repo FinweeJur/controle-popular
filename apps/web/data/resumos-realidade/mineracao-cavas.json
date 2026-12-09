@@ -1,11 +1,11 @@
 {
  "rota": "/mineracao/cavas",
- "geradoEm": "2026-11-08",
+ "geradoEm": "2026-12-05",
  "verificado": true,
  "fontes": [
   "cavas-estados-mg.json",
   "cavas-serie-mineracao-mg.json"
  ],
  "impressao": "e2ea91439b57bdad",
- "markdown": "# O que os dados de Mineracao · Cavas mostram\n\nEsta página reúne 135 registros ligados a cavas de mineração. [medido — dados da página] É um retrato do que está cadastrado, não do que existe no território.\n\n[medido — dados da página] Do total, 120 registros entram em um conjunto principal. Nele, 84 aparecem como em operação, 34 como indício processual e 2 sem cadastro na ANM.\n\n[medido — dados da página] O segundo conjunto aparece com zero registros. A página não informa o que ele deveria conter nem por que está vazio.\n\n[inferido] A diferença entre os dois conjuntos sugere que parte dos registros não foi classificada. A página não diz quais são nem quantos ficaram de fora.\n\n[não dá para concluir] Não é possível saber, só com estes números, se as cavas em operação estão ativas hoje, se os indícios processuais viraram processo ou se as sem cadastro são irregulares.\n\n[medido — dados da página] O dado mostra o estado declarado de cada registro. Não mostra fiscalização, resultado de análise nem risco real."
+ "markdown": "# O que a página das cavas mostra\n\nA página acompanha a expansão da mineração em Minas Gerais por satélite: 86.694 polígonos mapeados entre 1985 e 2024, que somam 104.186,77 hectares de área. Cada ficha informa o ano da primeira detecção e a resolução da imagem, de 30 metros. [medido — dados da página]\n\nEla responde duas perguntas separadas: quanto de chão a mineração ocupou a cada ano e quanto disso está dentro de um título da ANM. A primeira vem da série anual; a segunda, do cruzamento de uma amostra de 120 cavas com os polígonos oficiais. [medido — dados da página]\n\nNa amostra, 84 cavas estão em área com autorização de extração, 34 ficam em polígono da ANM sem autorização e 2 estão fora de qualquer polígono — o mapa vê mineração onde a ANM não tem cadastro. [medido — dados da página]\n\nA página explica que receber sinal não é ilícito: \"sem cadastro\" pode ser lavra informal, garimpo ou areia isenta, e a apuração cabe à autoridade. Os três números aparecem lado a lado, com o convite para conferir na ANM. [medido — dados da página]\n\nDá para ler a série em tabela, baixar o recorte filtrado e abrir as duas camadas no globo 3D — \"mineração sem cadastro\" e \"cavas detectadas na janela ativa\". [medido — dados da página]"
 }

@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-11-23",
+ "geradoEm": "2026-12-09",
  "fonte": "Acervo de jurisprudência do Controle Popular (TJMG, TJES, STF, STJ e TST)",
  "frentes": {
   "riodoce": {
@@ -274,109 +274,107 @@
   "brumadinho": {
    "total": 7774,
    "porPolo": {
-    "indeterminado": 2901,
-    "empresa": 1572,
-    "atingido": 853,
-    "parcial": 2448
+    "atingido": 1431,
+    "empresa": 5526,
+    "parcial": 430,
+    "indeterminado": 387
    },
    "porResultado": {
-    "parcial": 2708,
-    "provido": 1539,
-    "indeterminado": 1035,
-    "negado": 2492
+    "provido": 4232,
+    "negado": 2822,
+    "parcial": 454,
+    "indeterminado": 266
    },
    "temas": {
     "dano moral": {
      "rotulo": "dano moral",
      "total": 1504,
      "porPolo": {
-      "parcial": 134,
-      "indeterminado": 264,
-      "atingido": 364,
-      "empresa": 742
+      "empresa": 846,
+      "atingido": 423,
+      "indeterminado": 80,
+      "parcial": 155
      },
      "porResultado": {
-      "parcial": 150,
-      "negado": 790,
-      "indeterminado": 136,
-      "provido": 428
+      "provido": 451,
+      "negado": 832,
+      "indeterminado": 59,
+      "parcial": 162
      }
     },
     "dano material": {
      "rotulo": "dano material",
      "total": 288,
      "porPolo": {
-      "indeterminado": 48,
-      "atingido": 54,
-      "empresa": 169,
-      "parcial": 17
+      "empresa": 190,
+      "indeterminado": 6,
+      "atingido": 74,
+      "parcial": 18
      },
      "porResultado": {
-      "negado": 90,
-      "indeterminado": 20,
-      "provido": 160,
-      "parcial": 18
+      "negado": 99,
+      "indeterminado": 4,
+      "provido": 166,
+      "parcial": 19
      }
     },
     "auxilio emergencial": {
      "rotulo": "auxilio emergencial",
      "total": 414,
      "porPolo": {
-      "indeterminado": 68,
-      "empresa": 143,
-      "atingido": 143,
-      "parcial": 60
+      "indeterminado": 23,
+      "empresa": 158,
+      "atingido": 165,
+      "parcial": 68
      },
      "porResultado": {
-      "indeterminado": 34,
-      "negado": 161,
-      "parcial": 66,
-      "provido": 153
+      "indeterminado": 15,
+      "negado": 171,
+      "parcial": 72,
+      "provido": 156
      }
     },
     "coisa julgada": {
      "rotulo": "coisa julgada",
      "total": 561,
      "porPolo": {
-      "indeterminado": 112,
-      "parcial": 45,
-      "empresa": 242,
-      "atingido": 162
+      "empresa": 281,
+      "atingido": 197,
+      "indeterminado": 29,
+      "parcial": 54
      },
      "porResultado": {
-      "negado": 284,
-      "parcial": 52,
-      "indeterminado": 41,
-      "provido": 184
+      "negado": 301,
+      "provido": 187,
+      "indeterminado": 17,
+      "parcial": 56
      }
     },
     "tap": {
      "rotulo": "tap",
      "total": 558,
      "porPolo": {
-      "parcial": 63,
-      "indeterminado": 61,
-      "atingido": 159,
-      "empresa": 275
+      "empresa": 286,
+      "indeterminado": 21,
+      "atingido": 180,
+      "parcial": 71
      },
      "porResultado": {
-      "parcial": 70,
-      "indeterminado": 31,
-      "negado": 294,
-      "provido": 163
+      "provido": 166,
+      "indeterminado": 13,
+      "negado": 304,
+      "parcial": 75
      }
     },
     "litigancia predatoria": {
      "rotulo": "litigancia predatoria",
      "total": 61,
      "porPolo": {
-      "empresa": 57,
-      "indeterminado": 3,
+      "empresa": 60,
       "atingido": 1
      },
      "porResultado": {
-      "negado": 57,
-      "indeterminado": 3,
+      "negado": 60,
       "provido": 1
      }
     },
@@ -384,41 +382,40 @@
      "rotulo": "residencia",
      "total": 285,
      "porPolo": {
-      "parcial": 31,
-      "indeterminado": 39,
-      "atingido": 114,
-      "empresa": 101
+      "empresa": 113,
+      "indeterminado": 12,
+      "atingido": 126,
+      "parcial": 34
      },
      "porResultado": {
-      "parcial": 34,
-      "indeterminado": 19,
-      "negado": 132,
-      "provido": 100
+      "provido": 105,
+      "indeterminado": 7,
+      "negado": 138,
+      "parcial": 35
      }
     },
     "documentacao": {
      "rotulo": "documentacao",
      "total": 409,
      "porPolo": {
-      "parcial": 35,
-      "indeterminado": 58,
-      "empresa": 163,
-      "atingido": 153
+      "empresa": 180,
+      "atingido": 175,
+      "parcial": 45,
+      "indeterminado": 9
      },
      "porResultado": {
-      "parcial": 39,
-      "indeterminado": 26,
-      "negado": 174,
-      "provido": 170
+      "provido": 173,
+      "negado": 185,
+      "parcial": 47,
+      "indeterminado": 4
      }
     },
     "pesca": {
      "rotulo": "pesca",
      "total": 63,
      "porPolo": {
-      "empresa": 15,
-      "indeterminado": 6,
-      "atingido": 42
+      "empresa": 17,
+      "atingido": 46
      },
      "porResultado": {
       "provido": 53,
@@ -430,15 +427,15 @@
      "total": 35,
      "porPolo": {
       "atingido": 8,
-      "indeterminado": 7,
-      "empresa": 10,
-      "parcial": 10
+      "indeterminado": 4,
+      "empresa": 11,
+      "parcial": 12
      },
      "porResultado": {
-      "negado": 11,
-      "indeterminado": 5,
+      "negado": 12,
+      "indeterminado": 3,
       "provido": 7,
-      "parcial": 12
+      "parcial": 13
      }
     }
    }

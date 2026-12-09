@@ -49,15 +49,15 @@ Quatro eixos e mais de 36 subfrentes. Detalhe em
 
 ## Estado vivo
 
-- **Banco:** Heroku Postgres desde 08/10/2026, **vivo em 01/12/2026**
-  (19.713 licenças). A Neon antiga está sem uso.
-  ⚠️ O RDS fica em `us-east-1`, fora do Brasil — decisão do dono.
-- **Publicação principal:** o túnel do `home-pc` serve
-  `www.controlepopular.com.br` desde 01/12/2026. O Azure Container Apps parou
-  quando os créditos acabaram (522 na origem). O Guara tem deploy novo em
-  conta de **teste** (`web-768801`, projeto `meu-projeto-f177`); a conta paga
-  (`arturcolito`) está restrita e segura o domínio — ver
-  [OPERACAO.md §01/12/2026](docs/05-operacao/OPERACAO.md#01122026--azure-fora-guara-novo-e-domínio-no-túnel).
+- **Banco:** Postgres do Guara (`postgres-cb61f5`, em SP) serve o `.com.br`
+  desde 07/12/2026. O **Heroku** (`us-east-1`) segue como banco do `.tech` e do
+  build da imagem — desligar só quando o build contra o Guara estiver
+  resolvido. A Neon antiga está sem uso.
+- **Publicação principal:** `www.controlepopular.com.br` no **Guara Cloud**
+  (container `web-img-b1fb5b`, imagem do GHCR, banco `postgres-cb61f5` em SP)
+  desde 07/12/2026. O `.tech` roda no **home-pc** pelo túnel, com o build da
+  própria máquina — ver
+  [OPERACAO.md §07/12/2026](docs/05-operacao/OPERACAO.md#07122026--site-no-guara-por-imagem-tech-no-home-pc).
 - **Deploy é manual.** Push não publica. Publicar só com ordem do dono.
 - **Fila viva, bloqueios e dívida:** [ESTADO.md](docs/02-estado/ESTADO.md).
 - **Onde corrigir, atualizar, editar e ampliar:** [RADAR-HOTSPOTS.md](docs/02-estado/RADAR-HOTSPOTS.md).

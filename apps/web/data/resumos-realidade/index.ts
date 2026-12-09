@@ -56,6 +56,7 @@ import resumoInternacionalOrcamentos from "./internacional-orcamentos.json";
 import resumoJudiciarioContatos from "./judiciario-contatos.json";
 import resumoJudiciarioInstituicoes from "./judiciario-instituicoes.json";
 import resumoJudiciarioRecomendacoes from "./judiciario-recomendacoes.json";
+import resumoJudiciario from "./judiciario.json";
 import resumoJurisprudenciaPenal from "./jurisprudencia-penal.json";
 import resumoJurisprudencia from "./jurisprudencia.json";
 import resumoLaboratorio from "./laboratorio.json";
@@ -116,6 +117,7 @@ export const RESUMOS: Record<string, ResumoRealidade> = {
   "/judiciario/contatos": resumoJudiciarioContatos as ResumoRealidade,
   "/judiciario/instituicoes": resumoJudiciarioInstituicoes as ResumoRealidade,
   "/judiciario/recomendacoes": resumoJudiciarioRecomendacoes as ResumoRealidade,
+  "/judiciario": resumoJudiciario as ResumoRealidade,
   "/jurisprudencia/penal": resumoJurisprudenciaPenal as ResumoRealidade,
   "/jurisprudencia": resumoJurisprudencia as ResumoRealidade,
   "/laboratorio": resumoLaboratorio as ResumoRealidade,
