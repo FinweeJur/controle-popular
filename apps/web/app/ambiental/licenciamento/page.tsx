@@ -117,7 +117,7 @@ export default async function LicenciamentoIndex() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:py-16">
-      <header className="space-y-4">
+      <div className="space-y-4">
         <p
           className="text-[.82em] font-semibold uppercase tracking-wide"
           style={{ color: "var(--cp-tertiary)" }}
@@ -151,7 +151,7 @@ export default async function LicenciamentoIndex() {
             análise, que a fonte publica em outro sistema (o método está no rodapé desta página).
           </p>
         )}
-      </header>
+      </div>
 
       {contagem.total > 0 ? (
         <>

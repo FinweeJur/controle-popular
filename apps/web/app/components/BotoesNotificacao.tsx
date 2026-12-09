@@ -26,7 +26,6 @@ export default function BotoesNotificacao() {
         rel="noopener"
         onClick={registrarCliqueNotificacao}
         className="inline-flex items-center gap-1.5 font-medium text-primary hover:text-accent"
-        aria-label="Receber notificações no Telegram"
       >
         <svg
           width="16"
@@ -48,7 +47,6 @@ export default function BotoesNotificacao() {
         href={MAILTO_NOVIDADES}
         onClick={registrarCliqueNotificacao}
         className="inline-flex items-center gap-1.5 font-medium text-primary hover:text-accent"
-        aria-label="Receber novidades por e-mail"
       >
         <svg
           width="16"

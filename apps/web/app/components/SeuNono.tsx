@@ -2361,7 +2361,7 @@ export function SeuNono() {
 
       {/* Nuvem de boas-vindas — aparece uma vez quando o FAB é visível */}
       {!aberto && !mostrouBoasVindas && !dismissBoasVindas && (
-        <div className="cp-painel-entra mb-3 w-64 rounded-2xl border border-border bg-surface p-4 shadow-lg">
+        <div role="region" aria-label="Boas-vindas do Seu Nonô" className="cp-painel-entra mb-3 w-64 rounded-2xl border border-border bg-surface p-4 shadow-lg">
           <div className="flex items-start gap-2">
             <AvatarSeuNono size={20} className="mt-0.5 shrink-0 text-primary" />
             <div className="flex-1">
