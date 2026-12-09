@@ -173,7 +173,7 @@ const CSP_REPORT_ONLY = [
   // Student Pack): o script e servido pelo CDN deles. Ele nao usa cookie,
   // respeita Do-Not-Track e nao faz fingerprint. Sem esta origem, o script
   // seria bloqueado no dia em que o CSP deixar de ser Report-Only.
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://scripts.simpleanalyticscdn.com",
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://scripts.simpleanalyticscdn.com https://vlibras.gov.br",
   "worker-src 'self' blob:",
   // ⟲ `api.fontshare.com` entrou depois: a revisao abriu o mapa com o console
   // e viu violacao de style-src A CADA CARREGAMENTO, vinda de
