@@ -34,7 +34,7 @@ export default function PaginaEixo({
       >
         <CaminhoSistema rota={eixo.rota} />
 
-        <header className="mt-4 space-y-3">
+        <div className="mt-4 space-y-3">
           <p className="text-xs font-bold uppercase tracking-wider text-primary">Eixo</p>
           <h1 className="font-display text-3xl font-bold text-text sm:text-4xl">
             {eixo.rotulo}
@@ -42,7 +42,7 @@ export default function PaginaEixo({
           <p className="max-w-3xl text-sm leading-relaxed text-text-soft sm:text-base">
             {eixo.descricao}
           </p>
-        </header>
+        </div>
 
         <ArteEixo slug={eixo.slug} className="mt-6 aspect-[21/8]" prioridade />
 

@@ -1,0 +1,48 @@
+name: Acessibilidade (axe)
+
+# Roda o axe-core nas paginas principais do portal publicado e falha se
+# aparecer violacao. Serve de rede contra regressao: o teste manual continua
+# necessario (o axe pega 30-50% dos problemas), mas o que ele pega nao volta
+# em silencio.
+#
+# Semanal e sob demanda. Nao roda em push: o site publicado e o alvo, e um
+# push ainda nao esta no ar.
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar o axe-core CLI
+        run: npm install --no-save @axe-core/cli
+
+      - name: Rodar o axe nas paginas principais
+        run: |
+          set -u
+          falhou=0
+          for url in \
+            "https://www.controlepopular.com.br/" \
+            "https://www.controlepopular.com.br/busca" \
+            "https://www.controlepopular.com.br/ambiental/licenciamento" \
+            "https://www.controlepopular.com.br/memoria" \
+            "https://www.controlepopular.com.br/acessibilidade"
+          do
+            echo "=== $url ==="
+            if ! npx axe "$url" --chrome-path "$(which google-chrome || which chrome || which chromium)" --exit; then
+              falhou=1
+            fi
+          done
+          exit "$falhou"

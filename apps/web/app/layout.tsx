@@ -7,7 +7,7 @@ export const viewport: Viewport = {
 };
 import { ThemeProvider } from "next-themes";
 import { clashDisplay, generalSans, tabular } from "@/app/fonts";
-import OuvirPagina from "@/app/components/OuvirPagina";
+import AcessibilidadeFlutuante from "@/app/components/AcessibilidadeFlutuante";
 import PageViewBeacon from "@/app/components/PageViewBeacon";
 import TopNav from "@/app/components/TopNav";
 import FaixaDesenvolvimento from "@/app/components/FaixaDesenvolvimento";
@@ -309,7 +309,7 @@ export default function RootLayout({
               Header/layout de nenhuma das quatro zonas) com um só
               componente, em vez de duplicar o botão zona por zona como
               ThemeSwitcher/FontSizeControl fazem hoje. Ver `OuvirPagina.tsx`. */}
-          <OuvirPagina />
+          <AcessibilidadeFlutuante />
           {/* Mesmo motivo do <OuvirPagina /> acima: contador de
               visualizações precisa rodar em toda página das quatro zonas,
               não só nas que têm layout próprio. Ver `PageViewBeacon.tsx`. */}

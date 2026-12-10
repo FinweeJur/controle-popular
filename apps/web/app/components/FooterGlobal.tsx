@@ -108,13 +108,13 @@ export default function FooterGlobal() {
     <div className="mt-8 border-t border-border pt-6 text-[max(12px,.85em)]">
       <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
         <div>
-          <h4 className="mb-2.5 font-semibold tracking-wide text-text-soft uppercase">
+          <h2 className="mb-2.5 font-semibold tracking-wide text-text-soft uppercase">
             {/* Por extenso vindo de `lib/zonas.ts`, não cravado: era
                 "As cinco frentes" escrito à mão até 13/08, apesar do
                 comentário no topo de `zonas.ts` jurar que nenhum texto
                 fazia isso. Ver `contagemZonasPublicadas`. */}
             As {contagemZonasPublicadas()} frentes
-          </h4>
+          </h2>
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
             {ZONAS_PUBLICADAS.map((z) => (
               <li key={z.id}>
@@ -129,9 +129,9 @@ export default function FooterGlobal() {
           </ul>
         </div>
         <div>
-          <h4 className="mb-2.5 font-semibold tracking-wide text-text-soft uppercase">
+          <h2 className="mb-2.5 font-semibold tracking-wide text-text-soft uppercase">
             O portal
-          </h4>
+          </h2>
           <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
             {LINKS_PORTAL.map((l) => (
               <li key={l.href}>

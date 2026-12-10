@@ -30,6 +30,9 @@ export interface EixoAsset {
   badge: string;
   href: string;
   corVar: string;
+  /** Cor do texto sobre `corVar`. Nos temas escuros o eixo clareia e o
+   *  branco fixo reprovava no contraste (WCAG 1.4.3) — medido 09/12/2026. */
+  corInk: string;
   corBg: string;
   legenda: string;
   destaques: DestaqueEixo[];
@@ -43,6 +46,7 @@ export const DEFAULT_EIXOS: EixoAsset[] = [
     badge: 'Eixo 1 · Cidadania & Serviços Essenciais',
     href: '/direitos-em-movimento',
     corVar: 'var(--cp-eixo-direitos, #c0392b)',
+    corInk: 'var(--cp-eixo-direitos-ink, #ffffff)',
     corBg: 'rgba(192, 57, 43, 0.1)',
     legenda:
       'Reúne dados de saúde pública (capacidade SUS e estabelecimentos CNES), educação básica (censo escolar e IDEB), emprego formal (admissões CAGED e estoque RAIS), déficit habitacional, segurança alimentar e canais populares de denúncia e assistência jurídica.',
@@ -61,6 +65,7 @@ export const DEFAULT_EIXOS: EixoAsset[] = [
     badge: 'Eixo 2 · Soberania Socioambiental & Território',
     href: '/terra-e-territorios',
     corVar: 'var(--cp-eixo-terra, #1b6348)',
+    corInk: 'var(--cp-eixo-terra-ink, #ffffff)',
     corBg: 'rgba(27, 99, 72, 0.1)',
     legenda:
       'Reúne dados de 203 cidades estratégicas no radar, licenciamento ambiental do ONSA em 11 estados, 942 barragens de mineração (SIGBM), Cadastro Ambiental Rural (CAR), demarcação de terras indígenas e quilombolas, poligonais minerárias e bacias hidrográficas.',
@@ -79,6 +84,7 @@ export const DEFAULT_EIXOS: EixoAsset[] = [
     badge: 'Eixo 3 · Transparência Pública & Poder Econômico',
     href: '/estado-e-economia',
     corVar: 'var(--cp-eixo-estado, #1e3a8a)',
+    corInk: 'var(--cp-eixo-estado-ink, #ffffff)',
     corBg: 'rgba(30, 58, 138, 0.1)',
     legenda:
       'Reúne dados de contratos e compras públicas (PNCP), execução do orçamento das capitais, composição e aposentadoria de magistrados nos tribunais superiores (STF, STJ, TST, TSE, STM), tramitações no Congresso Nacional e fiscalização de concessões e grandes grupos econômicos.',
@@ -254,10 +260,9 @@ export function CardCarousel({
                 >
                   {item.title.replace(/^\d+\.\s*/, '')}
                 </span>
-                {/* Badge do número no canto superior esquerdo */}
                 <span
-                  className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[12px] font-extrabold text-white shadow-md"
-                  style={{ backgroundColor: item.corVar }}
+                  className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[12px] font-extrabold shadow-md"
+                  style={{ backgroundColor: item.corVar, color: item.corInk }}
                 >
                   {item.title.split('.')[0]}.
                 </span>
@@ -346,7 +351,8 @@ export function CardCarousel({
             </div>
             <a
               href={activeEixo.href}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold text-white shadow-xs transition-transform hover:scale-105"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-bold shadow-xs transition-transform hover:scale-105"
+              style={{ color: 'var(--cp-primary-ink)' }}
             >
               <span>Acessar {activeEixo.title.split('.')[1]}</span>
               <ArrowRight className="w-3.5 h-3.5" />

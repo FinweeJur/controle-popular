@@ -1673,3 +1673,44 @@ main {
   min-width: 0;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LEITURA FÁCIL (dislexia) — `html[data-leitura="facil"]`
+
+   Ligada pelo botão "Leitura fácil" (`LeituraFacilToggle.tsx`), que grava a
+   escolha no localStorage. Não é tratamento nem cura: é preferência de
+   leitura, como o tamanho da fonte.
+
+   O que muda: fonte de traço simples (Verdana/Tahoma), espaçamento entre
+   letras e palavras, entrelinha 1.8, texto sempre à esquerda (justificado
+   atrapalha), linha curta (~65 caracteres) e fundo levemente quente nos
+   temas claros. O contraste continua acima de 4.5:1 porque a cor do texto
+   não muda — só a caixa em volta clareia.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-leitura="facil"] body {
+  font-family: Verdana, Tahoma, "Atkinson Hyperlegible", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.8;
+}
+
+html[data-leitura="facil"] p,
+html[data-leitura="facil"] li,
+html[data-leitura="facil"] dd,
+html[data-leitura="facil"] blockquote {
+  text-align: left !important;
+  max-width: 65ch;
+  hyphens: none;
+}
+
+/* Caixa alta longa cansa quem tem dislexia; rótulos curtos continuam. */
+html[data-leitura="facil"] p,
+html[data-leitura="facil"] li {
+  text-transform: none;
+}
+
+/* Fundo quente só nos temas claros; no escuro e no alto contraste a
+   preferência de cor do usuário vence. */
+html[data-leitura="facil"]:not([data-theme="dark"]):not([data-theme="high-contrast"]) body {
+  background-color: #fdf9f0;
+}

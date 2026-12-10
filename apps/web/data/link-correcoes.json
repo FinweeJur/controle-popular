@@ -109,6 +109,50 @@
     "data": "2026-11-11T14:36:00.641Z"
   },
   {
+    "urlVelha": "http://lexcultccjf.trf2.jus.br/index.php/LexCult/about/submissions",
+    "urlNova": "https://lexcultccjf.trf2.jus.br/index.php/LexCult/pt_BR/about/submissions",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T15:20:50.228Z"
+  },
+  {
+    "urlVelha": "http://lexcultccjf.trf2.jus.br/index.php/LexCult/index",
+    "urlNova": "https://lexcultccjf.trf2.jus.br/index.php/LexCult/pt_BR/index",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T15:20:52.817Z"
+  },
+  {
+    "urlVelha": "http://lexcultccjf.trf2.jus.br/index.php/revistasjrj/about/submissions",
+    "urlNova": "https://lexcultccjf.trf2.jus.br/index.php/revistasjrj/pt_BR/about/submissions",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T15:21:05.700Z"
+  },
+  {
+    "urlVelha": "http://lexcultccjf.trf2.jus.br/index.php/revistasjrj/index",
+    "urlNova": "https://lexcultccjf.trf2.jus.br/index.php/revistasjrj/pt_BR/index",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T15:21:07.234Z"
+  },
+  {
     "urlVelha": "http://portal.iphan.gov.br/uploads/ckfinder/arquivos/Disserta%C3%A7%C3%A3o%20Deborah%20Padula%20Kishimoto.pdf",
     "urlNova": "https://www.gov.br/iphan/pt-br",
     "criterios": [
@@ -412,6 +456,17 @@
       "estrategia:redirect"
     ],
     "data": "2026-10-03T06:58:23.074Z"
+  },
+  {
+    "urlVelha": "https://balcaovirtual.tjac.jus.br/atendimento",
+    "urlNova": "https://www.tjac.jus.br/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T20:36:22.323Z"
   },
   {
     "urlVelha": "https://balcaovirtual.trf2.jus.br/vara/rio-de-janeiro/1",
@@ -1842,17 +1897,14 @@
   },
   {
     "urlVelha": "https://natal.rn.gov.br/transparencia",
-    "urlNova": "https://www.natal.rn.gov.br/",
+    "urlNova": "https://transparencia.natal.rn.gov.br/",
     "criterios": [
-      "vivo-2xx",
+      "redirect-declarado-pelo-servidor",
       "dominio-oficial",
-      "corpo-confere",
-      "caminho-especifico",
-      "titulo-similar",
-      "tipo-igual-html",
-      "estrategia:titulo-orgao-filetype"
+      "destino-verificado-vivo",
+      "estrategia:redirect"
     ],
-    "data": "2026-11-11T11:38:43.009Z"
+    "data": "2026-12-09T17:44:08.563Z"
   },
   {
     "urlVelha": "https://oficial.cacoal.ro.gov.br/",
@@ -36343,6 +36395,28 @@
     "data": "2026-11-12T11:23:30.023Z"
   },
   {
+    "urlVelha": "https://web.arapiraca.al.gov.br/conselho-municipal-de-saude/",
+    "urlNova": "https://web.arapiraca.al.gov.br/2008/05/conselho-municipal-de-saude/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:11:12.324Z"
+  },
+  {
+    "urlVelha": "https://web.arapiraca.al.gov.br/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/",
+    "urlNova": "https://web.arapiraca.al.gov.br/a-prefeitura/casa-dos-conselhos/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:11:04.818Z"
+  },
+  {
     "urlVelha": "https://www.abaetetuba.pa.gov.br",
     "urlNova": "https://abaetetuba.pa.gov.br/",
     "criterios": [
@@ -36810,6 +36884,17 @@
       "estrategia:site-dominio"
     ],
     "data": "2026-11-11T22:30:31.362Z"
+  },
+  {
+    "urlVelha": "https://www.al.mt.gov.br/midia/texto/deputado-eleito-jose-eduardo-botelho/visualizar",
+    "urlNova": "https://www.al.mt.gov.br/challenge?destination=%2Fmidia%2Ftexto%2Fdeputado-eleito-jose-eduardo-botelho%2Fvisualizar",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:09:15.791Z"
   },
   {
     "urlVelha": "https://www.al.mt.gov.br/ouvidoria",
@@ -37382,6 +37467,17 @@
       "estrategia:titulo-orgao-filetype"
     ],
     "data": "2026-10-03T09:02:58.480Z"
+  },
+  {
+    "urlVelha": "https://www.almg.gov.br/acompanhe/noticias/arquivos/2006/06/Not_590862.html",
+    "urlNova": "https://www.almg.gov.br/comunicacao/noticias/arquivos/acervo/2006/06/Not_590862.html",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T07:06:19.620Z"
   },
   {
     "urlVelha": "https://www.almg.gov.br/atividade-parlamentar/proposicoes/",
@@ -39599,6 +39695,17 @@
       "estrategia:redirect"
     ],
     "data": "2026-10-03T09:14:26.083Z"
+  },
+  {
+    "urlVelha": "https://www.cl.df.gov.br/wellington-luiz-2011-2014",
+    "urlNova": "https://www.cl.df.gov.br/pt/wellington-luiz",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:15:39.506Z"
   },
   {
     "urlVelha": "https://www.cmbh.mg.gov.br/transparencia",
@@ -58351,6 +58458,28 @@
     "data": "2026-11-12T00:19:56.205Z"
   },
   {
+    "urlVelha": "https://www.gov.br/cvm",
+    "urlNova": "https://www.gov.br/cvm/pt-br",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T09:08:51.486Z"
+  },
+  {
+    "urlVelha": "https://www.gov.br/cvm/pt-br/canais_atendimento/ouvidoria",
+    "urlNova": "https://www.gov.br/cvm/pt-br/canais_atendimento/servico-de-ouvidoria",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T11:25:35.104Z"
+  },
+  {
     "urlVelha": "https://www.gov.br/fnde",
     "urlNova": "https://www.gov.br/fnde/pt-br",
     "criterios": [
@@ -59070,6 +59199,28 @@
     "data": "2026-10-03T16:08:19.813Z"
   },
   {
+    "urlVelha": "https://www.in.gov.br/consulta/",
+    "urlNova": "https://www.gov.br/imprensanacional/pt-br",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:35:32.305Z"
+  },
+  {
+    "urlVelha": "https://www.in.gov.br/en/web/dou/-/edital-n-1-de-23-de-dezembro-de-2021-369888941",
+    "urlNova": "https://www.gov.br/imprensanacional/pt-br",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-09T01:19:30.880Z"
+  },
+  {
     "urlVelha": "https://www.in.gov.br/web/dou/-/",
     "urlNova": "https://www.in.gov.br/consulta/",
     "criterios": [
@@ -59081,6 +59232,17 @@
       "estrategia:titulo-orgao-filetype"
     ],
     "data": "2026-10-07T13:48:50.622Z"
+  },
+  {
+    "urlVelha": "https://www.inea.rj.gov.br/eia-rima-2022/",
+    "urlNova": "https://www.inea.rj.gov.br/eia-rima-2022-2/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T17:41:10.603Z"
   },
   {
     "urlVelha": "https://www.inema.ba.gov.br",
@@ -59975,6 +60137,17 @@
     "data": "2026-11-11T13:43:37.212Z"
   },
   {
+    "urlVelha": "https://www.luziania.go.gov.br",
+    "urlNova": "https://luziania.go.gov.br/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T11:53:40.463Z"
+  },
+  {
     "urlVelha": "https://www.luziania.go.gov.br/cmdca",
     "urlNova": "https://www.luziania.go.gov.br/conselhos-municipais/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/",
     "criterios": [
@@ -59988,6 +60161,39 @@
     "data": "2026-10-03T15:14:17.889Z"
   },
   {
+    "urlVelha": "https://www.luziania.go.gov.br/conselhos-municipais/conselho-municipal-de-defesa-do-meio-ambiente/",
+    "urlNova": "https://luziania.go.gov.br/conselhos-municipais/conselho-municipal-de-defesa-do-meio-ambiente/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:38:22.565Z"
+  },
+  {
+    "urlVelha": "https://www.luziania.go.gov.br/conselhos-municipais/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/",
+    "urlNova": "https://luziania.go.gov.br/conselhos-municipais/conselho-municipal-dos-direitos-da-crianca-e-do-adolescente/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:38:21.267Z"
+  },
+  {
+    "urlVelha": "https://www.luziania.go.gov.br/conselhos/",
+    "urlNova": "https://luziania.go.gov.br/conselhos/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:38:25.205Z"
+  },
+  {
     "urlVelha": "https://www.luziania.go.gov.br/conselhos/codema",
     "urlNova": "https://www.luziania.go.gov.br/conselhos-municipais/conselho-municipal-de-defesa-do-meio-ambiente/",
     "criterios": [
@@ -59999,6 +60205,17 @@
       "estrategia:titulo-orgao-filetype"
     ],
     "data": "2026-10-03T15:14:10.078Z"
+  },
+  {
+    "urlVelha": "https://www.luziania.go.gov.br/diario-oficial",
+    "urlNova": "https://luziania.go.gov.br/diario-oficial",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T11:53:42.213Z"
   },
   {
     "urlVelha": "https://www.luziania.go.gov.br/transparencia",
@@ -60021,6 +60238,17 @@
       "estrategia:redirect"
     ],
     "data": "2026-10-03T15:14:00.694Z"
+  },
+  {
+    "urlVelha": "https://www.luziania.go.gov.br/transparenciafiscal/",
+    "urlNova": "https://luziania.go.gov.br/transparenciafiscal/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T23:38:23.870Z"
   },
   {
     "urlVelha": "https://www.ma.gov.br",
@@ -61679,6 +61907,72 @@
     "data": "2026-10-04T16:25:56.367Z"
   },
   {
+    "urlVelha": "https://www.mpse.mp.br/atendimento",
+    "urlNova": "https://www.mpse.mp.br/atendimento-a-mulher-no-interior-mpse-participa-da-inauguracao-do-cram-em-maruim/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T19:40:11.688Z"
+  },
+  {
+    "urlVelha": "https://www.mpse.mp.br/corregedoria",
+    "urlNova": "https://www.mpse.mp.br/corregedoria-divulga-edital-de-correicoes-para-os-meses-de-fevereiro-marco-e-abril/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T19:40:24.002Z"
+  },
+  {
+    "urlVelha": "https://www.mpse.mp.br/corregedoria-geral-do-mp",
+    "urlNova": "https://www.mpse.mp.br/corregedoria-geral-do-mp-realiza-mais-visitas-ao-interior-do-estado/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T19:39:19.658Z"
+  },
+  {
+    "urlVelha": "https://www.mpse.mp.br/gaeco",
+    "urlNova": "https://www.mpse.mp.br/gaeco-chefe-da-faccao-do-pcc-de-sergipe-e-presa-em-roraima-durante-operacao-flashback/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T19:39:59.255Z"
+  },
+  {
+    "urlVelha": "https://www.mpse.mp.br/ouvidoria",
+    "urlNova": "https://www.mpse.mp.br/ouvidoria-da-mulher/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T19:40:17.477Z"
+  },
+  {
+    "urlVelha": "https://www.mpse.mp.br/ouvidoria-do-mp",
+    "urlNova": "https://www.mpse.mp.br/ouvidoria-do-mp-ampliacao-renovacao-e-mais-qualidade-no-atendimento-a-populacao/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T19:40:05.863Z"
+  },
+  {
     "urlVelha": "https://www.mpto.mp.br",
     "urlNova": "https://www.mpto.mp.br/portal/",
     "criterios": [
@@ -62573,6 +62867,17 @@
     "data": "2026-10-03T11:49:37.424Z"
   },
   {
+    "urlVelha": "https://www.santahelenademinas.mg.gov.br/transparencia",
+    "urlNova": "https://santahelenademinas.mg.gov.br/transparencia",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-09T04:19:16.434Z"
+  },
+  {
     "urlVelha": "https://www.santana.ap.gov.br",
     "urlNova": "https://santana.ap.gov.br/",
     "criterios": [
@@ -63033,6 +63338,17 @@
       "estrategia:redirect"
     ],
     "data": "2026-10-03T13:24:24.510Z"
+  },
+  {
+    "urlVelha": "https://www.saude.rn.gov.br/ces",
+    "urlNova": "https://www.saude.rn.gov.br/link-inicial/ces/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-08T12:32:59.151Z"
   },
   {
     "urlVelha": "https://www.saude.rr.gov.br/ces",
@@ -66732,5 +67048,16 @@
       "estrategia:redirect"
     ],
     "data": "2026-11-11T19:25:07.031Z"
+  },
+  {
+    "urlVelha": "https://www.tefe.am.gov.br/transparencia",
+    "urlNova": "https://transparencia.tefe.am.gov.br/",
+    "criterios": [
+      "redirect-declarado-pelo-servidor",
+      "dominio-oficial",
+      "destino-verificado-vivo",
+      "estrategia:redirect"
+    ],
+    "data": "2026-12-09T17:44:08.563Z"
   }
 ]
