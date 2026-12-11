@@ -49,6 +49,7 @@
  * Rotas fixas da raiz do portal (`/cidades/mg`), fora de `[municipio]`. Cada entrada vira exatamente uma URL no sitemap.
  */
 export const ROTAS_GLOBAIS: readonly string[] = [
+  "/acessibilidade",
   "/alertas",
   "/ambiental",
   "/ambiental/ameacas-americas",

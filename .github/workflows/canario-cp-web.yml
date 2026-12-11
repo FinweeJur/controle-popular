@@ -52,6 +52,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           FORCAR: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
         run: |
+          # Sem ingress (ingress null) nao ha trafego para medir. Medido em
+          # 10/12/2026: o cp-web estava sem ingress desde 28/11 e este comando
+          # falhava todo ciclo com "Ingress must be enabled". O canario ja
+          # estava em 0% de peso, entao o teste terminou: sai em silencio.
+          INGRESS=$(az containerapp show -n "$APP" -g "$RG" --query 'properties.configuration.ingress' -o json 2>/dev/null || true)
+          if [ -z "$INGRESS" ] || [ "$INGRESS" = "null" ]; then
+            echo "app sem ingress — canario encerrado"
+            exit 0
+          fi
+
           TRAFEGO=$(az containerapp ingress traffic show -n "$APP" -g "$RG" -o json)
           PESO=$(printf '%s' "$TRAFEGO" | jq -r --arg r "$CANARIO" '.[] | select(.revisionName==$r) | .weight' || true)
           if [ -z "$PESO" ] || [ "$PESO" = "0" ]; then

@@ -13,13 +13,12 @@ name: Espelho no GitLab
 # GitLab recusa o namespace inteiro.
 #
 # Segredo necessário (Settings > Secrets and variables > Actions):
-#   GITLAB_TOKEN — Personal Access Token do GitLab com escopo `write_repository`
-#                  (verificado em 29/09/2026; expira em 29/10/2026, renovar
-#                  antes — um espelho com token vencido volta a ficar vermelho).
+#   GITLAB_SSH_KEY — chave SSH privada que autentica como FinweeJur no GitLab.
+#                  Medido em 10/12/2026: o GITLAB_TOKEN antigo venceu em
+#                  29/10/2026 e o espelho ficou vermelho. A chave SSH não
+#                  expira e é a mesma que o clone local usa.
 #
 # Projeto espelhado: gitlab.com/FinweeJur/controle-popular (id 87027844).
-# Nesta máquina o remote local `gitlab` autentica por SSH (deploy key com
-# permissão de escrita, sem segredo nenhum no config) — ver OPERACAO.md § 2.
 on:
   push:
     branches: [main, master]
@@ -48,20 +47,25 @@ jobs:
 
       - name: Conferir secret (antes de qualquer rede)
         env:
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
         run: |
-          if [ -z "$GITLAB_TOKEN" ]; then
-            echo "::error::secret GITLAB_TOKEN ausente — configurar em Settings > Secrets. O espelho fica inativo até lá."
+          if [ -z "$GITLAB_SSH_KEY" ]; then
+            echo "::error::secret GITLAB_SSH_KEY ausente — configurar em Settings > Secrets. O espelho fica inativo até lá."
             exit 1
           fi
           echo "  OK  secret presente"
 
       - name: Espelhar para o GitLab
         env:
-          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
         run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$GITLAB_SSH_KEY" > ~/.ssh/id_gitlab_cp
+          chmod 600 ~/.ssh/id_gitlab_cp
+          ssh-keyscan -t ed25519,rsa gitlab.com >> ~/.ssh/known_hosts 2>/dev/null
           repo="${{ github.event.repository.name }}"
-          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@gitlab.com/FinweeJur/${repo}.git"
+          git remote add gitlab "git@gitlab.com:FinweeJur/${repo}.git"
+          export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/id_gitlab_cp -o IdentitiesOnly=yes"
           # NÃO usar `--mirror`: ele leva refs/remotes/* junto, e o GitLab
           # recusa todo ref do namespace remoto com "deny updating a hidden
           # ref" (medido em 29/09, run 36561062211). O equivalente exato é
