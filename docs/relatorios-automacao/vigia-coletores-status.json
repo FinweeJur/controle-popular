@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-17T01:48:42.267Z",
+ "geradoEm": "2026-12-17T18:13:55.543Z",
  "regra": {
   "tempo-real": 2,
   "diaria": 3,
@@ -136,7 +136,7 @@
    "frequencia": "semanal",
    "tetoDias": 10,
    "carimbo": "2026-08-26T17:39:14.994Z",
-   "lagDias": 112,
+   "lagDias": 113,
    "veredito": "atrasada"
   },
   {
@@ -216,7 +216,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-01T14:39:35.119Z",
-   "lagDias": 106,
+   "lagDias": 107,
    "veredito": "isenta"
   },
   {
@@ -226,7 +226,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T03:04:42.238458+00:00",
-   "lagDias": 101,
+   "lagDias": 102,
    "veredito": "isenta"
   },
   {
@@ -236,7 +236,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T14:23:57.413749+00:00",
-   "lagDias": 101,
+   "lagDias": 102,
    "veredito": "isenta"
   },
   {
@@ -246,7 +246,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T03:04:42.242456+00:00",
-   "lagDias": 101,
+   "lagDias": 102,
    "veredito": "isenta"
   },
   {
@@ -256,7 +256,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T03:01:25.201481+00:00",
-   "lagDias": 101,
+   "lagDias": 102,
    "veredito": "isenta"
   },
   {
@@ -276,7 +276,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T16:00:48.074119+00:00",
-   "lagDias": 101,
+   "lagDias": 102,
    "veredito": "isenta"
   },
   {
@@ -286,7 +286,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T15:01:13.024220+00:00",
-   "lagDias": 101,
+   "lagDias": 102,
    "veredito": "isenta"
   }
  ]
