@@ -561,6 +561,132 @@ export function responderSemModelo(
   };
 }
 
+interface PedidoBusca {
+  perguntaBusca: string;
+  opcoes: OpcoesRag;
+  timeoutBusca: number;
+  documentosProntos: boolean;
+}
+
+interface ResultadoRecuperacao {
+  busca: Awaited<ReturnType<typeof buscarNoAcervo>>;
+  documentos: ResultadoDocumento[];
+}
+
+/**
+ * Índice documental (44 MB, ~21,5 mil trechos) só quando LIGADO por env.
+ *
+ * 17/12/2026: DESLIGADO por padrão. No Guara (container de 1,5 GiB, heap do
+ * Node em 896 MB) aquecer esse índice depois do primeiro pedido levava o pod
+ * a ~1,3 GiB e o container reiniciava (OOM) — o leitor via 502 ou a frase
+ * "Não consegui gerar". O acervo curado (5,7 mil peças) responde bem e custa
+ * pouca memória. `CHATBOT_DOCUMENTOS=1` religa onde há folga de memória.
+ */
+function prepararDocumentos(): boolean {
+  if (process.env.CHATBOT_DOCUMENTOS !== "1") return false;
+  if (indiceDocumentosPronto()) return true;
+  agendarAquecimentoDocumentos();
+  return false;
+}
+
+/**
+ * Recuperação com prazo. Se o caminho vetorial (ou o índice documental)
+ * estourar, o resgate é só-lexical: CPU pura, entrega fontes de verdade.
+ */
+async function recuperarFontes({
+  perguntaBusca,
+  opcoes,
+  timeoutBusca,
+  documentosProntos,
+}: PedidoBusca): Promise<ResultadoRecuperacao> {
+  try {
+    const [acervo, docs] = await comPrazo(
+      Promise.all([
+        buscarNoAcervo(perguntaBusca, opcoes.topK, opcoes.limiarAbstencao, opcoes.pathname, {
+          timeoutVetorizacaoMs: timeoutBusca,
+        }),
+        documentosProntos
+          ? buscarDocumentos(perguntaBusca, { limite: TOP_K_DOCUMENTOS }).catch(
+              () => [] as ResultadoDocumento[]
+            )
+          : Promise.resolve([] as ResultadoDocumento[]),
+      ]),
+      timeoutBusca,
+      "busca no acervo"
+    );
+    return { busca: acervo, documentos: docs };
+  } catch (e) {
+    console.warn(
+      `[rag] busca estourou ${timeoutBusca} ms; seguindo só-lexical: ${e instanceof Error ? e.message : String(e)}`
+    );
+    try {
+      const busca = await buscarNoAcervo(
+        perguntaBusca,
+        opcoes.topK,
+        opcoes.limiarAbstencao,
+        opcoes.pathname,
+        { soLexical: true }
+      );
+      return { busca, documentos: [] };
+    } catch {
+      return { busca: { melhores: [], abstem: true }, documentos: [] };
+    }
+  }
+}
+
+/** Monta a lista de fontes (acervo curado + documentos) limitada ao topo. */
+function montarFontes(
+  busca: ResultadoRecuperacao["busca"],
+  documentos: ResultadoDocumento[]
+): FonteRag[] {
+  const fontesAcervo = busca.abstem
+    ? []
+    : busca.melhores.map((r, i) => converterFonte(r.fonte, r.score, i + 1));
+  const fontesDocumentos = documentos
+    .filter((d) => d.score >= 0.12)
+    .map((d, i) => converterDocumento(d, fontesAcervo.length + i + 1));
+  return [...fontesAcervo, ...fontesDocumentos].slice(0, MAX_FONTES);
+}
+
+interface PedidoGeracao {
+  pergunta: string;
+  fontes: FonteRag[];
+  opcoes: OpcoesRag;
+  restanteMs: () => number;
+}
+
+/**
+ * Geração com prazo absoluto. Falha de provedor, falta de chave ou estouro
+ * do orçamento degradam com as fontes — nunca 500, nunca texto inventado.
+ */
+async function gerarComOrcamento({
+  pergunta,
+  fontes,
+  opcoes,
+  restanteMs,
+}: PedidoGeracao): Promise<RespostaRag> {
+  const prazoGeracao = Date.now() + restanteMs() - 250;
+  try {
+    return await comPrazo(
+      gerarComVerificacao(pergunta, fontes, {
+        modeloChat: opcoes.modeloChat,
+        timeoutMs: opcoes.timeoutMs,
+        prazoEm: prazoGeracao,
+      }),
+      restanteMs(),
+      "geracao da resposta"
+    );
+  } catch (e) {
+    console.warn(
+      `[rag] sem modelo; devolvendo fontes: ${e instanceof Error ? e.message : String(e)}`
+    );
+    return responderSemModelo(
+      fontes,
+      e instanceof PrazoEsgotado ? "orcamento-esgotado" : "geracao-falhou"
+    );
+  }
+}
+
 /**
  * Responde uma pergunta sobre o acervo do portal. Quando a pergunta não é
  * coberta pelos degraus 0–2 (navegação, busca, composição determinística),
@@ -589,89 +715,18 @@ export async function responderComRag(
   // a pergunta da UEMG em Ituiutaba trazia repasses e o RAG citava repasses.
   const perguntaBusca = opcoes.perguntaBusca?.trim() || pergunta;
   const timeoutBusca = Math.min(opcoes.timeoutBuscaMs ?? TIMEOUT_BUSCA_MS, restanteMs());
+  const documentosProntos = prepararDocumentos();
 
-  // Índice documental (44 MB, ~21,5 mil trechos) só quando LIGADO por env.
-  //
-  // 17/12/2026: DESLIGADO por padrão. No Guara (container de 1,5 GiB, heap
-  // do Node em 896 MB) aquecer esse índice depois do primeiro pedido levava
-  // o pod a ~1,3 GiB e o container reiniciava (OOM) — o leitor via 502 ou a
-  // frase "Não consegui gerar". O acervo curado (5,7 mil peças) responde
-  // bem e custa pouca memória. `CHATBOT_DOCUMENTOS=1` religa onde há folga.
-  const documentosHabilitados = process.env.CHATBOT_DOCUMENTOS === "1";
-  const documentosProntos = documentosHabilitados && indiceDocumentosPronto();
-  if (documentosHabilitados && !documentosProntos) agendarAquecimentoDocumentos();
-
-  // 1. Recuperação com prazo. Se o caminho vetorial (ou o índice documental)
-  //    estourar, o resgate é só-lexical: CPU pura, entrega fontes de verdade.
-  let busca: Awaited<ReturnType<typeof buscarNoAcervo>> = { melhores: [], abstem: true };
-  let documentos: ResultadoDocumento[] = [];
-  try {
-    const [acervo, docs] = await comPrazo(
-      Promise.all([
-        buscarNoAcervo(perguntaBusca, opcoes.topK, opcoes.limiarAbstencao, opcoes.pathname, {
-          timeoutVetorizacaoMs: timeoutBusca,
-        }),
-        documentosProntos
-          ? buscarDocumentos(perguntaBusca, { limite: TOP_K_DOCUMENTOS }).catch(
-              () => [] as ResultadoDocumento[]
-            )
-          : Promise.resolve([] as ResultadoDocumento[]),
-      ]),
-      timeoutBusca,
-      "busca no acervo"
-    );
-    busca = acervo;
-    documentos = docs;
-  } catch (e) {
-    console.warn(
-      `[rag] busca estourou ${timeoutBusca} ms; seguindo só-lexical: ${e instanceof Error ? e.message : String(e)}`
-    );
-    try {
-      busca = await buscarNoAcervo(
-        perguntaBusca,
-        opcoes.topK,
-        opcoes.limiarAbstencao,
-        opcoes.pathname,
-        { soLexical: true }
-      );
-    } catch {
-      busca = { melhores: [], abstem: true };
-    }
-  }
-
-  const fontesAcervo = busca.abstem
-    ? []
-    : busca.melhores.map((r, i) => converterFonte(r.fonte, r.score, i + 1));
-  const documentosRelevantes = documentos.filter((d) => d.score >= 0.12);
-  const fontesDocumentos = documentosRelevantes.map((d, i) =>
-    converterDocumento(d, fontesAcervo.length + i + 1)
-  );
-  const fontes = [...fontesAcervo, ...fontesDocumentos].slice(0, MAX_FONTES);
-
+  const { busca, documentos } = await recuperarFontes({
+    perguntaBusca,
+    opcoes,
+    timeoutBusca,
+    documentosProntos,
+  });
+  const fontes = montarFontes(busca, documentos);
   if (fontes.length === 0) {
     // Sem fonte, sem modelo: a resposta honesta sai instantânea e gratuita.
     return gerarRespostaRag(pergunta, [], { modelo: opcoes.modeloChat });
-  }  // 2. Geração com prazo. Falha de provedor, falta de chave ou estouro do
-  //    orçamento degradam com as fontes — nunca 500, nunca texto inventado.
-  const timeoutGeracao = opcoes.timeoutMs;
-  const prazoGeracao = Date.now() + restanteMs() - 250;
-  try {
-    return await comPrazo(
-      gerarComVerificacao(pergunta, fontes, {
-        modeloChat: opcoes.modeloChat,
-        timeoutMs: timeoutGeracao,
-        prazoEm: prazoGeracao,
-      }),
-      restanteMs(),
-      "geracao da resposta"
-    );
-  } catch (e) {
-    console.warn(
-      `[rag] sem modelo; devolvendo fontes: ${e instanceof Error ? e.message : String(e)}`
-    );
-    return responderSemModelo(
-      fontes,
-      e instanceof PrazoEsgotado ? "orcamento-esgotado" : "geracao-falhou"
-    );
   }
+  return gerarComOrcamento({ pergunta, fontes, opcoes, restanteMs });
 }
