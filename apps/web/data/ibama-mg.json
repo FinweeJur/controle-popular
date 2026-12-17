@@ -1,7 +1,7 @@
 {
   "fonte": "IBAMA — Dados Abertos (Licenciamento e Fiscalização)",
   "urlFonte": "https://dados.gov.br/dados/conjuntos-dados/licencas-ambientais",
-  "coletadoEm": "2026-08-31",
+  "coletadoEm": "2026-12-17",
   "totalLicencas": 6,
   "totalInfracoes": 5,
   "licencas": [
