@@ -1,5 +1,5 @@
 {
- "geradoEm": "2026-12-16T21:31:47.705Z",
+ "geradoEm": "2026-12-17T01:48:42.267Z",
  "regra": {
   "tempo-real": 2,
   "diaria": 3,
@@ -36,7 +36,7 @@
    "frequencia": "mensal",
    "tetoDias": 40,
    "carimbo": "2026-08-15",
-   "lagDias": 123,
+   "lagDias": 124,
    "veredito": "atrasada"
   },
   {
@@ -56,7 +56,7 @@
    "frequencia": "mensal",
    "tetoDias": 40,
    "carimbo": "2026-08-30",
-   "lagDias": 108,
+   "lagDias": 109,
    "veredito": "atrasada"
   },
   {
@@ -116,7 +116,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-08-15T21:51:45.965Z",
-   "lagDias": 122,
+   "lagDias": 123,
    "veredito": "isenta"
   },
   {
@@ -145,9 +145,9 @@
    "arquivo": "apps/web/data/barragens-sigbm.json",
    "frequencia": "diaria",
    "tetoDias": 3,
-   "carimbo": "2026-12-09",
-   "lagDias": 7,
-   "veredito": "atrasada"
+   "carimbo": "2026-12-16",
+   "lagDias": 1,
+   "veredito": "ok"
   },
   {
    "fonte": "ibama-licencas-sancoes",
@@ -155,9 +155,9 @@
    "arquivo": "apps/web/data/ibama-mg.json",
    "frequencia": "semanal",
    "tetoDias": 10,
-   "carimbo": "2026-08-31",
-   "lagDias": 107,
-   "veredito": "atrasada"
+   "carimbo": "2026-12-17",
+   "lagDias": 0,
+   "veredito": "ok"
   },
   {
    "fonte": "cge-decisoes-lai",
@@ -166,7 +166,7 @@
    "frequencia": "mensal",
    "tetoDias": 40,
    "carimbo": "2026-08-31",
-   "lagDias": 107,
+   "lagDias": 108,
    "veredito": "atrasada"
   },
   {
@@ -185,9 +185,9 @@
    "arquivo": "apps/web/public/data/biblioteca-desastres.json",
    "frequencia": "semanal",
    "tetoDias": 10,
-   "carimbo": "2026-09-07T04:20:29.869Z",
-   "lagDias": 100,
-   "veredito": "atrasada"
+   "carimbo": "2026-12-17T01:48:36.169Z",
+   "lagDias": 0,
+   "veredito": "ok"
   },
   {
    "fonte": "noticias-desastres",
@@ -195,9 +195,9 @@
    "arquivo": "apps/web/data/noticias-desastres.json",
    "frequencia": "diaria",
    "tetoDias": 3,
-   "carimbo": "2026-12-09T04:28:16.869436+00:00",
-   "lagDias": 7,
-   "veredito": "atrasada"
+   "carimbo": "2026-12-17T01:43:01.812108+00:00",
+   "lagDias": 0,
+   "veredito": "ok"
   },
   {
    "fonte": "vale-b3-cvm",
@@ -206,7 +206,7 @@
    "frequencia": "diaria",
    "tetoDias": 3,
    "carimbo": "2026-08-30",
-   "lagDias": 108,
+   "lagDias": 109,
    "veredito": "atrasada"
   },
   {
@@ -266,7 +266,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-11-03",
-   "lagDias": 43,
+   "lagDias": 44,
    "veredito": "isenta"
   },
   {

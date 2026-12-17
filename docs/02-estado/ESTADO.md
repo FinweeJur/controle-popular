@@ -67,8 +67,8 @@ medem Guara, home-pc (`.tech`) e Worker (fallback); o Azure saiu da lista.
 - Assistente Seu Nonô: escada determinística para 100 páginas, tolerância a digitação, grafo de conhecimento e leitura por voz (TTS).
 - Infraestrutura Cívica: Vigia ETL de 397 bases, motor de fact-checking e espelho do código no GitLab e Hugging Face.
 
-**Banco — agora é o Heroku Postgres (medido 09/10).** A história em três
-etapas, para ninguém decidir com número velho:
+**Banco — o `.com.br` usa o Postgres do Guara desde 07/12 (medido 17/12).**
+A história em quatro etapas, para ninguém decidir com número velho:
 
 1. **Neon** até 06/10 — a conta continua lá em 94% (470/500 MB) **sem uso**;
    sobra decidir o desligamento, que é do dono.
@@ -77,7 +77,11 @@ etapas, para ninguém decidir com número velho:
    `postgresql-rectangular-44619`, plano `essential-0`. O secret
    `DATABASE_URL` foi atualizado em 08/10 15:16 UTC, e o host gravado em
    `apps/web/.env.local` é **idêntico** ao do app Heroku (mesmo banco).
-   O Guara estourou a cota do Starter em 09/10 e saiu de cena.
+   Segue no build da imagem e no `.tech`.
+4. **Postgres do Guara `postgres-cb61f5` (SP)** desde 07/12 — serve o
+   `.com.br` pela rede privada; a esteira local chega nele pelo proxy
+   `127.0.0.1:15432` (`scripts/start-proxy.ps1`). O Guara voltou a rodar
+   depois do desligamento do Azure em 01/12 (créditos encerrados).
 
 **Coleta 18/10 (Heroku) — licenciamento completo:** `ambiental_licenciamento`
 =**19.713 linhas em 831 municípios** (rodada completa, commit `95007a2c`).
@@ -111,7 +115,7 @@ Decisões de 22/08, numa sessão única. **Não reabrir sem remensurar.**
 | 8 | Home com linha de orientação sobre a grade das cidades | ✅ entregue (22/08) |
 | 9 | GitHub Pages fora da fila | ✅ decisão mantida |
 | 10 | Diário de Itinga: `www.itinga.mg.gov.br/diario` | ✅ corrigido |
-| 11 | Protocolo da LAI do INCRA: o dev cuida | ⛔ pendente |
+| 11 | Protocolo da LAI do INCRA: o dev cuida | ⚠️ respondido; resposta insatisfatória (17/12); prazo venceu em 28/08 — falta anotar o protocolo no Fala.BR e avaliar recurso (art. 15) |
 | 12 | ETL antigo da FGV continua vivo e alinhado | ✅ decisão mantida |
 | 13 | Espelho do código fora do GitHub | ✅ GitLab no lugar do Gitee (29/09) |
 | 14 | Backfill do diário oficial desde jan/2020 | ✅ concluído (30/08) |
@@ -126,12 +130,12 @@ Organizada por custo e benefício. Esforço pequeno primeiro.
 
 | # | Tarefa | Estado | Nota |
 |---|---|---|---|
-| A1 | **Troca de casas dos domínios** | ✅ | `www.controlepopular.com.br` no Azure (certificado gerenciado + proxy) e `.tech` no Guara; concluída em 07/10 depois do TXT `asuid.www` correto |
-| A2 | **Redeploy do Guara (`guara deploy`) para o `.tech` voltar** | ⛔ | serviço `stopped` com health `crash_loop`; o CLI não tem comando de start. **Agravado em 09/10: cota do plano Starter ESTOURADA** (aviso do dono) — endpoint público inacessível e qualquer `guara deploy` bloqueado. Desativa A5, A6 e B3 junto |
-| A3 | **Ligar o banco em runtime no Azure** | ✅ | `azure-mirror.yml` publica `DATABASE_URL` como segredo+env; medido 06/10: `/ambiental/licenciamento` voltou a mostrar 2.094 licenças (era 0). **O secret aponta para o Heroku desde 08/10** |
+| A1 | **Troca de casas dos domínios** | ✅ | `www.controlepopular.com.br` no Guara (`web-img-b1fb5b`, desde 17/12) e `www.controlepopular.tech` no home-pc via Cloudflare Tunnel; raízes com redirect 301 no Cloudflare. O Azure foi desligado em 01/12 |
+| A2 | **Redeploy do Guara (`guara deploy`) para o `.tech` voltar** | ✅ | resolvido 17/12: serviço `web-img-b1fb5b` running/healthy com imagem nova; a cota do Starter já não bloqueia. Deploy continua manual, só com ordem do dono |
+| A3 | **Ligar o banco em runtime no Guara** | ✅ | `.com.br` usa o Postgres do Guara `postgres-cb61f5` (SP) desde 07/12; o Heroku RDS segue no build da imagem e no `.tech`. O Azure foi desligado em 01/12 |
 | A4 | **Fase 4: migrar app Neon → banco novo** | ✅ | migração feita (Heroku desde 08/10); sobra **desligar a conta Neon** — ação do dono, fora do terminal |
-| A5 | **SEO Fases 1–3 (canonical, sitemap, robots) + Fases 4–5** | 🚧 | código em `main` em 04/10; **falta `guara deploy`** — e o deploy está ⛔ pela cota (A2). Baseline em [auditoria-seo-2026-10-04](../relatorios-automacao/auditoria-seo-2026-10-04.md) |
-| A6 | **Bot Telegram com 14 links quebrados** | 🚧 | mapeados e corrigidos em `b9a84e7f` (05/10); publica no próximo `guara deploy` — ⛔ pela cota (A2). ⚠️ a nota antiga citava `scripts/escuta-telegram-correcao.mts` "no disco sem track"; **medido 09/10: o arquivo não existe** em nenhum checkout |
+| A5 | **SEO Fases 1–3 (canonical, sitemap, robots) + Fases 4–5** | ✅ | código em `main` desde 04/10 e no ar na imagem de 17/12; revalidar canonical/sitemap/robots no `.com.br` antes de fechar. Baseline em [auditoria-seo-2026-10-04](../relatorios-automacao/auditoria-seo-2026-10-04.md) |
+| A6 | **Bot Telegram com 14 links quebrados** | ✅ | mapeados e corrigidos em `b9a84e7f` (05/10); no ar na imagem de 17/12 — revalidar os 14 links. ⚠️ a nota antiga citava `scripts/escuta-telegram-correcao.mts` "no disco sem track"; **medido 09/10: o arquivo não existe** em nenhum checkout |
 | A7 | **Piso da rotina local em 1000 abortava toda rodada boa** | ✅ | `PISO_PAGINAS` 1000 → 300 (`df61439a`); medido 05/10: saudável = 621 rotas prerenderizadas (12 cidades ativas), sem banco = 21, regime antigo = 1.471 |
 | A8 | **Ligar a integração de PR do CodeScene** | ⛔ | os arquivos estão no repo (`.codescene/custom-quality-gates.json`, `0d862fdb`), mas o portão só passa a valer quando o dono ligar "automated pull request integration" em **codescene.io → projeto 85760**. Nem CLI nem MCP abrem essa chave |
 
@@ -144,9 +148,10 @@ Organizada por custo e benefício. Esforço pequeno primeiro.
 
 | Fato | Valor | Quando medido |
 |---|---|---|
-| Banco atual | Heroku Postgres, add-on `postgresql-rectangular-44619` | 09/10/2026, via API do Heroku |
-| Plano | `heroku-postgresql:essential-0` | 09/10/2026 |
-| Host e nome do banco | idênticos aos de `apps/web/.env.local` — mesmo banco | 09/10/2026 |
+| Banco do `.com.br` | Postgres do Guara `postgres-cb61f5` (SP, rede privada) | 17/12/2026 |
+| Banco do `.tech` e do build da imagem | Heroku Postgres, add-on `postgresql-rectangular-44619` | 09/10/2026, via API do Heroku |
+| Plano Heroku | `heroku-postgresql:essential-0` | 09/10/2026 |
+| Host e nome do banco | idênticos aos de `apps/web/.env.local` — mesmo banco Heroku | 09/10/2026 |
 | `DATABASE_URL` no GitHub | atualizado em 08/10/2026 15:16 UTC | `gh secret list` |
 | pgvector / PostGIS | ⚠️ **não medido no Heroku**. O "catálogo sem pgvector" era do **Guara** (medido 30/09) e não vale mais como resposta | pendente |
 
@@ -154,10 +159,11 @@ O RAG do assistente roda em memória (397 pedaços) e **não depende de
 pgvector** — ver [PLANO-RAG-COMPLETO.md](/docs/historico/planos/PLANO-RAG-COMPLETO.md).
 O que sobra da Fase 4 é **desligar a conta Neon** (ação do dono).
 
-⚠️ **`scripts/rotina-local.mts` recusa host que não seja `127.0.0.1`**
-(`exigirBancoLocal()`): a rotina local não aponta para o Heroku. A guarda
-existe porque um build local já bateu na Neon e levou HTTP 402. Mudar isso
-exige decisão explícita do dono.
+⚠️ **`scripts/rotina-local.mts` só aceita banco local ou RDS com
+`PERMITIR_BANCO_REMOTO=1`**: a esteira local usa o proxy
+`127.0.0.1:15432` → Postgres do Guara `postgres-cb61f5`; Neon continua
+recusada mesmo com a variável ligada. Mudar a guarda de novo exige decisão
+explícita do dono.
 
 ### Bloco B — destravadas, aguardando ordem
 
@@ -229,7 +235,7 @@ Próxima rodada segue a validação que o dono aprovou em 12/10 (limite=10,
 | # | Tarefa | Nota |
 |---|---|---|
 | C1 | Redirect da raiz no Cloudflare (A2) | ✅ medido 04/10 — 301 no ar |
-| C2 | Anotar protocolo da LAI no `docs/LAI-PROTOCOLOS.json` | CI vigia o prazo sozinha |
+| C2 | Anotar o número do protocolo da LAI do INCRA em `docs/06-fontes/LAI-PROTOCOLOS.json` | Resposta de 17/12 registrada como insatisfatória; falta o número do Fala.BR e avaliar recurso (art. 15) |
 | C3 | Informar `AJRI_COOKIE` (fases 2 e 3 do PDFs da AJRI) | valor expira |
 | C4 | ~~Abrir conta no Gitee e espelhar o código~~ | ✅ feito no GitLab (29/09), `OPERACAO.md` § 2 |
 | C5 | Aceitar convite do GitBook | espelho de docs |
@@ -271,11 +277,11 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
 
 | Bloqueio | Quem desbloqueia |
 |---|---|
-| **⛔ Cota do Guara ESTOURADA** (aviso do dono 09/10) — serviço `stopped`/`crash_loop`, endpoint público inacessível, `guara deploy` recusa | ciclo do plano Starter reiniciar. Enquanto isso: A2, A5, A6 e B3 ficam travados. Publicar é pelo **Azure** (`azure-mirror.yml`) |
-| **⛔ `Home-PC` OFFLINE** (medido 09/10: visto por último 08/10 23:38 UTC) — `tailscale file cp` não entrega | ligar a máquina; confira antes com `tailscale status` |
+| **⛔ `Home-PC` OFFLINE** (medido 17/12: `.tech` e `backup.controlepopular.com.br` respondem 530; Tailscale `100.91.10.1` não responde) | ligar a máquina; confira antes com `tailscale status` |
 | **⛔ Integração de PR do CodeScene não ligada** — os arquivos estão no repo, o painel é que não está ligado | clique do dono em codescene.io → projeto 85760 |
-| **Checkout principal com trabalho não commitado** (medido 09/10: 9 arquivos modificados + `main` atrás de `origin/main`) | dono/sessão responsável commitar com pathspec explícito (§ 5.5) |
-| Deploy falhando por contexto de build (442 MB > teto 256) | ✅ derrubado a 223,5 MB (01/10) — ver [PLANO-REDUCAO-BUILD.md](/docs/historico/planos/PLANO-REDUCAO-BUILD.md); falta o deploy provar |
+| **🚧 Deploy do Guara é manual** — push não publica; `imagem-guara.yml` e restart de serviço só com ordem do dono | pedido explícito do dono |
+| **Checkout principal com dado de outra sessão não commitado** (medido 17/12: 3 JSONs de dado e `.tmp-pdf/` fora dos commits desta sessão; `main` sincronizada) | sessão responsável commitar com pathspec explícito (§ 5.5) |
+| ~~Deploy falhando por contexto de build (442 MB > teto 256)~~ | ✅ imagem de 17/12 construída e publicada no Guara; heap do Node em 896 MB |
 | Neon em 94% storage | ⏳ app já no Heroku (08/10) — sobra **cancelar a conta Neon**, ação do dono |
 | HTML pré-renderizado sem dado no build | deploy novo com env de build (A1) |
 | Raiz do domínio com 403 | ✅ redirect 301 medido no ar (04/10) |
@@ -317,6 +323,22 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
   para "Porto Coris"; falta a tabela de apelidos para religar os polígonos.
 
 ## Entregas recentes
+
+**17/12/2026 — Site no Guara, vigia do site real e fontes rápidas:**
+
+- `.com.br` no Guara (`web-img-b1fb5b`, `meu-projeto-f177`), imagem reconstruída
+  com heap 896 MB; `/api/saude` responde 200 e o pod novo subiu sem restarts.
+- Vigia do site real (`.github/workflows/vigia-site.yml`, 15 em 15 min) sonda
+  `.com.br`, `/api/saude`, apex, Worker e `.tech`; alerta no Telegram na
+  transição e repete de hora em hora enquanto crítico.
+- `/status` e a cópia do GitHub Pages medem Guara, home-pc (`.tech`) e Worker;
+  o Azure saiu da lista.
+- LAI do INCRA: resposta registrada como insatisfatória em
+  `docs/06-fontes/LAI-PROTOCOLOS.json`; o prazo prorrogado venceu em 28/08 e
+  falta anotar o número do protocolo no Fala.BR e avaliar recurso (art. 15).
+- Coletas de 17/12: IBAMA, SIGBM, notícias dos desastres e biblioteca de
+  desastres atualizados; o vigia de coletores caiu de 11 atrasadas para
+  **7 atrasadas e 8 sem carimbo**.
 
 **02/11/2026 — Contraste da lista nativa de `<select>` nos temas escuros:**
 

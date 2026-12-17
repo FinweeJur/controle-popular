@@ -35,16 +35,16 @@
       "data_limite": "2026-08-18",
       "data_limite_prorrogado": "2026-08-28",
       "prorrogacao_concedida": true,
-      "nota_prorrogacao": "Prorrogacao de 10 dias (art. 11 par. 2o da Lei 12.527/2011) concedida pelo INCRA -- o prazo que vale agora e 2026-08-28. Informado pelo dev do projeto em 2026-08-20; a data exata da comunicacao do orgao nao foi anotada. O numero de protocolo continua desconhecido, e o aviso do validador sobre isso segue de proposito ate que alguem volte no Fala.BR e grave o numero.",
-      "situacao": "aguardando",
-      "resposta": null,
+      "nota_prorrogacao": "Prorrogacao de 10 dias (art. 11 par. 2o da Lei 12.527/2011) concedida pelo INCRA -- o prazo prorrogado venceu em 2026-08-28. Informado pelo dev do projeto em 2026-08-20; a data exata da comunicacao do orgao nao foi anotada. Em 17/12/2026 o dono informou que o orgao respondeu, mas a resposta foi insatisfatoria (registrada no campo 'resposta'). O numero de protocolo continua desconhecido, e o aviso do validador sobre isso segue de proposito ate que alguem volte no Fala.BR e grave o numero.",
+      "situacao": "respondido",
+      "resposta": "O INCRA respondeu, mas a resposta foi considerada insatisfatória pelo dono do projeto (informado em 17/12/2026). O prazo prorrogado (2026-08-28) venceu antes da resposta; avaliar recurso (art. 15 da Lei 12.527/2011) e anotar o número do protocolo no Fala.BR.",
       "documento_pedido": {
         "repositorio": "terras-devolutas",
         "caminho": "docs/PEDIDO-LAI-INCRA.md",
         "aviso": "arquivo local ao repositorio terras-devolutas (X:\\DevCoder\\terras-devolutas), nao existe em controle-popular"
       },
       "resumo": "Base geoespacial vetorial das terras devolutas arrecadadas sob gestao do INCRA (recorte MG, subsidiariamente Brasil) -- e o gabarito de validacao que falta ao metodo do projeto Terras Devolutas.",
-      "fonte_confirmacao": "terras-devolutas/TODO.md linha 644 ('ENVIADO em 29/07/2026') e linha 649-652 (prazo 18/08, protocolo nao anotado); terras-devolutas/docs/FONTES-DE-DADOS.md linha 567-568 e 644-652"
+      "fonte_confirmacao": "terras-devolutas/TODO.md linha 644 ('ENVIADO em 29/07/2026') e linha 649-652 (prazo 18/08, protocolo nao anotado); terras-devolutas/docs/FONTES-DE-DADOS.md linha 567-568 e 644-652; dono do projeto em 17/12/2026 (resposta insatisfatoria do orgao)"
     },
     {
       "id": "seapa-mg-terras-devolutas-2026",

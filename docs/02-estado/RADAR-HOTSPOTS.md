@@ -56,20 +56,24 @@ Depois de executar, atualize a fonte — não este radar sozinho.
 1. **Cinco fontes vermelhas eram acervo curado.** `mpmg-coerdoce`,
    `mpmg-nucard`, `dpmg-notas`, `vale-sigma-lithium` e `sinesp-vde` viraram
    `estatica` no registry; não são coletor agendado.
-2. **Restam 9 fontes atrasadas.** Duas diárias foram atualizadas em 18/10
-   (`sigbm-barragens` e `noticias-desastres`).
+2. **Restam 7 fontes atrasadas e 8 sem carimbo** (medido 17/12): IBAMA,
+   SIGBM, notícias dos desastres e biblioteca de desastres foram atualizados;
+   seguem fora do prazo `comunicabr-repasses`, `salic-rouanet`,
+   `congresso-mg-parlamentares`, `sirenejud-cnj`, `biblioteca-atis`,
+   `cge-decisoes-lai` e `vale-b3-cvm`.
 3. **97 das 100 páginas do topo ainda são parciais** na régua das oito
    qualidades.
 4. ~~Seis PRs do LinkMender abertos.~~ ✅ resolvido: PR #15 mesclado pelo bot
    (2.517 correções); #5–#8 e #14 fechados como superseded.
-5. **Guara bloqueado por cota.** Publicar é pelo Azure, e só com ordem do dono.
+5. **Publicação principal no Guara** (`web-img-b1fb5b`). Deploy é manual e
+   só com ordem do dono; o Azure foi desligado em 01/12.
 
 ## Corrigir agora
 
 | Hotspot | Por que agora (medido) | Comece por | Origem | Próxima ação |
 |---|---|---|---|---|
 | ~~5 coletores vermelhos fora da catraca~~ | ✅ resolvido em 18/10: os 5 eram acervo curado (`mpmg-coerdoce`, `mpmg-nucard`, `dpmg-notas`, `vale-sigma-lithium`, `sinesp-vde`) e viraram `estatica` no registry | `apps/web/lib/fontes/registry.ts` | [status](../relatorios-automacao/vigia-coletores-status.json) | — |
-| **Cota do Guara estourada** | 09/10: serviço `stopped`, `crash_loop`, deploy recusado | plano Azure: `gh workflow run azure-mirror.yml --ref main` | [ESTADO, Bloco A](ESTADO.md#bloco-a--fazer-agora), [AGENTS §5.7.1](/AGENTS.md) | não tentar `guara deploy`; publicar só com ordem |
+| **Deploy do Guara é manual** | 17/12: `web-img-b1fb5b` running/healthy; push não publica | `gh workflow run imagem-guara.yml` / `guara services restart -p meu-projeto-f177 -s web-img-b1fb5b` | [ESTADO, No ar](ESTADO.md#no-ar-agora) | só com ordem do dono; revalidar SEO e links após deploy |
 | ~~LinkMender com 6 PRs parados~~ | ✅ 18/10: PR #15 mesclado pelo bot (2.517 correções); #5–#8 e #14 fechados como superseded | — | [PLANO-LINKMENDER](/docs/historico/planos/PLANO-LINKMENDER-E-ESCADA-18-10.md) | rotina noturna deve partir da main atual |
 | **Rota `/ambiental/contratos` não existe** | 14/10: auditada como “página inexistente” no top 100 | `apps/web/app/ambiental/` | [padrão de página](../relatorios-automacao/padrao-pagina-2026-10-14.md) | criar a rota ou remover o link do índice |
 | **`/funcaosocialterra/mapa` fora da régua** | 14/10: faltam 5 itens (seções, índice, relacionados, gráfico, fonte) | `apps/web/app/funcaosocialterra/mapa/page.tsx` | [padrão de página](../relatorios-automacao/padrao-pagina-2026-10-14.md) | aplicar o checklist do [PADRAO-PAGINA-WIKI](../03-desenvolvimento/PADRAO-PAGINA-WIKI.md) |
@@ -80,9 +84,9 @@ Depois de executar, atualize a fonte — não este radar sozinho.
 
 | Hotspot | Por que agora (medido) | Comece por | Origem | Próxima ação |
 |---|---|---|---|---|
-| ~~3 fontes diárias atrasadas~~ | ✅ 2 atualizadas em 18/10: `sigbm-barragens` (318 em MG) e `noticias-desastres` (4 itens/30d). Falta `vale-b3-cvm` (49d) | `apps/web/scripts/coletar-vale3-cotacoes.mts` | [status](../relatorios-automacao/vigia-coletores-status.json) | rodar VALE3 quando houver banda |
+| ~~3 fontes diárias atrasadas~~ | ✅ `sigbm-barragens` (318 em MG) e `noticias-desastres` (115 itens) atualizados em 17/12; falta `vale-b3-cvm` (109d) | `apps/web/scripts/coletar-vale3-cotacoes.mts` | [status](../relatorios-automacao/vigia-coletores-status.json) | rodar VALE3 quando houver banda |
 | **`sigmine-anm` sem carimbo e diária** | 18/10: fonte diária, `carimbo: null` | `apps/web/public/terras/globo/dados/camadas/sigmine-operacao.geojson` | [status](../relatorios-automacao/vigia-coletores-status.json) | instrumentar `geradoEm` ou declarar a fonte como estática |
-| **9 fontes atrasadas no total** | 18/10 após a rodada: 18 → 9 (5 viraram estáticas, 2 diárias atualizadas, 2 estáticas) | `npx tsx scripts/vigia-coletores.mts` | [PLANO-DATA-DO-DADO](/docs/historico/planos/PLANO-DATA-DO-DADO.md) | escolher por frequência, não por ordem alfabética |
+| **7 fontes atrasadas + 8 sem carimbo** | 17/12: 11 → 7 atrasadas e 8 sem carimbo; `ibama-licencas-sancoes`, `sigbm-barragens`, `noticias-desastres` e `biblioteca-desastres` voltaram ao trilho | `npx tsx scripts/vigia-coletores.mts` | [PLANO-DATA-DO-DADO](/docs/historico/planos/PLANO-DATA-DO-DADO.md) | atacar as longas (`salic-rouanet`, `comunicabr-repasses`, `biblioteca-atis`) e decidir as bloqueadas |
 | **205 links EIA/RIMA mortos** | 18/10: 740 ok, 205 `404`, 22 DNS, 20 bloqueados, 17 instáveis, 12 sem checagem | `etl/betim/scripts/gerar-ambiental-estudos.py --comparar` | [PENDENCIAS-AMBIENTAL](/docs/historico/planos/PENDENCIAS-AMBIENTAL-18-10.md) | sondar `file/d/<id>/view`; atualizar selo e link |
 | **Outorgas sem município** | 18/10: a grade pública só expõe a regional (URGA) | `scripts/etl/outorgas/coletar-outorgas-mg.mts` | [PENDENCIAS-AMBIENTAL](/docs/historico/planos/PENDENCIAS-AMBIENTAL-18-10.md) | decidir: escopo regional ou export com CSRF |
 | **PDFs da CNDH bloqueados** | 15/10: link aponta para a página do MDH, não para o PDF | `apps/web/data/relatorios-direitos-humanos.json` | [ESTADO, B10](ESTADO.md#bloco-b--destravadas-aguardando-ordem) | buscar o PDF depois do defeso eleitoral |
