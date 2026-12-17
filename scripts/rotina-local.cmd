@@ -28,6 +28,15 @@ rem Neon continua recusada, mesmo com esta linha ligada. Tirar esta linha
 rem devolve o comportamento antigo: nada de host remoto, nem o RDS.
 set "PERMITIR_BANCO_REMOTO=1"
 
+rem O ETL le 127.0.0.1:15432 (proxy do Postgres do Guara, projeto
+rem meu-projeto-f177 / service postgres-cb61f5). Sem proxy o ETL inteiro
+rem morre em ConnectionTimeout; sobe aqui de forma idempotente.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0start-proxy.ps1"
+if errorlevel 1 (
+  echo [rotina-local.cmd] FALHA: proxy 15432 nao subiu. 1>&2
+  exit /b 1
+)
+
 set "NODE_BIN=%LOCALAPPDATA%\hermes\node"
 if exist "%NODE_BIN%\node.exe" set "PATH=%NODE_BIN%;%PATH%"
 where npx >nul 2>nul

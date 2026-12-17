@@ -1,0 +1,68 @@
+# Vigia do site real — mede o domínio que o cidadão usa a cada 15 minutos.
+#
+# POR QUE EXISTE: em 15/12/2026 o serviço web-img-b1fb5b no Guara parou por
+# OOM (evicted_storage) e www.controlepopular.com.br ficou em 503 por ~26 h
+# sem alerta. O canario-limites olha cota/Worker e o canario-cp-web olhava o
+# Azure (morto em 01/12/2026); nenhum olhava o domínio principal.
+#
+# O QUE FAZ: `.github/scripts/vigia_site.py` sonda www (.com.br), /api/saude,
+# apex, Worker e .tech, e confere o estado de `web-img-b1fb5b` no Guara via
+# CLI. Alerta no Telegram na transição (caiu/voltou) e de hora em hora
+# enquanto o crítico durar. Avisos (.tech/home-pc, apex, Worker) aparecem na
+# mensagem mas não paginam.
+#
+# ESTADO: o cache `.vigia-site-state.json` guarda a última medição para
+# detectar a transição entre execuções.
+
+name: Vigia do site real
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      resumo:
+        description: "Enviar resumo no Telegram mesmo se tudo estiver verde"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vigia-site
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GUARA_API_KEY: ${{ secrets.GUARA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Restaurar estado da última medição
+        uses: actions/cache/restore@v4
+        with:
+          path: .vigia-site-state.json
+          key: vigia-site-${{ github.run_id }}
+          restore-keys: |
+            vigia-site-
+
+      - name: Sondar site, Guara e avisos
+        env:
+          RESUMO: ${{ github.event_name == 'workflow_dispatch' && inputs.resumo && '--resumo' || '' }}
+        run: python .github/scripts/vigia_site.py $RESUMO
+
+      - name: Salvar estado
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .vigia-site-state.json
+          key: vigia-site-${{ github.run_id }}

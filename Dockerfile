@@ -157,4 +157,8 @@ EXPOSE 3000
 # NODE_OPTIONS (nome reservado) e o ENV do Dockerfile some no runtime.
 # Medido em 07/12/2026: com 192 MB o app morria em "JavaScript heap out of
 # memory" (~210 MB) ao renderizar página pesada; 384 MB cabe em 512 MiB.
-CMD ["node", "--max-old-space-size=384", "apps/web/server.js"]
+# 17/12/2026: 384 MB caiu duas vezes no web-img-b1fb5b (1536 MiB no Guara)
+# com "Allocation failed - JavaScript heap out of memory" (~285 MB de old
+# space sob GC em last resort). 896 MB deixa folga para o runtime e cabe em
+# 1536 MiB.
+CMD ["node", "--max-old-space-size=896", "apps/web/server.js"]

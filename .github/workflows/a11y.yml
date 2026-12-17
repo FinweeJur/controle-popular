@@ -29,6 +29,20 @@ jobs:
       - name: Instalar o axe-core CLI
         run: npm install --no-save @axe-core/cli
 
+      # 15/12/2026: o ChromeDriver do runner so falava com Chrome 154 e o
+      # navegador instalado era 158 -> "session not created". Baixamos um par
+      # Chrome + ChromeDriver sincronizados (chrome@stable / chromedriver@stable)
+      # e apontamos o axe para eles. Sem isso o job fica vermelho para sempre.
+      - name: Baixar Chrome e ChromeDriver sincronizados
+        run: |
+          set -euo pipefail
+          npx --yes @puppeteer/browsers install chrome@stable --path "$RUNNER_TEMP/browsers"
+          npx --yes @puppeteer/browsers install chromedriver@stable --path "$RUNNER_TEMP/browsers"
+          CHROME="$(find "$RUNNER_TEMP/browsers" -type f -name chrome | head -1)"
+          DRIVER="$(find "$RUNNER_TEMP/browsers" -type f -name chromedriver | head -1)"
+          echo "CHROME=$CHROME" >> "$GITHUB_ENV"
+          echo "DRIVER=$DRIVER" >> "$GITHUB_ENV"
+
       - name: Rodar o axe nas paginas principais
         run: |
           set -u
@@ -41,7 +55,7 @@ jobs:
             "https://www.controlepopular.com.br/acessibilidade"
           do
             echo "=== $url ==="
-            if ! npx axe "$url" --chrome-path "$(which google-chrome || which chrome || which chromium)" --exit; then
+            if ! npx axe "$url" --chrome-path "$CHROME" --chromedriver-path "$DRIVER" --exit; then
               falhou=1
             fi
           done

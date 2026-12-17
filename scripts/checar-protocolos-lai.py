@@ -45,7 +45,7 @@ import json
 import pathlib
 import sys
 
-CAMINHO_PADRAO = pathlib.Path(__file__).resolve().parent.parent / "docs" / "LAI-PROTOCOLOS.json"
+CAMINHO_PADRAO = pathlib.Path(__file__).resolve().parent.parent / "docs" / "06-fontes" / "LAI-PROTOCOLOS.json"
 
 SITUACOES_VALIDAS = {"nao_enviado", "aguardando", "respondido", "negado", "em_recurso"}
 PROTOCOLO_STATUS_VALIDOS = {"confirmado", "desconhecido", "nao_aplicavel"}
@@ -131,7 +131,7 @@ def checar_prazo(pedido: dict, hoje: datetime.date, erros: list[str], avisos: li
         erros.append(
             f"{pedido_id} ({pedido.get('orgao')}): prazo vencido ha {dias} dia(s) "
             f"(teto {teto.isoformat()}) e a situacao ainda e 'aguardando'. "
-            f"Atualize docs/LAI-PROTOCOLOS.json: virou 'respondido', 'negado' ou "
+            f"Atualize docs/06-fontes/LAI-PROTOCOLOS.json: virou 'respondido', 'negado' ou "
             f"'em_recurso'?"
         )
     elif pedido.get("protocolo_status") == "desconhecido":

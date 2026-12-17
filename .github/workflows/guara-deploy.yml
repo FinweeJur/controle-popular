@@ -74,32 +74,32 @@ jobs:
         run: python scripts/checar-dado-pessoal-em-dado.py
 
   deploy:
-    name: Disparar Deploy Guara Cloud (manual)
+    name: Reiniciar servico de producao no Guara Cloud (manual)
     needs: testar
     # Só em disparo manual: em push o deploy queima cota (OPERACAO.md §0).
+    # A imagem é construída em `.github/workflows/imagem-guara.yml`
+    # (workflow_dispatch) e vai para ghcr.io/finweejur/controle-popular:latest.
+    # Aqui só reiniciamos o serviço de imagem para o cluster puxar a tag nova
+    # (07/12/2026: o projeto `controle-popular` antigo não existe mais).
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Disparar Deploy via Guara CLI
+      - name: Reiniciar servico via Guara CLI
         env:
           GUARA_API_KEY: ${{ secrets.GUARA_API_KEY }}
-          # Slug do projeto (guara projects list). Pode ser sobrescrito pela
-          # variável de repositório GUARA_PROJECT se o projeto mudar de nome.
+          # Slug atuais: projeto meu-projeto-f177, service web-img-b1fb5b.
+          # Variáveis de repositório GUARA_PROJECT/GUARA_SERVICE sobrescrevem.
           GUARA_PROJECT: ${{ vars.GUARA_PROJECT }}
-          # O CLI novo exige o servico: sem --service ele falha com
-          # "No service specified" (medido 09/12/2026, run 48366481863).
           GUARA_SERVICE: ${{ vars.GUARA_SERVICE }}
         run: |
           if [ -n "$GUARA_API_KEY" ]; then
             echo "Instalando Guara CLI..."
-            npm install -g @guaracloud/cli
-            # O CLI 0.3.0 não acha o projeto sozinho no runner (sem guara link):
-            # sem --project ele falha com "No project specified" (medido 28/09).
-            PROJECT="${GUARA_PROJECT:-controle-popular}"
-            SERVICE="${GUARA_SERVICE:-controle-popular-web-0b4895}"
-            echo "Disparando deploy do projeto $PROJECT, servico $SERVICE, branch main..."
-            guara deploy --project "$PROJECT" --service "$SERVICE" --branch main --yes
-            echo "Deploy disparado com sucesso."
+            npm install -g @guaracloud/cli@0.3.9
+            PROJECT="${GUARA_PROJECT:-meu-projeto-f177}"
+            SERVICE="${GUARA_SERVICE:-web-img-b1fb5b}"
+            echo "Reiniciando servico $SERVICE do projeto $PROJECT..."
+            guara services restart --project "$PROJECT" --service "$SERVICE" --yes
+            echo "Restart disparado com sucesso."
           else
             echo "GUARA_API_KEY não configurado nos secrets do repositório."
             echo "Configure: gh secret set GUARA_API_KEY"

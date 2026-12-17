@@ -16,8 +16,8 @@ Remove-Item $log, $err -Force -ErrorAction SilentlyContinue
 $p = Start-Process -FilePath "node" -ArgumentList @(
   'C:\nodejs\node_modules\@guaracloud\cli\bin\run.js',
   'proxy',
-  '--project', 'controle-popular',
-  '--service', 'cp-postgres-597bd0',
+  '--project', 'meu-projeto-f177',
+  '--service', 'postgres-cb61f5',
   '--local-port', '15432'
 ) -WindowStyle Hidden -RedirectStandardOutput $log -RedirectStandardError $err -PassThru
 

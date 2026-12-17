@@ -37,12 +37,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "docs/LAI-PROTOCOLOS.json"
+      - "docs/06-fontes/LAI-PROTOCOLOS.json"
       - "scripts/checar-protocolos-lai.py"
       - ".github/workflows/prazos-lai.yml"
   pull_request:
     paths:
-      - "docs/LAI-PROTOCOLOS.json"
+      - "docs/06-fontes/LAI-PROTOCOLOS.json"
       - "scripts/checar-protocolos-lai.py"
 
 jobs:

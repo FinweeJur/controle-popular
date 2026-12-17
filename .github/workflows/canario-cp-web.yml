@@ -13,11 +13,15 @@
 # ROLLBACK (manual): o relatorio de falha traz o comando pronto. O workflow
 # NAO mexe no trafego sozinho para nao derrubar producao por um falso positivo.
 
+# O Azure foi desligado em 01/12/2026 (creditos encerrados) e a revisao
+# `cp-web--canario` nao existe mais. O cron de 30 min saiu em 17/12/2026
+# para o workflow nao rodar para sempre em silencio dizendo "tudo ok".
+# A vigilancia do site real agora e o `vigia-site.yml` (www/.com.br,
+# /api/saude, Guara, apex, Worker e .tech).
+
 name: Canario cp-web (Telegram)
 
 on:
-  schedule:
-    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
