@@ -35,7 +35,12 @@ Aqui vai ponteiro, não cópia. Mudou algo? Atualize aqui no mesmo commit.
 `.com.br` roda no container `web-img-b1fb5b` (projeto `meu-projeto-f177`,
 imagem `ghcr.io/finweejur/controle-popular:latest`), no ar desde 17/12 00:57
 UTC depois de ~26 h de 503 por OOM do processo Node (heap 384 MB; corrigido
-para 896 MB no `Dockerfile`).
+para 896 MB no `Dockerfile`). Em 17/12 a imagem foi reconstruída (13:59 UTC,
+commit `811a7404`) com os fixes do Seu Nonô, acessibilidade e biblioteca; o
+pod novo está no ar desde 14:17 UTC (448 MiB, 0 restarts) depois de o Guara
+reciclar pods com `evicted_storage`. GLM grátis está em 1º na cascata
+(`ZAI_API_KEY`); no teste ele respondeu HTTP 429 (sobrecarga) e o fallback
+foi ao DeepSeek.
 
 | Papel | Modo | Estado |
 |---|---|---|
@@ -282,6 +287,7 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
 | **🚧 Deploy do Guara é manual** — push não publica; `imagem-guara.yml` e restart de serviço só com ordem do dono | pedido explícito do dono |
 | **Checkout principal com dado de outra sessão não commitado** (medido 17/12: 3 JSONs de dado e `.tmp-pdf/` fora dos commits desta sessão; `main` sincronizada) | sessão responsável commitar com pathspec explícito (§ 5.5) |
 | **🚧 Maritaca (Sabiazinho-4) sem créditos ativos** (medido 17/12: `you need have active credits to use MariTalk via API`) | dono recarregar os créditos ou seguir com o DeepSeek; a cascata já cai para o DeepSeek |
+| **🚧 Secret `GUARA_API_KEY` do GitHub inválido/revogado** (medido 17/12: `guara-deploy.yml` falhou em `Authentication failed`) | dono atualizar o secret no GitHub; o deploy de 17/12 foi feito pela CLI local autenticada |
 | ~~Deploy falhando por contexto de build (442 MB > teto 256)~~ | ✅ imagem de 17/12 construída e publicada no Guara; heap do Node em 896 MB |
 | Neon em 94% storage | ⏳ app já no Heroku (08/10) — sobra **cancelar a conta Neon**, ação do dono |
 | HTML pré-renderizado sem dado no build | deploy novo com env de build (A1) |
@@ -346,7 +352,16 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
   eixos atuais (painel, Rio Doce, Justiça, Cidades, barragens, lítio,
   Congresso, LAI), todos conferidos no modo lexical com score >= 0,69.
 - Testes: `lib/assistente/embeddings` 83 passando (7 de rede pulados sem
-  chave), `tsc` e `eslint`; falta o deploy manual no Guara para publicar.
+  chave), `tsc`, `eslint` e CI verdes (CodeScene e Guara CI).
+- Publicado no Guara em 17/12: imagem de 13:59 UTC (`811a7404`) e restart
+  pela CLI local; `guara-deploy.yml` falhou no secret `GUARA_API_KEY` inválido.
+  Depois de reciclagens com `evicted_storage`, pod estável desde 14:17 UTC
+  (0 restarts, ~448 MiB); home com os 8 chips novos e `/api/chatbot` 200.
+- GLM free em 1º com `ZAI_API_KEY` (copiada sem exibição); ele respondeu
+  HTTP 429 (sobrecarga) e o fallback foi ao DeepSeek, como desenhado.
+- `responderComRag` refatorado (`75ca8a36`) para o CodeScene do CI; a
+  biblioteca de desastres recuperou 935 micro-resumos e o agregador passou a
+  chamar o script (`6af02a13`).
 
 **17/12/2026 — Site no Guara, vigia do site real e fontes rápidas:**
 
