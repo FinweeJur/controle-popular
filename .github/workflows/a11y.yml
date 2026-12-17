@@ -55,7 +55,9 @@ jobs:
             "https://www.controlepopular.com.br/acessibilidade"
           do
             echo "=== $url ==="
-            if ! npx axe "$url" --chrome-path "$CHROME" --chromedriver-path "$DRIVER" --exit; then
+            # Sem --no-sandbox o Chrome baixado morre ao abrir no runner (AppArmor
+            # do Ubuntu 24.04 bloqueia user namespaces para binario fora de perfil).
+            if ! npx axe "$url" --chrome-path "$CHROME" --chromedriver-path "$DRIVER" --chrome-options "no-sandbox,disable-dev-shm-usage" --exit; then
               falhou=1
             fi
           done
