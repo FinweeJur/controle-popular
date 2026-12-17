@@ -11,40 +11,16 @@
  * Regras e decisões:
  * - Badge atualizado para 'IA Cidadã Popular · RAG' com ícone Sparkles.
  * - Dispara evento customizado 'abrir-seu-nono' para acionar o widget global.
+ * - Os chips vêm de `PERGUNTAS_HOME` (`lib/seu-nono/perguntas-ia.ts`), fonte
+ *   única com as perguntas da home — regeneradas em 17/12/2026 para cobrir os
+ *   eixos atuais e conferidas contra o acervo em modo lexical.
  */
 
 import { useState } from "react";
 import Link from "next/link";
 import { MessageSquare, Sparkles, ArrowRight, CornerDownLeft } from "lucide-react";
 import BotaoBrilho from "@/app/components/react-bits/BotaoBrilho";
-
-const PERGUNTAS_RAPIDAS = [
-  {
-    rotulo: "Soma dos R$ 251 bi",
-    pergunta: "De onde vêm os R$ 251 bilhões monitorados no painel do portal?",
-    icone: "💰",
-  },
-  {
-    rotulo: "Acordo de Mariana (R$ 171 bi)",
-    pergunta: "Como funciona a repactuação do Rio Doce de R$ 171 bi e o repasse para MG?",
-    icone: "🌊",
-  },
-  {
-    rotulo: "Orçamento TJMG, MPMG e DPMG",
-    pergunta: "Qual o orçamento anual do TJMG, MPMG e DPMG e a disparidade entre eles?",
-    icone: "⚖️",
-  },
-  {
-    rotulo: "Contratos da minha cidade",
-    pergunta: "Como pesquisar contratos e licitações de prefeituras no portal?",
-    icone: "🏛️",
-  },
-  {
-    rotulo: "Barragens a montante",
-    pergunta: "Quantas barragens a montante continuam em nível 3 de emergência em MG?",
-    icone: "⚠️",
-  },
-];
+import { PERGUNTAS_HOME } from "@/lib/seu-nono/perguntas-ia";
 
 export default function CartaoChatbotHome() {
   const [texto, setTexto] = useState("");
@@ -142,7 +118,7 @@ export default function CartaoChatbotHome() {
           <span>Consultas populares prontas para disparar:</span>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {PERGUNTAS_RAPIDAS.map((item) => (
+          {PERGUNTAS_HOME.map((item) => (
             <BotaoBrilho key={item.rotulo} raio={8} forca={0.16} afastamento={26}>
               <button
                 type="button"

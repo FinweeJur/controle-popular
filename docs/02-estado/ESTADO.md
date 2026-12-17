@@ -281,6 +281,7 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
 | **⛔ Integração de PR do CodeScene não ligada** — os arquivos estão no repo, o painel é que não está ligado | clique do dono em codescene.io → projeto 85760 |
 | **🚧 Deploy do Guara é manual** — push não publica; `imagem-guara.yml` e restart de serviço só com ordem do dono | pedido explícito do dono |
 | **Checkout principal com dado de outra sessão não commitado** (medido 17/12: 3 JSONs de dado e `.tmp-pdf/` fora dos commits desta sessão; `main` sincronizada) | sessão responsável commitar com pathspec explícito (§ 5.5) |
+| **🚧 Maritaca (Sabiazinho-4) sem créditos ativos** (medido 17/12: `you need have active credits to use MariTalk via API`) | dono recarregar os créditos ou seguir com o DeepSeek; a cascata já cai para o DeepSeek |
 | ~~Deploy falhando por contexto de build (442 MB > teto 256)~~ | ✅ imagem de 17/12 construída e publicada no Guara; heap do Node em 896 MB |
 | Neon em 94% storage | ⏳ app já no Heroku (08/10) — sobra **cancelar a conta Neon**, ação do dono |
 | HTML pré-renderizado sem dado no build | deploy novo com env de build (A1) |
@@ -323,6 +324,29 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
   para "Porto Coris"; falta a tabela de apelidos para religar os polígonos.
 
 ## Entregas recentes
+
+**17/12/2026 — Seu Nonô: resposta genérica corrigida e chips regenerados (aguarda deploy):**
+
+- Diagnóstico em produção (logs do Guara): a busca gastava 8 s tentando
+  vetorizar o acervo inteiro (`indexarAcervo`, 121 lotes) porque
+  `acervo-embeddings.json` (`nomic-embed-text`, 5.760 peças) não batia com a
+  chave remota (`BAAI/bge-m3`) nem com as 5.771 peças atuais. A geração
+  recebia só ~6 s, o DeepSeek estourava e o endpoint devolvia "Não consegui
+  gerar o texto agora".
+- O índice documental de 44 MB (`trechos.json`, ~21,5 mil trechos) aquecia
+  60 s após o 1º pedido, levava o pod de 1,5 GiB a ~1,3 GiB e o container
+  reiniciava (OOM, `restarts 1`). Ficou desligado por padrão;
+  `CHATBOT_DOCUMENTOS=1` religa onde há folga de memória.
+- `rag.ts`: vetores pré-calculados aceitam cobertura parcial (peça nova =
+  léxico); nunca vetoriza o acervo dentro do request; a geração recebe prazo
+  absoluto e a 1ª resposta não se perde se a re-tentativa de citação falhar.
+- `geracao.ts`: cada provedor respeita a fatia que sobrou do prazo; a
+  Maritaca sem créditos falha rápido e o DeepSeek ainda tem tempo.
+- `PERGUNTAS_HOME` (`lib/seu-nono/perguntas-ia.ts`): 8 chips cobrindo os
+  eixos atuais (painel, Rio Doce, Justiça, Cidades, barragens, lítio,
+  Congresso, LAI), todos conferidos no modo lexical com score >= 0,69.
+- Testes: `lib/assistente/embeddings` 83 passando (7 de rede pulados sem
+  chave), `tsc` e `eslint`; falta o deploy manual no Guara para publicar.
 
 **17/12/2026 — Site no Guara, vigia do site real e fontes rápidas:**
 

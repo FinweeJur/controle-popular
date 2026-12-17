@@ -12,6 +12,7 @@ import { describe, it, expect, beforeAll } from "vitest";
 import { responderComRag, esquecerIndiceAcervo, buscarNoAcervo } from "./rag";
 import { gerarRespostaRag, gerarRespostaApi } from "./geracao";
 import { temChaveRemota } from "./provedores";
+import { PERGUNTAS_HOME } from "../../seu-nono/perguntas-ia";
 
 describe("responderComRag -- integracao com provedor remoto", () => {
   let disponivel = false;
@@ -185,6 +186,21 @@ describe("buscarNoAcervo -- ranking e 5 perguntas fixas da Home Page", () => {
     expect(melhores.length).toBeGreaterThan(0);
     expect(melhores.some((m) => m.fonte.id === "macro:pesquisa-contratos-prefeituras")).toBe(true);
     expect(melhores[0].score).toBeGreaterThanOrEqual(0.3);
+  });
+
+  it("todas as perguntas dos chips da home têm fonte relevante no modo lexical", async () => {
+    for (const item of PERGUNTAS_HOME) {
+      const { melhores, abstem } = await buscarNoAcervo(
+        item.pergunta,
+        3,
+        undefined,
+        undefined,
+        { soLexical: true }
+      );
+      expect(abstem, `abstém em: ${item.pergunta}`).toBe(false);
+      expect(melhores.length, `sem fonte em: ${item.pergunta}`).toBeGreaterThan(0);
+      expect(melhores[0].score, `score baixo em: ${item.pergunta}`).toBeGreaterThanOrEqual(0.45);
+    }
   });
 
   it("recupera as barragens a montante e estruturas em nível 3 de emergência com score alto e sem abstenção", async () => {

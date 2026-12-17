@@ -47,7 +47,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { montarAcervo, frenteDaRota, type AcervoFonte } from "../acervo";
 import { verificarCitacao, rotuloVerificacao } from "../verificador-citacao";
-import { temChaveEmbed, vetorizarRemoto, vetorizarLoteRemoto, EMBED_MODEL_PADRAO } from "./remoto";
+import { temChaveEmbed, vetorizarRemoto, EMBED_MODEL_PADRAO } from "./remoto";
 import { similaridadeCosseno, similaridadeLexical, tokensDe } from "./similaridade";
 import { gerarRespostaRag, type RespostaRag, type FonteRag } from "./geracao";
 import { buscarDocumentos, indiceDocumentosPronto, aquecerIndiceDocumentos } from "../documentos-rag/carregar";
@@ -175,8 +175,17 @@ function modeloEmbedAtual(): string {
 
 /**
  * Carrega os vetores do arquivo, se ele existir e for do MESMO modelo.
- * Modelo diferente = `null`, e a indexação volta a vetorizar: comparar vetores
- * de espaços diferentes daria similaridade sem sentido.
+ *
+ * Modelo diferente = `null`: comparar vetores de espaços diferentes daria
+ * similaridade sem sentido. Cobertura PARCIAL, porém, é aceita: peça sem
+ * vetor no arquivo fica com `[]` e é pontuada só pelo léxico.
+ *
+ * 17/12/2026 — por que a cobertura parcial passou a valer: o acervo cresceu
+ * para 5.771 peças e o arquivo tinha 5.760 (19 `contexto:*` novas). O `return
+ * null` inteiro jogava fora os 5.760 vetores e `indexarAcervo()` disparava
+ * 121 lotes de embeddings remotos DENTRO da primeira pergunta. Em produção,
+ * a busca estourava os 8 s, caía no léxico com o orçamento queimado e a
+ * geração recebia ~6 s — devolvendo "Não consegui gerar o texto agora".
  */
 function vetoresPrecalculados(fontes: AcervoFonte[], modelo: string): number[][] | null {
   if (!existsSync(CAMINHO_EMBED)) return null;
@@ -189,7 +198,10 @@ function vetoresPrecalculados(fontes: AcervoFonte[], modelo: string): number[][]
     const vetores: number[][] = [];
     for (const fonte of fontes) {
       const codificado = bruto.pecas[fonte.id];
-      if (!codificado) return null;
+      if (!codificado) {
+        vetores.push([]);
+        continue;
+      }
       const bytes = Buffer.from(codificado, "base64");
       const vetor = new Array<number>(bytes.length);
       for (let i = 0; i < bytes.length; i += 1) vetor[i] = (bytes[i] - 128) / 127;
@@ -200,14 +212,6 @@ function vetoresPrecalculados(fontes: AcervoFonte[], modelo: string): number[][]
     return null;
   }
 }
-
-/** Tamanho de lote ao vetorizar o acervo: 120 textos de uma vez estourou o
- *  timeout de 30 s do Ollama (medido em 31/08); em lotes de 48 cada chamada
- *  cabe no tempo e o modelo vai esquentando. Número divisível, para o lote
- *  não sobrar quase vazio. */
-const LOTE_EMBED = 48;
-/** Timeout generoso de indexação: modelo frio + vários lotes. */
-const TIMEOUT_INDEXACAO_MS = 180_000;
 
 /** Só para teste: esquece o índice entre casos (mesmo padrão de documentos.ts). */
 export function esquecerIndiceAcervo(): void {
@@ -227,34 +231,6 @@ async function vetorizarTexto(texto: string, timeoutMs?: number): Promise<number
   return vetorizarRemoto(texto, { timeoutMs });
 }
 
-/** Mesma escolha para lote (indexação do acervo). */
-async function vetorizarTextos(textos: string[], timeoutMs?: number): Promise<number[][]> {
-  if (!temChaveEmbed()) {
-    throw new Error("Sem EMBED_API_KEY: indexação vetorial indisponível");
-  }
-  return vetorizarLoteRemoto(textos, { timeoutMs });
-}
-
-async function indexarAcervo(): Promise<IndiceAcervo> {
-  if (indiceEmMemoria) return indiceEmMemoria;
-  const fontes = montarAcervo();
-  const precalculado = vetoresPrecalculados(fontes, modeloEmbedAtual());
-  if (precalculado) {
-    indiceEmMemoria = { fontes, vetores: precalculado, pesoToken: construirPesoToken(fontes) };
-    return indiceEmMemoria;
-  }
-  const textos = fontes.map((f) => f.texto);
-  const vetores: number[][] = [];
-  for (let i = 0; i < textos.length; i += LOTE_EMBED) {
-    const lote = textos.slice(i, i + LOTE_EMBED);
-    // ORDEM preservada por lote — contrato da API OpenAI-compat; concatenar
-    // por lote mantém o índice alinhado às fontes.
-    vetores.push(...(await vetorizarTextos(lote, TIMEOUT_INDEXACAO_MS)));
-  }
-  indiceEmMemoria = { fontes, vetores, pesoToken: construirPesoToken(fontes) };
-  return indiceEmMemoria;
-}
-
 /** Índice só-lexical, em cache: `montarAcervo()` custa CPU e não muda entre
  *  requisições. É o caminho padrão quando não há `EMBED_API_KEY` e também o
  *  plano B quando a vetorização estoura o orçamento. */
@@ -272,19 +248,27 @@ function indiceLexical(): IndiceAcervo {
 }
 
 /**
- * Índice para a busca: vetorial quando há `EMBED_API_KEY`, lexical em todo o
- * resto (sem chave, erro ou modelo que não bate). O score no modo lexical
- * usa só o Jaccard, na mesma escala 0–1, então o limiar de abstenção segue
- * valendo — nenhum dado é inventado, e o leitor vê as fontes mesmo assim.
+ * Índice para a busca: usa os vetores PRÉ-CALCULADOS quando o arquivo bate
+ * com o modelo de embedding em uso; fora disso, busca LEXICAL.
+ *
+ * 17/12/2026 — NUNCA vetorizar o acervo inteiro dentro de uma requisição.
+ * Com `EMBED_API_KEY` configurada e o arquivo em `nomic-embed-text` (modelo
+ * local) contra `BAAI/bge-m3` (remoto), o código antigo chamava
+ * `indexarAcervo()`: 121 lotes de embeddings na primeira pergunta, busca
+ * estourando 8 s, ~6 s restantes para a geração e pod chegando a 1,3 GiB.
+ * Quem quiser vetorizar o acervo usa o script de geração, fora do request.
  */
-async function indiceOuLexical(): Promise<{ indice: IndiceAcervo; soLexical: boolean }> {
+function indiceParaBusca(): { indice: IndiceAcervo; soLexical: boolean } {
   if (indiceEmMemoria) return { indice: indiceEmMemoria, soLexical: false };
-  if (!temChaveEmbed()) return { indice: indiceLexical(), soLexical: true };
-  try {
-    return { indice: await indexarAcervo(), soLexical: false };
-  } catch {
-    return { indice: indiceLexical(), soLexical: true };
-  }
+  const lexical = indiceLexical();
+  const precalculado = vetoresPrecalculados(lexical.fontes, modeloEmbedAtual());
+  if (!precalculado) return { indice: lexical, soLexical: true };
+  indiceEmMemoria = {
+    fontes: lexical.fontes,
+    vetores: precalculado,
+    pesoToken: lexical.pesoToken,
+  };
+  return { indice: indiceEmMemoria, soLexical: false };
 }
 
 function scoreHibrido(cosseno: number, lexical: number): number {
@@ -354,7 +338,11 @@ function pontuarFonte(
   vetorFonte: number[],
   ctx: ContextoPontuacao
 ): ResultadoBusca {
-  const cosseno = ctx.soLexical
+  // Peça sem vetor (arquivo pré-calculado incompleto): cosseno 0, mantém a
+  // MESMA escala híbrida das demais (0,6·cos + 0,4·lex). Só-lexical de
+  // verdade usa o score lexical puro, com limiar próprio.
+  const semVetor = vetorFonte.length === 0 || ctx.vetorPergunta.length === 0;
+  const cosseno = ctx.soLexical || semVetor
     ? 0
     : similaridadeCosseno(ctx.vetorPergunta, vetorFonte);
   const bruto = similaridadeLexical(
@@ -394,7 +382,7 @@ export async function buscarNoAcervo(
 ): Promise<{ melhores: ResultadoBusca[]; abstem: boolean }> {
   const base = opcoesBusca.soLexical
     ? { indice: indiceLexical(), soLexical: true }
-    : await indiceOuLexical();
+    : indiceParaBusca();
   const { indice } = base;
   let soLexical = base.soLexical;
 
@@ -462,28 +450,50 @@ function converterDocumento(resultado: ResultadoDocumento, posicao: number): Fon
  * re-tentativa com instrução mais estrita (o verificador nunca é portão
  * duro para números — só para citação para lugar nenhum).
  */
+interface OpcoesVerificacao {
+  modeloChat?: string;
+  timeoutMs?: number;
+  /** Prazo absoluto (epoch ms) do pipeline inteiro. */
+  prazoEm?: number;
+}
+
 async function gerarComVerificacao(
   pergunta: string,
   fontes: FonteRag[],
-  modeloChat?: string,
-  timeoutMs?: number
+  opcoes: OpcoesVerificacao = {}
 ): Promise<RespostaRag> {
-  const opcoesGeracao = { modelo: modeloChat, timeoutMs };
+  const opcoesGeracao = {
+    modelo: opcoes.modeloChat,
+    timeoutMs: opcoes.timeoutMs,
+    prazoEm: opcoes.prazoEm,
+  };
   let resposta = await gerarRespostaRag(pergunta, fontes, opcoesGeracao);
 
   for (let tentativa = 1; tentativa < MAX_TENTATIVAS; tentativa++) {
     const v = verificarCitacao(resposta.resposta, fontes, pergunta);
-    if (v.ok) {
-      resposta.verificacao = rotuloVerificacao(v);
+    resposta.verificacao = rotuloVerificacao(v);
+    if (v.ok) return resposta;
+    // Sem folga para outra geração completa: devolve a primeira resposta
+    // com a verificação já marcada, em vez de virar "sem-modelo".
+    if (opcoes.prazoEm !== undefined && opcoes.prazoEm - Date.now() < 6_000) {
       return resposta;
     }
-    resposta = await gerarRespostaRag(pergunta, fontes, {
-      ...opcoesGeracao,
-      instrucaoExtra:
-        "A resposta anterior citou marcadores [n] que nao existem na lista de fontes. " +
-        "Use APENAS os numeros das fontes fornecidas no CONTEXTO, de 1 a " +
-        `${fontes.length}, e cite cada afirmacao com o marcador correto.`,
-    });
+    try {
+      resposta = await gerarRespostaRag(pergunta, fontes, {
+        ...opcoesGeracao,
+        instrucaoExtra:
+          "A resposta anterior citou marcadores [n] que nao existem na lista de fontes. " +
+          "Use APENAS os numeros das fontes fornecidas no CONTEXTO, de 1 a " +
+          `${fontes.length}, e cite cada afirmacao com o marcador correto.`,
+      });
+    } catch (e) {
+      console.warn(
+        `[rag] retentativa de citacao falhou; mantendo a primeira resposta: ${
+          e instanceof Error ? e.message : String(e)
+        }`
+      );
+      return resposta;
+    }
   }
 
   const v = verificarCitacao(resposta.resposta, fontes, pergunta);
@@ -580,11 +590,16 @@ export async function responderComRag(
   const perguntaBusca = opcoes.perguntaBusca?.trim() || pergunta;
   const timeoutBusca = Math.min(opcoes.timeoutBuscaMs ?? TIMEOUT_BUSCA_MS, restanteMs());
 
-  // Documentos só com o índice JÁ quente: construir do zero custa dezenas de
-  // segundos de CPU síncrona (ver AQUECIMENTO_DOCUMENTOS_MS). Frio, o
-  // chatbot responde com os cartões curados e agenda o aquecimento.
-  const documentosProntos = indiceDocumentosPronto();
-  if (!documentosProntos) agendarAquecimentoDocumentos();
+  // Índice documental (44 MB, ~21,5 mil trechos) só quando LIGADO por env.
+  //
+  // 17/12/2026: DESLIGADO por padrão. No Guara (container de 1,5 GiB, heap
+  // do Node em 896 MB) aquecer esse índice depois do primeiro pedido levava
+  // o pod a ~1,3 GiB e o container reiniciava (OOM) — o leitor via 502 ou a
+  // frase "Não consegui gerar". O acervo curado (5,7 mil peças) responde
+  // bem e custa pouca memória. `CHATBOT_DOCUMENTOS=1` religa onde há folga.
+  const documentosHabilitados = process.env.CHATBOT_DOCUMENTOS === "1";
+  const documentosProntos = documentosHabilitados && indiceDocumentosPronto();
+  if (documentosHabilitados && !documentosProntos) agendarAquecimentoDocumentos();
 
   // 1. Recuperação com prazo. Se o caminho vetorial (ou o índice documental)
   //    estourar, o resgate é só-lexical: CPU pura, entrega fontes de verdade.
@@ -639,9 +654,14 @@ export async function responderComRag(
   }  // 2. Geração com prazo. Falha de provedor, falta de chave ou estouro do
   //    orçamento degradam com as fontes — nunca 500, nunca texto inventado.
   const timeoutGeracao = opcoes.timeoutMs;
+  const prazoGeracao = Date.now() + restanteMs() - 250;
   try {
     return await comPrazo(
-      gerarComVerificacao(pergunta, fontes, opcoes.modeloChat, timeoutGeracao),
+      gerarComVerificacao(pergunta, fontes, {
+        modeloChat: opcoes.modeloChat,
+        timeoutMs: timeoutGeracao,
+        prazoEm: prazoGeracao,
+      }),
       restanteMs(),
       "geracao da resposta"
     );

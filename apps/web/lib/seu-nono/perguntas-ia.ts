@@ -18,6 +18,65 @@ export interface PerguntaSugerida {
   pergunta: string;
 }
 
+export interface PerguntaHome extends PerguntaSugerida {
+  /** Emoji do chip (decorativo: `aria-hidden` no botão). */
+  icone: string;
+}
+
+/**
+ * Chips do cartão da home (`CartaoChatbotHome`).
+ *
+ * Regeneradas em 17/12/2026 a pedido do dono: os cinco chips antigos repetiam
+ * só o painel de R$ 251 bi e dois temas; agora cobrem os eixos atuais —
+ * painel geral, Rio Doce, Justiça, Cidades, Meio Ambiente, território,
+ * Congresso e o direito de pedir informação (LAI). Cada pergunta foi
+ * conferida contra o acervo em modo lexical (sem embeddings), com fonte
+ * de score >= 0,69 e sem abstenção — todas passam pelo mesmo caminho de
+ * `abrir-seu-nono` usado pelo formulário.
+ */
+export const PERGUNTAS_HOME: PerguntaHome[] = [
+  {
+    rotulo: "Soma dos R$ 251 bi",
+    pergunta: "De onde vêm os R$ 251 bilhões monitorados no painel do portal?",
+    icone: "💰",
+  },
+  {
+    rotulo: "Acordo de Mariana (R$ 171 bi)",
+    pergunta: "Como funciona a repactuação do Rio Doce de R$ 171 bi e o repasse para MG?",
+    icone: "🌊",
+  },
+  {
+    rotulo: "Orçamento da Justiça",
+    pergunta: "Qual é o orçamento do TJMG, MPMG e DPMG e por que há disparidade?",
+    icone: "⚖️",
+  },
+  {
+    rotulo: "Contratos da minha cidade",
+    pergunta: "Como pesquisar contratos e licitações de prefeituras no portal?",
+    icone: "🏛️",
+  },
+  {
+    rotulo: "Barragens em emergência",
+    pergunta: "Quais barragens estão em nível de emergência em Minas Gerais?",
+    icone: "⚠️",
+  },
+  {
+    rotulo: "Lítio no Jequitinhonha",
+    pergunta: "O que são os vales do Jequitinhonha e Mucuri e o lítio na região?",
+    icone: "⛏️",
+  },
+  {
+    rotulo: "Congresso e direitos",
+    pergunta: "Como o Congresso vota projetos que afetam direitos?",
+    icone: "🗳️",
+  },
+  {
+    rotulo: "Pedir informação (LAI)",
+    pergunta: "Como pedir informação pública (LAI) no governo federal e em Minas?",
+    icone: "📨",
+  },
+];
+
 export const PERGUNTAS_POR_ROTA: Record<string, PerguntaSugerida[]> = {
   "/casos": [
     { rotulo: "O que houve em Brumadinho", pergunta: "O que aconteceu no rompimento de Brumadinho e o que já foi pago até hoje?" },

@@ -105,6 +105,44 @@ describe("gerarRespostaRag — sem chave, sem Ollama", () => {
   });
 });
 
+describe("cascata com prazo — fallback não herda o orçamento queimado", () => {
+  it("pula provedor sem crédito e ainda chama o seguinte", async () => {
+    limparChaves();
+    process.env.AI_API_KEY_MARITACA = "chave-de-teste-maritaca";
+    process.env.AI_API_KEY_DEEPSEEK = "chave-de-teste-deepseek";
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string | URL | Request) => {
+        urls.push(String(url));
+        if (String(url).includes("maritaca")) {
+          return new Response(
+            JSON.stringify({
+              error: { message: "Sorry, you need have active credits to use MariTalk via API." },
+            }),
+            { status: 200, headers: { "content-type": "application/json" } }
+          );
+        }
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: "Resposta com fonte [1]." } }] }),
+          { status: 200, headers: { "content-type": "application/json" } }
+        );
+      })
+    );
+
+    const resposta = await gerarRespostaRag("qual o dado?", [fonte("trecho oficial")], {
+      prazoEm: Date.now() + 20_000,
+    });
+
+    expect(urls).toHaveLength(2);
+    expect(urls[0]).toContain("maritaca");
+    expect(urls[1]).toContain("deepseek");
+    expect(resposta.modelo).toContain("DeepSeek");
+    expect(resposta.resposta).toContain("Resposta com fonte");
+    expect(resposta.textoGeradoPorModelo).toBe(true);
+  });
+});
+
 describe("montarCorpoRequisicao — tier Flex do sabiazinho", () => {
   const mensagens: MensagemChat[] = [
     { role: "system", content: "voce e o Seu Nono" },

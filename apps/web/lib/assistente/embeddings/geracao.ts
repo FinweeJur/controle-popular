@@ -26,6 +26,9 @@
 
 import { listarProvedoresNaOrdem, IaIndisponivel, type ProvedorIa } from "./provedores";
 import { sanitizarTextoParaContexto } from "../../seguranca/blindagem-prompt";
+import { tempoDaTentativa, type PrazoGeracao } from "./prazo-geracao";
+
+export { TIMEOUT_GERACAO_PADRAO_MS } from "./prazo-geracao";
 
 export interface MensagemChat {
   role: "system" | "user" | "assistant";
@@ -72,17 +75,6 @@ export interface RespostaRag {
   /** Marcador curto do motivo da degradacao, para diagnostico. */
   motivoDegradacao?: string;
 }
-
-/**
- * Timeout PADRAO por provedor, em ms. 15 s cabe no orcamento de ~25 s do
- * endpoint com uma tentativa util; env `IA_TIMEOUT_GERACAO_MS` sobrescreve
- * (valor invalido ou abaixo de 1 s e ignorado, para nao derrubar o servico
- * por env mal digitada).
- */
-export const TIMEOUT_GERACAO_PADRAO_MS = (() => {
-  const bruto = Number(process.env.IA_TIMEOUT_GERACAO_MS);
-  return Number.isFinite(bruto) && bruto >= 1_000 ? bruto : 15_000;
-})();
 
 const SYSTEM_PROMPT_RAG = `Voce e o Seu Nono, assistente do portal Controle Popular (controlepopular.com.br), um portal civico independente de transparencia publica que republica dado oficial.
 
@@ -198,10 +190,14 @@ async function chamarProvedor(
  * Tenta os provedores remotos na ordem configurada (ativo -> cascata
  * gratis/pago). Devolve o texto e o ROTULO do provedor que respondeu, para
  * o `modelo` do RespostaRag mostrar quem de fato gerou.
+ *
+ * 17/12/2026: cada provedor recebe uma fatia do prazo que sobrou (ver
+ * `tempoDaTentativa`), para que um provedor lento ou sem credito nao consuma
+ * o tempo do proximo da fila.
  */
 async function chamarApiRemota(
   mensagens: MensagemChat[],
-  timeoutMs: number
+  prazo: PrazoGeracao
 ): Promise<{ texto: string; rotulo: string }> {
   const provedores = listarProvedoresNaOrdem();
   if (provedores.length === 0) {
@@ -211,9 +207,14 @@ async function chamarApiRemota(
   }
 
   const erros: string[] = [];
-  for (const provedor of provedores) {
+  for (const [i, provedor] of provedores.entries()) {
+    const restantes = provedores.length - i;
     try {
-      const texto = await chamarProvedor(mensagens, provedor, timeoutMs);
+      const texto = await chamarProvedor(
+        mensagens,
+        provedor,
+        tempoDaTentativa({ prazo, restantes })
+      );
       return { texto, rotulo: provedor.rotulo };
     } catch (e) {
       erros.push(e instanceof Error ? e.message : String(e));
@@ -245,6 +246,8 @@ export interface OpcoesGeracaoApi {
   instrucaoExtra?: string;
   /** Timeout por provedor, em ms. Padrao: `TIMEOUT_GERACAO_PADRAO_MS`. */
   timeoutMs?: number;
+  /** Prazo absoluto (epoch ms) do pipeline inteiro; cada provedor respeita o que sobrou. */
+  prazoEm?: number;
 }
 
 /**
@@ -262,10 +265,10 @@ export async function gerarRespostaApi(
   }
 
   const mensagens = montarMensagens(pergunta, fontes, opcoes.instrucaoExtra);
-  const { texto, rotulo } = await chamarApiRemota(
-    mensagens,
-    opcoes.timeoutMs ?? TIMEOUT_GERACAO_PADRAO_MS
-  );
+  const { texto, rotulo } = await chamarApiRemota(mensagens, {
+    timeoutMs: opcoes.timeoutMs,
+    prazoEm: opcoes.prazoEm,
+  });
   return {
     resposta: texto,
     fontes,
