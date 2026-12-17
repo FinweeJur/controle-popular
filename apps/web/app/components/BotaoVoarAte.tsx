@@ -39,7 +39,7 @@ export default function BotaoVoarAte({
     <a
       href={href}
       className={`whitespace-nowrap underline ${className}`.trim()}
-      aria-label={`Abrir o globo 3D em ${nome}`}
+      aria-label={`${rotulo}: abrir o globo 3D em ${nome}`}
       title={`Abrir o globo 3D em ${nome}`}
     >
       {rotulo}

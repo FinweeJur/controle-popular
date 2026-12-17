@@ -23,7 +23,7 @@ export default function PedirDadosEmail() {
         fetch("/api/contador?tipo=pedido", { method: "POST", keepalive: true }).catch(() => {});
       }}
       className="inline-flex items-center gap-1.5 font-medium text-primary hover:text-accent"
-      aria-label="Pedir dados desta página por e-mail"
+      aria-label="Pedir dados por e-mail desta página"
     >
       <svg
         width="16"

@@ -309,6 +309,11 @@ function publicarDadosColetados(escopo: string, slugsDaRodada: string[] = Object
   // temporario sobre origin/main, copia SO dos arquivos de dado que esta
   // rodada sabe escrever (caminhoArquivo do registry para os slugs do
   // MAPA), commit e push la. A arvore local nao e tocada por git nenhum.
+  //
+  // 17/12/2026: o commit sai UMA vez, antes do laco de push. O laco antigo
+  // repetia `git add` + `git commit` a cada tentativa; depois do primeiro
+  // commit, a tentativa seguinte morria em "nothing to commit" e o dado
+  // ficava sem push. Agora cada tentativa faz fetch + rebase + push.
   const alvos = [...new Set(
     slugsDaRodada
       .map((slug) => REGISTRY_FONTES[slug]?.caminhoArquivo)
@@ -318,80 +323,83 @@ function publicarDadosColetados(escopo: string, slugsDaRodada: string[] = Object
 
   spawnSync("git", ["fetch", "origin", "--quiet"], { cwd: RAIZ });
   fs.rmSync(wt, { recursive: true, force: true });
+  spawnSync("git", ["worktree", "prune"], { cwd: RAIZ });
   const addWt = spawnSync("git", ["worktree", "add", "--detach", wt, "origin/main"], {
     cwd: RAIZ,
     encoding: "utf-8",
   });
   if (addWt.status !== 0) {
-    console.log(`❌ worktree de publicacao falhou: ${(addWt.stderr ?? "").slice(0, 200)}`);
+    console.log(`O worktree de publicacao falhou: ${(addWt.stderr ?? "").slice(0, 200)}`);
     return false;
   }
 
-  for (const rel of alvos) {
-    const origem = path.join(RAIZ, rel);
-    if (!fs.existsSync(origem)) continue;
-    const destino = path.join(wt, rel);
-    fs.mkdirSync(path.dirname(destino), { recursive: true });
-    fs.copyFileSync(origem, destino);
-  }
+  try {
+    for (const rel of alvos) {
+      const origem = path.join(RAIZ, rel);
+      if (!fs.existsSync(origem)) continue;
+      const destino = path.join(wt, rel);
+      fs.mkdirSync(path.dirname(destino), { recursive: true });
+      fs.copyFileSync(origem, destino);
+    }
 
-  const sujo = spawnSync("git", ["status", "--porcelain", "--", ...alvos], {
-    cwd: wt,
-    encoding: "utf-8",
-  });
-  const alterados = (sujo.stdout ?? "").trim();
-  if (!alterados) {
-    console.log("\n📦 Sem dado novo para publicar (worktree igual ao origin).");
-    spawnSync("git", ["worktree", "remove", "--force", wt], { cwd: RAIZ });
-    return true;
-  }
-  console.log(`\n📦 Publicando dado coletado (${alterados.split("\n").length} arquivos):`);
-  console.log(alterados);
+    const sujo = spawnSync("git", ["status", "--porcelain", "--", ...alvos], {
+      cwd: wt,
+      encoding: "utf-8",
+    });
+    const alterados = (sujo.stdout ?? "").trim();
+    if (!alterados) {
+      console.log("\nSem dado novo para publicar (worktree igual ao origin).");
+      return true;
+    }
+    console.log(`\nPublicando dado coletado (${alterados.split("\n").length} arquivos):`);
+    console.log(alterados);
 
-  const msg = [
-    `dados(${escopo}): coleta automatizada de ${new Date().toISOString().slice(0, 10)}`,
-    "",
-    "Commitado pela rotina de coleta apos varredura de dado pessoal (mod-11)",
-    "ter passado. Worktree limpo sobre origin/main; so os caminhoArquivo do",
-    "registry desta rodada entram, nunca codigo nem resto da arvore.",
-    "",
-    "Co-Authored-By: Hermes <agent@controlepopular.com.br>",
-  ].join("\n");
-  const arqMsg = path.join(RAIZ, ".git", "MENSAGEM-DADO-ROTINA.txt");
-  fs.writeFileSync(arqMsg, msg, "utf-8");
+    const msg = [
+      `dados(${escopo}): coleta automatizada de ${new Date().toISOString().slice(0, 10)}`,
+      "",
+      "Commitado pela rotina de coleta apos varredura de dado pessoal (mod-11)",
+      "ter passado. Worktree limpo sobre origin/main; so os caminhoArquivo do",
+      "registry desta rodada entram, nunca codigo nem resto da arvore.",
+      "",
+      "Co-Authored-By: Hermes <agent@controlepopular.com.br>",
+    ].join("\n");
+    const arqMsg = path.join(RAIZ, ".git", "MENSAGEM-DADO-ROTINA.txt");
+    fs.writeFileSync(arqMsg, msg, "utf-8");
 
-  let publicado = false;
-  for (let tentativa = 1; tentativa <= 4 && !publicado; tentativa++) {
     spawnSync("git", ["add", "--", ...alvos], { cwd: wt });
     const commit = spawnSync("git", ["commit", "-F", arqMsg, "--", ...alvos], {
       cwd: wt,
       encoding: "utf-8",
     });
     if (commit.status !== 0) {
-      console.log(`❌ git commit dos dados falhou: ${(commit.stdout + commit.stderr).slice(0, 400)}`);
-      break;
+      console.log(`O git commit dos dados falhou: ${(commit.stdout + commit.stderr).slice(0, 400)}`);
+      return false;
     }
-    spawnSync("git", ["fetch", "origin", "--quiet"], { cwd: wt });
-    const rebase = spawnSync("git", ["rebase", "origin/main"], { cwd: wt, encoding: "utf-8" });
-    if (rebase.status !== 0) {
-      console.log(`⚠️ rebase no worktree falhou (tentativa ${tentativa}); tentando push direto`);
-      spawnSync("git", ["rebase", "--abort"], { cwd: wt });
+
+    for (let tentativa = 1; tentativa <= 4; tentativa++) {
+      spawnSync("git", ["fetch", "origin", "--quiet"], { cwd: wt });
+      const rebase = spawnSync("git", ["rebase", "origin/main"], { cwd: wt, encoding: "utf-8" });
+      if (rebase.status !== 0) {
+        console.log(`rebase no worktree falhou (tentativa ${tentativa}): ${(rebase.stdout + rebase.stderr).slice(0, 300)}`);
+        spawnSync("git", ["rebase", "--abort"], { cwd: wt });
+        break;
+      }
+      const push = spawnSync("git", ["push", "origin", "HEAD:main"], { cwd: wt, encoding: "utf-8" });
+      if (push.status === 0) {
+        console.log(`Dado publicado no GitHub (tentativa ${tentativa}).`);
+        return true;
+      }
+      console.log(`push falhou (tentativa ${tentativa}/4): ${(push.stderr ?? "").slice(0, 160)}`);
+      if (tentativa < 4) {
+        // backoff portavel: Atomics.wait bloqueia sem depender de binario sleep.
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, tentativa * 30_000);
+      }
     }
-    const push = spawnSync("git", ["push", "origin", "HEAD:main"], { cwd: wt, encoding: "utf-8" });
-    if (push.status === 0) {
-      console.log(`✅ Dado publicado no GitHub (tentativa ${tentativa}).`);
-      publicado = true;
-      break;
-    }
-    console.log(`⚠️ push falhou (tentativa ${tentativa}/4): ${(push.stderr ?? "").slice(0, 160)}`);
-    // backoff portavel: Atomics.wait bloqueia sem depender de binario sleep.
-    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, tentativa * 30_000);
+    console.log("Dado coletado ficou na arvore local — publicador nao conseguiu. A proxima rodada tenta de novo.");
+    return false;
+  } finally {
+    spawnSync("git", ["worktree", "remove", "--force", wt], { cwd: RAIZ });
   }
-  if (!publicado) {
-    console.log("⚠️ Dado coletado ficou na arvore local — publicador nao conseguiu. A proxima rodada tenta de novo.");
-  }
-  spawnSync("git", ["worktree", "remove", "--force", wt], { cwd: RAIZ });
-  return publicado;
 }
 
 function varrerDadoPessoal(): boolean {

@@ -33,7 +33,7 @@ export default function CongressoLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <header className="border-b border-[var(--cp-border)]">
+      <div className="border-b border-[var(--cp-border)]">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-4">
           {/* Wordmark da MARCA, botões de zona irmã e controles de
               tema/tamanho/contraste agora moram na barra global (`TopNav.tsx`,
@@ -69,7 +69,7 @@ export default function CongressoLayout({
             aviso="O assistente responde a partir dos dados já reunidos no portal e pode errar. Confira sempre na página e na fonte oficial."
           />
         </div>
-      </header>
+      </div>
 
       <main id="conteudo-principal" tabIndex={-1} className="flex-1">
         {children}

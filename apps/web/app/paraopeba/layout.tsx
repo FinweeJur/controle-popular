@@ -72,7 +72,7 @@ export default function ParaopebaLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <header className="border-b border-border">
+      <div className="border-b border-border">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-4">
           {/* Wordmark da MARCA, botões de zona irmã e controles de
               tema/tamanho/contraste moram na barra global (`TopNav.tsx`,
@@ -93,7 +93,7 @@ export default function ParaopebaLayout({
             ))}
           </nav>
         </div>
-      </header>
+      </div>
 
       {children}
     </>

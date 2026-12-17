@@ -35,7 +35,7 @@ export default function AmbientalLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <>
-      <header className="border-b border-[var(--cp-border)]">
+      <div className="border-b border-[var(--cp-border)]">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 px-4 py-4">
           {/* Wordmark da MARCA, botões de zona irmã e controles de
               tema/tamanho/contraste agora moram na barra global (`TopNav.tsx`,
@@ -117,7 +117,7 @@ export default function AmbientalLayout({
             </Link>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* `min-w-0` + `w-full max-w-full`: itens de flex não encolhem abaixo
           do próprio min-content por padrão. Páginas da zona com tabela larga

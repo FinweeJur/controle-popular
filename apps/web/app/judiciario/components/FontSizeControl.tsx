@@ -55,7 +55,7 @@ export default function FontSizeControl() {
       <button
         type="button"
         onClick={() => setFontSize(STEPS[Math.max(0, index - 1)])}
-        aria-label="Diminuir texto"
+        aria-label="A− Diminuir texto"
         className="flex h-8 w-8 items-center justify-center rounded-lg border border-border font-display text-[.85em] font-semibold text-text hover:bg-surface-2"
       >
         A−
@@ -63,7 +63,7 @@ export default function FontSizeControl() {
       <button
         type="button"
         onClick={() => setFontSize("md")}
-        aria-label="Texto padrão"
+        aria-label="A Texto padrão"
         className="flex h-8 w-8 items-center justify-center rounded-lg border border-border font-display text-base font-semibold text-text hover:bg-surface-2"
       >
         A
@@ -71,7 +71,7 @@ export default function FontSizeControl() {
       <button
         type="button"
         onClick={() => setFontSize(STEPS[Math.min(STEPS.length - 1, index + 1)])}
-        aria-label="Aumentar texto"
+        aria-label="A+ Aumentar texto"
         className="flex h-8 w-8 items-center justify-center rounded-lg border border-border font-display text-[1.15em] font-semibold text-text hover:bg-surface-2"
       >
         A+

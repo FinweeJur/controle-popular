@@ -38,7 +38,7 @@ export default function TopNavControles() {
         type="button"
         onClick={() => window.dispatchEvent(new CustomEvent("abrir-paleta-comandos"))}
         className="hidden sm:flex items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs font-medium text-text-soft transition-colors duration-150 hover:border-primary hover:text-primary"
-        aria-label="Abrir busca rápida (Ctrl K)"
+        aria-label="Abrir busca rápida Ctrl K"
         title="Busca rápida (Ctrl+K)"
       >
         <Search size={13} aria-hidden="true" />
