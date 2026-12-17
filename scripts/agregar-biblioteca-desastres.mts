@@ -29,6 +29,7 @@
  * barrou em `COBERTURA_BIBLIOTECA_DESASTRES.barradosPelaTriagem`. Item
  * barrado não entra nem em título. Coleta vazia NÃO sobrescreve o arquivo bom.
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -49,6 +50,9 @@ const ARQUIVO_ATIS = resolve(RAIZ, "apps/web/public/data/biblioteca-ati.json");
 const DIRETORIO_FONTES = resolve(RAIZ, "etl/betim/dados/desastres");
 const SAIDA_JSON = resolve(RAIZ, "apps/web/public/data/biblioteca-desastres.json");
 const SAIDA_TS = resolve(RAIZ, "apps/web/lib/ambiental/desastres-cobertura.ts");
+/** Script Python que preenche os micro-resumos factuais (teste de contrato). */
+const MICRO_RESUMOS = resolve(RAIZ, "scripts/gerar-micro-resumos-desastres.py");
+const PYTHON = process.env.RADAR_PYTHON ?? "python";
 
 /** Rótulo curto da ATI — mesmo vocabulário de `lib/paraopeba/biblioteca.ts`. */
 const ATI_LABEL: Record<string, string> = {
@@ -212,6 +216,13 @@ function main() {
   mkdirSync(dirname(SAIDA_JSON), { recursive: true });
   mkdirSync(dirname(SAIDA_TS), { recursive: true });
   writeFileSync(SAIDA_JSON, JSON.stringify(dados, null, 2) + "\n", "utf-8");
+  // Sem os micro-resumos o JSON volta com `resumo: null` e o teste de contrato
+  // "micro resumo ... em todos os documentos" quebra (medido 17/12/2026).
+  const micro = spawnSync(PYTHON, [MICRO_RESUMOS], { cwd: RAIZ, stdio: "inherit" });
+  if (micro.status !== 0) {
+    console.error("! micro-resumos falharam: corrija o script Python antes de publicar");
+    process.exit(1);
+  }
 
   const porDesastre = (d: Desastre) => publicaveis.filter((i) => i.desastre === d).length;
   const porEsfera: Record<string, number> = {};
