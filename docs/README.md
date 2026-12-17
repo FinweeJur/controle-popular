@@ -87,8 +87,9 @@ Operação tem docs irmãos em `05-operacao/`: [GATILHO-REMOTO.md](05-operacao/G
   — resumos finais, handoffs, planos abertos e worktrees.
 - **Radar de trabalho:** [`02-estado/RADAR-HOTSPOTS.md`](02-estado/RADAR-HOTSPOTS.md)
   — onde corrigir, atualizar, editar e ampliar.
-- **Planos e handoffs:** a pasta [`planos/`](planos/) tem 42 arquivos (planos,
+- **Planos e handoffs:** a pasta [`planos/`](planos/) tem 44 arquivos (planos,
   handoffs e prompts); a lista abaixo é a porta de entrada, não o inventário.
+  [`PLANO-INTEGRACAO-4-REPOS-EXTERNOS.md`](planos/PLANO-INTEGRACAO-4-REPOS-EXTERNOS.md),
   [`PLANO-INTEGRADO-AMBIENTAL-E-DADOS.md`](planos/PLANO-INTEGRADO-AMBIENTAL-E-DADOS.md),
   [`PLANO-AMBIENTAL-27-UF.md`](planos/PLANO-AMBIENTAL-27-UF.md),
   [`PLANO-INTEGRADO-PRODUTO-E-INTERFACE.md`](planos/PLANO-INTEGRADO-PRODUTO-E-INTERFACE.md),
