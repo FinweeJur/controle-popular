@@ -59,9 +59,10 @@ export default function StatusPage() {
 
       <p className="mt-3 max-w-2xl text-[1.02em] leading-relaxed text-text-soft">
         Esta página mostra, na hora, se os <strong className="text-text">três
-        servidores</strong> do portal estão no ar: o site oficial (Guara), o
-        servidor 2 (o PC de casa) e o espelho no Azure. A medição é feita pelo
-        seu próprio navegador — nada passa por um servidor nosso.
+        provedores</strong> do portal estão no ar: o site oficial (Guara), o
+        servidor 2 (o PC de casa, em <code>.tech</code>) e o Worker no
+        Cloudflare (fallback). A medição é feita pelo seu próprio navegador —
+        nada passa por um servidor nosso.
       </p>
 
       <StatusAoVivo />
@@ -72,8 +73,8 @@ export default function StatusPage() {
         </h2>
         <p>
           <strong className="text-text">No ar</strong> quer dizer que o endereço
-          respondeu dentro de 20 segundos — o teto é folgado de propósito: o
-          espelho no Azure “dorme” e o primeiro acesso o acorda. A marca
+          respondeu dentro de 20 segundos — o teto é folgado de propósito,
+          porque o home-pc e o Worker podem demorar no primeiro acesso. A marca
           &ldquo;(CORS)&rdquo; aparece quando o navegador não deixou ler o corpo
           da resposta — o que prova que o site atendeu, mas impede confirmar o
           conteúdo. Não é erro.

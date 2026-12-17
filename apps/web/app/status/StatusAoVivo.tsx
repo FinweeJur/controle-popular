@@ -22,11 +22,13 @@
  *    deixa saber que a RESPOSTA CHEGOU. Chegar já prova que o host responde.
  *    Por isso o rótulo honesto "alcançável; não deu para ler o corpo".
  *
- * O QUE ESTA PÁGINA MEDE (05/10/2026): os TRÊS servidores do portal, cada um
+ * O QUE ESTA PÁGINA MEDE (17/12/2026): os provedores do portal, cada um
  * com as páginas e o /api/saude:
  * - Guara Cloud (site oficial, www.controlepopular.com.br);
- * - home-pc (servidor 2, túnel em backup.controlepopular.com.br);
- * - Azure (espelho, www.controlepopular.tech).
+ * - home-pc (servidor 2, túnel em www.controlepopular.tech; fica fora
+ *   quando o PC de casa está desligado — esperado até o dono religá-lo);
+ * - Worker Cloudflare (fallback internacional, workers.dev).
+ * O Azure foi desligado em 01/12/2026 (créditos encerrados) e saiu da lista.
  *
  * O QUE AINDA NÃO MEDE (lacuna declarada, não escondida): o banco de dados
  * por trás do portal — o /api/saude é leve de propósito. Se um dia precisar,
@@ -70,40 +72,38 @@ const ALVOS: Alvo[] = [
     descricao: "O /api/saude confirma que o servidor do site oficial está de pé.",
     url: "https://www.controlepopular.com.br/api/saude",
   },
-  // Servidor 2 — home-pc (túnel fixo em backup.controlepopular.com.br).
+  // Servidor 2 — home-pc (túnel fixo em www.controlepopular.tech).
   {
     id: "homepc-paginas",
     nome: "Casa (home-pc) — páginas",
-    descricao: "O servidor 2, no PC de casa, exposto pelo túnel backup.controlepopular.com.br.",
-    url: "https://backup.controlepopular.com.br/",
+    descricao: "O servidor 2, no PC de casa, exposto pelo túnel www.controlepopular.tech.",
+    url: "https://www.controlepopular.tech/",
   },
   {
     id: "homepc-saude",
     nome: "Casa (home-pc) — aplicação",
     descricao: "O /api/saude confirma que o servidor 2 (home-pc) está de pé.",
-    url: "https://backup.controlepopular.com.br/api/saude",
-  },
-  // Servidor 3 — espelho no Azure Container Apps.
-  {
-    id: "azure-paginas",
-    nome: "Azure (espelho) — páginas",
-    descricao: "O espelho no Azure Container Apps, www.controlepopular.tech.",
-    url: "https://www.controlepopular.tech/",
-  },
-  {
-    id: "azure-saude",
-    nome: "Azure (espelho) — aplicação",
-    descricao: "O /api/saude confirma que o espelho no Azure (.tech) está de pé.",
     url: "https://www.controlepopular.tech/api/saude",
+  },
+  // Servidor 3 — Worker Cloudflare (fallback internacional).
+  {
+    id: "worker-paginas",
+    nome: "Worker (fallback) — páginas",
+    descricao: "A home do Worker no Cloudflare, fora do Brasil, que segura o site se a Guara cair.",
+    url: "https://controlepopular.finweejur.workers.dev/",
+  },
+  {
+    id: "worker-betim",
+    nome: "Worker (fallback) — cidade",
+    descricao: "A rota /betim do fallback no Cloudflare.",
+    url: "https://controlepopular.finweejur.workers.dev/betim",
   },
 ];
 
 /**
  * Acima disso a checagem é dada como sem resposta (evita travar a tela).
- * 20 s e não 8: o espelho no Azure (`.tech`) escala a zero, e o cold start
- * passa de 8 s — com o teto antigo ele aparecia "Fora do ar" enquanto dormia,
- * que é alarme falso. As checagens correm em paralelo, então o teto é por
- * alvo, não somado.
+ * 20 s porque o home-pc e o Worker podem demorar no cold start; as checagens
+ * correm em paralelo, então o teto é por alvo, não somado.
  */
 const TIMEOUT_MS = 20000;
 

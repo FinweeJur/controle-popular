@@ -239,24 +239,37 @@ def _novo_estado(resultados: list[dict[str, Any]], ultimo_aviso: str | None) -> 
     }
 
 
+def _configurar_saida() -> None:
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+
+def _executar_alerta(resultados: list[dict[str, Any]], anterior: dict[str, Any], resumo: bool) -> tuple[bool, bool]:
+    """Devolve (havia mensagem, Telegram entregou)."""
+    mensagem = decidir_mensagem(resultados, anterior, resumo)
+    if mensagem is None:
+        return False, True
+    return True, enviar_telegram(mensagem)
+
+
 def main() -> int:
+    _configurar_saida()
     resumo = "--resumo" in sys.argv[1:]
     resultados = [sonda(p) for p in PROBES]
     resultados.append(checar_guara())
     print(formatar_linhas(resultados))
 
     anterior = ler_estado()
-    mensagem = decidir_mensagem(resultados, anterior, resumo)
+    tinha_mensagem, entregue = _executar_alerta(resultados, anterior, resumo)
     down = any(r["criticidade"] == "critico" and not r["ok"] for r in resultados)
-    alerta_ok = True
     ultimo_aviso = anterior.get("ultimo_aviso")
-    if mensagem is not None:
-        alerta_ok = enviar_telegram(mensagem)
-        if alerta_ok:
-            ultimo_aviso = agora().isoformat() if down else None
+    if tinha_mensagem and entregue:
+        ultimo_aviso = agora().isoformat() if down else None
 
     salvar_estado(_novo_estado(resultados, ultimo_aviso if down else None))
-    if mensagem is not None and not alerta_ok:
+    if tinha_mensagem and not entregue:
         print(
             "\n[vigia-site] alerta NÃO entregue (Telegram ausente ou falhou) — "
             "saindo 1 para o e-mail de falha do GitHub ser o último recurso.",

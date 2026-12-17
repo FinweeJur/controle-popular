@@ -2,7 +2,7 @@
 
 > **Tipo:** ESTADO
 > **Domínio:** global
-> **Última medição:** 2026-11-01
+> **Última medição:** 2026-12-17
 > **Leitura estimada:** media (5-15 min)
 > **Relacionados:** [RADAR-HOTSPOTS.md](RADAR-HOTSPOTS.md), [RELATORIOS-AGENTES.md](RELATORIOS-AGENTES.md), [PRODUTO.md](../01-produto/PRODUTO.md), [OPERACAO.md](../05-operacao/OPERACAO.md), [AGENTS.md](/AGENTS.md), [ARQUITETURA.md](../04-arquitetura/ARQUITETURA.md), [HANDOFF-22-09-COLETA-GUARA.md](/docs/historico/entregas/HANDOFF-22-09-COLETA-GUARA.md)
 > **Palavras-chave:** estado, fila, bloqueios, divida, decisões, guara, azure, neon, heroku, codescene, tunnel, deploy, tts, shield, postgres, etl, coleta, dominio
@@ -30,30 +30,32 @@ Aqui vai ponteiro, não cópia. Mudou algo? Atualize aqui no mesmo commit.
 
 ## No ar agora
 
-**Publicação em duas casas (troca de 06/10/2026, pedido do dono).** Enquanto
-o **Azure Container Apps** é o principal, o Guara virou secundário — e está
-⛔ **com a cota do plano Starter estourada** (aviso do dono em 09/10).
-
-**Revisão em produção (31/10/2026):** `cp-web--0000072`, 100% do tráfego.
-Imagem `ab6e6771`. Publica a memória com país, a lista de universidades e o
-RAG reindexado; detalhe em [Entregas recentes](#entregas-recentes).
+**Publicação no Guara Cloud (medido 17/12/2026).** O Azure foi desligado em
+01/12/2026 (créditos encerrados) e o portal voltou para a Guara: o
+`.com.br` roda no container `web-img-b1fb5b` (projeto `meu-projeto-f177`,
+imagem `ghcr.io/finweejur/controle-popular:latest`), no ar desde 17/12 00:57
+UTC depois de ~26 h de 503 por OOM do processo Node (heap 384 MB; corrigido
+para 896 MB no `Dockerfile`).
 
 | Papel | Modo | Estado |
 |---|---|---|
-| **principal** | `www.controlepopular.com.br` → Azure Container Apps | ✅ 07/10 — CNAME com proxy + certificado gerenciado; home e `/ambiental/licenciamento` (19.704 / 145 licenças) conferidos |
-| secundário | `www.controlepopular.tech` → Guara Cloud | ⛔ serviço `stopped` (`crash_loop`), **cota Starter estourada**; endpoint público inacessível; 404 no ar |
-| banco | **Heroku Postgres** — app `controle-popular`, add-on `postgresql-rectangular-44619`, plano `heroku-postgresql:essential-0` | ✅ medido 09/10 — host do `apps/web/.env.local` **idêntico** ao do app Heroku; secret `DATABASE_URL` atualizado 08/10 15:16 UTC |
-| servidor de teste | Cloudflare Tunnel do `home-pc` (`next dev`) | ⚠️ máquina `Home-PC` (`100.91.10.1`) **OFFLINE desde 08/10 23:38 UTC** |
-| fallback técnico | Worker Cloudflare (OpenNext), sem custom domains | ✅ deployado |
-| raízes `.com.br` e `.tech` | redirect 301 no Cloudflare → www | ✅ medido 07/10 |
+| **principal** | `www.controlepopular.com.br` → Guara Cloud (`web-img-b1fb5b`) | ✅ 17/12 — `/api/saude` `ok:true`; CNAME DNS only no Cloudflare |
+| servidor 2 | `www.controlepopular.tech` → home-pc via Cloudflare Tunnel | ⛔ home-pc offline há 5 dias; dono vai religar; 530 esperado até lá |
+| banco | **Postgres do Guara** `postgres-cb61f5` (SP, rede privada) | ✅ serve o `.com.br` desde 07/12; Heroku RDS segue no build e no `.tech`; Neon sem uso |
+| fallback técnico | Worker Cloudflare (OpenNext), sem custom domains | ✅ deployado (`workers.dev`) |
+| raízes `.com.br` e `.tech` | redirect 301 no Cloudflare → www | ✅ |
+| esteira local (`CP-Rotina-Local`) | ETL local → build → deploy | 🚧 proxy `127.0.0.1:15432` → `postgres-cb61f5` (17/12); rotina ainda precisa de uma execução verde |
 
-**Como publicar:** Azure → `gh workflow run azure-mirror.yml --ref main`
-(~6 min, sem gastar cota do Guara); Guara → `guara deploy` (~17 min, a cada
-~5 dias). Só certificado do domínio: `azure-certificado.yml`.
+**Como publicar (manual, só com ordem do dono):** imagem →
+`gh workflow run imagem-guara.yml`; restart do serviço →
+`gh workflow run guara-deploy.yml` (`guara services restart -p meu-projeto-f177
+-s web-img-b1fb5b`). Push não publica.
 
-**Domínio:** o Guara devolve `APEX_DOMAIN_NOT_SUPPORTED` na raiz (medido 19/09);
-no Azure, o apex exigiria `A` + `TXT asuid`. Por isso as duas raízes vivem de
-redirect 301 no Cloudflare.
+**Domínio:** o Guara não aceita apex; as raízes vivem de redirect 301 no
+Cloudflare (apex `.com.br` e `.tech` → `www`).
+
+**Status público:** `/status` e a cópia no GitHub Pages (`status-pages/`)
+medem Guara, home-pc (`.tech`) e Worker (fallback); o Azure saiu da lista.
 
 **Novos Hubs e Módulos Ativos (29/09):**
 - `/internacional`: Hub multilateral (ONU/PNUD, UNESCO, OMS, OMC, commodities e povos originários) com modo trilíngue e 6 Qualidades.
@@ -431,10 +433,10 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
   reflorestamento, suspensão) e o histórico 1992–2023 não estão nesta
   entidade. Eles vivem no CAP da SEMAD, que termina em 2023 (medido: só 186
   linhas em 2024–2026). Ficar para a próxima etapa, como fonte separada.
-- **Coleta completa do CAP (853 cidades):** pendente. O banco local do ETL
-  precisa ser religado antes (medido 29/10: `etl/betim/.env` aponta
-  `127.0.0.1:15432`, morto; o Postgres local responde em `:5433` e recusa
-  `dbuser`).
+- **Coleta completa do CAP (853 cidades):** pendente. *(Atualizado 17/12/2026:
+  o banco da esteira local voltou — `127.0.0.1:15432` agora é proxy para o
+  Postgres do Guara `postgres-cb61f5`, via `scripts/start-proxy.ps1`; o
+  Postgres local em `:5433` segue sem o banco do portal.)*
 
 **18/10/2026 — LinkMender destravado: portão, camada aplicada e escada:**
 

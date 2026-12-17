@@ -88,7 +88,7 @@
 </main>
 
 <script>
-  // Os TRÊS servidores do portal, cada um com as páginas e o /api/saude.
+  // Os TRÊS provedores do portal, cada um com as páginas e o /api/saude.
   // Endereços ABSOLUTOS de propósito: esta página mora em outro domínio.
   var SERVIDORES = [
     {
@@ -101,20 +101,20 @@
     {
       nome: "Casa (home-pc)",
       alvos: [
-        { rotulo: "Páginas", url: "https://backup.controlepopular.com.br/" },
-        { rotulo: "Aplicação (/api/saude)", url: "https://backup.controlepopular.com.br/api/saude" }
+        { rotulo: "Páginas", url: "https://www.controlepopular.tech/" },
+        { rotulo: "Aplicação (/api/saude)", url: "https://www.controlepopular.tech/api/saude" }
       ]
     },
     {
-      nome: "Azure (espelho)",
+      nome: "Worker Cloudflare (fallback)",
       alvos: [
-        { rotulo: "Páginas", url: "https://www.controlepopular.tech/" },
-        { rotulo: "Aplicação (/api/saude)", url: "https://www.controlepopular.tech/api/saude" }
+        { rotulo: "Páginas", url: "https://controlepopular.finweejur.workers.dev/" },
+        { rotulo: "Cidade (/betim)", url: "https://controlepopular.finweejur.workers.dev/betim" }
       ]
     }
   ];
 
-  // 20 s por tentativa: o espelho no Azure escala a zero e um cold start passa
+  // 20 s por tentativa: o home-pc e o Worker podem demorar no cold start.
   // de 8 s — com o teto antigo ele aparecia "Fora do ar" dormindo, que é falso.
   var TIMEOUT_MS = 20000;
 
