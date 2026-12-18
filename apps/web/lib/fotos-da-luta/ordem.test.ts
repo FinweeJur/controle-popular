@@ -160,39 +160,48 @@ describe("créditos por foto dos álbuns MAB", () => {
     return mapa;
   }
 
-  it("separa fotógrafx por foto e respeita as afiliações (Patrícia Sousa/Aedas, Joyce Silva/MAB)", () => {
-    // VII Romaria 7 anos (107): Felipe/Aedas 48, Nívea/MAB 34, Patrícia/Aedas 25
+  it("separa fotógrafx por foto e respeita as afiliações por época (Patrícia: Aedas em 2025, MAB em 2026; Joyce: MAB)", () => {
+    // VII Romaria 7 anos (jan/2026): Felipe/Aedas 48, Nívea/MAB 34, Patrícia/MAB 25
     const romaria = contagem("72177720332696826");
     expect(romaria.get("Felipe Cunha / Aedas")).toBe(48);
     expect(romaria.get("Nívea Magno / MAB")).toBe(34);
-    expect(romaria.get("Patrícia Sousa / Aedas")).toBe(25);
+    expect(romaria.get("Patrícia Sousa / MAB")).toBe(25);
+    expect(romaria.get("Patrícia Sousa / Aedas")).toBeUndefined();
 
-    // Ato 7 anos Brumadinho - ALMG (216): Patrícia/Aedas 111, Nívea/MAB 105
+    // Ato 7 anos Brumadinho - ALMG (jan/2026): Patrícia/MAB 111, Nívea/MAB 105
     const almg = contagem("72177720332694597");
-    expect(almg.get("Patrícia Sousa / Aedas")).toBe(111);
+    expect(almg.get("Patrícia Sousa / MAB")).toBe(111);
+    expect(almg.get("Patrícia Sousa / Aedas")).toBeUndefined();
     expect(almg.get("Nívea Magno / MAB")).toBe(105);
 
     // 1ª Marcha Barra Longa (52): Nicolas/Stephanne MAB + Emílio Pio/Aedas
     const marcha = contagem("72177720332697426");
     expect(marcha.get("Nicolas Xipu e Stephanne Biondo / MAB; Emílio Pio / Aedas")).toBe(52);
 
-    // Jornada Mariana/Brumadinho (278): Patrícia/Aedas 87, Joyce/MAB 82,
+    // Jornada Mariana/Brumadinho (nov/2025): Patrícia/Aedas 87, Joyce/MAB 82,
     // Stephanne/MAB 45 (títulos truncados "Step"/"Stepha"), Felipe/Aedas 28,
     // Nívea/MAB 24 e coletivo 12
     const jornada = contagem("72177720331563279");
     expect(jornada.get("Patrícia Sousa / Aedas")).toBe(87);
+    expect(jornada.get("Patrícia Sousa / MAB")).toBeUndefined();
     expect(jornada.get("Joyce Silva / MAB")).toBe(82);
     expect(jornada.get("Stephanne Biondo / MAB")).toBe(45);
     expect(jornada.get("Felipe Cunha / Aedas")).toBe(28);
     expect(jornada.get("Nívea Magno / MAB")).toBe(24);
     expect(jornada.get("Stephanne Biondo, Alex Bezerra e Emílio Pio / MAB")).toBe(12);
 
-    // nenhuma foto de Patrícia sem Aedas, nem de Joyce sem MAB; sem o typo "Souza"
+    // Patrícia sempre com organização explícita (Aedas ou MAB, conforme a época),
+    // Joyce sempre com MAB; sem o typo "Souza"
     for (const c of catalogo.creditos) {
-      if (/Patr[íi]cia/i.test(c)) expect(c).toContain("Aedas");
+      if (/Patr[íi]cia/i.test(c)) expect(c).toMatch(/Patrícia Sousa \/ (Aedas|MAB)/);
       if (/Joyce/i.test(c)) expect(c).toContain("MAB");
       expect(c).not.toMatch(/Patrícia Souza/i);
     }
+    // crédito do álbum também segue a época
+    const alb = (id: string) => catalogo.albuns.find((a) => a.id === id)?.credito ?? "";
+    expect(alb("72177720332696826")).toContain("Patrícia Sousa / MAB");
+    expect(alb("72177720332694597")).toContain("Patrícia Sousa / MAB");
+    expect(alb("72177720331563279")).toContain("Patrícia Sousa / Aedas");
   });
 });
 
