@@ -1,10 +1,10 @@
 {
-  "data": "2026-12-16",
-  "geradoEm": "2026-12-17T13:24:44.491Z",
+  "data": "2026-12-17",
+  "geradoEm": "2026-12-18T03:57:40.002Z",
   "origem": "Banco Central do Brasil (PTAX)",
   "fonte": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/",
   "cotacoes": {
-    "USD": 5.7691,
-    "EUR": 6.1357
+    "USD": 5.7256,
+    "EUR": 6.127
   }
 }
