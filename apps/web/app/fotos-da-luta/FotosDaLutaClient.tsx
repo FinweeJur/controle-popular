@@ -5,7 +5,6 @@ import type { CSSProperties } from "react";
 import {
   AlignJustify,
   ArrowRight,
-  Camera,
   ChevronLeft,
   ChevronRight,
   Download,
@@ -14,8 +13,6 @@ import {
   Image as ImageIcon,
   LayoutGrid,
   List,
-  Pause,
-  Play,
   Search,
   ShieldCheck,
   Users,
@@ -42,7 +39,10 @@ import type {
   OrganizacaoId,
 } from "@/lib/fotos-da-luta/tipos";
 import { criarZip } from "@/lib/fotos-da-luta/zip";
-import CartaoPublicacao from "./CartaoPublicacao";
+import DriftHero from "./DriftHero";
+import ImageTrailZona from "./ImageTrailZona";
+import SecaoMab3D from "./SecaoMab3D";
+import PageFlipPublicacoes from "./PageFlipPublicacoes";
 import LinhaDoTempoAlbuns, { type ItemLinhaTempo } from "./LinhaDoTempoAlbuns";
 import styles from "./FotosDaLuta.module.css";
 
@@ -56,6 +56,7 @@ interface Props {
   creditos: string[];
   albunsSemPreview: string[];
   catalogoUrl: string;
+  heroImages: string[];
   galeriasAtis: GaleriaAti[];
   avisosGalerias: AvisoGaleria[];
 }
@@ -102,6 +103,7 @@ export default function FotosDaLutaClient({
   creditos,
   albunsSemPreview,
   catalogoUrl,
+  heroImages,
   galeriasAtis,
   avisosGalerias,
 }: Props) {
@@ -122,7 +124,10 @@ export default function FotosDaLutaClient({
   const [fotosCatalogo, setFotosCatalogo] = useState<FotoLinha[] | null>(null);
   const [carregandoFotos, setCarregandoFotos] = useState(false);
   const [erroFotos, setErroFotos] = useState("");
-  const [indiceLightbox, setIndiceLightbox] = useState<number | null>(null);
+  const [lightboxAberto, setLightboxAberto] = useState<{
+    lista: FotoLinha[];
+    indice: number;
+  } | null>(null);
   const iniciouCarga = useRef(false);
   const acervoRef = useRef<HTMLElement | null>(null);
 
@@ -414,9 +419,6 @@ export default function FotosDaLutaClient({
     meta.totalFotos + albunsAtis.reduce((total, g) => total + g.total, 0);
   const totalPublicacoes = galeriasAtis.length - albunsAtis.length;
 
-  const ribbonA = albunsBase.slice(0, 14);
-  const ribbonB = albunsBase.slice(14, 28);
-
   const totaisPorOrg = useMemo(() => {
     const mapa = new Map<OrganizacaoId, { albuns: number; fotos: number }>();
     for (const org of ORDEM_ORGANIZACOES) mapa.set(org, { albuns: 0, fotos: 0 });
@@ -524,123 +526,15 @@ export default function FotosDaLutaClient({
 
   return (
     <div className="min-w-0 max-w-full space-y-12 overflow-x-clip">
-      {/* HERO */}
-      <header className="relative overflow-hidden rounded-3xl border border-border bg-surface">
-        <div className={`${styles.brilho} pointer-events-none absolute inset-0`} aria-hidden="true" />
-        <div className="relative grid min-w-0 gap-8 px-5 pt-8 sm:px-8 sm:pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-10">
-          <div className="min-w-0 space-y-5 pb-4">
-            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
-              Acervo fotográfico · {meta.geradoEm}
-            </p>
-            <h1 className="break-words font-display text-[clamp(1.75rem,7vw,3.4rem)] font-semibold leading-[1.05] tracking-tight text-text">
-              Fotos da Luta dos Atingidos por Barragens
-            </h1>
-            <p className="max-w-2xl break-words text-[1.05em] leading-relaxed text-text-soft">
-              {meta.subtitulo}. São <strong className="text-text">{totalAlbunsSite} álbuns</strong> de
-              MAB, Aedas, Adai, Instituto Guaicuy e Nacab, com{" "}
-              <strong className="text-text">
-                {totalFotosAlbunsSite.toLocaleString("pt-BR")} fotos
-              </strong>{" "}
-              de atos, marchas, jornadas e romarias — cada uma com o crédito de quem fotografou e o
-              link para a publicação original. As {totalPublicacoes} publicações das ATIs ficam em
-              seção própria.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="#acervo-fotos"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                Explorar as fotos
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href="#albuns"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                <FolderOpen className="h-4 w-4" aria-hidden="true" />
-                Ver álbuns
-              </a>
-              <a
-                href="#destaques"
-                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              >
-                Destaques por organização
-              </a>
-            </div>
-          </div>
-
-          {/* Infinite Drift (faixas de capas em movimento continuo) */}
-          <div className="relative -mx-5 flex min-w-0 max-w-full flex-col justify-center gap-3 overflow-hidden pb-8 sm:-mx-8 lg:mx-0 lg:pb-10">
-            <div className={`${styles.ribbonMask} w-full min-w-0 space-y-3 overflow-hidden py-1`}>
-              <div
-                className={`${styles.ribbonTrack} ${ribbonPausado ? styles.pausado : ""}`}
-                aria-hidden="true"
-              >
-                {[...ribbonA, ...ribbonA].map((a, i) => (
-                  <figure
-                    key={`a-${a.id}-${i}`}
-                    className="relative h-52 w-72 shrink-0 overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-sm sm:h-56 sm:w-80"
-                  >
-                    <img
-                      src={urlImagem(a.capa)}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                    <span
-                      className={`absolute left-1.5 top-1.5 rounded-md px-1.5 py-0.5 text-xs font-bold uppercase ${badgeOrg(a.org)}`}
-                    >
-                      {a.org}
-                    </span>
-                  </figure>
-                ))}
-              </div>
-              <div
-                className={`${styles.ribbonTrack} ${styles.ribbonTrackReverse} ${ribbonPausado ? styles.pausado : ""}`}
-                aria-hidden="true"
-              >
-                {[...ribbonB, ...ribbonB].map((a, i) => (
-                  <figure
-                    key={`b-${a.id}-${i}`}
-                    className="relative h-52 w-72 shrink-0 overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-sm sm:h-56 sm:w-80"
-                  >
-                    <img
-                      src={urlImagem(a.capa)}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                    <span
-                      className={`absolute left-1.5 top-1.5 rounded-md px-1.5 py-0.5 text-xs font-bold uppercase ${badgeOrg(a.org)}`}
-                    >
-                      {a.org}
-                    </span>
-                  </figure>
-                ))}
-              </div>
-            </div>
-            <div className="flex items-center justify-between px-5 text-xs text-text-soft sm:px-8 lg:px-0">
-              <span>Capas dos álbuns em movimento contínuo</span>
-              <button
-                type="button"
-                onClick={() => setRibbonPausado((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                aria-pressed={ribbonPausado}
-              >
-                {ribbonPausado ? (
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                {ribbonPausado ? "Retomar movimento" : "Pausar movimento"}
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <ImageTrailZona images={heroImages}>
+        <div className="space-y-12">
+          <DriftHero
+            imagens={heroImages}
+            meta={meta}
+            totalAlbuns={totalAlbunsSite}
+            totalFotos={totalFotosAlbunsSite}
+            totalPublicacoes={totalPublicacoes}
+          />
 
       {/* BENTO DE NÚMEROS */}
       <section aria-label="Números do acervo" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -683,6 +577,8 @@ export default function FotosDaLutaClient({
           </div>
         ))}
       </section>
+        </div>
+      </ImageTrailZona>
 
       {/* DESTAQUES — Accordion Gallery */}
       <section id="destaques" className="space-y-4 scroll-mt-24">
@@ -1276,7 +1172,7 @@ export default function FotosDaLutaClient({
                     </label>
                     <button
                       type="button"
-                      onClick={() => setIndiceLightbox(i)}
+                      onClick={() => setLightboxAberto({ lista: fotosFiltradas, indice: i })}
                       className={`${styles.painelFoto} block w-full overflow-hidden bg-surface-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
                       aria-label={`Abrir foto de ${credito} no álbum ${album?.titulo ?? ""}`}
                     >
@@ -1336,7 +1232,7 @@ export default function FotosDaLutaClient({
                   />
                   <button
                     type="button"
-                    onClick={() => setIndiceLightbox(i)}
+                    onClick={() => setLightboxAberto({ lista: fotosFiltradas, indice: i })}
                     className="h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     aria-label={`Abrir foto de ${credito} no carrossel`}
                   >
@@ -1396,6 +1292,16 @@ export default function FotosDaLutaClient({
           </div>
         ) : null}
       </section>
+
+      {/* FOTOS DOS ÁLBUNS DO MAB EM 3D (Lightswind 3D Image Slider) */}
+      <SecaoMab3D
+        fotosCatalogo={fotosCatalogo}
+        albuns={albuns}
+        creditos={creditos}
+        orgFiltro={orgFiltro}
+        busca={busca}
+        onAbrir={(lista, indice) => setLightboxAberto({ lista, indice })}
+      />
 
       {/* ÁLBUNS DE FOTOS DAS ATIs (Biblioteca FOTOS da Aedas) */}
       <section
@@ -1558,10 +1464,10 @@ export default function FotosDaLutaClient({
               Publicações das ATIs ({publicacoesAtisFiltradas.length})
             </h2>
             <p className="max-w-3xl text-sm text-text-soft">
-              Matérias e notas com fotos publicadas nos sites oficiais de Aedas, Adai, Guaicuy e
-              Nacab — seção separada dos álbuns de fotos. Cada card traz o crédito identificado na
-              publicação e o link para a matéria original; publicações sem crédito verificável
-              ficaram de fora.
+              Álbum de matérias e notas com fotos publicadas nos sites oficiais de Aedas, Adai,
+              Guaicuy e Nacab — seção separada dos álbuns de fotos, em livro 3D com virada de
+              página. Cada página traz o crédito identificado na publicação e o link para a matéria
+              original; publicações sem crédito verificável ficaram de fora.
             </p>
           </div>
         </div>
@@ -1578,22 +1484,24 @@ export default function FotosDaLutaClient({
             </button>
           </p>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {publicacoesAtisFiltradas.map((g, i) => (
-              <CartaoPublicacao key={g.id} g={g} i={i} />
-            ))}
-          </div>
+          <PageFlipPublicacoes
+            key={`${orgFiltro}|${busca.trim().toLowerCase()}`}
+            publicacoes={publicacoesAtisFiltradas}
+          />
         )}
+
       </section>
 
-      {indiceLightbox !== null && fotosFiltradas.length > 0 ? (
+      {lightboxAberto && lightboxAberto.lista.length > 0 ? (
         <Lightbox
-          fotos={fotosFiltradas}
-          indice={Math.min(indiceLightbox, fotosFiltradas.length - 1)}
+          fotos={lightboxAberto.lista}
+          indice={Math.min(lightboxAberto.indice, lightboxAberto.lista.length - 1)}
           albuns={albuns}
           creditos={creditos}
-          onMudar={setIndiceLightbox}
-          onFechar={() => setIndiceLightbox(null)}
+          onMudar={(i) =>
+            setLightboxAberto((prev) => (prev ? { ...prev, indice: i } : prev))
+          }
+          onFechar={() => setLightboxAberto(null)}
         />
       ) : null}
     </div>

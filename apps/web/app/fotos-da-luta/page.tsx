@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FooterGlobal from "@/app/components/FooterGlobal";
 import type { CatalogoFotos, CatalogoGaleriasAtis } from "@/lib/fotos-da-luta/tipos";
+import { selecionarImagensHero } from "@/lib/fotos-da-luta/ordem";
 import catalogo from "../../public/data/fotos-da-luta/catalogo.json";
 import galeriasAtisJson from "../../public/data/fotos-da-luta/galerias-atis.json";
 import FotosDaLutaClient from "./FotosDaLutaClient";
@@ -28,6 +29,7 @@ const totalAlbunsSite = dados.albuns.length + albunsAtis.length;
 const totalFotosAlbunsSite =
   dados.meta.totalFotos + albunsAtis.reduce((total, g) => total + g.total, 0);
 const totalPublicacoes = dadosGalerias.galerias.length - albunsAtis.length;
+const heroImagens = selecionarImagensHero(dados.fotos);
 const idsComPreview = new Set(
   dados.fotos.map((linha) => dados.albuns[linha[0]]?.id).filter((id): id is string => Boolean(id)),
 );
@@ -78,6 +80,7 @@ export default function FotosDaLutaPage() {
         creditos={dados.creditos}
         albunsSemPreview={albunsSemPreview}
         catalogoUrl="/data/fotos-da-luta/catalogo.json"
+        heroImages={heroImagens}
         galeriasAtis={dadosGalerias.galerias}
         avisosGalerias={dadosGalerias.avisos}
       />

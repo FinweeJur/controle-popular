@@ -168,6 +168,36 @@ export function misturarLevemente<T extends { org: string }>(
   return saida;
 }
 
+function caminhoPreview(foto: FotoLinha): string {
+  return [foto[5], foto[4], foto[6]].find(Boolean) ?? "";
+}
+
+function caminhosPorAlbum(fotos: readonly FotoLinha[]): string[][] {
+  const porAlbum = new Map<number, Set<string>>();
+  for (const foto of fotos) {
+    const caminho = caminhoPreview(foto);
+    if (!caminho) continue;
+    const conjunto = porAlbum.get(foto[0]) ?? new Set<string>();
+    conjunto.add(caminho);
+    porAlbum.set(foto[0], conjunto);
+  }
+  return [...porAlbum.values()].map((conjunto) => [...conjunto]);
+}
+
+/**
+ * Seleciona URLs de fotos para o domo WebGL do hero (Infinite Drift 2):
+ * 1 foto de cada album com preview + fotos extras de albuns diferentes ate
+ * atingir o minimo, sempre sem repetir a mesma URL.
+ */
+export function selecionarImagensHero(fotos: readonly FotoLinha[]): string[] {
+  const listas = caminhosPorAlbum(fotos);
+  const primeiros = listas.flatMap((lista) => lista.slice(0, 1));
+  const extras = listas.flatMap((lista) => lista.slice(1));
+  const unicos = [...new Set([...primeiros, ...extras])];
+  const limite = Math.max(60, new Set(primeiros).size);
+  return unicos.slice(0, limite).map(urlImagem);
+}
+
 /**
  * Ordena as fotos pela ordem dos albuns (prioridade de organizacao + data) e
  * posicao dentro do album, depois aplica `misturarLevemente` para o toque de

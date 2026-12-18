@@ -7,6 +7,7 @@ import {
   ordenarAlbuns,
   ordenarFotos,
   prioridadeOrganizacao,
+  selecionarImagensHero,
   urlImagem,
   urlOriginal,
 } from "./ordem";
@@ -205,6 +206,17 @@ describe("créditos por foto dos álbuns MAB", () => {
     expect(alb("72177720332696826")).toContain("Patrícia Sousa / MAB");
     expect(alb("72177720332694597")).toContain("Patrícia Sousa / MAB");
     expect(alb("72177720331563279")).toContain("Patrícia Sousa / Aedas");
+  });
+});
+
+describe("hero com Infinite Drift 2", () => {
+  it("seleciona pelo menos 50 fotos variadas de álbuns diferentes, sem repetir URL", () => {
+    const hero = selecionarImagensHero(catalogo.fotos);
+    expect(hero.length).toBeGreaterThanOrEqual(50);
+    expect(new Set(hero).size).toBe(hero.length);
+    expect(hero.every((u) => /^https:\/\/live\.staticflickr\.com\//.test(u))).toBe(true);
+    const albunsComFoto = new Set(catalogo.fotos.map((f) => f[0]));
+    expect(hero.length).toBeGreaterThanOrEqual(Math.min(albunsComFoto.size, 50));
   });
 });
 
