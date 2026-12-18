@@ -10,6 +10,7 @@ export const THEMES = [
   { value: "mata-atlantica", label: "Mata Atlântica", emoji: "🌿", cor: "#3a6b35", cor2: "#ffd700", desc: "Verde-serra & dourado" },
   { value: "caatinga", label: "Caatinga", emoji: "🌵", cor: "#d97724", cor2: "#eab308", desc: "Âmbar & sol do sertão" },
   { value: "pantanal", label: "Pantanal", emoji: "💧", cor: "#0284c7", cor2: "#f59e0b", desc: "Azul-águas & tuiuiú" },
+  { value: "manguebeat", label: "Manguebeat", emoji: "🦀", cor: "#ee5b3b", cor2: "#3bc9a7", desc: "Vermelho-caranguejo & maré" },
   { value: "light", label: "Claro", emoji: "☀️", cor: "#12467b", cor2: "#f7f8fa", desc: "Azul & branco" },
   { value: "dark", label: "Escuro", emoji: "🌙", cor: "#4a90d9", cor2: "#0b1220", desc: "Azul-noite & grafite" },
   { value: "high-contrast", label: "Alto contraste", emoji: "◐", cor: "#000000", cor2: "#ffffff", desc: "Preto & branco puro" },
@@ -18,7 +19,7 @@ export const THEMES = [
 const emptySubscribe = () => () => {};
 
 /**
- * Os 8 temas como chips no fluxo — modo `inline` do seletor, extraído do
+ * Os 9 temas como chips no fluxo — modo `inline` do seletor, extraído do
  * componente grande para manter `ThemeSwitcher` no limite de 120 linhas
  * do CodeScene (§9). Sem popper absoluto: serve ao cartão de
  * acessibilidade do Seu Nonô, cujo painel tem 384px com `overflow-hidden`
@@ -80,7 +81,7 @@ function useHasMounted() {
 /**
  * Seletor de Biomas e Temas do Controle Popular.
  * Permite alternar instantaneamente entre Pequi (padrão), Cerrado, Mata Atlântica,
- * Caatinga, Pantanal, Claro, Escuro e Alto contraste.
+ * Caatinga, Pantanal, Manguebeat, Claro, Escuro e Alto contraste.
  * Design compacto que não transborda na TopNav em telas menores.
  *
  * `inline` (11/10/2026): renderiza os temas como chips no FLUXO, sem o

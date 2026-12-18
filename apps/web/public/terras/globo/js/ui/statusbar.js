@@ -106,7 +106,7 @@ export function createStatusBar(el, { onHelp, onLista, temas = [], temaAtual = '
   lista.setAttribute('aria-pressed', 'false');
   lista.addEventListener('click', () => onLista?.());
 
-  // Seletor de tema visual (8 temas do portal). Fica na barra de topo para
+  // Seletor de tema visual (9 temas do portal). Fica na barra de topo para
   // funcionar também quando o mapa é aberto em aba cheia, fora do iframe.
   let temaSelect = null;
   if (Array.isArray(temas) && temas.length > 0) {

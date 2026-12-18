@@ -39,6 +39,7 @@ const TOKENS: Record<string, [string, string]> = {
   "mata-atlantica": ["--cp-primary", "--cp-accent"],
   caatinga: ["--cp-primary", "--cp-secondary"],
   pantanal: ["--cp-primary", "--cp-secondary"],
+  manguebeat: ["--cp-primary", "--cp-accent"],
   light: ["--cp-primary", "--cp-bg"],
   dark: ["--cp-primary", "--cp-bg"],
 };

@@ -129,7 +129,7 @@ const FAIXA = 10; // px de tolerância para "pegar" a marca
 /**
  * Decide texto claro/escuro sobre o líquido (regra dos 150 de luminância).
  * O portal passa `var(--cp-primary)`, que não é hex: aí devolvemos branco —
- * a primária do tema é escura o bastante em todos os 8 temas.
+ * a primária do tema é escura o bastante em todos os 9 temas.
  */
 const corSobre = (cor: string) => {
   const bruto = cor.replace("#", "");

@@ -4,11 +4,11 @@
  *
  * Papel no portal:
  *   Garante por medição matemática (luminância relativa IEC 61966-2-1 / WCAG 2.x)
- *   que todos os 8 temas do Controle Popular (`pequi`, `cerrado`,
- *   `mata-atlantica`, `caatinga`, `pantanal`, `light`, `dark`, `high-contrast`)
- *   e o modo de daltonismo (`data-cvd="on"`) funcionam no mapa 3D e respeitam
- *   os pisos de legibilidade:
- *     - WCAG AA (≥ 4,5:1) para textos e links nos 7 temas padrão;
+ *   que todos os 9 temas do Controle Popular (`pequi`, `cerrado`,
+ *   `mata-atlantica`, `caatinga`, `pantanal`, `manguebeat`, `light`, `dark`,
+ *   `high-contrast`) e o modo de daltonismo (`data-cvd="on"`) funcionam no
+ *   mapa 3D e respeitam os pisos de legibilidade:
+ *     - WCAG AA (≥ 4,5:1) para textos e links nos 8 temas padrão;
  *     - WCAG AAA (≥ 7,0:1) para textos e links no tema `high-contrast`;
  *     - WCAG 2.4.11 / 1.4.11 (≥ 3,0:1) para anéis de foco e marcadores;
  *     - Legibilidade sobre fundos translúcidos (`--glass-fill`,
@@ -166,13 +166,13 @@ function resolverTokensDoTema(idTema, cvd = false) {
 }
 
 /* ───────────────────────────────────────────────────────────────────────────
- * 1. Auditoria de contraste WCAG 2.x nos 8 temas + modo daltônico (CVD)
+ * 1. Auditoria de contraste WCAG 2.x nos 9 temas + modo daltônico (CVD)
  * ─────────────────────────────────────────────────────────────────────────── */
 
-test('Todos os 8 temas do portal estão declarados em TEMAS_GLOBO e em colors.css', () => {
+test('Todos os 9 temas do portal estão declarados em TEMAS_GLOBO e em colors.css', () => {
   const esperados = [
     'pequi', 'cerrado', 'mata-atlantica', 'caatinga',
-    'pantanal', 'light', 'dark', 'high-contrast',
+    'pantanal', 'manguebeat', 'light', 'dark', 'high-contrast',
   ];
   assert.deepEqual(TEMAS_GLOBO.map((t) => t.id), esperados);
   for (const id of esperados) {
@@ -182,7 +182,7 @@ test('Todos os 8 temas do portal estão declarados em TEMAS_GLOBO e em colors.cs
   }
 });
 
-test('Contraste WCAG AA (≥ 4,5:1) em todos os 7 temas padrão e AAA (≥ 7,0:1) em high-contrast', () => {
+test('Contraste WCAG AA (≥ 4,5:1) em todos os 8 temas padrão e AAA (≥ 7,0:1) em high-contrast', () => {
   const superficies = ['--color-base', '--color-surface-1', '--color-surface-2'];
   const textos = ['--text-1', '--text-2', '--text-3', '--accent-text', '--caution', '--danger'];
 

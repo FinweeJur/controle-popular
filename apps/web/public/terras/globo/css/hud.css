@@ -294,7 +294,7 @@ body {
 #statusbar .lista-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Seletor de tema visual (ui/statusbar.js + ui/tema.js): permite alternar entre
-   os 8 temas do portal mesmo quando o globo é aberto em aba própria fora do
+   os 9 temas do portal mesmo quando o globo é aberto em aba própria fora do
    iframe, e acompanha automaticamente o tema da barra do portal. */
 #statusbar .tema-select {
   appearance: none;
@@ -678,7 +678,7 @@ body {
 /* Links de fonte oficial e normas dentro da ficha (`rotulos.js`). Sem regra
    explícita, `<a>` caía no azul nativo do navegador (#0000EE), que tem razão
    de contraste 1,46:1 nos fundos escuros do HUD (reprovado WCAG). `--accent-text`
-   é calibrado em todos os 8 temas (≥ 4,5:1 AA, e 8,59:1 AAA em alto contraste). */
+   é calibrado em todos os 9 temas (≥ 4,5:1 AA, e 8,59:1 AAA em alto contraste). */
 #inspector .inspector-table a {
   color: var(--accent-text);
   font-weight: 600;

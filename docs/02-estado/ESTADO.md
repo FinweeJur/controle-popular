@@ -331,6 +331,20 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
 
 ## Entregas recentes
 
+**18/12/2026 — Tema Manguebeat (nono tema) no portal, no globo e no design system:**
+
+- Tema `manguebeat` no seletor (`ThemeSwitcher`, `ConviteTema`, `layout.tsx`
+  e comandos do Seu Nonô), com tokens em `globals.css`, contraste medido
+  contra a surface (texto 14,84:1; texto-soft 9,33:1; primária 4,98:1; foco
+  11,16:1) e variante `data-cvd="on"`.
+- Globo Terras 3D e vista 2D ganham a paleta calibrada do tema e a variante
+  CVD; `tema.test.mjs` audita contraste nos 9 temas.
+- Design system público (`controle-popular-design`) sincronizado: `temas.css`,
+  `temas.json`, galeria, README e docs.
+- Ícones SVG do pacote não foram usados (rejeitados pelo dono); o seletor usa
+  emoji 🦀 e swatches como os demais temas.
+- Skill `/temas` no repositório documenta estado, receita e armadilhas.
+
 **17/12/2026 — Seu Nonô: resposta genérica corrigida e chips regenerados (aguarda deploy):**
 
 - Diagnóstico em produção (logs do Guara): a busca gastava 8 s tentando

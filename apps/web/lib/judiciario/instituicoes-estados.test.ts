@@ -104,10 +104,11 @@ describe("Seletor de Biomas e Temas", () => {
     expect(valores).toContain("mata-atlantica");
     expect(valores).toContain("caatinga");
     expect(valores).toContain("pantanal");
+    expect(valores).toContain("manguebeat");
     expect(valores).toContain("light");
     expect(valores).toContain("dark");
     expect(valores).toContain("high-contrast");
-    expect(valores.length).toBe(8);
+    expect(valores.length).toBe(9);
   });
 
   it("possui metadados visuais (cor, emoji e descrição) para cada tema", () => {

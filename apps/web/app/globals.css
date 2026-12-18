@@ -307,7 +307,8 @@ select:not(.appearance-none) {
 [data-theme="cerrado"],
 [data-theme="mata-atlantica"],
 [data-theme="caatinga"],
-[data-theme="pantanal"] {
+[data-theme="pantanal"],
+[data-theme="manguebeat"] {
   --cp-serie-1: #56b4e9;
   --cp-serie-2: #e69f00;
   --cp-serie-3: #cc79a7;
@@ -572,6 +573,55 @@ select:not(.appearance-none) {
   --cp-chart-grid: #1e3a47;
 }
 
+/* Tema MANGUEBEAT — caranguejo, maré e lampião em noite de
+   manguezal; o nono tema do seletor. Mesmo contrato dos demais: só tokens
+   --cp-*, contraste medido contra --cp-surface (#161f19) com a fórmula de
+   luminância relativa do WCAG (17/12/2026, reconferido em 18/12/2026):
+   texto 14,84:1; texto-soft 9,33:1; primária 4,98:1; acento 8,12:1;
+   secundária 9,28:1; terciária 5,67:1; alerta 6,10:1; foco 11,16:1.
+   Rampa ordinal testada par a par em visão normal e sob protanopia/
+   deuteranopia/tritanopia; o foco é amarelo-lampião (#ffcb47) para o anel
+   passar dos 3:1 também neste tema. */
+[data-theme="manguebeat"] {
+  --cp-bg: #0c1310; /* noite-de-maré */
+  --cp-surface: #161f19; /* lodo-firme */
+  --cp-surface-2: #1e2a22; /* raiz-clara */
+  --cp-text: #f5f0e4; /* cal-do-mangue */
+  --cp-text-soft: #cdbfa8; /* areia-fina */
+  --cp-primary: #ee5b3b; /* vermelho-caranguejo */
+  --cp-primary-ink: #1a0a06; /* sombra-da-lama */
+  --cp-accent: #3bc9a7; /* verde-maré */
+  --cp-accent-ink: #04201a;
+  --cp-secondary: #f2b705; /* dourado-lampião */
+  --cp-secondary-ink: #1a1400;
+  --cp-tertiary: #7c8cff; /* azul-guara */
+  --cp-tertiary-ink: #0a1024;
+  --cp-border: #2e3b32;
+  --cp-alert: #f87171;
+  --cp-focus: #ffcb47; /* lampião — anel de foco visível, 11,16:1 */
+  --cp-glow: rgba(238, 91, 59, 0.25);
+
+  /* Tokens dos 3 Eixos Temáticos (WCAG AA >= 4.5:1 sobre surface #161f19) */
+  --cp-eixo-direitos: #f87171;
+  --cp-eixo-direitos-ink: #1a0808;
+  --cp-eixo-terra: #4ade80;
+  --cp-eixo-terra-ink: #04200b;
+  --cp-eixo-estado: #60a5fa;
+  --cp-eixo-estado-ink: #081b33;
+
+  /* Rampa ordinal (mais pesada -> mais leve), testada em CVD */
+  --cp-ord-1: #ee5b3b;
+  --cp-ord-2: #f2b705;
+  --cp-ord-3: #3bc9a7;
+  --cp-ord-4: #405af0;
+  --cp-ord-1-ink: #1a0a06;
+  --cp-ord-2-ink: #1a1400;
+  --cp-ord-3-ink: #04201a;
+  --cp-ord-4-ink: #ffffff;
+  --cp-chart-track: #16221b;
+  --cp-chart-grid: #2e3b32;
+}
+
 /* eMAG-style high-contrast theme: pure black/white/yellow-focus, no
    surface/background distinction, thicker borders (--cp-bw: 2px). */
 [data-theme="high-contrast"] {
@@ -726,6 +776,15 @@ select:not(.appearance-none) {
   --cp-accent: #f59e0b; /* dourado, 6,85:1 sobre #0e1e24 */
   --cp-accent-ink: #1a1400;
   --cp-alert: #f97316; /* laranja alerta, 5,42:1 sobre #0e1e24 */
+}
+
+/* Tema Manguebeat em modo daltônico: a rampa ordinal já passou na régua em
+   visão normal e sob CVD, então aqui só se reforça alerta e acento para
+   máxima separação em CVD extrema. */
+[data-theme="manguebeat"][data-cvd="on"] {
+  --cp-accent: #f2b705; /* dourado passa a ser a segunda série, 9,28:1 sobre #161f19 */
+  --cp-accent-ink: #1a1400;
+  --cp-alert: #ff9a3c; /* laranja alerta seguro em CVD, 7,99:1 sobre #161f19 */
 }
 
 [data-fs="sm"] {
@@ -1321,14 +1380,16 @@ button:not([disabled]):not(.sem-magnet):active,
 /* Textura de grão (prévia v7.1): SVG feTurbulence inline, opacidade 0,05 —
    papel, não plástico. pointer-events:none e z-index 30: fica ABAIXO da
    TopNav (z 40) e de modais, mas sobre o conteúdo. Decorativa de verdade:
-   nenhuma informação passa por ela. Só nos temas escuros (pequi/dark/cerrado/mata-atlantica)
-   — no claro ela é invisible demais para valer o custo de pintura. */
+   nenhuma informação passa por ela. Só nos temas escuros (pequi/dark/cerrado/
+   mata-atlantica/caatinga/pantanal/manguebeat) — no claro ela é invisible demais
+   para valer o custo de pintura. */
 [data-theme="pequi"] body::after,
 [data-theme="dark"] body::after,
 [data-theme="cerrado"] body::after,
 [data-theme="mata-atlantica"] body::after,
 [data-theme="caatinga"] body::after,
-[data-theme="pantanal"] body::after {
+[data-theme="pantanal"] body::after,
+[data-theme="manguebeat"] body::after {
   content: "";
   position: fixed;
   inset: 0;

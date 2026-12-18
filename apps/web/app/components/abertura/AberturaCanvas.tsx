@@ -230,7 +230,7 @@ export default function AberturaCanvas({ paginaId, ativo }: AberturaCanvasProps)
 
       // Cores do TEMA ATIVO, resolvidas agora: primária e secundária
       // (pedido do dono 06/10/2026 — os dois tokens existem em todos os
-      // 8 temas). Fundo continua sendo o `--cp-bg` do tema.
+      // 9 temas). Fundo continua sendo o `--cp-bg` do tema.
       const corBruta = estilo.getPropertyValue(TOKEN_COR_PRIMARIA).trim();
       const corSecundariaBruta = estilo
         .getPropertyValue(TOKEN_COR_SECUNDARIA)

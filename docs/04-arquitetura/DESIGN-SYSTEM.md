@@ -100,7 +100,7 @@ build, não tem JavaScript e não depende de nada do portal.
 
 O mesmo material vive num repositório paralelo, aberto para outros sites:
 **<https://github.com/FinweeJur/controle-popular-design>** (galeria em
-<https://finweejur.github.io/controle-popular-design/>). Lá estão os 8 temas
+<https://finweejur.github.io/controle-popular-design/>). Lá estão os 9 temas
 extraídos de `globals.css`, a sanfona portável, o select com respiro e as oito
 qualidades da informação.
 

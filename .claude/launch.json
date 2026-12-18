@@ -600,6 +600,21 @@
         "3050"
       ],
       "port": 3050
+    },
+    {
+      "//": "Porta separada so para este worktree (tema-manguebeat) -- o tema vive no seletor e nos tokens; a verificacao visual e a home com data-theme=manguebeat e o globo em /terras/globo/. Mesma razao das entradas acima: anexar no dev server de outro worktree responde 200 com o codigo errado, sem aviso.",
+      "name": "cp-tema-manguebeat-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--prefix",
+        ".claude/worktrees/tema-mangue/apps/web",
+        "--",
+        "--port",
+        "3051"
+      ],
+      "port": 3051
     }
   ]
 }

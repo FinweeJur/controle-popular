@@ -32,6 +32,7 @@ const TEMAS_EXTRAS = [
   { id: "mata-atlantica", rotulo: "Mata Atlântica" },
   { id: "caatinga", rotulo: "Caatinga" },
   { id: "pantanal", rotulo: "Pantanal" },
+  { id: "manguebeat", rotulo: "Manguebeat" },
   { id: "high-contrast", rotulo: "Alto contraste" },
 ];
 

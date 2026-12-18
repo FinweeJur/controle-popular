@@ -964,6 +964,12 @@ export function SeuNono() {
         icone: <span className="text-base">💧</span>,
       },
       {
+        comando: ["tema manguebeat", "manguebeat", "caranguejo"],
+        label: "Tema manguebeat",
+        acao: () => setTheme("manguebeat"),
+        icone: <span className="text-base">🦀</span>,
+      },
+      {
         comando: ["alto contraste", "contraste"],
         label: "Alto contraste",
         acao: () => setTheme("high-contrast"),

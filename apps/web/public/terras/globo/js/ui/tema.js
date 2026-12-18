@@ -1,5 +1,5 @@
 /**
- * tema.js — sincronização dos 8 temas visuais e do modo para daltônicos no Globo 3D e na vista 2D.
+ * tema.js — sincronização dos 9 temas visuais e do modo para daltônicos no Globo 3D e na vista 2D.
  *
  * Papel no portal:
  *   Conecta o Globo 3D (`/terras/globo/index.html`) e a inspeção 2D de satélite
@@ -7,8 +7,8 @@
  *   (`app/globals.css`, `ThemeSwitcher.tsx` e `CvdToggle.tsx`).
  *
  * Fonte das regras de negócio e acessibilidade:
- *   - Os 8 temas oficiais do portal (`pequi`, `cerrado`, `mata-atlantica`,
- *     `caatinga`, `pantanal`, `light`, `dark`, `high-contrast`) e o modo
+ *   - Os 9 temas oficiais do portal (`pequi`, `cerrado`, `mata-atlantica`,
+ *     `caatinga`, `pantanal`, `manguebeat`, `light`, `dark`, `high-contrast`) e o modo
  *     daltônico (`data-cvd="on"`) seguem o piso WCAG 2.x AA (≥ 4,5:1 para
  *     texto, ≥ 3,0:1 para foco/elementos gráficos) e WCAG AAA (≥ 7,0:1 no
  *     `high-contrast`), medidos em `css/tokens/colors.css` e `tema.test.mjs`.
@@ -33,6 +33,7 @@ export const TEMAS_GLOBO = [
   { id: 'mata-atlantica', label: 'Mata Atlântica', rotulo: 'Mata Atlântica', emoji: '🌿', cor: '#3a6b35', desc: 'Verde-serra & dourado' },
   { id: 'caatinga', label: 'Caatinga', rotulo: 'Caatinga', emoji: '🌵', cor: '#d97724', desc: 'Âmbar & sol do sertão' },
   { id: 'pantanal', label: 'Pantanal', rotulo: 'Pantanal', emoji: '💧', cor: '#0284c7', desc: 'Azul-águas & tuiuiú' },
+  { id: 'manguebeat', label: 'Manguebeat', rotulo: 'Manguebeat', emoji: '🦀', cor: '#ee5b3b', desc: 'Vermelho-caranguejo & maré' },
   { id: 'light', label: 'Claro', rotulo: 'Claro', emoji: '☀️', cor: '#ffffff', desc: 'Fundo branco clássico' },
   { id: 'dark', label: 'Escuro', rotulo: 'Escuro', emoji: '🌙', cor: '#0f172a', desc: 'Azul-noite profundo' },
   { id: 'high-contrast', label: 'Alto contraste', rotulo: 'Alto contraste', emoji: '◐', cor: '#000000', desc: 'Preto & branco puro' },
@@ -44,7 +45,7 @@ export const TEMA_PADRAO = 'pequi';
 
 /**
  * Garante que qualquer identificador lido do `localStorage` ou do DOM seja um
- * dos 8 temas suportados; valores desconhecidos ou vazios caem em `pequi`.
+ * dos 9 temas suportados; valores desconhecidos ou vazios caem em `pequi`.
  *
  * @param {string|null|undefined} valor - nome do tema candidato
  * @returns {string} id válido de tema

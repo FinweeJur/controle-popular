@@ -61,7 +61,7 @@ export const EFEITO_POR_PAGINA: Record<PaginaAbertura, EfeitoVanta | null> = {
 /**
  * Tokens CSS das CORES DO EFEITO. Pedido do dono (06/10/2026): "todos os
  * efeitos mudam de cor para primária E secundária do tema" — os dois
- * tokens existem em TODOS os 8 temas (`globals.css`), então a troca de
+ * tokens existem em TODOS os 9 temas (`globals.css`), então a troca de
  * tema chega ao canvas sem código por tema. Substituem o antigo
  * `--eixo-ativo-cor`, que dependia do `EixoLayout` estar acima na árvore.
  */

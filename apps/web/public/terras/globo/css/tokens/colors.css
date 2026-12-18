@@ -228,12 +228,12 @@
 }
 
 /* ═════════════════════════════════════════════════════════════════════
-   OS 8 TEMAS DO PORTAL NO GLOBO 3D E NA VISTA 2D (29/09/2026)
+   OS 9 TEMAS DO PORTAL NO GLOBO 3D E NA VISTA 2D (29/09/2026; manguebeat em 18/12/2026)
 
-   O portal tem 8 temas em `app/globals.css` (`ThemeSwitcher.tsx`):
+   O portal tem 9 temas em `app/globals.css` (`ThemeSwitcher.tsx`):
    `pequi` (padrão), `cerrado`, `mata-atlantica`, `caatinga`, `pantanal`,
-   `light`, `dark` e `high-contrast`, mais o atributo independente
-   `data-cvd="on"` (`CvdToggle.tsx`).
+   `manguebeat`, `light`, `dark` e `high-contrast`, mais o atributo
+   independente `data-cvd="on"` (`CvdToggle.tsx`).
 
    Regras medidas (fórmula de luminância relativa WCAG 2.x, conferidas por
    `js/ui/tema.test.mjs`):
@@ -409,7 +409,37 @@
   --focus-ring: #38bdf8;              /* 8,70:1 sobre base */
 }
 
-/* 6. Tema ESCURO (azul-noite Orbit Veil calibrado) */
+/* 6. Tema MANGUEBEAT (vermelho-caranguejo, verde-maré e dourado-lampião) */
+[data-theme="manguebeat"] {
+  --scene-void: #050907;
+  --globe-glow: #3bc9a7;
+  --color-void: #070d0a;
+  --color-base: #0c1310;
+  --color-surface-1: #161f19;
+  --color-surface-2: #1e2a22;
+  --color-hairline: rgba(245, 240, 228, 0.14);
+  --color-hairline-strong: rgba(245, 240, 228, 0.24);
+  --glass-fill: rgba(22, 31, 25, 0.88);
+  --glass-fill-strong: rgba(12, 19, 16, 0.94);
+  --glass-stroke: rgba(238, 91, 59, 0.24);
+  --scrim-imagery: rgba(7, 13, 10, 0.88);
+  --text-1: #f5f0e4;                  /* 13,10:1 sobre s2 #1e2a22 */
+  --text-2: #cdbfa8;                  /* 8,24:1 sobre s2 #1e2a22 */
+  --text-3: #b0a48d;                  /* 6,06:1 sobre s2 #1e2a22; 4,92:1 sobre vidro + OSM */
+  --text-on-accent: #04201a;          /* 8,23:1 sobre --accent */
+  --accent: #3bc9a7;                  /* 7,16:1 sobre s2 #1e2a22 */
+  --accent-text: #4fd6b6;             /* 8,25:1 sobre s2 #1e2a22 */
+  --accent-line: rgba(59, 201, 167, 0.45);
+  --accent-weak: rgba(59, 201, 167, 0.15);
+  --accent-medium: rgba(59, 201, 167, 0.28);
+  --caution: #f2b705;                 /* 8,20:1 sobre s2 (texto E fundo de selo) */
+  --caution-weak: rgba(242, 183, 5, 0.16);
+  --danger: #fb8a82;                  /* 6,43:1 sobre s2; 5,21:1 sobre vidro + rua clara */
+  --danger-weak: rgba(251, 138, 130, 0.14);
+  --focus-ring: #ffcb47;              /* 11,16:1 sobre s1; 12,44:1 sobre base */
+}
+
+/* 7. Tema ESCURO (azul-noite Orbit Veil calibrado) */
 [data-theme="dark"] {
   --scene-void: #04060a;
   --globe-glow: #38bdf8;
@@ -439,7 +469,7 @@
   --focus-ring: #5ec8f8;              /* 10,33:1 sobre base */
 }
 
-/* 7. Tema CLARO (painéis claros de alta legibilidade, palco 3D preservado) */
+/* 8. Tema CLARO (painéis claros de alta legibilidade, palco 3D preservado) */
 [data-theme="light"] {
   --scene-void: #091322;
   --globe-glow: #38bdf8;
@@ -469,7 +499,7 @@
   --focus-ring: #12467b;              /* 8,40:1 sobre base */
 }
 
-/* 8. Tema ALTO CONTRASTE (padrão eMAG / WCAG AAA ≥ 7:1, sem vidro translúcido) */
+/* 9. Tema ALTO CONTRASTE (padrão eMAG / WCAG AAA ≥ 7:1, sem vidro translúcido) */
 [data-theme="high-contrast"] {
   --scene-void: #000000;
   --globe-glow: #38bdf8;
@@ -539,6 +569,20 @@
   --text-on-accent: #041824;
   --danger: #fb7a3c;
   --danger-weak: rgba(251, 122, 60, 0.15);
+}
+
+/* Tema Manguebeat no modo daltônico: o dourado-lampião assume o acento e o
+   alerta vira laranja (mesma troca do tema no portal); medido contra as
+   superfícies #0c1310, #161f19 e #1e2a22 (≥ 7,0:1). */
+[data-theme="manguebeat"][data-cvd="on"] {
+  --accent: #f2b705;
+  --accent-text: #f2b705;
+  --accent-line: rgba(242, 183, 5, 0.45);
+  --accent-weak: rgba(242, 183, 5, 0.15);
+  --accent-medium: rgba(242, 183, 5, 0.28);
+  --text-on-accent: #1a1400;
+  --danger: #ff9a3c;
+  --danger-weak: rgba(255, 154, 60, 0.15);
 }
 
 [data-theme="light"][data-cvd="on"] {

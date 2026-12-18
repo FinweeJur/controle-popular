@@ -63,7 +63,7 @@ async function bootstrap() {
   // e não vale repetir o try/catch em cada leitura e escrita.
   const armazenamento = armazenamentoLocal();
 
-  // Sincroniza o tema visual e o modo daltônico (8 temas do portal) ANTES de
+  // Sincroniza o tema visual e o modo daltônico (9 temas do portal) ANTES de
   // criar a cena 3D, para que `createScene` e `createEarth` já nasçam com os
   // tokens CSS (`--scene-void` e `--globe-glow`) do tema ativo.
   let statusBarRef = null;
