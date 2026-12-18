@@ -56,6 +56,9 @@ EXCLUIR = [
     ":!*package-lock.json", ":!*pnpm-lock.yaml", ":!*poetry.lock",
     ":!**/node_modules/**", ":!**/.venv/**", ":!**/.next/**",
     ":!**/.open-next/**", ":!out/**", ":!dist/**", ":!**/busca-indice/**",
+    # catalogo de fotos publicas: IDs de foto do Flickr tem 11 digitos e alguns
+    # passam no mod-11 por coincidencia (falso positivo estrutural, 18/12/2026)
+    ":!**/fotos-da-luta/catalogo.json",
 ]
 
 # `[0-9]` e NÃƒO `\d`: `git grep -E` Ã© POSIX ERE e nÃ£o conhece `\d`. A primeira

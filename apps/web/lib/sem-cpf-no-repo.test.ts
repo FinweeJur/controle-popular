@@ -137,6 +137,9 @@ describe("nenhum CPF real em arquivo versionado", () => {
           "--", ...EXTENSOES,
           ":!*package-lock.json", ":!**/node_modules/**", ":!*.next/**",
           ":!*.open-next/**", ":!out/**", ":!**/busca-indice/**",
+          // catalogo de fotos publicas: IDs de foto do Flickr tem 11 digitos e
+          // alguns passam no mod-11 por coincidencia (falso positivo estrutural)
+          ":!**/fotos-da-luta/catalogo.json",
         ],
         { cwd: raiz, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
       );
