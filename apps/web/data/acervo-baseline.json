@@ -1,6 +1,6 @@
 {
-  "geradoEm": "2026-11-19T20:31:39.892Z",
-  "totalPecas": 5771,
+  "geradoEm": "2026-12-18T16:20:16.296Z",
+  "totalPecas": 5774,
   "sha": {
     "macro:soma-251-bi": "79a665d9d0a0ed67",
     "macro:acordo-mariana-171-bi": "6a3c7de1d8a24658",
@@ -229,6 +229,9 @@
     "contexto:38:1": "ffa554bb79b751da",
     "contexto:38:2": "cc1e90e88d73a06d",
     "contexto:38:3": "5917aad64705c96c",
+    "contexto:39:0": "d90ee489583b9217",
+    "contexto:39:1": "8287379825ef1749",
+    "contexto:39:2": "2beeb9a553d8afc9",
     "pagina:betim-prefeitura": "e5cb3a025e322ac2",
     "pagina:betim-camara": "a03ee3a3b9d5674c",
     "pagina:diamantina": "288f253e0fa922b4",
