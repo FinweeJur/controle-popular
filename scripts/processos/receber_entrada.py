@@ -36,6 +36,7 @@ import json
 import os
 import shutil
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -117,29 +118,54 @@ def _guardar(arquivo: Path, raiz: Path, manifesto: dict, meta: dict) -> None:
     acervo.gravar_manifesto(raiz, manifesto)
 
 
+@dataclass
+class _Entrada:
+    """Estado de uma rodada do receptor."""
+
+    entrada: Path
+    raiz: Path
+    casos_validos: set[str]
+    simular: bool
+    manifesto: dict
+    hashes: set
+    agora: str
+
+
+def _tratar(arquivo: Path, ctx: _Entrada) -> str:
+    """Recusa, descarta duplicado ou guarda; devolve a chave do resumo."""
+    motivo, caso, numero = _classificar(arquivo, ctx.entrada, ctx.casos_validos)
+    if motivo:
+        _recusar(arquivo, ctx.entrada, motivo, ctx.simular)
+        return "recusados"
+    sha = _sha256(arquivo)
+    if sha in ctx.hashes:
+        print(f"  duplicado (já no acervo): {arquivo.name}")
+        if not ctx.simular:
+            arquivo.unlink()
+        return "duplicados"
+    print(f"  recebido {caso}/{numero}: {arquivo.name} → {sha}.pdf")
+    ctx.hashes.add(sha)
+    if not ctx.simular:
+        meta = {"caso": caso, "numero": numero, "sha256": sha, "recebido_em": ctx.agora}
+        _guardar(arquivo, ctx.raiz, ctx.manifesto, meta)
+    return "recebidos"
+
+
 def receber(entrada: Path, raiz: Path, casos_validos: set[str], simular: bool = False) -> dict:
     manifesto = acervo.ler_manifesto(raiz) if raiz.exists() else {}
-    hashes = {v.get("sha256") for v in manifesto.values()}
+    ctx = _Entrada(
+        entrada=entrada,
+        raiz=raiz,
+        casos_validos=casos_validos,
+        simular=simular,
+        manifesto=manifesto,
+        hashes={v.get("sha256") for v in manifesto.values()},
+        agora=dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+    )
     resumo = {"recebidos": 0, "duplicados": 0, "recusados": 0}
-    agora = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    for arquivo in (a for a in sorted(entrada.rglob("*")) if not _ignorar(a)):
-        motivo, caso, numero = _classificar(arquivo, entrada, casos_validos)
-        if motivo:
-            _recusar(arquivo, entrada, motivo, simular)
-            resumo["recusados"] += 1
-            continue
-        sha = _sha256(arquivo)
-        if sha in hashes:
-            print(f"  duplicado (já no acervo): {arquivo.name}")
-            resumo["duplicados"] += 1
-            if not simular:
-                arquivo.unlink()
-            continue
-        print(f"  recebido {caso}/{numero}: {arquivo.name} → {sha}.pdf")
-        resumo["recebidos"] += 1
-        hashes.add(sha)
-        if not simular:
-            _guardar(arquivo, raiz, manifesto, {"caso": caso, "numero": numero, "sha256": sha, "recebido_em": agora})
+    for arquivo in sorted(entrada.rglob("*")):
+        if not _ignorar(arquivo):
+            resumo[_tratar(arquivo, ctx)] += 1
     return resumo
 
 

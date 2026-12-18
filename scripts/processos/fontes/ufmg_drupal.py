@@ -29,7 +29,7 @@ from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cnj  # noqa: E402
-from catalogo import Arquivo, Processo  # noqa: E402
+from catalogo import Arquivo, Processo, medir_por_head  # noqa: E402
 
 _RE_PAGINAS = re.compile(r"p\.\s*(\d+)\s*-\s*(\d+)", re.I)
 
@@ -50,6 +50,35 @@ def _grupo(titulo: str) -> str:
     return "outros"
 
 
+def _rotulo(no, texto: str) -> str:
+    destaque = [_texto(s) for s in no.find_all(["strong", "b"])]
+    return " ".join(t for t in destaque if t).strip() or texto.rsplit(" - ", 1)[-1].strip()
+
+
+def _processo_do_paragrafo(no, grupo: str, base_url: str) -> Processo | str | None:
+    """Processo do parágrafo; texto de aviso se o número não presta; None se
+    o parágrafo não é de processo."""
+    texto = _texto(no)
+    if "autos do processo" not in texto.lower():
+        return None
+    numeros = cnj.extrair(texto)
+    if not numeros:
+        return f"parágrafo sem número CNJ: {texto[:80]!r}"
+    numero = numeros[0]
+    if not cnj.valido(numero):
+        return f"número com dígito verificador inválido na fonte: {numero}"
+    link = no.find("a", href=True)
+    suspenso = "suspensa" in texto.lower() or link is None
+    return Processo(
+        numero=numero,
+        rotulo=_rotulo(no, texto),
+        grupo=grupo,
+        status="suspenso" if suspenso else "disponivel",
+        pagina_url=None if suspenso else urllib.parse.urljoin(base_url, link["href"]),
+        tribunal=cnj.tribunal(numero),
+    )
+
+
 def ler_indice(html: str, base_url: str) -> tuple[list[Processo], list[str]]:
     """Processos do índice, na ordem da página, e avisos (número que não fecha o DV)."""
     sopa = BeautifulSoup(html, "html.parser")
@@ -57,37 +86,15 @@ def ler_indice(html: str, base_url: str) -> tuple[list[Processo], list[str]]:
     grupo = "outros"
     processos: list[Processo] = []
     avisos: list[str] = []
-    for no in artigo.find_all(["h2", "h3", "h4", "p"]):
-        if no.name in ("h3", "h4"):
+    for no in artigo.find_all(["h3", "h4", "p"]):
+        if no.name != "p":
             grupo = _grupo(_texto(no))
             continue
-        if no.name != "p":
-            continue
-        texto = _texto(no)
-        if "autos do processo" not in texto.lower():
-            continue
-        numeros = cnj.extrair(texto)
-        if not numeros:
-            avisos.append(f"parágrafo sem número CNJ: {texto[:80]!r}")
-            continue
-        numero = numeros[0]
-        if not cnj.valido(numero):
-            avisos.append(f"número com dígito verificador inválido na fonte: {numero}")
-            continue
-        destaque = [_texto(s) for s in no.find_all(["strong", "b"])]
-        rotulo = " ".join(t for t in destaque if t).strip()
-        if not rotulo:
-            rotulo = texto.rsplit(" - ", 1)[-1].strip()
-        link = no.find("a", href=True)
-        suspenso = "suspensa" in texto.lower()
-        processos.append(Processo(
-            numero=numero,
-            rotulo=rotulo,
-            grupo=grupo,
-            status="suspenso" if suspenso or link is None else "disponivel",
-            pagina_url=urllib.parse.urljoin(base_url, link["href"]) if link and not suspenso else None,
-            tribunal=cnj.tribunal(numero),
-        ))
+        achado = _processo_do_paragrafo(no, grupo, base_url)
+        if isinstance(achado, Processo):
+            processos.append(achado)
+        elif achado:
+            avisos.append(achado)
     return processos, avisos
 
 
@@ -115,6 +122,18 @@ def ler_subpagina(html: str, pagina_url: str) -> list[Arquivo]:
     return arquivos
 
 
+def _ler_arquivos(p: Processo, cliente, com_tamanho: bool) -> list[str]:
+    """Arquivos da subpágina do processo (e o HEAD de cada um); devolve avisos."""
+    sub = cliente.get_html(p.pagina_url)
+    if sub.status != 200:
+        return [f"{p.numero}: subpágina respondeu HTTP {sub.status}"]
+    p.arquivos = ler_subpagina(sub.texto, sub.url_final)
+    if not com_tamanho:
+        return []
+    status = [(a.url, medir_por_head(cliente, a)) for a in p.arquivos]
+    return [f"{p.numero}: HEAD {s} em {url}" for url, s in status if s != 200]
+
+
 def coletar(fonte: dict, cliente, com_tamanho: bool = True, log=print) -> tuple[list[Processo], list[str]]:
     """Lê o índice, cada subpágina disponível e (opcional) o HEAD de cada PDF."""
     resp = cliente.get_html(fonte["url"])
@@ -122,23 +141,8 @@ def coletar(fonte: dict, cliente, com_tamanho: bool = True, log=print) -> tuple[
         raise RuntimeError(f"índice respondeu HTTP {resp.status}: {fonte['url']}")
     processos, avisos = ler_indice(resp.texto, resp.url_final)
     log(f"  índice: {len(processos)} processos ({sum(p.status == 'suspenso' for p in processos)} suspensos)")
-    for i, p in enumerate(processos, 1):
-        if p.status != "disponivel" or not p.pagina_url:
-            continue
-        sub = cliente.get_html(p.pagina_url)
-        if sub.status != 200:
-            avisos.append(f"{p.numero}: subpágina respondeu HTTP {sub.status}")
-            continue
-        p.arquivos = ler_subpagina(sub.texto, sub.url_final)
-        if com_tamanho:
-            for a in p.arquivos:
-                h = cliente.head(a.url)
-                if h.status == 200:
-                    tam = h.cabecalhos.get("Content-Length") or h.cabecalhos.get("content-length")
-                    a.bytes = int(tam) if tam and tam.isdigit() else None
-                    a.modificado_fonte = h.cabecalhos.get("Last-Modified") or h.cabecalhos.get("last-modified")
-                    a.etag = h.cabecalhos.get("ETag") or h.cabecalhos.get("etag")
-                else:
-                    avisos.append(f"{p.numero}: HEAD {h.status} em {a.url}")
-        log(f"  [{i}/{len(processos)}] {p.numero}: {len(p.arquivos)} arquivo(s)")
+    disponiveis = [p for p in processos if p.status == "disponivel" and p.pagina_url]
+    for i, p in enumerate(disponiveis, 1):
+        avisos += _ler_arquivos(p, cliente, com_tamanho)
+        log(f"  [{i}/{len(disponiveis)}] {p.numero}: {len(p.arquivos)} arquivo(s)")
     return processos, avisos

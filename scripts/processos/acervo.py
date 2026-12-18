@@ -38,17 +38,16 @@ class Tarefa:
     arquivo: Arquivo
 
 
+def _ja_no_acervo(manifesto: dict, a: Arquivo) -> bool:
+    """Mesmo arquivo, mesma assinatura na fonte e hash gravado: não rebaixa."""
+    anterior = manifesto.get(a.url) or {}
+    return bool(anterior.get("sha256")) and tuple(anterior.get("assinatura", [])) == tuple(a.assinatura())
+
+
 def planejar(caso: str, processos: list[Processo], manifesto: dict) -> list[Tarefa]:
-    tarefas = []
-    for p in processos:
-        if p.status != "disponivel" or p.aguardando_revisao:
-            continue
-        for a in p.arquivos:
-            anterior = manifesto.get(a.url)
-            if anterior and tuple(anterior.get("assinatura", [])) == tuple(a.assinatura()) and anterior.get("sha256"):
-                continue
-            tarefas.append(Tarefa(caso, p, a))
-    return tarefas
+    # Suspenso e reexibido à espera de revisão humana nunca são baixados.
+    baixaveis = [p for p in processos if p.status == "disponivel" and not p.aguardando_revisao]
+    return [Tarefa(caso, p, a) for p in baixaveis for a in p.arquivos if not _ja_no_acervo(manifesto, a)]
 
 
 def ler_manifesto(raiz: Path) -> dict:
@@ -81,41 +80,58 @@ def _nome_local(url: str) -> str:
     return urllib.parse.unquote(url.rsplit("/", 1)[-1]).replace("/", "_").replace("\\", "_")
 
 
-def baixar(tarefas: list[Tarefa], raiz: Path, cliente, min_livre_gb: float = MIN_LIVRE_GB_PADRAO, log=print) -> dict:
+def _sha256(caminho: Path) -> str:
+    h = hashlib.sha256()
+    with caminho.open("rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def _baixar_um(t: Tarefa, raiz: Path, cliente) -> tuple[Path | None, int]:
+    """Baixa para `.parcial` e só renomeia com o download inteiro.
+    Devolve (destino ou None, status HTTP)."""
+    pasta = raiz / t.caso / t.processo.numero
+    pasta.mkdir(parents=True, exist_ok=True)
+    destino = pasta / _nome_local(t.arquivo.url)
+    tmp = destino.with_suffix(destino.suffix + ".parcial")
+    resp = cliente.baixar(t.arquivo.url, tmp)
+    if resp.status != 200 or not tmp.exists():
+        tmp.unlink(missing_ok=True)
+        return None, resp.status
+    os.replace(tmp, destino)
+    return destino, resp.status
+
+
+def _registrar(manifesto: dict, t: Tarefa, destino: Path, raiz: Path) -> int:
+    tamanho = destino.stat().st_size
+    manifesto[t.arquivo.url] = {
+        "caso": t.caso,
+        "numero": t.processo.numero,
+        "sha256": _sha256(destino),
+        "bytes": tamanho,
+        "assinatura": list(t.arquivo.assinatura()),
+        "caminho": str(destino.relative_to(raiz)),
+    }
+    gravar_manifesto(raiz, manifesto)  # a cada arquivo: retomada sem perda
+    return tamanho
+
+
+def baixar(tarefas: list[Tarefa], raiz: Path, cliente, min_livre_gb: float = MIN_LIVRE_GB_PADRAO) -> dict:
     raiz.mkdir(parents=True, exist_ok=True)
     manifesto = ler_manifesto(raiz)
-    previstos = sum(t.arquivo.bytes or 0 for t in tarefas)
-    ok, motivo = espaco_suficiente(raiz, previstos, min_livre_gb)
+    ok, motivo = espaco_suficiente(raiz, sum(t.arquivo.bytes or 0 for t in tarefas), min_livre_gb)
     if not ok:
         raise RuntimeError(f"espaço insuficiente, nada baixado — {motivo}")
     resumo = {"baixados": 0, "falhas": 0, "bytes": 0}
     for i, t in enumerate(tarefas, 1):
-        pasta = raiz / t.caso / t.processo.numero
-        pasta.mkdir(parents=True, exist_ok=True)
-        destino = pasta / _nome_local(t.arquivo.url)
-        tmp = destino.with_suffix(destino.suffix + ".parcial")
-        resp = cliente.baixar(t.arquivo.url, tmp)
-        if resp.status != 200 or not tmp.exists():
+        destino, status = _baixar_um(t, raiz, cliente)
+        if destino is None:
             resumo["falhas"] += 1
-            log(f"  [{i}/{len(tarefas)}] FALHOU HTTP {resp.status}: {t.arquivo.url}")
-            tmp.unlink(missing_ok=True)
+            print(f"  [{i}/{len(tarefas)}] FALHOU HTTP {status}: {t.arquivo.url}")
             continue
-        h = hashlib.sha256()
-        with tmp.open("rb") as f:
-            for bloco in iter(lambda: f.read(1 << 20), b""):
-                h.update(bloco)
-        os.replace(tmp, destino)
-        tamanho = destino.stat().st_size
-        manifesto[t.arquivo.url] = {
-            "caso": t.caso,
-            "numero": t.processo.numero,
-            "sha256": h.hexdigest(),
-            "bytes": tamanho,
-            "assinatura": list(t.arquivo.assinatura()),
-            "caminho": str(destino.relative_to(raiz)),
-        }
-        gravar_manifesto(raiz, manifesto)  # a cada arquivo: retomada sem perda
+        tamanho = _registrar(manifesto, t, destino, raiz)
         resumo["baixados"] += 1
         resumo["bytes"] += tamanho
-        log(f"  [{i}/{len(tarefas)}] {t.processo.numero}: {destino.name} ({tamanho / 1024**2:.1f} MB)")
+        print(f"  [{i}/{len(tarefas)}] {t.processo.numero}: {destino.name} ({tamanho / 1024**2:.1f} MB)")
     return resumo

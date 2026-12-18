@@ -51,7 +51,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cnj  # noqa: E402
-from catalogo import Arquivo, Processo  # noqa: E402
+from catalogo import Arquivo, Processo, medir_por_head  # noqa: E402
 
 BASE_PADRAO = "https://plataforma.projetobrumadinho.ufmg.br"
 _PREFIXO = re.compile(r"^\s*Autos do Processo n\.?\s*[ºo°]?\s*[\d.\-]+\s*", re.IGNORECASE)
@@ -133,21 +133,6 @@ class JaVistos:
     com_arquivos: frozenset = frozenset()
 
 
-def _cabecalho(h, nome: str) -> str | None:
-    return h.cabecalhos.get(nome) or h.cabecalhos.get(nome.lower())
-
-
-def _medir(cliente, a: Arquivo) -> int:
-    """HEAD no PDF; devolve o status. Só preenche tamanho e datas em 200."""
-    h = cliente.head(a.url)
-    if h.status == 200:
-        tam = _cabecalho(h, "Content-Length")
-        a.bytes = int(tam) if tam and tam.isdigit() else None
-        a.modificado_fonte = _cabecalho(h, "Last-Modified")
-        a.etag = _cabecalho(h, "ETag")
-    return h.status
-
-
 def _contagem(cliente, base: str, avisos: list[str]) -> dict[str, int]:
     sol = cliente.get_html(url_contagem(base))
     if sol.status != 200:
@@ -160,7 +145,7 @@ def _anexar_pdf(p: Processo, base: str, cliente, com_tamanho: bool) -> str | Non
     """Liga o PDF da íntegra ao processo; devolve aviso se a fonte recusar."""
     a = Arquivo(rotulo="Íntegra (Plataforma UFMG)", url=f"{base}/api/static/proceedings/full/{p.numero}.pdf")
     if com_tamanho:
-        status = _medir(cliente, a)
+        status = medir_por_head(cliente, a)
         if status != 200:
             return f"{p.numero}: HEAD {status} no PDF da Plataforma"
     p.arquivos = [a]

@@ -29,8 +29,9 @@ _TRIBUNAIS = {
 }
 
 
-def digito_verificador(n: str, ano: str, j: str, tr: str, orgao: str) -> str:
-    resto = int(f"{n}{ano}{j}{tr}{orgao}00") % 97
+def digito_verificador(n: str, sufixo: str) -> str:
+    """DV do número CNJ (módulo 97, Res. CNJ 65/2008). `sufixo` = ano + J + TR + órgão."""
+    resto = int(f"{n}{sufixo}00") % 97
     return f"{98 - resto:02d}"
 
 
@@ -44,7 +45,7 @@ def valido(numero: str) -> bool:
     if not m:
         return False
     n, dv, ano, j, tr, orgao = m.groups()
-    return digito_verificador(n, ano, j, tr, orgao) == dv
+    return digito_verificador(n, f"{ano}{j}{tr}{orgao}") == dv
 
 
 def formatar(numero: str) -> str:

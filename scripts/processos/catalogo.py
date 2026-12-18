@@ -115,6 +115,21 @@ class Processo:
         return Processo(arquivos=arqs, **campos)
 
 
+def _cabecalho(h, nome: str) -> str | None:
+    return h.cabecalhos.get(nome) or h.cabecalhos.get(nome.lower())
+
+
+def medir_por_head(cliente, a: Arquivo) -> int:
+    """HEAD no arquivo; devolve o status. Só preenche tamanho e datas em 200."""
+    h = cliente.head(a.url)
+    if h.status == 200:
+        tam = _cabecalho(h, "Content-Length")
+        a.bytes = int(tam) if tam and tam.isdigit() else None
+        a.modificado_fonte = _cabecalho(h, "Last-Modified")
+        a.etag = _cabecalho(h, "ETag")
+    return h.status
+
+
 def aplicar_privacidade(p: Processo, omitir_explicito: set[str]) -> Processo:
     if p.numero in omitir_explicito or nomeia_pessoa_fisica(p.rotulo):
         p.rotulo = ROTULO_NOME_OMITIDO
