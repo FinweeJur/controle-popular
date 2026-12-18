@@ -24,6 +24,7 @@ _RE_CNJ = re.compile(
 _TRIBUNAIS = {
     ("8", "13"): "TJMG",
     ("4", "01"): "TRF1",
+    ("4", "02"): "TRF2",  # ES: o Rio Doce também corre na Justiça Federal capixaba
     ("4", "06"): "TRF6",
 }
 
