@@ -56,7 +56,7 @@ export default function FotosDaLutaPage() {
     <main
       id="conteudo-principal"
       tabIndex={-1}
-      className="mx-auto max-w-7xl space-y-12 px-4 py-10 sm:px-6 sm:py-14"
+      className="mx-auto w-full min-w-0 max-w-7xl space-y-12 overflow-x-clip px-4 py-10 sm:px-6 sm:py-14"
     >
       <nav aria-label="Navegação estrutural" className="text-sm text-text-soft">
         <Link href="/" className="hover:text-primary">
@@ -88,7 +88,8 @@ export default function FotosDaLutaPage() {
               barragens em Minas Gerais. O acervo reúne {dados.meta.totalAlbuns} álbuns de{" "}
               {dados.meta.totalFotos.toLocaleString("pt-BR")} imagens publicadas nos perfis oficiais
               do MAB, Aedas, Adai, Instituto Guaicuy e Nacab no Flickr, organizadas em visão de
-              bloco ou de lista, com busca, filtros e carrossel.
+              bloco, de lista ou de lista compacta com metadados (fotógrafx, data, local e tags),
+              com busca, filtros e carrossel.
             </p>
             <p>
               As pré-visualizações são carregadas diretamente do Flickr. Ao clicar em uma foto, o
@@ -108,9 +109,8 @@ export default function FotosDaLutaPage() {
               link para a publicação original.
             </p>
             <p>
-              A ordem de exibição prioriza o MAB, depois Aedas, Adai, Guaicuy e Nacab, com uma
-              mistura leve entre organizações para facilitar o encontro de diferentes olhares sobre
-              os mesmos atos.
+              A lista compacta exibe título, link original, data, fotógrafx, local e tags — e pode
+              ser copiada em um clique para pesquisas, relatórios e matérias.
             </p>
           </div>
         </div>

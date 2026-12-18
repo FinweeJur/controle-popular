@@ -29,6 +29,8 @@ function album(org: AlbumFotos["org"], id: string, dataIso: string, titulo = id)
     credito: "Credito de teste",
     total: 1,
     conta: "conta",
+    local: "Belo Horizonte",
+    tags: ["ato"],
     link: `https://www.flickr.com/photos/conta/albums/${id}`,
     capa: "",
     capaQ: "",
@@ -116,6 +118,10 @@ describe("catalogo de fotos da luta", () => {
       expect(a.capa.length).toBeGreaterThan(0);
       expect(a.total).toBeGreaterThan(0);
       expect(a.data.length).toBeGreaterThan(0);
+      // metadados da lista compacta/busca: local e tags sempre preenchidos
+      expect(a.local.trim().length).toBeGreaterThan(1);
+      expect(Array.isArray(a.tags)).toBe(true);
+      expect(a.tags.length).toBeGreaterThan(0);
     }
   });
 

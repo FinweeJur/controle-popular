@@ -17,7 +17,7 @@ import LeituraFacilToggle from "@/app/components/LeituraFacilToggle";
  */
 export default function TopNavControles() {
   return (
-    <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+    <div className="flex min-w-0 max-w-full flex-wrap items-center justify-end gap-1.5 sm:gap-2">
       <Link
         href="/noticias"
         className="flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2 sm:px-2.5 py-1 text-xs font-semibold text-primary transition-colors duration-150 hover:bg-primary/20"

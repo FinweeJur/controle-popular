@@ -30,6 +30,10 @@ export interface AlbumFotos {
   credito: string;
   total: number;
   conta: string;
+  /** local(is) do ato/evento, ex.: "Belo Horizonte · Brumadinho" */
+  local: string;
+  /** palavras-chave do evento para busca e lista compacta */
+  tags: string[];
   link: string;
   /** caminho no CDN do Flickr, sem host (ex.: "65535/123_abc_z.jpg") */
   capa: string;
