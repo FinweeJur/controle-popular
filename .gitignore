@@ -198,6 +198,7 @@ apps/web/.wrangler-dist/
 .claude/skills/*
 !.claude/skills/ssh/
 !.claude/skills/rag/
+!.claude/skills/temas/
 
 # Pacotes e arquivos compactados de trabalho
 *.zip
