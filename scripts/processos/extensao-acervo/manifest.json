@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Acervo — salvar documento (captura assistida)",
+  "version": "1.0.0",
+  "description": "Salva o PDF aberto na aba atual em Downloads/acervo-entrada/<caso>/<numero>/. Não navega, não clica, não lê outras abas, não faz requisição própria.",
+  "permissions": ["activeTab", "downloads"],
+  "action": {
+    "default_title": "Salvar no acervo",
+    "default_popup": "popup.html"
+  }
+}

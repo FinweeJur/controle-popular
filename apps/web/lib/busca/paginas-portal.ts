@@ -353,7 +353,7 @@ export const PAGINAS_PORTAL: PaginaPortalIndexada[] = [
     id: "riodoce-processos",
     titulo: "Processos do caso Rio Doce — consulta ao vivo no DataJud",
     descricao:
-      "Os processos-chave da reparação, com a movimentação consultada ao vivo na API pública do DataJud (CNJ). O portal não arquiva nem republica autos.",
+      "Os 8 processos-chave da reparação confirmados no DataJud, com a movimentação consultada ao vivo na API pública do CNJ. O portal não arquiva nem republica autos.",
     href: "/riodoce/processos",
     frente: "riodoce",
     rotulo: "Rio Doce · Processos",
@@ -422,6 +422,20 @@ export const PAGINAS_PORTAL: PaginaPortalIndexada[] = [
     rotulo: "Documentos · ATIs",
     badgeCor: "var(--cp-secondary)",
     palavrasChave: ["biblioteca", "atis", "pericia", "documentos", "relatorios brumadinho", "ufmg"],
+  },
+  {
+    id: "paraopeba-processos",
+    titulo: "Íntegra dos processos de Brumadinho — catálogo aberto",
+    descricao:
+      "Os processos judiciais da reparação de Brumadinho, juntando a Íntegra dos Processos e a Plataforma Brumadinho UFMG, com link para os autos, o que mudou e quando, e a movimentação consultada ao vivo no DataJud.",
+    href: "/paraopeba/processos",
+    frente: "paraopeba",
+    rotulo: "Brumadinho · Processos",
+    badgeCor: "var(--cp-secondary)",
+    palavrasChave: [
+      "processos", "integra dos processos", "autos", "brumadinho", "paraopeba",
+      "chamadas", "anexo", "cumprimento", "tjmg", "datajud", "cnj", "ufmg", "plataforma brumadinho",
+    ],
   },
   {
     id: "paraopeba-linha-do-tempo",

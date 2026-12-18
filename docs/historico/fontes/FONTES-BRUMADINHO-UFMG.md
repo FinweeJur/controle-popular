@@ -169,6 +169,14 @@ Testado em duas camadas:
   bytes**, shapefile + metadado ISO 19115/FGDC/Dublin Core completo em
   `.metadata/*.xml` e um dump JSON com a licença por extenso.
 
+⟲ **17/12/2026 — HTTPS VOLTOU em `projetobrumadinho.ufmg.br`.** O coletor do
+catálogo de processos (`scripts/processos/`) leu por `https://` a página
+"Íntegra dos Processos" e as 42 subpáginas, e fez HEAD nos 229 PDFs
+(1,18 GB). `robots.txt` (padrão Drupal) permite `/processos/` e
+`/sites/default/files/`. Os outros dois subdomínios não foram remedidos.
+A regra "só `http://`" abaixo vale para a medição de 13/08; não a
+sobrescrevo, fica a contradição registrada.
+
 ⚠️ **Todos os endpoints são `http://`, nunca `https://`** — testei e a porta
 443 recusa conexão nos três subdomínios (`projetobrumadinho`,
 `plataforma.projetobrumadinho`, `ide.projetobrumadinho`). Não é bloqueio
@@ -285,6 +293,17 @@ fizer sentido, o caminho seguro é **linkar** para a Plataforma oficial
 (`plataforma.projetobrumadinho.ufmg.br/proceedings`) e deixar a consulta
 individual acontecer lá, sob a govermança de acesso que a UFMG já decidiu
 — não replicar o acervo aqui.
+
+---
+
+⟲ **17/12/2026 — catálogo de processos passa a ler a Plataforma, só metadado.**
+O veredito acima ("não ingerir") continua valendo para CONTEÚDO. O
+adaptador `scripts/processos/fontes/ufmg_plataforma.py` lê só a lista de
+processos (`/api/docs/process`, 41), a contagem de documentos por processo
+(faceta do Solr com `rows=0`, total 7.643) e o link do PDF completo. A
+Plataforma lista 8 processos que a página "Íntegra dos Processos" não tem,
+e expõe os documentos dos 5 que lá estão com exibição suspensa — o
+catálogo não conta nem linka esses 5.
 
 ---
 

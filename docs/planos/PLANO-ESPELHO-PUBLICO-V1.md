@@ -65,6 +65,7 @@ acidente.
 | `apps/web/components/**` | sim | componentes usados pelas rotas públicas |
 | `apps/web/lib/**` | sim | lógica e testes; excluir módulos internos de operação |
 | `apps/web/data/**` | por arquivo | só dado publicado; lista explícita |
+| `apps/web/data/processos/{casos,brumadinho,rio-doce}.json`, `mudancas.jsonl` | sim | catálogo aberto de processos (17/12/2026): só metadado + link oficial, sem PDF, sem DataJud gravado, nome de pessoa física omitido na coleta. Caso novo entra na lista à mão |
 | `apps/web/public/**` | por arquivo | só asset usado por rota pública; excluir PDF grande e cache |
 | `apps/web/package.json` | sim | remover scripts de coleta/painel/deploy |
 | `apps/web/tsconfig.json` | sim | |

@@ -553,6 +553,7 @@ function SecaoPaginasIrmas() {
     { href: "/paraopeba/biblioteca", rotulo: "Biblioteca das assessorias" },
     { href: "/paraopeba/auditoria", rotulo: "Auditoria independente" },
     { href: "/paraopeba/pericia", rotulo: "Perícia da UFMG" },
+    { href: "/paraopeba/processos", rotulo: "Íntegra dos processos" },
     { href: "/paraopeba/analise", rotulo: "Análise integrada" },
     { href: "/paraopeba/panorama", rotulo: "Panorama de Brumadinho" },
     { href: "/eixos/casos", rotulo: "Os três casos" },

@@ -1,0 +1,3233 @@
+{
+  "caso": "brumadinho",
+  "nome": "Rompimento da Barragem I da Mina Córrego do Feijão (Brumadinho, 2019)",
+  "fontes": [
+    {
+      "tipo": "ufmg_drupal",
+      "url": "https://projetobrumadinho.ufmg.br/integra-dos-processos",
+      "nome": "Projeto Brumadinho UFMG — Íntegra dos Processos",
+      "medido_em": "2026-12-17",
+      "licenca_nota": "Site com \"Todos Direitos Reservados\": o catálogo publica só metadado e link; PDFs não são republicados."
+    },
+    {
+      "tipo": "ufmg_plataforma",
+      "url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "nome": "Plataforma Brumadinho UFMG — Processos",
+      "medido_em": "2026-12-17",
+      "licenca_nota": "\"Todos os direitos reservados\": só a lista de processos, a contagem de documentos por processo e o link do PDF; nenhum resumo, autor ou texto. Processo suspenso em qualquer fonte fica sem arquivo e sem contagem."
+    }
+  ],
+  "verificado_em": "2026-12-17",
+  "cobertura": {
+    "processos": 55,
+    "por_grupo": {
+      "principais": 5,
+      "anexos": 36,
+      "cumprimento": 14
+    },
+    "suspensos": 5,
+    "com_arquivos": 49,
+    "arquivos": 236,
+    "bytes": 1282275570,
+    "arquivos_sem_tamanho": 0,
+    "documentos_plataforma": 1325
+  },
+  "processos": [
+    {
+      "numero": "5010709-36.2019.8.13.0024",
+      "rotulo": "Tutela Antecipada Antecedente",
+      "grupo": "principais",
+      "status": "suspenso",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5026408-67.2019.8.13.0024",
+      "rotulo": "Ação Civil Pública (decorrente da tutela antecipada antecedente)",
+      "grupo": "principais",
+      "status": "suspenso",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5044954-73.2019.8.13.0024",
+      "rotulo": "Ação Civil Pública (Danos Ambientais)",
+      "grupo": "principais",
+      "status": "suspenso",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5071521-44.2019.8.13.0024",
+      "rotulo": "Anexo de Pesquisas Científicas",
+      "grupo": "principais",
+      "status": "suspenso",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5087481-40.2019.8.13.0024",
+      "rotulo": "Ação Civil Pública (Danos Econômicos)",
+      "grupo": "principais",
+      "status": "suspenso",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036162-96.2020.8.13.0024",
+      "rotulo": "Chamada 01",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-01",
+      "arquivos": [
+        {
+          "rotulo": "5036162-96.2020.8.13.0024 - p. 001-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036162-96.2020.8.13.0024%20-%20p.%20001-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 4533102,
+          "modificado_fonte": "Wed, 01 Jun 2022 23:03:47 GMT",
+          "etag": "\"452b6e-5e06ae6ce7ac0\""
+        },
+        {
+          "rotulo": "5036162-96.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036162-96.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 2059078,
+          "modificado_fonte": "Wed, 01 Jun 2022 23:03:47 GMT",
+          "etag": "\"1f6b46-5e06ae6ce7ac0\""
+        },
+        {
+          "rotulo": "5036162-96.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036162-96.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 6601090,
+          "modificado_fonte": "Wed, 01 Jun 2022 23:03:47 GMT",
+          "etag": "\"64b982-5e06ae6ce7ac0\""
+        },
+        {
+          "rotulo": "5036162-96.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036162-96.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 7904189,
+          "modificado_fonte": "Wed, 01 Jun 2022 23:03:47 GMT",
+          "etag": "\"789bbd-5e06ae6ce7ac0\""
+        },
+        {
+          "rotulo": "5036162-96.2020.8.13.0024 - p. 401-427.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036162-96.2020.8.13.0024%20-%20p.%20401-427.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 427,
+          "bytes": 1501290,
+          "modificado_fonte": "Wed, 01 Jun 2022 23:03:47 GMT",
+          "etag": "\"16e86a-5e06ae6ce7ac0\""
+        },
+        {
+          "rotulo": "Cópia integral - 5036162-96.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/C%C3%B3pia%20integral%20-%205036162-96.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 21426024,
+          "modificado_fonte": "Wed, 01 Jun 2022 23:03:47 GMT",
+          "etag": "\"146ef68-5e06ae6ce7ac0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 62,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036254-74.2020.8.13.0024",
+      "rotulo": "Chamada 02",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-02",
+      "arquivos": [
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036254-74.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 6058146,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:45:39 GMT",
+          "etag": "\"5c70a2-5e17cbc8b66c0\""
+        },
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036254-74.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1858854,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:45:39 GMT",
+          "etag": "\"1c5d26-5e17cbc8b66c0\""
+        },
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036254-74.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 12406078,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:45:39 GMT",
+          "etag": "\"bd4d3e-5e17cbc8b66c0\""
+        },
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036254-74.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 6486957,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:45:39 GMT",
+          "etag": "\"62fbad-5e17cbc8b66c0\""
+        },
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036254-74.2020.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 4976673,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:45:39 GMT",
+          "etag": "\"4bf021-5e17cbc8b66c0\""
+        },
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 501-600.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036254-74.2020.8.13.0024%20-%20p.%20501-600.pdf",
+          "pagina_inicial": 501,
+          "pagina_final": 600,
+          "bytes": 8810996,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:45:39 GMT",
+          "etag": "\"8671f4-5e17cbc8b66c0\""
+        },
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 601-700.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036254-74.2020.8.13.0024%20-%20p.%20601-700.pdf",
+          "pagina_inicial": 601,
+          "pagina_final": 700,
+          "bytes": 5371390,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:45:39 GMT",
+          "etag": "\"51f5fe-5e17cbc8b66c0\""
+        },
+        {
+          "rotulo": "5036254-74.2020.8.13.0024 - p. 701-747.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5036254-74.2020.8.13.0024%20-%20p.%20701-747.pdf",
+          "pagina_inicial": 701,
+          "pagina_final": 747,
+          "bytes": 3160774,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:14:52 GMT",
+          "etag": "\"303ac6-5e9ad75694300\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 235,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036296-26.2020.8.13.0024",
+      "rotulo": "Chamada 03",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-03",
+      "arquivos": [
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 2528713,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"2695c9-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 5414463,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"529e3f-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 2123021,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"20650d-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 3525996,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"35cd6c-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 1389592,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"153418-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 601-700.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20601-700.pdf",
+          "pagina_inicial": 601,
+          "pagina_final": 700,
+          "bytes": 5963400,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"5afe88-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 701-800.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20701-800.pdf",
+          "pagina_inicial": 701,
+          "pagina_final": 800,
+          "bytes": 1671046,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"197f86-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 801-900.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20801-900.pdf",
+          "pagina_inicial": 801,
+          "pagina_final": 900,
+          "bytes": 1012606,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"f737e-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 901-1000.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%20901-1000.pdf",
+          "pagina_inicial": 901,
+          "pagina_final": 1000,
+          "bytes": 1124118,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"112716-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1001-1100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201001-1100.pdf",
+          "pagina_inicial": 1001,
+          "pagina_final": 1100,
+          "bytes": 1180926,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"1204fe-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1101-1200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201101-1200.pdf",
+          "pagina_inicial": 1101,
+          "pagina_final": 1200,
+          "bytes": 1072383,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"105cff-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1201-1300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201201-1300.pdf",
+          "pagina_inicial": 1201,
+          "pagina_final": 1300,
+          "bytes": 1145012,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"1178b4-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1301-1400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201301-1400.pdf",
+          "pagina_inicial": 1301,
+          "pagina_final": 1400,
+          "bytes": 1241227,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"12f08b-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1401-1500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201401-1500.pdf",
+          "pagina_inicial": 1401,
+          "pagina_final": 1500,
+          "bytes": 1100753,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"10cbd1-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1601-1700.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201601-1700.pdf",
+          "pagina_inicial": 1601,
+          "pagina_final": 1700,
+          "bytes": 1050759,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"100887-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1701-1800.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201701-1800.pdf",
+          "pagina_inicial": 1701,
+          "pagina_final": 1800,
+          "bytes": 952562,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"e88f2-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1801-1900.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201801-1900.pdf",
+          "pagina_inicial": 1801,
+          "pagina_final": 1900,
+          "bytes": 996493,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"f348d-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 1901-2000.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%201901-2000.pdf",
+          "pagina_inicial": 1901,
+          "pagina_final": 2000,
+          "bytes": 10460545,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:33:08 GMT",
+          "etag": "\"9f9d81-5e17c8fc80d00\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2001-2100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202001-2100.pdf",
+          "pagina_inicial": 2001,
+          "pagina_final": 2100,
+          "bytes": 1357740,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"14b7ac-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2101-2200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202101-2200.pdf",
+          "pagina_inicial": 2101,
+          "pagina_final": 2200,
+          "bytes": 1333666,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"1459a2-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2201-2300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202201-2300.pdf",
+          "pagina_inicial": 2201,
+          "pagina_final": 2300,
+          "bytes": 1148017,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"118471-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2301-2400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202301-2400.pdf",
+          "pagina_inicial": 2301,
+          "pagina_final": 2400,
+          "bytes": 1121982,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"111ebe-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2401-2500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202401-2500.pdf",
+          "pagina_inicial": 2401,
+          "pagina_final": 2500,
+          "bytes": 1200277,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"125095-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2601-2700.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202601-2700.pdf",
+          "pagina_inicial": 2601,
+          "pagina_final": 2700,
+          "bytes": 1087493,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"109805-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2701-2800.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202701-2800.pdf",
+          "pagina_inicial": 2701,
+          "pagina_final": 2800,
+          "bytes": 1168117,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"11d2f5-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2801-2900.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202801-2900.pdf",
+          "pagina_inicial": 2801,
+          "pagina_final": 2900,
+          "bytes": 977210,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"ee93a-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 2901-3000.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%202901-3000.pdf",
+          "pagina_inicial": 2901,
+          "pagina_final": 3000,
+          "bytes": 963660,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"eb44c-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 3001-3100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%203001-3100.pdf",
+          "pagina_inicial": 3001,
+          "pagina_final": 3100,
+          "bytes": 4157197,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"3f6f0d-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 3101-3200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%203101-3200.pdf",
+          "pagina_inicial": 3101,
+          "pagina_final": 3200,
+          "bytes": 3882731,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"3b3eeb-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 3201-3300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%203201-3300.pdf",
+          "pagina_inicial": 3201,
+          "pagina_final": 3300,
+          "bytes": 609822,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"94e1e-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 3301-3400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%203301-3400.pdf",
+          "pagina_inicial": 3301,
+          "pagina_final": 3400,
+          "bytes": 869346,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"d43e2-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 3401-3500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036296-26.2020.8.13.0024%20-%20p.%203401-3500.pdf",
+          "pagina_inicial": 3401,
+          "pagina_final": 3500,
+          "bytes": 8315164,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:35:13 GMT",
+          "etag": "\"7ee11c-5e17c973b6640\""
+        },
+        {
+          "rotulo": "5036296-26.2020.8.13.0024 - p. 3601-3692.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2023-02/5036296-26.2020.8.13.0024%20-%20p.%203601-3692.pdf",
+          "pagina_inicial": 3601,
+          "pagina_final": 3692,
+          "bytes": 5979481,
+          "modificado_fonte": "Mon, 27 Feb 2023 14:55:11 GMT",
+          "etag": "\"5b3d59-5f5afaa6e71c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 246,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036339-60.2020.8.13.0024",
+      "rotulo": "Chamada 04",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-04",
+      "arquivos": [
+        {
+          "rotulo": "5036339-60.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036339-60.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 17820165,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:43:28 GMT",
+          "etag": "\"10fea05-5e17cb4bc8000\""
+        },
+        {
+          "rotulo": "5036339-60.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036339-60.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 3284987,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:43:28 GMT",
+          "etag": "\"321ffb-5e17cb4bc8000\""
+        },
+        {
+          "rotulo": "5036339-60.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036339-60.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 8393202,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:43:28 GMT",
+          "etag": "\"8011f2-5e17cb4bc8000\""
+        },
+        {
+          "rotulo": "5036339-60.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036339-60.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 5948640,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:43:28 GMT",
+          "etag": "\"5ac4e0-5e17cb4bc8000\""
+        },
+        {
+          "rotulo": "5036339-60.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036339-60.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1008622,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:43:28 GMT",
+          "etag": "\"f63ee-5e17cb4bc8000\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 50,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036393-26.2020.8.13.0024",
+      "rotulo": "Chamada 05",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-05",
+      "arquivos": [
+        {
+          "rotulo": "5036393-26.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036393-26.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 2267732,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:50:03 GMT",
+          "etag": "\"229a54-5e17ccc47b8c0\""
+        },
+        {
+          "rotulo": "5036393-26.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036393-26.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1698811,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:50:03 GMT",
+          "etag": "\"19ebfb-5e17ccc47b8c0\""
+        },
+        {
+          "rotulo": "5036393-26.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036393-26.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 7929735,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:50:03 GMT",
+          "etag": "\"78ff87-5e17ccc47b8c0\""
+        },
+        {
+          "rotulo": "5036393-26.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036393-26.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 3488748,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:50:03 GMT",
+          "etag": "\"353bec-5e17ccc47b8c0\""
+        },
+        {
+          "rotulo": "5036393-26.2020.8.13.0024 - p. 401-470.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2023-02/5036393-26.2020.8.13.0024%20-%20p.%20401-470.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 470,
+          "bytes": 5370704,
+          "modificado_fonte": "Mon, 27 Feb 2023 14:56:26 GMT",
+          "etag": "\"51f350-5f5afaee6da80\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 40,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036446-07.2020.8.13.0024",
+      "rotulo": "Chamada 06",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5036446-07.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 19299304,
+          "modificado_fonte": "Mon, 01 Mar 2021 12:29:46 GMT",
+          "etag": "W/\"1267be8-177edc41290\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 68,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036469-50.2020.8.13.0024",
+      "rotulo": "Chamada 07",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-07",
+      "arquivos": [
+        {
+          "rotulo": "5036469-50.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036469-50.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 4199110,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:54:20 GMT",
+          "etag": "\"4012c6-5e17cdb993b00\""
+        },
+        {
+          "rotulo": "5036469-50.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036469-50.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1219493,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:54:20 GMT",
+          "etag": "\"129ba5-5e17cdb993b00\""
+        },
+        {
+          "rotulo": "5036469-50.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036469-50.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 8174141,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:54:20 GMT",
+          "etag": "\"7cba3d-5e17cdb993b00\""
+        },
+        {
+          "rotulo": "5036469-50.2020.8.13.0024 - p. 301-350.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036469-50.2020.8.13.0024%20-%20p.%20301-350.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 350,
+          "bytes": 3208726,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:54:20 GMT",
+          "etag": "\"30f616-5e17cdb993b00\""
+        },
+        {
+          "rotulo": "5036469-50.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036469-50.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 16079548,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:54:20 GMT",
+          "etag": "\"f55abc-5e17cdb993b00\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 53,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036492-93.2020.8.13.0024",
+      "rotulo": "Chamada 10",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-10",
+      "arquivos": [
+        {
+          "rotulo": "5036492-93.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036492-93.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 20743028,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:59:36 GMT",
+          "etag": "\"13c8374-5e17cee6f0200\""
+        },
+        {
+          "rotulo": "5036492-93.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036492-93.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 2708307,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:59:36 GMT",
+          "etag": "\"295353-5e17cee6f0200\""
+        },
+        {
+          "rotulo": "5036492-93.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036492-93.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 2066458,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:59:36 GMT",
+          "etag": "\"1f881a-5e17cee6f0200\""
+        },
+        {
+          "rotulo": "5036492-93.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5036492-93.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 7962158,
+          "modificado_fonte": "Wed, 15 Jun 2022 13:59:36 GMT",
+          "etag": "\"797e2e-5e17cee6f0200\""
+        },
+        {
+          "rotulo": "5036492-93.2020.8.13.0024 - p. 301-399.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5036492-93.2020.8.13.0024%20-%20p.%20301-399.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 399,
+          "bytes": 8924928,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:20:05 GMT",
+          "etag": "\"882f00-5e9ad88114340\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036520-61.2020.8.13.0024",
+      "rotulo": "Chamada 16",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5036520-61.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 16227329,
+          "modificado_fonte": "Wed, 17 Nov 2021 12:21:33 GMT",
+          "etag": "W/\"f79c01-17d2dd85b75\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5067527-71.2020.8.13.0024",
+      "rotulo": "Chamada 09 e 11",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-09-11",
+      "arquivos": [
+        {
+          "rotulo": "5067527-71.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5067527-71.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1489524,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:02:30 GMT",
+          "etag": "\"16ba74-5e17cf8ce0980\""
+        },
+        {
+          "rotulo": "5067527-71.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5067527-71.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 895703,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:02:30 GMT",
+          "etag": "\"daad7-5e17cf8ce0980\""
+        },
+        {
+          "rotulo": "5067527-71.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5067527-71.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 2125001,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:02:30 GMT",
+          "etag": "\"206cc9-5e17cf8ce0980\""
+        },
+        {
+          "rotulo": "5067527-71.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5067527-71.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 2547513,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:02:30 GMT",
+          "etag": "\"26df39-5e17cf8ce0980\""
+        },
+        {
+          "rotulo": "5067527-71.2020.8.13.0024 - p. 401-497.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5067527-71.2020.8.13.0024%20-%20p.%20401-497.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 497,
+          "bytes": 6474934,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:02:30 GMT",
+          "etag": "\"62ccb6-5e17cf8ce0980\""
+        },
+        {
+          "rotulo": "5067527-71.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5067527-71.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 14931712,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:02:30 GMT",
+          "etag": "\"e3d700-5e17cf8ce0980\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 75,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5084381-43.2020.8.13.0024",
+      "rotulo": "Chamada 14",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-14",
+      "arquivos": [
+        {
+          "rotulo": "5084381-43.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084381-43.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1145497,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:04:13 GMT",
+          "etag": "\"117a99-5e17cfef1b140\""
+        },
+        {
+          "rotulo": "5084381-43.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084381-43.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 2563443,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:04:13 GMT",
+          "etag": "\"271d73-5e17cfef1b140\""
+        },
+        {
+          "rotulo": "5084381-43.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084381-43.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 6004115,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:04:13 GMT",
+          "etag": "\"5b9d93-5e17cfef1b140\""
+        },
+        {
+          "rotulo": "5084381-43.2020.8.13.0024 - p. 301-310.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5084381-43.2020.8.13.0024%20-%20p.%20301-310.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 310,
+          "bytes": 421065,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:21:44 GMT",
+          "etag": "\"66cc9-5e9ad8df7e200\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5084461-07.2020.8.13.0024",
+      "rotulo": "Chamada 15",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-15",
+      "arquivos": [
+        {
+          "rotulo": "5084461-07.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084461-07.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1746893,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:06:07 GMT",
+          "etag": "\"1aa7cd-5e17d05bd31c0\""
+        },
+        {
+          "rotulo": "5084461-07.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084461-07.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 3170014,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:06:07 GMT",
+          "etag": "\"305ede-5e17d05bd31c0\""
+        },
+        {
+          "rotulo": "5084461-07.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084461-07.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 2244141,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:06:07 GMT",
+          "etag": "\"223e2d-5e17d05bd31c0\""
+        },
+        {
+          "rotulo": "5084461-07.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084461-07.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 8666345,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:06:07 GMT",
+          "etag": "\"843ce9-5e17d05bd31c0\""
+        },
+        {
+          "rotulo": "5084461-07.2020.8.13.0024 - p. 401-432.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084461-07.2020.8.13.0024%20-%20p.%20401-432.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 432,
+          "bytes": 2542737,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:06:07 GMT",
+          "etag": "\"26cc91-5e17d05bd31c0\""
+        },
+        {
+          "rotulo": "5084461-07.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5084461-07.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 16207165,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:06:07 GMT",
+          "etag": "\"f74d3d-5e17d05bd31c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 3,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095925-28.2020.8.13.0024",
+      "rotulo": "Chamada 37",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-37",
+      "arquivos": [
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1778482,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"1b2332-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 997735,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"f3967-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 1064503,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"103e37-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 2232102,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"220f26-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 3849123,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"3abba3-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 501-600.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20501-600.pdf",
+          "pagina_inicial": 501,
+          "pagina_final": 600,
+          "bytes": 2989984,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"2d9fa0-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 601-700.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20601-700.pdf",
+          "pagina_inicial": 601,
+          "pagina_final": 700,
+          "bytes": 2991494,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"2da586-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 701-800.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20701-800.pdf",
+          "pagina_inicial": 701,
+          "pagina_final": 800,
+          "bytes": 5375251,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"520513-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 801-900.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095925-28.2020.8.13.0024%20-%20p.%20801-900.pdf",
+          "pagina_inicial": 801,
+          "pagina_final": 900,
+          "bytes": 5734358,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:07:50 GMT",
+          "etag": "\"577fd6-5e17d0be0d980\""
+        },
+        {
+          "rotulo": "5095925-28.2020.8.13.0024 - p. 901-926.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5095925-28.2020.8.13.0024%20-%20p.%20901-926.pdf",
+          "pagina_inicial": 901,
+          "pagina_final": 926,
+          "bytes": 983322,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:25:03 GMT",
+          "etag": "\"f011a-5e9ad99d461c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095929-65.2020.8.13.0024",
+      "rotulo": "Chamada 38",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-38",
+      "arquivos": [
+        {
+          "rotulo": "5095929-65.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095929-65.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1584445,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:09:29 GMT",
+          "etag": "\"182d3d-5e17d11c77840\""
+        },
+        {
+          "rotulo": "5095929-65.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095929-65.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 3099712,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:09:29 GMT",
+          "etag": "\"2f4c40-5e17d11c77840\""
+        },
+        {
+          "rotulo": "5095929-65.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095929-65.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 5313843,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:09:29 GMT",
+          "etag": "\"511533-5e17d11c77840\""
+        },
+        {
+          "rotulo": "5095929-65.2020.8.13.0024 - p. 301-357.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5095929-65.2020.8.13.0024%20-%20p.%20301-357.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 357,
+          "bytes": 4351137,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:26:02 GMT",
+          "etag": "\"4264a1-5e9ad9d58a680\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 15,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095934-87.2020.8.13.0024",
+      "rotulo": "Chamada 41 e 42",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-41-42",
+      "arquivos": [
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1109268,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"10ed14-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1439009,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"15f521-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 953802,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"e8dca-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 3065018,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"2ec4ba-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 1030537,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"fb989-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 501-600.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20501-600.pdf",
+          "pagina_inicial": 501,
+          "pagina_final": 600,
+          "bytes": 2385896,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"2467e8-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 601-700.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20601-700.pdf",
+          "pagina_inicial": 601,
+          "pagina_final": 700,
+          "bytes": 1588058,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"183b5a-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 701-800.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20701-800.pdf",
+          "pagina_inicial": 701,
+          "pagina_final": 800,
+          "bytes": 2302514,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"232232-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 801-900.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20801-900.pdf",
+          "pagina_inicial": 801,
+          "pagina_final": 900,
+          "bytes": 874224,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"d56f0-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 901-1000.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095934-87.2020.8.13.0024%20-%20p.%20901-1000.pdf",
+          "pagina_inicial": 901,
+          "pagina_final": 1000,
+          "bytes": 4542748,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:12:40 GMT",
+          "etag": "\"45511c-5e17d1d29e600\""
+        },
+        {
+          "rotulo": "5095934-87.2020.8.13.0024 - p. 1001-1058.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5095934-87.2020.8.13.0024%20-%20p.%201001-1058.pdf",
+          "pagina_inicial": 1001,
+          "pagina_final": 1058,
+          "bytes": 2310858,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:30:51 GMT",
+          "etag": "\"2342ca-5e9adae9270c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 6,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095936-57.2020.8.13.0024",
+      "rotulo": "Chamada 43",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5095936-57.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 21124133,
+          "modificado_fonte": "Mon, 01 Mar 2021 12:31:28 GMT",
+          "etag": "W/\"1425425-177edc5a100\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095938-27.2020.8.13.0024",
+      "rotulo": "Chamada 45",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-45",
+      "arquivos": [
+        {
+          "rotulo": "5095938-27.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095938-27.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 17008351,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:14:06 GMT",
+          "etag": "\"10386df-5e17d224a2780\""
+        },
+        {
+          "rotulo": "5095938-27.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095938-27.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 2240045,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:14:07 GMT",
+          "etag": "\"222e2d-5e17d225969c0\""
+        },
+        {
+          "rotulo": "5095938-27.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095938-27.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 947538,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:14:07 GMT",
+          "etag": "\"e7552-5e17d225969c0\""
+        },
+        {
+          "rotulo": "5095938-27.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095938-27.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 3574735,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:14:07 GMT",
+          "etag": "\"368bcf-5e17d225969c0\""
+        },
+        {
+          "rotulo": "5095938-27.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095938-27.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 4318433,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:14:06 GMT",
+          "etag": "\"41e4e1-5e17d224a2780\""
+        },
+        {
+          "rotulo": "5095938-27.2020.8.13.0024 - p. 401-498.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5095938-27.2020.8.13.0024%20-%20p.%20401-498.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 498,
+          "bytes": 6233578,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:32:10 GMT",
+          "etag": "\"5f1dea-5e9adb347e280\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 20,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095951-26.2020.8.13.0024",
+      "rotulo": "Chamada 17 e 19",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-17-19",
+      "arquivos": [
+        {
+          "rotulo": "5095951-26.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095951-26.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 907231,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:15:16 GMT",
+          "etag": "\"dd7df-5e17d26764500\""
+        },
+        {
+          "rotulo": "5095951-26.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095951-26.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 2054783,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:15:16 GMT",
+          "etag": "\"1f5a7f-5e17d26764500\""
+        },
+        {
+          "rotulo": "5095951-26.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095951-26.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 752115,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:15:16 GMT",
+          "etag": "\"b79f3-5e17d26764500\""
+        },
+        {
+          "rotulo": "5095951-26.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095951-26.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 2313378,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:15:16 GMT",
+          "etag": "\"234ca2-5e17d26764500\""
+        },
+        {
+          "rotulo": "5095951-26.2020.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095951-26.2020.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 3754811,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:15:16 GMT",
+          "etag": "\"394b3b-5e17d26764500\""
+        },
+        {
+          "rotulo": "5095951-26.2020.8.13.0024 - p. 501-550.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095951-26.2020.8.13.0024%20-%20p.%20501-550.pdf",
+          "pagina_inicial": 501,
+          "pagina_final": 550,
+          "bytes": 3352659,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:15:16 GMT",
+          "etag": "\"332853-5e17d26764500\""
+        },
+        {
+          "rotulo": "5095951-26.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095951-26.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 10536120,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:15:16 GMT",
+          "etag": "\"a0c4b8-5e17d26764500\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095952-11.2020.8.13.0024",
+      "rotulo": "Chamada 08",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-08",
+      "arquivos": [
+        {
+          "rotulo": "5103712-11.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103712-11.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1266013,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:16:03 GMT",
+          "etag": "\"13515d-5e17d29436ec0\""
+        },
+        {
+          "rotulo": "5103712-11.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103712-11.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 2155082,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:16:03 GMT",
+          "etag": "\"20e24a-5e17d29436ec0\""
+        },
+        {
+          "rotulo": "5103712-11.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103712-11.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 5613134,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:16:03 GMT",
+          "etag": "\"55a64e-5e17d29436ec0\""
+        },
+        {
+          "rotulo": "5103712-11.2020.8.13.0024 - p. 301-350.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5103712-11.2020.8.13.0024%20-%20p.%20301-350.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 350,
+          "bytes": 3434231,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:18:55 GMT",
+          "etag": "\"3466f7-5e9ad83e525c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 116,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095953-93.2020.8.13.0024",
+      "rotulo": "Chamada 18 e 21",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-18-21",
+      "arquivos": [
+        {
+          "rotulo": "5095953-93.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095953-93.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 7558602,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:17:28 GMT",
+          "etag": "\"7355ca-5e17d2e546e00\""
+        },
+        {
+          "rotulo": "5095953-93.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095953-93.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 836526,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:17:28 GMT",
+          "etag": "\"cc3ae-5e17d2e546e00\""
+        },
+        {
+          "rotulo": "5095953-93.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095953-93.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 3791100,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:17:28 GMT",
+          "etag": "\"39d8fc-5e17d2e546e00\""
+        },
+        {
+          "rotulo": "5095953-93.2020.8.13.0024 - p. 201-254.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095953-93.2020.8.13.0024%20-%20p.%20201-254.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 254,
+          "bytes": 3506877,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:17:28 GMT",
+          "etag": "\"3582bd-5e17d2e546e00\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095954-78.2020.8.13.0024",
+      "rotulo": "Chamada 46",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-46",
+      "arquivos": [
+        {
+          "rotulo": "5095954-78.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095954-78.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1784364,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:18:32 GMT",
+          "etag": "\"1b3a2c-5e17d3224fe00\""
+        },
+        {
+          "rotulo": "5095954-78.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095954-78.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 946854,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:18:32 GMT",
+          "etag": "\"e72a6-5e17d3224fe00\""
+        },
+        {
+          "rotulo": "5095954-78.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095954-78.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 1018594,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:18:32 GMT",
+          "etag": "\"f8ae2-5e17d3224fe00\""
+        },
+        {
+          "rotulo": "5095954-78.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095954-78.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 3230830,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:18:32 GMT",
+          "etag": "\"314c6e-5e17d3224fe00\""
+        },
+        {
+          "rotulo": "5095954-78.2020.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095954-78.2020.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 6100883,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:18:32 GMT",
+          "etag": "\"5d1793-5e17d3224fe00\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095956-48.2020.8.13.0024",
+      "rotulo": "Chamada 47",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-47",
+      "arquivos": [
+        {
+          "rotulo": "5095956-48.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095956-48.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 11216554,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:19:30 GMT",
+          "etag": "\"ab26aa-5e17d359a0080\""
+        },
+        {
+          "rotulo": "5095956-48.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095956-48.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 875158,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:19:30 GMT",
+          "etag": "\"d5a96-5e17d359a0080\""
+        },
+        {
+          "rotulo": "5095956-48.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095956-48.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1168681,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:19:30 GMT",
+          "etag": "\"11d529-5e17d359a0080\""
+        },
+        {
+          "rotulo": "5095956-48.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095956-48.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 2685776,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:19:30 GMT",
+          "etag": "\"28fb50-5e17d359a0080\""
+        },
+        {
+          "rotulo": "5095956-48.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095956-48.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 5432545,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:19:30 GMT",
+          "etag": "\"52e4e1-5e17d359a0080\""
+        },
+        {
+          "rotulo": "5095956-48.2020.8.13.0024 - p. 401-408.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5095956-48.2020.8.13.0024%20-%20p.%20401-408.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 408,
+          "bytes": 903908,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:35:02 GMT",
+          "etag": "\"dcae4-5e9adbd886580\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 5,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095958-18.2020.8.13.0024",
+      "rotulo": "Chamada 58",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-58",
+      "arquivos": [
+        {
+          "rotulo": "5095958-18.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095958-18.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 15267612,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:20:32 GMT",
+          "etag": "\"e8f71c-5e17d394c0c00\""
+        },
+        {
+          "rotulo": "5095958-18.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095958-18.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 2049436,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:20:32 GMT",
+          "etag": "\"1f459c-5e17d394c0c00\""
+        },
+        {
+          "rotulo": "5095958-18.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095958-18.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 3723752,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:20:32 GMT",
+          "etag": "\"38d1e8-5e17d394c0c00\""
+        },
+        {
+          "rotulo": "5095958-18.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095958-18.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 5403061,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:20:32 GMT",
+          "etag": "\"5271b5-5e17d394c0c00\""
+        },
+        {
+          "rotulo": "5095958-18.2020.8.13.0024 - p. 301-325.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095958-18.2020.8.13.0024%20-%20p.%20301-325.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 325,
+          "bytes": 4232050,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:20:32 GMT",
+          "etag": "\"409372-5e17d394c0c00\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 13,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095960-85.2020.8.13.0024",
+      "rotulo": "Chamada 60",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-60",
+      "arquivos": [
+        {
+          "rotulo": "5095960-85.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095960-85.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1953576,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:21:32 GMT",
+          "etag": "\"1dcf28-5e17d3cdf9300\""
+        },
+        {
+          "rotulo": "5095960-85.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095960-85.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 5183002,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:21:32 GMT",
+          "etag": "\"4f161a-5e17d3cdf9300\""
+        },
+        {
+          "rotulo": "5095960-85.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5095960-85.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 5867926,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:21:32 GMT",
+          "etag": "\"598996-5e17d3cdf9300\""
+        },
+        {
+          "rotulo": "5095960-85.2020.8.13.0024 - p. 301-315.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5095960-85.2020.8.13.0024%20-%20p.%20301-315.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 315,
+          "bytes": 806471,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:38:57 GMT",
+          "etag": "\"c4e47-5e9adcb8a3640\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 269,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5103682-73.2020.8.13.0024",
+      "rotulo": "Chamada 12",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5103682-73.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 13745914,
+          "modificado_fonte": "Wed, 17 Nov 2021 12:21:45 GMT",
+          "etag": "W/\"d1befa-17d2dd889bd\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 5,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5103712-11.2020.8.13.0024",
+      "rotulo": "Chamada 20",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5103712-11.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 12074051,
+          "modificado_fonte": "Wed, 17 Nov 2021 12:21:45 GMT",
+          "etag": "W/\"b83c43-17d2dd88a1d\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 3,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5103732-02.2020.8.13.0024",
+      "rotulo": "Chamada 25",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-25",
+      "arquivos": [
+        {
+          "rotulo": "5103732-02.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103732-02.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 840774,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:22:51 GMT",
+          "etag": "\"cd446-5e17d419504c0\""
+        },
+        {
+          "rotulo": "5103732-02.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103732-02.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1803171,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:22:51 GMT",
+          "etag": "\"1b83a3-5e17d419504c0\""
+        },
+        {
+          "rotulo": "5103732-02.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103732-02.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 3650566,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:22:51 GMT",
+          "etag": "\"37b406-5e17d419504c0\""
+        },
+        {
+          "rotulo": "5103732-02.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103732-02.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 6708030,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:22:51 GMT",
+          "etag": "\"665b3e-5e17d419504c0\""
+        },
+        {
+          "rotulo": "5103732-02.2020.8.13.0024 - p. 401-482.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103732-02.2020.8.13.0024%20-%20p.%20401-482.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 482,
+          "bytes": 3608575,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:22:51 GMT",
+          "etag": "\"370fff-5e17d419504c0\""
+        },
+        {
+          "rotulo": "5103732-02.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103732-02.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 15316706,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:22:51 GMT",
+          "etag": "\"e9b6e2-5e17d419504c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 0,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5103738-09.2020.8.13.0024",
+      "rotulo": "Chamada 26",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-26",
+      "arquivos": [
+        {
+          "rotulo": "5103738-09.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103738-09.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1528508,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:23:50 GMT",
+          "etag": "\"1752bc-5e17d45194980\""
+        },
+        {
+          "rotulo": "5103738-09.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103738-09.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 2436535,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:23:50 GMT",
+          "etag": "\"252db7-5e17d45194980\""
+        },
+        {
+          "rotulo": "5103738-09.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103738-09.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 3596617,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:23:50 GMT",
+          "etag": "\"36e149-5e17d45194980\""
+        },
+        {
+          "rotulo": "5103738-09.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103738-09.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 6970102,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:23:50 GMT",
+          "etag": "\"6a5af6-5e17d45194980\""
+        },
+        {
+          "rotulo": "5103738-09.2020.8.13.0024 - p. 401-435.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103738-09.2020.8.13.0024%20-%20p.%20401-435.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 435,
+          "bytes": 3506955,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:23:50 GMT",
+          "etag": "\"35830b-5e17d45194980\""
+        },
+        {
+          "rotulo": "5103738-09.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5103738-09.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 15158216,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:23:50 GMT",
+          "etag": "\"e74bc8-5e17d45194980\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 3,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5139737-23.2020.8.13.0024",
+      "rotulo": "Chamada 22",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-22",
+      "arquivos": [
+        {
+          "rotulo": "5139737-23.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139737-23.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 9907982,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:24:36 GMT",
+          "etag": "\"972f0e-5e17d47d73100\""
+        },
+        {
+          "rotulo": "5139737-23.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139737-23.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1822738,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:24:36 GMT",
+          "etag": "\"1bd012-5e17d47d73100\""
+        },
+        {
+          "rotulo": "5139737-23.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139737-23.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 5074350,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:24:36 GMT",
+          "etag": "\"4d6dae-5e17d47d73100\""
+        },
+        {
+          "rotulo": "5139737-23.2020.8.13.0024 - p. 201-269.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139737-23.2020.8.13.0024%20-%20p.%20201-269.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 269,
+          "bytes": 3287118,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:24:36 GMT",
+          "etag": "\"32284e-5e17d47d73100\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 6,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5139834-23.2020.8.13.0024",
+      "rotulo": "Chamada 49",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-49",
+      "arquivos": [
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139834-23.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1812520,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:25:52 GMT",
+          "etag": "\"1ba828-5e17d4c5edc00\""
+        },
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139834-23.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1538550,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:25:52 GMT",
+          "etag": "\"1779f6-5e17d4c5edc00\""
+        },
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139834-23.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 2361574,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:25:52 GMT",
+          "etag": "\"2408e6-5e17d4c5edc00\""
+        },
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139834-23.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 683372,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:25:52 GMT",
+          "etag": "\"a6d6c-5e17d4c5edc00\""
+        },
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139834-23.2020.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 4486218,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:25:52 GMT",
+          "etag": "\"44744a-5e17d4c5edc00\""
+        },
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 501-600.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139834-23.2020.8.13.0024%20-%20p.%20501-600.pdf",
+          "pagina_inicial": 501,
+          "pagina_final": 600,
+          "bytes": 3428924,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:25:52 GMT",
+          "etag": "\"34523c-5e17d4c5edc00\""
+        },
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 601-700.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5139834-23.2020.8.13.0024%20-%20p.%20601-700.pdf",
+          "pagina_inicial": 601,
+          "pagina_final": 700,
+          "bytes": 678351,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:25:52 GMT",
+          "etag": "\"a59cf-5e17d4c5edc00\""
+        },
+        {
+          "rotulo": "5139834-23.2020.8.13.0024 - p. 701-780.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5139834-23.2020.8.13.0024%20-%20p.%20701-780.pdf",
+          "pagina_inicial": 701,
+          "pagina_final": 780,
+          "bytes": 4615473,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:36:10 GMT",
+          "etag": "\"466d31-5e9adc195fe80\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 12,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5140560-94.2020.8.13.0024",
+      "rotulo": "Chamada 50",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-50",
+      "arquivos": [
+        {
+          "rotulo": "5140560-94.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140560-94.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 1255612,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:26:20 GMT",
+          "etag": "\"1328bc-5e17d4e0a1b00\""
+        },
+        {
+          "rotulo": "5140560-94.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140560-94.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 1012088,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:26:20 GMT",
+          "etag": "\"f7178-5e17d4e0a1b00\""
+        },
+        {
+          "rotulo": "5140560-94.2020.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140560-94.2020.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 3421330,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:26:20 GMT",
+          "etag": "\"343492-5e17d4e0a1b00\""
+        },
+        {
+          "rotulo": "5140560-94.2020.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140560-94.2020.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 4822326,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:26:20 GMT",
+          "etag": "\"499536-5e17d4e0a1b00\""
+        },
+        {
+          "rotulo": "5140560-94.2020.8.13.0024 - p. 401-454.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5140560-94.2020.8.13.0024%20-%20p.%20401-454.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 454,
+          "bytes": 2759702,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:37:15 GMT",
+          "etag": "\"2a1c16-5e9adc575d0c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 2,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5140612-90.2020.8.13.0024",
+      "rotulo": "Chamada 53",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-53",
+      "arquivos": [
+        {
+          "rotulo": "5140612-90.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140612-90.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 2934199,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:27:03 GMT",
+          "etag": "\"2cc5b7-5e17d509a3bc0\""
+        },
+        {
+          "rotulo": "5140612-90.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140612-90.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 5793542,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:27:03 GMT",
+          "etag": "\"586706-5e17d509a3bc0\""
+        },
+        {
+          "rotulo": "5140612-90.2020.8.13.0024 - p. 201-231.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140612-90.2020.8.13.0024%20-%20p.%20201-231.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 231,
+          "bytes": 1194812,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:27:03 GMT",
+          "etag": "\"123b3c-5e17d509a3bc0\""
+        },
+        {
+          "rotulo": "5140612-90.2020.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140612-90.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 9673540,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:27:03 GMT",
+          "etag": "\"939b44-5e17d509a3bc0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5140623-22.2020.8.13.0024",
+      "rotulo": "Chamada 65",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/chamada-65",
+      "arquivos": [
+        {
+          "rotulo": "5140623-22.2020.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140623-22.2020.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 2979659,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:27:47 GMT",
+          "etag": "\"2d774b-5e17d53399ec0\""
+        },
+        {
+          "rotulo": "5140623-22.2020.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5140623-22.2020.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 3996842,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:27:47 GMT",
+          "etag": "\"3cfcaa-5e17d53399ec0\""
+        },
+        {
+          "rotulo": "5140623-22.2020.8.13.0024 - p. 201-280.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5140623-22.2020.8.13.0024%20-%20p.%20201-280.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 280,
+          "bytes": 5441625,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:40:37 GMT",
+          "etag": "\"530859-5e9add1801740\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5156101-70.2020.8.13.0024",
+      "rotulo": "Chamada 23",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5156101-70.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 10333587,
+          "modificado_fonte": "Mon, 01 Mar 2021 12:30:28 GMT",
+          "etag": "W/\"9dad93-177edc4b6a0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 4,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5158586-43.2020.8.13.0024",
+      "rotulo": "Chamada 54",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5158586-43.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 6367290,
+          "modificado_fonte": "Tue, 16 Mar 2021 17:44:54 GMT",
+          "etag": "W/\"61283a-1783c23f9f0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 0,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5291022-58.2023.8.13.0024",
+      "rotulo": "Chamada 55",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 4,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5012680-56.2019.8.13.0024",
+      "rotulo": "ACP REDE DE ORGANIZAÇÕES NÃO GOVERNAMENTAIS MATA ATLÂNTICA",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/acp",
+      "arquivos": [
+        {
+          "rotulo": "5012680-56.2019.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5012680-56.2019.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 38950122,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:52:20 GMT",
+          "etag": "\"25254ea-5e17dab05d100\""
+        },
+        {
+          "rotulo": "5012680-56.2019.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5012680-56.2019.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 10535024,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:52:20 GMT",
+          "etag": "\"a0c070-5e17dab05d100\""
+        },
+        {
+          "rotulo": "5012680-56.2019.8.13.0024 - p. 401-432.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5012680-56.2019.8.13.0024%20-%20p.%20401-432.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 432,
+          "bytes": 3523537,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:52:20 GMT",
+          "etag": "\"35c3d1-5e17dab05d100\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5059321-34.2021.8.13.0024",
+      "rotulo": "Anexo III",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/anexo-III",
+      "arquivos": [
+        {
+          "rotulo": "5059321-34.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5059321-34.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 9459678,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:50:07 GMT",
+          "etag": "\"9057de-5e17da31865c0\""
+        },
+        {
+          "rotulo": "5059321-34.2021.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5059321-34.2021.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 5675450,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:50:07 GMT",
+          "etag": "\"5699ba-5e17da31865c0\""
+        },
+        {
+          "rotulo": "5059321-34.2021.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5059321-34.2021.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 18015538,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:44:37 GMT",
+          "etag": "\"112e532-5e9addfce3340\""
+        },
+        {
+          "rotulo": "5059321-34.2021.8.13.0024 - p. 301-497.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5059321-34.2021.8.13.0024%20-%20p.%20301-497.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 497,
+          "bytes": 16619295,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:44:37 GMT",
+          "etag": "\"fd971f-5e9addfce3340\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5059485-96.2021.8.13.0024",
+      "rotulo": "Anexo IV",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/anexo-IV",
+      "arquivos": [
+        {
+          "rotulo": "5059485-96.2021.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5059485-96.2021.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 14574726,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:48:45 GMT",
+          "etag": "\"de6486-5e17d9e352d40\""
+        },
+        {
+          "rotulo": "5059485-96.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5059485-96.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 7919878,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:48:45 GMT",
+          "etag": "\"78d906-5e17d9e352d40\""
+        },
+        {
+          "rotulo": "5059485-96.2021.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5059485-96.2021.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 8104950,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:47:18 GMT",
+          "etag": "\"7babf6-5e9ade966dd80\""
+        },
+        {
+          "rotulo": "5059485-96.2021.8.13.0024 - 201-251.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2023-02/5059485-96.2021.8.13.0024%20-%20201-251.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 6274121,
+          "modificado_fonte": "Mon, 27 Feb 2023 14:17:36 GMT",
+          "etag": "\"5fbc49-5f5af2405e000\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5059511-94.2021.8.13.0024",
+      "rotulo": "Anexo II.3",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/anexo-II.3",
+      "arquivos": [
+        {
+          "rotulo": "5059511-94.2021.8.13.0024 - p. 1-96.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5059511-94.2021.8.13.0024%20-%20p.%201-96.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 96,
+          "bytes": 7951266,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:48:28 GMT",
+          "etag": "\"7953a2-5e9aded92fb00\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5059535-25.2021.8.13.0024",
+      "rotulo": "Anexo I.1",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/anexo-I.1",
+      "arquivos": [
+        {
+          "rotulo": "5059535-25.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5059535-25.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 8104889,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:50:11 GMT",
+          "etag": "\"7babb9-5e9adf3b6a2c0\""
+        },
+        {
+          "rotulo": "5059535-25.2021.8.13.0024 - p. 101-106.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5059535-25.2021.8.13.0024%20-%20p.%20101-106.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 106,
+          "bytes": 634313,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:50:11 GMT",
+          "etag": "\"9adc9-5e9adf3b6a2c0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5060575-42.2021.8.13.0024",
+      "rotulo": "Cláusula 4.4.9",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/clausula-4.4.9",
+      "arquivos": [
+        {
+          "rotulo": "5060575-42.2021.8.13.0024 - p. 1-49.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060575-42.2021.8.13.0024%20-%20p.%201-49.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 49,
+          "bytes": 6588599,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:51:13 GMT",
+          "etag": "\"6488b7-5e9adf768ae40\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5060580-64.2021.8.13.0024",
+      "rotulo": "Anexo I.3",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/anexo-I.3",
+      "arquivos": [
+        {
+          "rotulo": "5060580-64.2021.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060580-64.2021.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 12056714,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:45:55 GMT",
+          "etag": "\"b7f88a-5e17d94132ec0\""
+        },
+        {
+          "rotulo": "5060580-64.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060580-64.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 9083663,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:45:55 GMT",
+          "etag": "\"8a9b0f-5e17d94132ec0\""
+        },
+        {
+          "rotulo": "5060580-64.2021.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060580-64.2021.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 3154041,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:45:55 GMT",
+          "etag": "\"302079-5e17d94132ec0\""
+        },
+        {
+          "rotulo": "5060580-64.2021.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060580-64.2021.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 4335699,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:54:09 GMT",
+          "etag": "\"422853-5e9ae01e63a40\""
+        },
+        {
+          "rotulo": "5060580-64.2021.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060580-64.2021.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 3170646,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:54:09 GMT",
+          "etag": "\"306156-5e9ae01e63a40\""
+        },
+        {
+          "rotulo": "5060580-64.2021.8.13.0024 - p. 401-426.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060580-64.2021.8.13.0024%20-%20p.%20401-426.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 426,
+          "bytes": 3392209,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:54:10 GMT",
+          "etag": "\"33c2d1-5e9ae01f57c80\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5060583-19.2021.8.13.0024",
+      "rotulo": "Anexo I.4",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/anexo-I.4",
+      "arquivos": [
+        {
+          "rotulo": "5060583-19.2021.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060583-19.2021.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 9486680,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:44:23 GMT",
+          "etag": "\"90c158-5e17d8e975fc0\""
+        },
+        {
+          "rotulo": "5060583-19.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060583-19.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 9122585,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:44:23 GMT",
+          "etag": "\"8b3319-5e17d8e975fc0\""
+        },
+        {
+          "rotulo": "5060583-19.2021.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060583-19.2021.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 3481728,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:55:41 GMT",
+          "etag": "\"352080-5e9ae07620940\""
+        },
+        {
+          "rotulo": "5060583-19.2021.8.13.0024 - p. 201-212.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060583-19.2021.8.13.0024%20-%20p.%20201-212.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 212,
+          "bytes": 1183007,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:55:41 GMT",
+          "etag": "\"120d1f-5e9ae07620940\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5060586-71.2021.8.13.0024",
+      "rotulo": "Anexo II.2",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/anexo-II.2",
+      "arquivos": [
+        {
+          "rotulo": "5060586-71.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060586-71.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 8826449,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:57:33 GMT",
+          "etag": "\"86ae51-5e9ae0e0f0540\""
+        },
+        {
+          "rotulo": "5060586-71.2021.8.13.0024 - p. 101-116.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060586-71.2021.8.13.0024%20-%20p.%20101-116.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 116,
+          "bytes": 2098706,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:57:33 GMT",
+          "etag": "\"200612-5e9ae0e0f0540\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5060592-78.2021.8.13.0024",
+      "rotulo": "Cláusula 4.4.10",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/clausula-4.4.10",
+      "arquivos": [
+        {
+          "rotulo": "5060592-78.2021.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060592-78.2021.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 9275315,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:42:49 GMT",
+          "etag": "\"8d87b3-5e17d88fd0c40\""
+        },
+        {
+          "rotulo": "5060592-78.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060592-78.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 8034980,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:42:49 GMT",
+          "etag": "\"7a9aa4-5e17d88fd0c40\""
+        },
+        {
+          "rotulo": "5060592-78.2021.8.13.0024 - p. 101-127.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060592-78.2021.8.13.0024%20-%20p.%20101-127.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 127,
+          "bytes": 2726131,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:58:42 GMT",
+          "etag": "\"2998f3-5e9ae122be080\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5060599-70.2021.8.13.0024",
+      "rotulo": "Cláusula 4.4.11",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/clausula-4.4.11",
+      "arquivos": [
+        {
+          "rotulo": "5060599-70.2021.8.13.0024 - 01-31.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5060599-70.2021.8.13.0024%20-%2001-31.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 5871617,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:39:45 GMT",
+          "etag": "\"599801-5e17d7e056e40\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5060607-47.2021.8.13.0024",
+      "rotulo": "Cláusula 4.4.12",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/clausula-4.4.12",
+      "arquivos": [
+        {
+          "rotulo": "5060607-47.2021.8.13.0024 - p. 01-41.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-09/5060607-47.2021.8.13.0024%20-%20p.%2001-41.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 41,
+          "bytes": 6459293,
+          "modificado_fonte": "Tue, 27 Sep 2022 19:59:49 GMT",
+          "etag": "\"628f9d-5e9ae162a3740\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5091044-71.2021.8.13.0024",
+      "rotulo": "Execução individual (nome omitido)",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": null,
+      "arquivos": [
+        {
+          "rotulo": "5091044-71.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5091044-71.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 14427011,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:38:55 GMT",
+          "etag": "\"dc2383-5e17d7b0a7dc0\""
+        },
+        {
+          "rotulo": "5091044-71.2021.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5091044-71.2021.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 7627693,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:38:55 GMT",
+          "etag": "\"7463ad-5e17d7b0a7dc0\""
+        },
+        {
+          "rotulo": "5091044-71.2021.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5091044-71.2021.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 8012535,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:38:55 GMT",
+          "etag": "\"7a42f7-5e17d7b0a7dc0\""
+        },
+        {
+          "rotulo": "5091044-71.2021.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5091044-71.2021.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 3148221,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:38:55 GMT",
+          "etag": "\"3009bd-5e17d7b0a7dc0\""
+        },
+        {
+          "rotulo": "5091044-71.2021.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5091044-71.2021.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 8001010,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:38:55 GMT",
+          "etag": "\"7a15f2-5e17d7b0a7dc0\""
+        },
+        {
+          "rotulo": "5091044-71.2021.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5091044-71.2021.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 46157764,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:39:53 GMT",
+          "etag": "\"2c04fc4-5e17d7e7f8040\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": true,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    },
+    {
+      "numero": "5106013-91.2021.8.13.0024",
+      "rotulo": "ETA Bela Fama",
+      "grupo": "cumprimento",
+      "status": "disponivel",
+      "pagina_url": "https://projetobrumadinho.ufmg.br/processos/eta-bela-fama",
+      "arquivos": [
+        {
+          "rotulo": "5106013-91.2021.8.13.0024 - p. 1-100.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5106013-91.2021.8.13.0024%20-%20p.%201-100.pdf",
+          "pagina_inicial": 1,
+          "pagina_final": 100,
+          "bytes": 4963784,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:37:41 GMT",
+          "etag": "\"4bbdc8-5e17d76a15740\""
+        },
+        {
+          "rotulo": "5106013-91.2021.8.13.0024 - p. 101-200.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5106013-91.2021.8.13.0024%20-%20p.%20101-200.pdf",
+          "pagina_inicial": 101,
+          "pagina_final": 200,
+          "bytes": 7212307,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:37:41 GMT",
+          "etag": "\"6e0d13-5e17d76a15740\""
+        },
+        {
+          "rotulo": "5106013-91.2021.8.13.0024 - p. 201-300.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5106013-91.2021.8.13.0024%20-%20p.%20201-300.pdf",
+          "pagina_inicial": 201,
+          "pagina_final": 300,
+          "bytes": 2417655,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:37:41 GMT",
+          "etag": "\"24e3f7-5e17d76a15740\""
+        },
+        {
+          "rotulo": "5106013-91.2021.8.13.0024 - p. 301-400.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5106013-91.2021.8.13.0024%20-%20p.%20301-400.pdf",
+          "pagina_inicial": 301,
+          "pagina_final": 400,
+          "bytes": 6573568,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:37:41 GMT",
+          "etag": "\"644e00-5e17d76a15740\""
+        },
+        {
+          "rotulo": "5106013-91.2021.8.13.0024 - p. 401-500.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5106013-91.2021.8.13.0024%20-%20p.%20401-500.pdf",
+          "pagina_inicial": 401,
+          "pagina_final": 500,
+          "bytes": 8741883,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:37:41 GMT",
+          "etag": "\"8563fb-5e17d76a15740\""
+        },
+        {
+          "rotulo": "5106013-91.2021.8.13.0024.pdf",
+          "url": "https://projetobrumadinho.ufmg.br/sites/default/files/2022-06/5106013-91.2021.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 44115478,
+          "modificado_fonte": "Wed, 15 Jun 2022 14:38:45 GMT",
+          "etag": "\"2a12616-5e17d7a71e740\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
+    }
+  ]
+}

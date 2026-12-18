@@ -13,6 +13,7 @@ import {
   TAMANHO_MAXIMO,
   TAMANHO_PADRAO,
   urlDatajud,
+  ehTribunalDatajud,
   type DatajudProcesso,
 } from "./datajud";
 
@@ -115,9 +116,22 @@ describe("urlDatajud / chaveApi", () => {
     expect(urlDatajud()).toBe("https://api-publica.datajud.cnj.jus.br/api_publica_tjmg/_search");
   });
 
+  test("troca de índice só dentro da lista fechada", () => {
+    expect(urlDatajud("trf6")).toBe("https://api-publica.datajud.cnj.jus.br/api_publica_trf6/_search");
+    expect(ehTribunalDatajud("trf1")).toBe(true);
+    expect(ehTribunalDatajud("tjsp")).toBe(false);
+    expect(ehTribunalDatajud("trf1/_search?x=")).toBe(false);
+  });
+
+  test("a chave de cache separa o mesmo número em índices diferentes", () => {
+    const n = "10136132420184013800";
+    expect(chaveDeCache({ numeroProcesso: n })).not.toBe(chaveDeCache({ numeroProcesso: n, tribunal: "trf6" }));
+    expect(chaveDeCache({ numeroProcesso: n })).toBe(chaveDeCache({ numeroProcesso: n, tribunal: "tjmg" }));
+  });
+
   test("usa a chave padrão quando não há override no ambiente", () => {
     delete process.env.DATAJUD_API_KEY;
-    expect(chaveApi()).toBe("cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw==");
+    expect(chaveApi()).toBe("TXpyMllLSUJIOW84aDU4bldtY2M6ZnQxaTN0WkxRcENaanQzWU9aRGw2dw==");
   });
 
   test("aceita sobrescrita por DATAJUD_API_KEY (o CNJ pode rotacionar a chave)", () => {

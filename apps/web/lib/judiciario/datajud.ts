@@ -49,19 +49,25 @@
 
 export const DATAJUD_TRIBUNAL = "tjmg";
 
-const DATAJUD_URL = `https://api-publica.datajud.cnj.jus.br/api_publica_${DATAJUD_TRIBUNAL}/_search`;
+// Lista fechada de índices: ver `tribunais-datajud.ts`.
+import { TRIBUNAIS_DATAJUD, ehTribunalDatajud, type TribunalDatajud } from "./tribunais-datajud";
+export { TRIBUNAIS_DATAJUD, ehTribunalDatajud, type TribunalDatajud };
 
 // Chave PÚBLICA do DataJud, ver o comentário de topo. Sobrescrita opcional
 // por `DATAJUD_API_KEY` caso o CNJ rotacione.
-const CHAVE_PUBLICA_PADRAO = "cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw==";
+// ⟲ 17/12/2026: o CNJ ROTACIONOU — a chave de 21/08 passou a devolver 401
+// (medido em 3 processos de Brumadinho). Esta é a "APIKey atual" lida na
+// página `datajud-wiki.cnj.jus.br/api-publica/acesso` pelo navegador no
+// mesmo dia, e respondeu 200 nos mesmos 3 processos.
+const CHAVE_PUBLICA_PADRAO = "TXpyMllLSUJIOW84aDU4bldtY2M6ZnQxaTN0WkxRcENaanQzWU9aRGw2dw==";
 
 export function chaveApi(): string {
   const doAmbiente = process.env.DATAJUD_API_KEY?.trim();
   return doAmbiente || CHAVE_PUBLICA_PADRAO;
 }
 
-export function urlDatajud(): string {
-  return DATAJUD_URL;
+export function urlDatajud(tribunal: TribunalDatajud = DATAJUD_TRIBUNAL): string {
+  return `https://api-publica.datajud.cnj.jus.br/api_publica_${tribunal}/_search`;
 }
 
 // ═══ FILTRO DE ENTRADA ═══
@@ -77,6 +83,8 @@ export interface DatajudFiltro {
   tamanho?: number;
   /** Ponteiro opaco devolvido em `DatajudResultado.searchAfter` da página anterior. */
   searchAfter?: Array<number | string>;
+  /** Índice consultado; ausente = TJMG (comportamento original). */
+  tribunal?: TribunalDatajud;
 }
 
 export const TAMANHO_PADRAO = 10;
@@ -385,6 +393,7 @@ export function chaveDeCache(filtro: DatajudFiltro): string {
     municipioIBGE: filtro.municipioIBGE ?? null,
     tamanho: filtro.tamanho ?? TAMANHO_PADRAO,
     searchAfter: filtro.searchAfter ?? null,
+    tribunal: filtro.tribunal ?? DATAJUD_TRIBUNAL,
   });
 }
 
@@ -410,7 +419,11 @@ function gravarCache(chave: string, resultado: DatajudResultado): void {
 
 // ═══ A CHAMADA AO VIVO ═══
 
-const TIMEOUT_MS = 10_000;
+// ⟲ 17/12/2026: era 10 s e a consulta por número devolvia 504 na maioria dos
+// processos. Medido hoje no índice do TJMG: 8,0 s / 10,7 s / 23,7 s por
+// número; a medição de 12/10 (FONTES-RIO-DOCE.md) deu 38,7 s por município.
+// Esperar o `fetch` não gasta CPU do servidor, então o teto acompanha o CNJ.
+const TIMEOUT_MS = 45_000;
 
 export class DatajudErro extends Error {
   constructor(
@@ -439,7 +452,7 @@ export async function buscarDatajud(filtro: DatajudFiltro): Promise<DatajudResul
 
   let resposta: Response;
   try {
-    resposta = await fetch(DATAJUD_URL, {
+    resposta = await fetch(urlDatajud(filtro.tribunal), {
       method: "POST",
       headers: {
         Authorization: `APIKey ${chaveApi()}`,
@@ -460,7 +473,7 @@ export async function buscarDatajud(filtro: DatajudFiltro): Promise<DatajudResul
   if (!resposta.ok) {
     // Não repassa `resposta.statusText`/corpo ao cliente: em tese poderiam
     // ecoar cabeçalho enviado. Loga só o status, no servidor.
-    console.error(`DataJud respondeu HTTP ${resposta.status} para tribunal ${DATAJUD_TRIBUNAL}`);
+    console.error(`DataJud respondeu HTTP ${resposta.status} para tribunal ${filtro.tribunal ?? DATAJUD_TRIBUNAL}`);
     throw new DatajudErro("DataJud recusou a consulta", 502);
   }
 
