@@ -23,6 +23,11 @@ import FotosDaLutaClient from "./FotosDaLutaClient";
 
 const dados = catalogo as unknown as CatalogoFotos;
 const dadosGalerias = galeriasAtisJson as unknown as CatalogoGaleriasAtis;
+const albunsAtis = dadosGalerias.galerias.filter((g) => g.tipo === "album");
+const totalAlbunsSite = dados.albuns.length + albunsAtis.length;
+const totalFotosAlbunsSite =
+  dados.meta.totalFotos + albunsAtis.reduce((total, g) => total + g.total, 0);
+const totalPublicacoes = dadosGalerias.galerias.length - albunsAtis.length;
 const idsComPreview = new Set(
   dados.fotos.map((linha) => dados.albuns[linha[0]]?.id).filter((id): id is string => Boolean(id)),
 );
@@ -31,7 +36,7 @@ const albunsSemPreview = dados.albuns.filter((a) => !idsComPreview.has(a.id)).ma
 export const metadata: Metadata = {
   title: "Fotos da Luta dos Atingidos por Barragens",
   description:
-    "Acervo de fotos de manifestações, atos, marchas, jornadas e romarias dos atingidos por barragens em Minas Gerais: 51 álbuns de MAB, Aedas, Adai, Instituto Guaicuy e Nacab, mais álbuns das ATIs, publicações com fotos em seção separada e linha do tempo com uma foto de cada álbum, com crédito e link original.",
+    "Acervo de fotos de manifestações, atos, marchas, jornadas e romarias dos atingidos por barragens em Minas Gerais: 55 álbuns (51 de MAB, Aedas, Adai, Instituto Guaicuy e Nacab + 4 álbuns das ATIs) e 4.179 fotos, mais 47 publicações com fotos em seção separada e linha do tempo com uma foto de cada álbum, com crédito e link original.",
   alternates: { canonical: "/fotos-da-luta" },
   keywords: [
     "fotos da luta",
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Fotos da Luta dos Atingidos por Barragens — Controle Popular",
     description:
-      "51 álbuns e milhares de fotos de atos, marchas, jornadas e romarias contra as barragens e a mineração em Minas Gerais, com crédito e link original em cada imagem.",
+      "55 álbuns (4.179 fotos) e 47 publicações com fotos de atos, marchas, jornadas e romarias contra as barragens e a mineração em Minas Gerais, com crédito e link original em cada imagem.",
     url: "https://www.controlepopular.com.br/fotos-da-luta",
     type: "website",
   },
@@ -89,14 +94,17 @@ export default function FotosDaLutaPage() {
             <h3 className="font-display text-lg font-semibold text-text">O que é esta página</h3>
             <p>
               É uma vitrine pública de consulta e exibição das fotos da luta dos atingidos por
-              barragens em Minas Gerais. O acervo reúne {dados.meta.totalAlbuns} álbuns de{" "}
-              {dados.meta.totalFotos.toLocaleString("pt-BR")} imagens publicadas nos perfis oficiais
-              do MAB, Aedas, Adai, Instituto Guaicuy e Nacab no Flickr, organizadas em visão de
-              bloco, de lista ou de lista compacta com metadados (fotógrafx, data, local e tags),
-              com busca, filtros e carrossel. Em seções próprias ficam os 4 álbuns de fotos da
-              Biblioteca FOTOS da Aedas e, separadas deles, as publicações (matérias e notas com
-              fotos e crédito) dos sites oficiais das ATIs. A linha do tempo mostra uma foto de
-              cada álbum, em ordem cronológica, com data, local e botão para o álbum original.
+              barragens em Minas Gerais. O acervo reúne {totalAlbunsSite} álbuns de{" "}
+              {totalFotosAlbunsSite.toLocaleString("pt-BR")} imagens publicadas nos perfis oficiais
+              do MAB, Aedas, Adai, Instituto Guaicuy e Nacab no Flickr ({dados.meta.totalAlbuns}{" "}
+              álbuns, {dados.meta.totalFotos.toLocaleString("pt-BR")} fotos) e na Biblioteca FOTOS
+              da Aedas ({albunsAtis.length} álbuns,{" "}
+              {(totalFotosAlbunsSite - dados.meta.totalFotos).toLocaleString("pt-BR")} fotos),
+              organizadas em visão de bloco, de lista ou de lista compacta com metadados (fotógrafx,
+              data, local e tags), com busca, filtros e carrossel. Em seção separada ficam as{" "}
+              {totalPublicacoes} publicações (matérias e notas com fotos e crédito) dos sites
+              oficiais das ATIs. A linha do tempo mostra uma foto de cada álbum, em ordem
+              cronológica, com data, local e botão para o álbum original.
             </p>
             <p>
               As pré-visualizações são carregadas diretamente do Flickr. Ao clicar em uma foto, o

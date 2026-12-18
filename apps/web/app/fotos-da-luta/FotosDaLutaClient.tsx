@@ -405,6 +405,15 @@ export default function FotosDaLutaClient({
     marcar();
   }, [albunsExibidos]);
 
+  const albunsAtis = useMemo(
+    () => galeriasAtis.filter((g) => g.tipo === "album"),
+    [galeriasAtis],
+  );
+  const totalAlbunsSite = albuns.length + albunsAtis.length;
+  const totalFotosAlbunsSite =
+    meta.totalFotos + albunsAtis.reduce((total, g) => total + g.total, 0);
+  const totalPublicacoes = galeriasAtis.length - albunsAtis.length;
+
   const ribbonA = albunsBase.slice(0, 14);
   const ribbonB = albunsBase.slice(14, 28);
 
@@ -528,11 +537,14 @@ export default function FotosDaLutaClient({
               Fotos da Luta dos Atingidos por Barragens
             </h1>
             <p className="max-w-2xl break-words text-[1.05em] leading-relaxed text-text-soft">
-              {meta.subtitulo}. São <strong className="text-text">{meta.totalAlbuns} álbuns</strong> de
+              {meta.subtitulo}. São <strong className="text-text">{totalAlbunsSite} álbuns</strong> de
               MAB, Aedas, Adai, Instituto Guaicuy e Nacab, com{" "}
-              <strong className="text-text">{meta.totalFotos.toLocaleString("pt-BR")} fotos</strong> de
-              atos, marchas, jornadas e romarias — cada uma com o crédito de quem fotografou e o link
-              para a publicação original.
+              <strong className="text-text">
+                {totalFotosAlbunsSite.toLocaleString("pt-BR")} fotos
+              </strong>{" "}
+              de atos, marchas, jornadas e romarias — cada uma com o crédito de quem fotografou e o
+              link para a publicação original. As {totalPublicacoes} publicações das ATIs ficam em
+              seção própria.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -636,14 +648,14 @@ export default function FotosDaLutaClient({
           {
             icone: <FolderOpen className="h-5 w-5" aria-hidden="true" />,
             rotulo: "Álbuns catalogados",
-            valor: meta.totalAlbuns.toLocaleString("pt-BR"),
-            nota: `${meta.totalFotosComPreview.toLocaleString("pt-BR")} fotos com preview direto do Flickr`,
+            valor: totalAlbunsSite.toLocaleString("pt-BR"),
+            nota: `${meta.totalAlbuns} no acervo Flickr + ${albunsAtis.length} álbuns das ATIs · ${totalPublicacoes} publicações à parte`,
           },
           {
             icone: <ImageIcon className="h-5 w-5" aria-hidden="true" />,
-            rotulo: "Fotos no acervo",
-            valor: meta.totalFotos.toLocaleString("pt-BR"),
-            nota: "Atos, marchas, jornadas, romarias e protestos",
+            rotulo: "Fotos nos álbuns",
+            valor: totalFotosAlbunsSite.toLocaleString("pt-BR"),
+            nota: `${meta.totalFotosComPreview.toLocaleString("pt-BR")} com preview direto do Flickr + ${(totalFotosAlbunsSite - meta.totalFotos).toLocaleString("pt-BR")} nos álbuns das ATIs`,
           },
           {
             icone: <Users className="h-5 w-5" aria-hidden="true" />,
@@ -655,7 +667,7 @@ export default function FotosDaLutaClient({
             icone: <ShieldCheck className="h-5 w-5" aria-hidden="true" />,
             rotulo: "Créditos e links originais",
             valor: "100%",
-            nota: `${creditos.length} créditos individuais e coletivos distintos`,
+            nota: `${creditos.length} créditos individuais e coletivos distintos · ${totalPublicacoes} publicações com crédito à parte`,
           },
         ].map((c) => (
           <div
