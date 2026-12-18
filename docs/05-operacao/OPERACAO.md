@@ -132,7 +132,11 @@ Cloudflare continua com o padrão (`true`). Imagem nova via `imagem-guara.yml` +
 Guara por `services metrics` (`pods.ready`) em vez de confiar no `status` e,
 se `www` e/ou `/api/saude` caírem sem pod pronto, dispara `services start`
 (uma tentativa a cada 30 min; `VIGIA_AUTO_START: "0"` desliga). É recuperação,
-não deploy — não builda imagem nem gasta cota de build.
+não deploy — não builda imagem nem gasta cota de build. Em 18/12 o segredo
+`GUARA_API_KEY` do Actions estava inválido (401 `INVALID_API_KEY`), então o
+Vigia acusava `guara` crítico mesmo com o site 200; a chave foi renovada a
+partir do CLI local. Se aparecer `cli saiu 2` com `INVALID_API_KEY`, renove o
+segredo — o auto-start depende dele.
 
 **Armadilha de DNS (1014).** O `www` do `.com.br` precisa ficar **DNS only**
 (nuvem cinza) no Cloudflare: com proxy laranja o erro é 1014 (CNAME para outro
