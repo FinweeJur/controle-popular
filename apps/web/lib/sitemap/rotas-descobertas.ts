@@ -206,6 +206,7 @@ export const ROTAS_GLOBAIS: readonly string[] = [
   "/europa",
   "/europa/legislacao-transnacionais",
   "/europa/litigios-transnacionais",
+  "/fotos-da-luta",
   "/funcaosocialterra",
   "/funcaosocialterra/alertas",
   "/funcaosocialterra/indice",

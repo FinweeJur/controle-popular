@@ -1,0 +1,1144 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import {
+  ArrowRight,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  FolderOpen,
+  Image as ImageIcon,
+  LayoutGrid,
+  List,
+  Pause,
+  Play,
+  Search,
+  ShieldCheck,
+  Users,
+  X,
+} from "lucide-react";
+import {
+  DESCRICAO_ORGANIZACAO,
+  NOME_ORGANIZACAO,
+  ORDEM_ORGANIZACOES,
+  misturarLevemente,
+  ordenarAlbuns,
+  ordenarFotos,
+  urlImagem,
+  urlOriginal,
+} from "@/lib/fotos-da-luta/ordem";
+import type {
+  AlbumFotos,
+  CatalogoFotos,
+  FotoLinha,
+  MetaCatalogo,
+  OrganizacaoId,
+} from "@/lib/fotos-da-luta/tipos";
+import styles from "./FotosDaLuta.module.css";
+
+type Modo = "bloco" | "lista";
+type FiltroOrg = OrganizacaoId | "todas";
+
+interface Props {
+  meta: MetaCatalogo;
+  albuns: AlbumFotos[];
+  creditos: string[];
+  albunsSemPreview: string[];
+  catalogoUrl: string;
+}
+
+const POR_PAGINA = 48;
+
+function badgeOrg(org: OrganizacaoId): string {
+  switch (org) {
+    case "MAB":
+      return "bg-emerald-700 text-white";
+    case "Aedas":
+      return "bg-amber-700 text-white";
+    case "Adai":
+      return "bg-sky-800 text-white";
+    case "Guaicuy":
+      return "bg-teal-800 text-white";
+    case "Nacab":
+      return "bg-indigo-800 text-white";
+    default:
+      return "bg-neutral-800 text-white";
+  }
+}
+
+function fmtData(iso: string): string {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return iso || "";
+  const [a, m, d] = iso.slice(0, 10).split("-");
+  return `${d}/${m}/${a}`;
+}
+
+function rolarAte(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduz = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "start" });
+}
+
+export default function FotosDaLutaClient({
+  meta,
+  albuns,
+  creditos,
+  albunsSemPreview,
+  catalogoUrl,
+}: Props) {
+  const semPreview = useMemo(() => new Set(albunsSemPreview), [albunsSemPreview]);
+  const [busca, setBusca] = useState("");
+  const [orgFiltro, setOrgFiltro] = useState<FiltroOrg>("todas");
+  const [albumFiltro, setAlbumFiltro] = useState("todos");
+  const [modoAlbuns, setModoAlbuns] = useState<Modo>("bloco");
+  const [modoFotos, setModoFotos] = useState<Modo>("bloco");
+  const [limite, setLimite] = useState(POR_PAGINA);
+  const [ribbonPausado, setRibbonPausado] = useState(false);
+  const [fotosCatalogo, setFotosCatalogo] = useState<FotoLinha[] | null>(null);
+  const [carregandoFotos, setCarregandoFotos] = useState(false);
+  const [erroFotos, setErroFotos] = useState("");
+  const [indiceLightbox, setIndiceLightbox] = useState<number | null>(null);
+  const iniciouCarga = useRef(false);
+  const acervoRef = useRef<HTMLElement | null>(null);
+
+  const carregarFotos = useCallback(() => {
+    if (iniciouCarga.current) return;
+    iniciouCarga.current = true;
+    setCarregandoFotos(true);
+    setErroFotos("");
+    fetch(catalogoUrl)
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((data: CatalogoFotos) => {
+        setFotosCatalogo(data.fotos);
+      })
+      .catch(() => {
+        iniciouCarga.current = false;
+        setErroFotos("Não foi possível carregar o acervo agora. Tente novamente.");
+      })
+      .finally(() => setCarregandoFotos(false));
+  }, [catalogoUrl]);
+
+  useEffect(() => {
+    const el = acervoRef.current;
+    if (!el || fotosCatalogo || iniciouCarga.current) return;
+    if (typeof IntersectionObserver === "undefined") {
+      carregarFotos();
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          carregarFotos();
+          obs.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [carregarFotos, fotosCatalogo]);
+
+  const albunsBase = useMemo(() => ordenarAlbuns(albuns), [albuns]);
+
+  const albunsExibidos = useMemo(() => {
+    const termo = busca.trim().toLowerCase();
+    const filtrados = albunsBase.filter((a) => {
+      if (orgFiltro !== "todas" && a.org !== orgFiltro) return false;
+      if (!termo) return true;
+      return `${a.titulo} ${a.credito} ${a.org} ${NOME_ORGANIZACAO[a.org]} ${a.data}`
+        .toLowerCase()
+        .includes(termo);
+    });
+    if (orgFiltro === "todas" && !termo) return misturarLevemente(filtrados, 7);
+    return filtrados;
+  }, [albunsBase, orgFiltro, busca]);
+
+  const destaques = useMemo(
+    () =>
+      ORDEM_ORGANIZACOES.map((org) => albunsBase.find((a) => a.org === org)).filter(
+        (a): a is AlbumFotos => Boolean(a),
+      ),
+    [albunsBase],
+  );
+
+  const termoBusca = busca.trim().toLowerCase();
+
+  const fotosFiltradas = useMemo(() => {
+    if (!fotosCatalogo) return [] as FotoLinha[];
+    const idxAlbum = albumFiltro !== "todos" ? albuns.findIndex((a) => a.id === albumFiltro) : -1;
+    const orgAtiva = orgFiltro;
+    const filtradas = fotosCatalogo.filter((f) => {
+      const a = albuns[f[0]];
+      if (!a) return false;
+      if (idxAlbum >= 0) return f[0] === idxAlbum;
+      if (albumFiltro !== "todos") return false;
+      if (orgAtiva !== "todas" && a.org !== orgAtiva) return false;
+      if (termoBusca) {
+        const c = creditos[f[2]] ?? "";
+        return `${a.titulo} ${c} ${a.org} ${NOME_ORGANIZACAO[a.org]} ${a.data}`
+          .toLowerCase()
+          .includes(termoBusca);
+      }
+      return true;
+    });
+    const misturar = albumFiltro === "todos" && orgFiltro === "todas" && !termoBusca;
+    return ordenarFotos(filtradas, albuns, { intervalo: misturar ? 14 : 0 });
+  }, [fotosCatalogo, albumFiltro, orgFiltro, termoBusca, albuns, creditos]);
+
+  const fotosVisiveis = useMemo(
+    () => fotosFiltradas.slice(0, limite),
+    [fotosFiltradas, limite],
+  );
+
+  const selecionarAlbum = useCallback(
+    (a: AlbumFotos) => {
+      setAlbumFiltro(a.id);
+      setOrgFiltro(a.org);
+      setBusca("");
+      setLimite(POR_PAGINA);
+      carregarFotos();
+      window.setTimeout(() => rolarAte("acervo-fotos"), 60);
+    },
+    [carregarFotos],
+  );
+
+  const limparFiltros = useCallback(() => {
+    setBusca("");
+    setOrgFiltro("todas");
+    setAlbumFiltro("todos");
+    setLimite(POR_PAGINA);
+  }, []);
+
+  const ribbonA = albunsBase.slice(0, 14);
+  const ribbonB = albunsBase.slice(14, 28);
+
+  const totaisPorOrg = useMemo(() => {
+    const mapa = new Map<OrganizacaoId, { albuns: number; fotos: number }>();
+    for (const org of ORDEM_ORGANIZACOES) mapa.set(org, { albuns: 0, fotos: 0 });
+    for (const a of albuns) {
+      const v = mapa.get(a.org);
+      if (v) {
+        v.albuns += 1;
+        v.fotos += a.total;
+      }
+    }
+    return mapa;
+  }, [albuns]);
+
+  const resumoFiltro = useMemo(() => {
+    if (albumFiltro !== "todos") {
+      const a = albuns.find((x) => x.id === albumFiltro);
+      return a ? `Álbum: ${a.titulo}` : "";
+    }
+    if (orgFiltro !== "todas") return `Organização: ${NOME_ORGANIZACAO[orgFiltro]}`;
+    return "";
+  }, [albumFiltro, orgFiltro, albuns]);
+
+  return (
+    <div className="space-y-12">
+      {/* HERO */}
+      <header className="relative overflow-hidden rounded-3xl border border-border bg-surface">
+        <div className={`${styles.brilho} pointer-events-none absolute inset-0`} aria-hidden="true" />
+        <div className="relative grid gap-8 px-5 pt-8 sm:px-8 sm:pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-10">
+          <div className="space-y-5 pb-4">
+            <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+              Acervo fotográfico · {meta.geradoEm}
+            </p>
+            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-text sm:text-5xl lg:text-[3.4rem]">
+              Fotos da Luta dos Atingidos por Barragens
+            </h1>
+            <p className="max-w-2xl text-[1.05em] leading-relaxed text-text-soft">
+              {meta.subtitulo}. São <strong className="text-text">{meta.totalAlbuns} álbuns</strong> de
+              MAB, Aedas, Adai, Instituto Guaicuy e Nacab, com{" "}
+              <strong className="text-text">{meta.totalFotos.toLocaleString("pt-BR")} fotos</strong> de
+              atos, marchas, jornadas e romarias — cada uma com o crédito de quem fotografou e o link
+              para a publicação original.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="#acervo-fotos"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Explorar as fotos
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#albuns"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                <FolderOpen className="h-4 w-4" aria-hidden="true" />
+                Ver álbuns
+              </a>
+              <a
+                href="#destaques"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Destaques por organização
+              </a>
+            </div>
+          </div>
+
+          {/* Infinite Drift (faixas de capas em movimento continuo) */}
+          <div className="relative -mx-5 flex flex-col justify-center gap-3 pb-8 sm:-mx-8 lg:mx-0 lg:pb-10">
+            <div className={`${styles.ribbonMask} space-y-3 overflow-hidden py-1`}>
+              <div
+                className={`${styles.ribbonTrack} ${ribbonPausado ? styles.pausado : ""}`}
+                aria-hidden="true"
+              >
+                {[...ribbonA, ...ribbonA].map((a, i) => (
+                  <figure
+                    key={`a-${a.id}-${i}`}
+                    className="relative h-28 w-40 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-2 shadow-sm"
+                  >
+                    <img
+                      src={urlImagem(a.capaQ || a.capa)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                    <span
+                      className={`absolute left-1.5 top-1.5 rounded-md px-1.5 py-0.5 text-xs font-bold uppercase ${badgeOrg(a.org)}`}
+                    >
+                      {a.org}
+                    </span>
+                  </figure>
+                ))}
+              </div>
+              <div
+                className={`${styles.ribbonTrack} ${styles.ribbonTrackReverse} ${ribbonPausado ? styles.pausado : ""}`}
+                aria-hidden="true"
+              >
+                {[...ribbonB, ...ribbonB].map((a, i) => (
+                  <figure
+                    key={`b-${a.id}-${i}`}
+                    className="relative h-28 w-40 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-2 shadow-sm"
+                  >
+                    <img
+                      src={urlImagem(a.capaQ || a.capa)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                    <span
+                      className={`absolute left-1.5 top-1.5 rounded-md px-1.5 py-0.5 text-xs font-bold uppercase ${badgeOrg(a.org)}`}
+                    >
+                      {a.org}
+                    </span>
+                  </figure>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-between px-5 text-xs text-text-soft sm:px-8 lg:px-0">
+              <span>Capas dos álbuns em movimento contínuo</span>
+              <button
+                type="button"
+                onClick={() => setRibbonPausado((v) => !v)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-2.5 py-1.5 font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                aria-pressed={ribbonPausado}
+              >
+                {ribbonPausado ? (
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                {ribbonPausado ? "Retomar movimento" : "Pausar movimento"}
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* BENTO DE NÚMEROS */}
+      <section aria-label="Números do acervo" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          {
+            icone: <FolderOpen className="h-5 w-5" aria-hidden="true" />,
+            rotulo: "Álbuns catalogados",
+            valor: meta.totalAlbuns.toLocaleString("pt-BR"),
+            nota: `${meta.totalFotosComPreview.toLocaleString("pt-BR")} fotos com preview direto do Flickr`,
+          },
+          {
+            icone: <ImageIcon className="h-5 w-5" aria-hidden="true" />,
+            rotulo: "Fotos no acervo",
+            valor: meta.totalFotos.toLocaleString("pt-BR"),
+            nota: "Atos, marchas, jornadas, romarias e protestos",
+          },
+          {
+            icone: <Users className="h-5 w-5" aria-hidden="true" />,
+            rotulo: "Organizações",
+            valor: String(ORDEM_ORGANIZACOES.length),
+            nota: "MAB, Aedas, Adai, Instituto Guaicuy e Nacab",
+          },
+          {
+            icone: <ShieldCheck className="h-5 w-5" aria-hidden="true" />,
+            rotulo: "Créditos e links originais",
+            valor: "100%",
+            nota: `${creditos.length} créditos individuais e coletivos distintos`,
+          },
+        ].map((c) => (
+          <div
+            key={c.rotulo}
+            className="rounded-2xl border border-border bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md motion-reduce:transform-none"
+          >
+            <div className="flex items-center gap-2 text-primary">
+              {c.icone}
+              <span className="text-xs font-semibold uppercase tracking-wider">{c.rotulo}</span>
+            </div>
+            <p className="mt-2 font-display text-3xl font-semibold text-text">{c.valor}</p>
+            <p className="mt-1 text-xs leading-relaxed text-text-soft">{c.nota}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* DESTAQUES — Accordion Gallery */}
+      <section id="destaques" className="space-y-4 scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="font-display text-2xl font-semibold text-text">
+              Destaques por organização
+            </h2>
+            <p className="text-sm text-text-soft">
+              O álbum mais recente de cada organização, na ordem editorial: MAB, Aedas, Adai,
+              Guaicuy e Nacab. Passe o mouse ou foque com o teclado para expandir.
+            </p>
+          </div>
+        </div>
+        <div className={`${styles.accordionWrap} flex-col md:flex-row`}>
+          {destaques.map((a) => (
+            <button
+              key={a.id}
+              type="button"
+              onClick={() => selecionarAlbum(a)}
+              className={`${styles.accordionPanel} group relative h-36 overflow-hidden rounded-2xl border border-border text-left shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:h-80`}
+              aria-label={`Ver fotos do álbum ${a.titulo}, ${a.org}, ${a.data}`}
+            >
+              <img
+                src={urlImagem(a.capa)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none"
+              />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10" aria-hidden="true" />
+              <span
+                className={`absolute left-3 top-3 rounded-md px-2 py-0.5 text-xs font-bold uppercase ${badgeOrg(a.org)}`}
+              >
+                {a.org}
+              </span>
+              <span className="absolute inset-x-0 bottom-0 space-y-1 p-4 text-white">
+                <span className="block text-xs font-semibold uppercase tracking-wider text-white/80">
+                  {a.data} · {a.total} fotos
+                </span>
+                <span className="block font-display text-lg font-semibold leading-tight drop-shadow md:text-xl">
+                  {a.titulo}
+                </span>
+                <span className="block text-xs text-white/85">Foto: {a.credito}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* BUSCA E FILTROS */}
+      <section
+        aria-label="Busca e filtros"
+        className="space-y-4 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5"
+      >
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <label className="relative flex-1">
+            <span className="sr-only">Buscar por álbum, crédito, organização ou data</span>
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-soft"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={busca}
+              onChange={(e) => {
+                setBusca(e.target.value);
+                setLimite(POR_PAGINA);
+              }}
+              placeholder="Buscar por álbum, fotógrafx, organização ou data…"
+              className="w-full rounded-xl border border-border bg-surface-2 py-2.5 pl-9 pr-10 text-sm text-text placeholder:text-text-soft focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+            />
+            {busca ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setBusca("");
+                  setLimite(POR_PAGINA);
+                }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-text-soft hover:bg-surface hover:text-text"
+                aria-label="Limpar busca"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            ) : null}
+          </label>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setOrgFiltro("todas");
+                setAlbumFiltro("todos");
+                setLimite(POR_PAGINA);
+              }}
+              aria-pressed={orgFiltro === "todas" && albumFiltro === "todos"}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                orgFiltro === "todas" && albumFiltro === "todos"
+                  ? "border-primary bg-primary text-white"
+                  : "border-border bg-surface text-text hover:border-primary hover:text-primary"
+              }`}
+            >
+              Todas
+            </button>
+            {ORDEM_ORGANIZACOES.map((org) => {
+              const ativa = orgFiltro === org && albumFiltro === "todos";
+              return (
+                <button
+                  key={org}
+                  type="button"
+                  onClick={() => {
+                    setAlbumFiltro("todos");
+                    setOrgFiltro(org);
+                    setLimite(POR_PAGINA);
+                  }}
+                  aria-pressed={ativa}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    ativa
+                      ? "border-primary bg-primary text-white"
+                      : "border-border bg-surface text-text hover:border-primary hover:text-primary"
+                  }`}
+                >
+                  {NOME_ORGANIZACAO[org]}
+                </button>
+              );
+            })}
+            {(busca || orgFiltro !== "todas" || albumFiltro !== "todos") && (
+              <button
+                type="button"
+                onClick={limparFiltros}
+                className="text-xs font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                Limpar filtros
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-soft">
+          {ORDEM_ORGANIZACOES.map((org) => {
+            const t = totaisPorOrg.get(org);
+            return (
+              <span key={org} title={DESCRICAO_ORGANIZACAO[org]}>
+                <strong className="text-text">{NOME_ORGANIZACAO[org]}</strong>:{" "}
+                {t?.albuns ?? 0} álbuns · {(t?.fotos ?? 0).toLocaleString("pt-BR")} fotos
+              </span>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ÁLBUNS */}
+      <section id="albuns" aria-labelledby="titulo-albuns" className="space-y-5 scroll-mt-24">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="titulo-albuns" className="font-display text-2xl font-semibold text-text">
+              Álbuns ({albunsExibidos.length})
+            </h2>
+            <p className="max-w-2xl text-sm text-text-soft">
+              Visão de bloco (capas) ou de lista, como no Flickr. A ordem prioriza MAB, depois
+              Aedas, Adai, Guaicuy e Nacab, com uma mistura leve entre organizações.
+            </p>
+          </div>
+          <div
+            className="inline-flex rounded-xl border border-border bg-surface p-1"
+            role="group"
+            aria-label="Modo de visualização dos álbuns"
+          >
+            <button
+              type="button"
+              onClick={() => setModoAlbuns("bloco")}
+              aria-pressed={modoAlbuns === "bloco"}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                modoAlbuns === "bloco" ? "bg-primary text-white" : "text-text-soft hover:text-text"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+              Bloco
+            </button>
+            <button
+              type="button"
+              onClick={() => setModoAlbuns("lista")}
+              aria-pressed={modoAlbuns === "lista"}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                modoAlbuns === "lista" ? "bg-primary text-white" : "text-text-soft hover:text-text"
+              }`}
+            >
+              <List className="h-3.5 w-3.5" aria-hidden="true" />
+              Lista
+            </button>
+          </div>
+        </div>
+
+        {albunsExibidos.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-text-soft">
+            Nenhum álbum encontrado para “{busca}”.{" "}
+            <button type="button" onClick={limparFiltros} className="font-semibold text-primary underline">
+              Limpar filtros
+            </button>
+          </p>
+        ) : modoAlbuns === "bloco" ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {albunsExibidos.map((a, i) => (
+              <article
+                key={a.id}
+                className={`${styles.cardReveal} group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg motion-reduce:transform-none`}
+                style={{ "--i": Math.min(i, 14) } as CSSProperties}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-surface-2">
+                  <img
+                    src={urlImagem(a.capa)}
+                    srcSet={`${urlImagem(a.capaQ)} 320w, ${urlImagem(a.capa)} 640w`}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    alt={`Capa do álbum ${a.titulo} — crédito ${a.credito}`}
+                    loading="lazy"
+                    decoding="async"
+                    className={`${styles.zoomImg} h-full w-full object-cover`}
+                  />
+                  <span
+                    className={`absolute left-2 top-2 rounded-md px-2 py-0.5 text-xs font-bold uppercase shadow-sm ${badgeOrg(a.org)}`}
+                  >
+                    {a.org}
+                  </span>
+                  <span className="absolute bottom-2 right-2 rounded-full bg-black/75 px-2.5 py-1 text-xs font-semibold text-white">
+                    {a.total} fotos
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col gap-1.5 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-soft">
+                    {a.data}
+                  </p>
+                  <h3 className="font-display text-[1.05em] font-semibold leading-snug text-text">
+                    {a.titulo}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-text-soft">Foto: {a.credito}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+                    {semPreview.has(a.id) ? (
+                      <span className="rounded-lg bg-surface-2 px-2.5 py-1.5 text-xs font-medium text-text-soft">
+                        Fotos no álbum original
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => selecionarAlbum(a)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        Ver fotos
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                    <a
+                      href={a.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      Álbum original
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      <span className="sr-only">(abre em nova aba)</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <ul className="space-y-3">
+            {albunsExibidos.map((a) => (
+              <li key={a.id}>
+                <article className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-3 shadow-sm transition hover:border-primary/40 sm:flex-row sm:items-center">
+                  <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-xl bg-surface-2 sm:h-24 sm:w-40">
+                    <img
+                      src={urlImagem(a.capaQ || a.capa)}
+                      alt={`Capa do álbum ${a.titulo} — crédito ${a.credito}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                    <span
+                      className={`absolute left-2 top-2 rounded-md px-1.5 py-0.5 text-xs font-bold uppercase ${badgeOrg(a.org)}`}
+                    >
+                      {a.org}
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-text-soft">
+                      {a.data} · {a.total} fotos · {NOME_ORGANIZACAO[a.org]}
+                    </p>
+                    <h3 className="font-display text-base font-semibold leading-snug text-text">
+                      {a.titulo}
+                    </h3>
+                    <p className="text-xs text-text-soft">Foto: {a.credito}</p>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap gap-2">
+                    {!semPreview.has(a.id) && (
+                      <button
+                        type="button"
+                        onClick={() => selecionarAlbum(a)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        Ver fotos
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+                    <a
+                      href={a.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-text transition hover:border-primary hover:text-primary"
+                    >
+                      Álbum original
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* ACERVO DE FOTOS */}
+      <section
+        id="acervo-fotos"
+        ref={acervoRef}
+        aria-labelledby="titulo-fotos"
+        className="space-y-5 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 id="titulo-fotos" className="font-display text-2xl font-semibold text-text">
+              Acervo de fotos
+            </h2>
+            <p className="max-w-2xl text-sm text-text-soft">
+              {fotosCatalogo
+                ? `${fotosFiltradas.length.toLocaleString("pt-BR")} fotos no recorte atual. Clique em qualquer foto para abrir o carrossel com crédito e link original.`
+                : "As fotos são carregadas sob demanda para a página abrir leve. Role um pouco ou aguarde."}
+            </p>
+          </div>
+          <div
+            className="inline-flex rounded-xl border border-border bg-surface p-1"
+            role="group"
+            aria-label="Modo de visualização das fotos"
+          >
+            <button
+              type="button"
+              onClick={() => setModoFotos("bloco")}
+              aria-pressed={modoFotos === "bloco"}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                modoFotos === "bloco" ? "bg-primary text-white" : "text-text-soft hover:text-text"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+              Bloco
+            </button>
+            <button
+              type="button"
+              onClick={() => setModoFotos("lista")}
+              aria-pressed={modoFotos === "lista"}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                modoFotos === "lista" ? "bg-primary text-white" : "text-text-soft hover:text-text"
+              }`}
+            >
+              <List className="h-3.5 w-3.5" aria-hidden="true" />
+              Lista
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 text-xs text-text-soft">
+          <label className="flex items-center gap-2">
+            <span className="font-semibold text-text">Recorte:</span>
+            <select
+              value={albumFiltro}
+              onChange={(e) => {
+                const v = e.target.value;
+                setAlbumFiltro(v);
+                setLimite(POR_PAGINA);
+                if (v === "todos") return;
+                const a = albuns.find((x) => x.id === v);
+                if (a) setOrgFiltro(a.org);
+              }}
+              className="max-w-[min(22rem,70vw)] rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs text-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+            >
+              <option value="todos">Todos os álbuns</option>
+              {albunsBase.map((a) => (
+                <option key={a.id} value={a.id}>
+                  [{a.org}] {a.titulo}
+                </option>
+              ))}
+            </select>
+          </label>
+          {resumoFiltro ? <span className="font-medium text-primary">{resumoFiltro}</span> : null}
+          <span>
+            Ordem: MAB → Aedas → Adai → Guaicuy → Nacab, com mistura leve (~1 a cada 14 fotos).
+          </span>
+        </div>
+
+        {erroFotos ? (
+          <div className="rounded-2xl border border-border bg-surface p-6 text-sm text-text-soft">
+            <p className="font-semibold text-text">{erroFotos}</p>
+            <button
+              type="button"
+              onClick={carregarFotos}
+              className="mt-3 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white"
+            >
+              Tentar carregar de novo
+            </button>
+          </div>
+        ) : !fotosCatalogo ? (
+          <div className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center">
+            <p className="text-sm text-text-soft">
+              {carregandoFotos
+                ? "Carregando o acervo de fotos…"
+                : "O acervo é carregado quando você chega nesta seção."}
+            </p>
+            {!carregandoFotos && (
+              <button
+                type="button"
+                onClick={carregarFotos}
+                className="mt-3 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white"
+              >
+                <ImageIcon className="h-4 w-4" aria-hidden="true" />
+                Carregar fotos do acervo
+              </button>
+            )}
+          </div>
+        ) : fotosFiltradas.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-text-soft">
+            Nenhuma foto encontrada para “{busca}”.{" "}
+            <button type="button" onClick={limparFiltros} className="font-semibold text-primary underline">
+              Limpar filtros
+            </button>
+          </p>
+        ) : modoFotos === "bloco" ? (
+          <>
+            <div className="columns-2 gap-3 sm:columns-3 lg:columns-4 xl:columns-5">
+              {fotosVisiveis.map((f, i) => {
+                const album = albuns[f[0]];
+                const credito = creditos[f[2]] ?? album?.credito ?? "";
+                const imgGrande = urlImagem(f[4] || f[5]);
+                const imgCartao = urlImagem(f[5] || f[4]);
+                const imgMini = urlImagem(f[6] || f[5]);
+                const dataFoto = f[3] ? fmtData(f[3]) : album?.data ?? "";
+                return (
+                  <article
+                    key={f[1]}
+                    className={`${styles.cardReveal} mb-3 break-inside-avoid overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition hover:border-primary/40 hover:shadow-md`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setIndiceLightbox(i)}
+                      className={`${styles.painelFoto} block w-full overflow-hidden bg-surface-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                      aria-label={`Abrir foto de ${credito} no álbum ${album?.titulo ?? ""}`}
+                    >
+                      <img
+                        src={imgCartao}
+                        srcSet={`${imgMini} 240w, ${imgCartao} 800w${imgGrande && imgGrande !== imgCartao ? `, ${imgGrande} 1024w` : ""}`}
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                        alt={`Foto de ${credito} — ${album?.titulo ?? "acervo"}`}
+                        loading="lazy"
+                        decoding="async"
+                        className={`${styles.zoomImg} h-auto w-full`}
+                      />
+                    </button>
+                    <div className="space-y-1 p-2.5">
+                      <p className="text-xs font-semibold leading-snug text-text">
+                        Foto: {credito}
+                      </p>
+                      <p className="line-clamp-2 text-xs leading-snug text-text-soft">
+                        {album?.titulo}
+                      </p>
+                      <div className="flex flex-wrap items-center justify-between gap-1 pt-0.5 text-xs text-text-soft">
+                        <span>
+                          {album?.org} · {dataFoto}
+                        </span>
+                        <a
+                          href={urlOriginal(album, f[1])}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 font-semibold text-primary hover:underline"
+                        >
+                          original
+                          <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                          <span className="sr-only">(Flickr, abre em nova aba)</span>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+            {fotosVisiveis.map((f, i) => {
+              const album = albuns[f[0]];
+              const credito = creditos[f[2]] ?? album?.credito ?? "";
+              const imgMini = urlImagem(f[6] || f[5] || f[4]);
+              const dataFoto = f[3] ? fmtData(f[3]) : album?.data ?? "";
+              return (
+                <li key={f[1]} className="flex items-center gap-3 p-3 transition hover:bg-surface-2">
+                  <button
+                    type="button"
+                    onClick={() => setIndiceLightbox(i)}
+                    className="h-16 w-24 shrink-0 overflow-hidden rounded-lg bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    aria-label={`Abrir foto de ${credito} no carrossel`}
+                  >
+                    <img
+                      src={imgMini}
+                      alt={`Foto de ${credito} — ${album?.titulo ?? "acervo"}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-text">
+                      {album?.titulo}
+                    </p>
+                    <p className="truncate text-xs text-text-soft">
+                      Foto: {credito} · {album?.org} · {dataFoto}
+                    </p>
+                  </div>
+                  <span
+                    className={`hidden shrink-0 rounded-md px-2 py-0.5 text-xs font-bold uppercase sm:inline ${badgeOrg(album.org)}`}
+                  >
+                    {album.org}
+                  </span>
+                  <a
+                    href={urlOriginal(album, f[1])}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-text transition hover:border-primary hover:text-primary"
+                  >
+                    Original
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <span className="sr-only">(Flickr, abre em nova aba)</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        {fotosCatalogo && fotosFiltradas.length > fotosVisiveis.length ? (
+          <div className="flex flex-col items-center gap-2 pt-2">
+            <button
+              type="button"
+              onClick={() => setLimite((n) => n + POR_PAGINA)}
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Carregar mais fotos
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">
+                +{Math.min(POR_PAGINA, fotosFiltradas.length - fotosVisiveis.length)}
+              </span>
+            </button>
+            <p className="text-xs text-text-soft" aria-live="polite">
+              Mostrando {fotosVisiveis.length.toLocaleString("pt-BR")} de{" "}
+              {fotosFiltradas.length.toLocaleString("pt-BR")} fotos
+            </p>
+          </div>
+        ) : null}
+      </section>
+
+      {indiceLightbox !== null && fotosFiltradas.length > 0 ? (
+        <Lightbox
+          fotos={fotosFiltradas}
+          indice={Math.min(indiceLightbox, fotosFiltradas.length - 1)}
+          albuns={albuns}
+          creditos={creditos}
+          onMudar={setIndiceLightbox}
+          onFechar={() => setIndiceLightbox(null)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Lightbox / carrossel                                                */
+/* ------------------------------------------------------------------ */
+
+function Lightbox({
+  fotos,
+  indice,
+  albuns,
+  creditos,
+  onMudar,
+  onFechar,
+}: {
+  fotos: FotoLinha[];
+  indice: number;
+  albuns: AlbumFotos[];
+  creditos: string[];
+  onMudar: (i: number) => void;
+  onFechar: () => void;
+}) {
+  const total = fotos.length;
+  const fecharRef = useRef<HTMLButtonElement | null>(null);
+  const [erroEm, setErroEm] = useState<number | null>(null);
+
+  const anterior = useCallback(() => onMudar((indice - 1 + total) % total), [indice, total, onMudar]);
+  const proxima = useCallback(() => onMudar((indice + 1) % total), [indice, total, onMudar]);
+
+  useEffect(() => {
+    fecharRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const anteriorOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = anteriorOverflow;
+    };
+  }, []);
+
+  const erroImg = erroEm === indice;
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onFechar();
+      else if (e.key === "ArrowLeft") anterior();
+      else if (e.key === "ArrowRight") proxima();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [anterior, proxima, onFechar]);
+
+  const f = fotos[indice];
+  const album = albuns[f[0]];
+  const credito = creditos[f[2]] ?? album?.credito ?? "";
+  const imgPrincipal = urlImagem(f[4] || f[5] || f[6]);
+  const imgFallback = urlImagem(f[5] || f[4] || f[6]);
+  const dataFoto = f[3] ? fmtData(f[3]) : album?.data ?? "";
+  const original = album ? urlOriginal(album, f[1]) : "#";
+
+  return (
+    <div
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 p-3 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Foto ${indice + 1} de ${total}: ${credito}`}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onFechar();
+      }}
+    >
+      <div className="flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-neutral-950 text-white shadow-2xl">
+        <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
+            {indice + 1} / {total.toLocaleString("pt-BR")} fotos
+          </p>
+          <div className="flex items-center gap-2">
+            <a
+              href={original}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-neutral-900 transition hover:bg-white/90"
+            >
+              Publicação original no Flickr
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <button
+              ref={fecharRef}
+              type="button"
+              onClick={onFechar}
+              className="rounded-lg border border-white/20 p-2 text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              aria-label="Fechar visualização"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="relative flex min-h-0 flex-1 items-center justify-center bg-black">
+          <button
+            type="button"
+            onClick={anterior}
+            className="absolute left-2 z-10 rounded-full bg-black/60 p-2.5 text-white transition hover:bg-black/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:left-4"
+            aria-label="Foto anterior"
+          >
+            <ChevronLeft className="h-6 w-6" aria-hidden="true" />
+          </button>
+          <img
+            key={f[1]}
+            src={erroImg ? imgFallback : imgPrincipal}
+            onError={() => setErroEm(indice)}
+            alt={`Foto de ${credito} — ${album?.titulo ?? "acervo"}`}
+            className={`${styles.lightboxImg} max-h-[68vh] w-auto max-w-full object-contain`}
+          />
+          <button
+            type="button"
+            onClick={proxima}
+            className="absolute right-2 z-10 rounded-full bg-black/60 p-2.5 text-white transition hover:bg-black/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-4"
+            aria-label="Próxima foto"
+          >
+            <ChevronRight className="h-6 w-6" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="space-y-2 border-t border-white/10 bg-neutral-950 px-4 py-4 sm:px-5">
+          <div className="flex flex-wrap items-center gap-2">
+            {album ? (
+              <span
+                className={`rounded-md px-2 py-0.5 text-xs font-bold uppercase ${badgeOrg(album.org)}`}
+              >
+                {album.org}
+              </span>
+            ) : null}
+            <span className="text-xs text-white/70">{dataFoto}</span>
+          </div>
+          <p className="font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+            {album?.titulo}
+          </p>
+          <p className="text-sm text-white/85">
+            <strong className="font-semibold text-white">Crédito:</strong> Foto: {credito}
+          </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <a
+              href={original}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+            >
+              Ver publicação original
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            {album ? (
+              <a
+                href={album.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+              >
+                Abrir álbum completo
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
+          <p className="text-xs text-white/55">
+            Use as setas ← e → do teclado para navegar; Esc fecha.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

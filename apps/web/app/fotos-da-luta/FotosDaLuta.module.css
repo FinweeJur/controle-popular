@@ -1,0 +1,116 @@
+/* Efeitos visuais da pagina /fotos-da-luta
+   Inspirados no portfolio da Patricia Barbosa (Lightswind UI: Infinite Drift,
+   Grid Motion, Accordion Gallery e Bento), reimplementados em CSS leve e
+   com respeito a prefers-reduced-motion. */
+
+.ribbonMask {
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.ribbonTrack {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: deslizar 70s linear infinite;
+  will-change: transform;
+}
+
+.ribbonTrackReverse {
+  animation-direction: reverse;
+  animation-duration: 85s;
+}
+
+.pausado {
+  animation-play-state: paused;
+}
+
+@keyframes deslizar {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.cardReveal {
+  animation: subir 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zoomImg {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
+}
+
+.painelFoto:hover .zoomImg,
+.painelFoto:focus-visible .zoomImg {
+  transform: scale(1.04);
+}
+
+.accordionWrap {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.accordionPanel {
+  flex: 1 1 0%;
+  min-width: 0;
+  transition: flex 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .accordionWrap:hover .accordionPanel {
+    flex: 0.75 1 0%;
+  }
+  .accordionWrap .accordionPanel:hover,
+  .accordionWrap .accordionPanel:focus-visible {
+    flex: 2.2 1 0%;
+  }
+}
+
+.lightboxImg {
+  animation: aparecer 0.3s ease-out both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.brilho {
+  background: radial-gradient(60% 60% at 50% 0%, color-mix(in srgb, var(--cp-primary, #12467b) 22%, transparent), transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbonTrack,
+  .ribbonTrackReverse,
+  .cardReveal,
+  .lightboxImg {
+    animation: none !important;
+  }
+  .zoomImg,
+  .accordionPanel {
+    transition: none !important;
+  }
+  .painelFoto:hover .zoomImg,
+  .painelFoto:focus-visible .zoomImg {
+    transform: none;
+  }
+}

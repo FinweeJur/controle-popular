@@ -1,0 +1,145 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  ORDEM_ORGANIZACOES,
+  misturarLevemente,
+  ordenarAlbuns,
+  ordenarFotos,
+  prioridadeOrganizacao,
+  urlImagem,
+  urlOriginal,
+} from "./ordem";
+import type { AlbumFotos, CatalogoFotos, FotoLinha } from "./tipos";
+
+const catalogo = JSON.parse(
+  readFileSync(
+    new URL("../../public/data/fotos-da-luta/catalogo.json", import.meta.url),
+    "utf8",
+  ),
+) as CatalogoFotos;
+
+function album(org: AlbumFotos["org"], id: string, dataIso: string, titulo = id): AlbumFotos {
+  return {
+    id,
+    org,
+    prioridade: prioridadeOrganizacao(org) + 1,
+    titulo,
+    data: dataIso,
+    dataIso,
+    credito: "Credito de teste",
+    total: 1,
+    conta: "conta",
+    link: `https://www.flickr.com/photos/conta/albums/${id}`,
+    capa: "",
+    capaQ: "",
+    capaOriginal: `https://www.flickr.com/photos/conta/${id}/in/album-${id}`,
+  };
+}
+
+describe("ordem editorial das organizacoes", () => {
+  it("segue MAB, Aedas, Adai, Guaicuy, Nacab", () => {
+    expect([...ORDEM_ORGANIZACOES]).toEqual(["MAB", "Aedas", "Adai", "Guaicuy", "Nacab"]);
+    expect(prioridadeOrganizacao("MAB")).toBeLessThan(prioridadeOrganizacao("Aedas"));
+    expect(prioridadeOrganizacao("Aedas")).toBeLessThan(prioridadeOrganizacao("Adai"));
+    expect(prioridadeOrganizacao("Adai")).toBeLessThan(prioridadeOrganizacao("Guaicuy"));
+    expect(prioridadeOrganizacao("Guaicuy")).toBeLessThan(prioridadeOrganizacao("Nacab"));
+  });
+
+  it("ordena albuns por organizacao e depois do mais recente para o mais antigo", () => {
+    const ordenados = ordenarAlbuns([
+      album("Nacab", "n1", "2023-01-01"),
+      album("MAB", "m1", "2024-01-01"),
+      album("MAB", "m2", "2026-01-01"),
+      album("Guaicuy", "g1", "2025-01-01"),
+      album("Aedas", "a1", "2026-01-01"),
+    ]);
+    expect(ordenados.map((a) => a.id)).toEqual(["m2", "m1", "a1", "g1", "n1"]);
+  });
+
+  it("mistura leve: primeiro item fica no grupo principal, poucos itens vem de grupos posteriores", () => {
+    const itens = [
+      ...Array.from({ length: 20 }, (_, i) => ({ org: "MAB", i })),
+      ...Array.from({ length: 8 }, (_, i) => ({ org: "Nacab", i: 100 + i })),
+      ...Array.from({ length: 4 }, (_, i) => ({ org: "Guaicuy", i: 200 + i })),
+    ];
+    const saida = misturarLevemente(itens, 12);
+    expect(saida).toHaveLength(itens.length);
+    expect(new Set(saida).size).toBe(itens.length);
+    expect(saida[0].org).toBe("MAB");
+    // posição 11 (12º item) é a janela de mistura: vem do próximo grupo disponível (Nacab)
+    expect(saida[11].org).toBe("Nacab");
+    const mab = saida.filter((x) => x.org === "MAB").length;
+    expect(mab).toBe(20);
+    // espinha dorsal: primeiros 12 itens tem 11 MAB
+    expect(saida.slice(0, 12).filter((x) => x.org === "MAB").length).toBe(11);
+  });
+
+  it("mistura leve é neutra com um grupo só", () => {
+    const itens = Array.from({ length: 10 }, (_, i) => ({ org: "Adai", i }));
+    expect(misturarLevemente(itens, 6)).toEqual(itens);
+  });
+});
+
+describe("catalogo de fotos da luta", () => {
+  it("tem 51 albuns (MAB, Aedas, Adai, Guaicuy, Nacab) e 3827 fotos com preview", () => {
+    expect(catalogo.albuns).toHaveLength(51);
+    expect(catalogo.fotos).toHaveLength(3827);
+    expect(catalogo.meta.totalAlbuns).toBe(51);
+    expect(catalogo.meta.totalFotosComPreview).toBe(catalogo.fotos.length);
+    const orgs = new Set(catalogo.albuns.map((a) => a.org));
+    expect([...orgs].sort()).toEqual(["Adai", "Aedas", "Guaicuy", "MAB", "Nacab"]);
+    // soma dos totais dos albuns bate com o metadado
+    const soma = catalogo.albuns.reduce((t, a) => t + a.total, 0);
+    expect(catalogo.meta.totalFotos).toBe(soma);
+  });
+
+  it("toda foto tem credito nao vazio, album valido, data e imagem", () => {
+    for (const linha of catalogo.fotos) {
+      const [albumIdx, id, creditoIdx, dataFoto, imgGrande, imgCartao, imgMedia, imgMini] = linha;
+      expect(Number.isInteger(albumIdx)).toBe(true);
+      expect(catalogo.albuns[albumIdx]).toBeTruthy();
+      expect(id).toMatch(/^\d{6,}$/);
+      expect(dataFoto === "" || /^\d{4}-\d{2}-\d{2}$/.test(dataFoto)).toBe(true);
+      const credito = catalogo.creditos[creditoIdx];
+      expect(typeof credito).toBe("string");
+      expect(credito.trim().length).toBeGreaterThan(1);
+      expect(Boolean(imgGrande || imgCartao || imgMedia || imgMini)).toBe(true);
+    }
+  });
+
+  it("todo album tem credito, capa e link original do Flickr", () => {
+    for (const a of catalogo.albuns) {
+      expect(a.titulo.trim().length).toBeGreaterThan(2);
+      expect(a.credito.trim().length).toBeGreaterThan(1);
+      expect(a.link).toMatch(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\/albums\/\d+$/);
+      expect(a.capaOriginal).toMatch(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+\/in\/album-\d+$/);
+      expect(a.capa.length).toBeGreaterThan(0);
+      expect(a.total).toBeGreaterThan(0);
+      expect(a.data.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("ordena fotos com MAB primeiro e mistura leve (~1/14) sem perder nem repetir", () => {
+    const ordenadas = ordenarFotos(catalogo.fotos, catalogo.albuns, { intervalo: 14 });
+    expect(ordenadas).toHaveLength(catalogo.fotos.length);
+    expect(new Set(ordenadas.map((f) => f[1])).size).toBe(catalogo.fotos.length);
+    const orgDa = (f: FotoLinha) => catalogo.albuns[f[0]].org;
+    expect(orgDa(ordenadas[0])).toBe("MAB");
+    const primeiras100 = ordenadas.slice(0, 100);
+    const mab = primeiras100.filter((f) => orgDa(f) === "MAB").length;
+    expect(mab).toBeGreaterThan(85);
+    // a janela de mistura (14º item) traz alguem de organizacao posterior
+    expect(orgDa(ordenadas[0])).toBe("MAB");
+    expect(["Adai", "Guaicuy", "Nacab", "Aedas"]).toContain(orgDa(ordenadas[13]));
+  });
+});
+
+describe("URLs", () => {
+  it("monta URL de imagem e link original", () => {
+    expect(urlImagem("65535/123_abc_z.jpg")).toBe("https://live.staticflickr.com/65535/123_abc_z.jpg");
+    expect(urlImagem("")).toBe("");
+    expect(urlOriginal({ conta: "mabbrasil", id: "721" }, "999")).toBe(
+      "https://www.flickr.com/photos/mabbrasil/999/in/album-721",
+    );
+  });
+});
