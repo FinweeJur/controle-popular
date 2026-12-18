@@ -1,8 +1,11 @@
 import type { NextRequest } from "next/server";
 import {
   buscarDatajud,
+  DATAJUD_TRIBUNAL,
   DatajudErro,
+  ehTribunalDatajud,
   filtroTemCriterio,
+  TRIBUNAIS_DATAJUD,
   TAMANHO_MAXIMO,
   type DatajudFiltro,
 } from "@/lib/judiciario/datajud";
@@ -82,6 +85,11 @@ export async function GET(request: NextRequest) {
   const orgaoJulgadorCodigo = paraNumero(params.get("orgaoJulgador"));
   const municipioIBGE = paraNumero(params.get("municipioIbge"));
   const tamanhoBruto = paraNumero(params.get("tamanho"));
+  // Índice do CNJ: lista fechada (`TRIBUNAIS_DATAJUD`); ausente = TJMG.
+  const tribunalBruto = params.get("tribunal")?.toLowerCase() ?? DATAJUD_TRIBUNAL;
+  if (!ehTribunalDatajud(tribunalBruto)) {
+    return respostaDeErro(`tribunal precisa ser um de: ${TRIBUNAIS_DATAJUD.join(", ")}`, 400);
+  }
 
   for (const [nome, valor] of [
     ["classe", classeCodigo],
@@ -103,6 +111,7 @@ export async function GET(request: NextRequest) {
     municipioIBGE,
     tamanho: tamanhoBruto,
     searchAfter: parseSearchAfter(params.get("searchAfter")),
+    tribunal: tribunalBruto,
   };
 
   if (!filtroTemCriterio(filtro)) {
@@ -117,7 +126,7 @@ export async function GET(request: NextRequest) {
     return Response.json({
       ok: true,
       fonte: "API Pública do DataJud (CNJ)",
-      tribunal: "TJMG",
+      tribunal: tribunalBruto.toUpperCase(),
       avisoLegal:
         "Consulta ao vivo ao acervo público do CNJ. Este portal não armazena nem republica os processos — cada busca consulta o DataJud na hora (Termo de Uso da API Pública, cláusulas 3.8/3.9).",
       tamanhoMaximo: TAMANHO_MAXIMO,

@@ -159,3 +159,16 @@ nada gravado:
 Os quatro têm a última movimentação no índice trf1 em 2022, compatível com
 a migração das varas federais de MG para o TRF6; **não** foram conferidos
 no índice trf6, por isso ficam marcados como TRF1 na lista curada.
+
+### ⟲ 17–18/12/2026 — os 4 números novos estão no índice trf6
+
+Consulta ao vivo no `api_publica_trf6` (nada gravado): os quatro estão lá,
+em 1º grau na **4ª Vara Federal Cível e JEF Adjunto de BH** (não mais a 12ª,
+que era o órgão no índice trf1 até 2022) e com Apelação Cível em 2º grau,
+movimentação até nov–dez/2026. Na lista curada passam a TRF6, com o rótulo
+"Cumprimento de sentença / Apelação — 4ª Vara Federal de BH". Um deles deu
+504 na primeira tentativa e respondeu na segunda.
+
+A rota `/api/datajud` passou a aceitar `tribunal=tjmg|trf1|trf2|trf6`
+(lista fechada em `lib/judiciario/tribunais-datajud.ts`), então todo
+processo da página tem o botão de consulta ao vivo.

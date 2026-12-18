@@ -10,6 +10,7 @@ import {
   totalPaginas,
   type ProcessoCatalogo,
 } from "./catalogo";
+import * as catalogo from "./catalogo";
 
 const base: ProcessoCatalogo = {
   numero: "5059535-25.2021.8.13.0024",
@@ -50,9 +51,10 @@ describe("catálogo de processos", () => {
     expect(c.processos.every((p) => p.status === "catalogado" && p.citacao)).toBe(true);
   });
 
-  test("consulta ao vivo só para TJMG (a rota /api/datajud é do índice tjmg)", () => {
+  test("consulta ao vivo nos índices da lista fechada (TJMG, TRF1, TRF2, TRF6)", () => {
     expect(temConsultaAoVivo({ tribunal: "TJMG" })).toBe(true);
-    expect(temConsultaAoVivo({ tribunal: "TRF6" })).toBe(false);
+    expect(temConsultaAoVivo({ tribunal: "TRF6" })).toBe(true);
+    expect(temConsultaAoVivo({ tribunal: "TJSP" })).toBe(false);
   });
 
   test("páginas, bytes e datas", () => {
@@ -74,5 +76,36 @@ describe("catálogo de processos", () => {
     expect(l.situacao).toBe("disponível");
     expect(l.paginas).toBe(106);
     expect(l.tamanho).toBe("6,0 MB");
+  });
+});
+
+describe("filtros, facetas e ordenação (2ª e 3ª qualidades)", () => {
+  const { filtrarProcessos, facetas, ordenarProcessos, indiceDatajud } = catalogo;
+  const lista = CATALOGOS.brumadinho.processos;
+
+  test("filtro por situação e por grupo usa os valores reais", () => {
+    expect(filtrarProcessos(lista, { situacao: "suspenso" })).toHaveLength(5);
+    const f = facetas(lista);
+    for (const [g, n] of f.grupo) expect(filtrarProcessos(lista, { grupo: g })).toHaveLength(n);
+  });
+
+  test("busca tolera acento", () => {
+    expect(filtrarProcessos(lista, { busca: "execucao" }).length).toBe(filtrarProcessos(lista, { busca: "Execução" }).length);
+  });
+
+  test("ordenação não muta e põe nulo no fim nos dois sentidos", () => {
+    const asc = ordenarProcessos(lista, "paginas", "asc");
+    const desc = ordenarProcessos(lista, "paginas", "desc");
+    expect(asc).not.toBe(lista);
+    expect(totalPaginas(asc.at(-1)!)).toBeNull();
+    expect(totalPaginas(asc[0])).not.toBeNull();
+    expect(totalPaginas(desc.at(-1)!)).toBeNull();
+    expect(ordenarProcessos(lista, "numero", "asc")[0].numero <= ordenarProcessos(lista, "numero", "desc")[0].numero).toBe(true);
+  });
+
+  test("todo processo do Rio Doce tem índice do DataJud para conferir ao vivo", () => {
+    expect(CATALOGOS["rio-doce"].processos.every((p) => indiceDatajud(p) !== null)).toBe(true);
+    expect(indiceDatajud({ tribunal: "TRF6" })).toBe("trf6");
+    expect(indiceDatajud({ tribunal: null })).toBeNull();
   });
 });

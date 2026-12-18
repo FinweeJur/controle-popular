@@ -17,6 +17,7 @@
  */
 import brumadinho from "@/data/processos/brumadinho.json";
 import rioDoce from "@/data/processos/rio-doce.json";
+import { ehTribunalDatajud, type TribunalDatajud } from "@/lib/judiciario/tribunais-datajud";
 
 export type GrupoProcesso = "principais" | "anexos" | "cumprimento" | "outros";
 export type StatusProcesso = "disponivel" | "suspenso" | "catalogado";
@@ -98,9 +99,114 @@ export const ROTULO_FONTE: Record<string, string> = {
 
 export const ORDEM_GRUPOS: GrupoProcesso[] = ["principais", "anexos", "cumprimento", "outros"];
 
-/** A rota `/api/datajud` hoje consulta só o índice do TJMG. */
+/**
+ * Índice do DataJud em que o processo é consultado ao vivo. ⟲ 17/12/2026:
+ * era só TJMG; a rota passou a aceitar a lista fechada `TRIBUNAIS_DATAJUD`
+ * (TJMG, TRF1, TRF2, TRF6), para que todo processo do catálogo seja
+ * conferível na fonte oficial (1ª qualidade da informação).
+ */
+export function indiceDatajud(p: Pick<ProcessoCatalogo, "tribunal">): TribunalDatajud | null {
+  const t = p.tribunal?.toLowerCase();
+  return ehTribunalDatajud(t) ? t : null;
+}
+
 export function temConsultaAoVivo(p: Pick<ProcessoCatalogo, "tribunal">): boolean {
-  return p.tribunal === "TJMG";
+  return indiceDatajud(p) !== null;
+}
+
+// ═══ FILTROS E ORDENAÇÃO (2ª e 3ª qualidades) ═══
+
+export const ROTULO_SITUACAO: Record<StatusProcesso, string> = {
+  disponivel: "Com arquivos na fonte",
+  suspenso: "Exibição suspensa na fonte",
+  catalogado: "Só o número (sem arquivo público)",
+};
+
+export interface FiltroProcessos {
+  busca?: string;
+  grupo?: GrupoProcesso | "";
+  tribunal?: string;
+  situacao?: StatusProcesso | "";
+}
+
+const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+export function filtrarProcessos(lista: ProcessoCatalogo[], f: FiltroProcessos): ProcessoCatalogo[] {
+  const q = semAcento((f.busca ?? "").trim());
+  return lista.filter(
+    (p) =>
+      (!q || semAcento(`${p.numero} ${p.rotulo} ${p.tribunal ?? ""}`).includes(q)) &&
+      (!f.grupo || p.grupo === f.grupo) &&
+      (!f.tribunal || (p.tribunal ?? "") === f.tribunal) &&
+      (!f.situacao || p.status === f.situacao)
+  );
+}
+
+/** Contagem por valor, só dos valores que existem — faceta que dá vazio não aparece. */
+export function facetas(lista: ProcessoCatalogo[]) {
+  const conta = <K extends string>(chave: (p: ProcessoCatalogo) => K | null) => {
+    const m = new Map<K, number>();
+    for (const p of lista) {
+      const k = chave(p);
+      if (k) m.set(k, (m.get(k) ?? 0) + 1);
+    }
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "pt-BR"));
+  };
+  return {
+    grupo: conta((p) => p.grupo),
+    tribunal: conta((p) => p.tribunal),
+    situacao: conta((p) => p.status),
+  };
+}
+
+export const ORDENACOES = {
+  grupo: "Grupo da fonte",
+  numero: "Número CNJ",
+  rotulo: "Nome do processo",
+  tribunal: "Tribunal",
+  arquivos: "Quantidade de arquivos",
+  paginas: "Páginas",
+  mudou_em: "Data da última mudança",
+} as const;
+export type ChaveOrdenacao = keyof typeof ORDENACOES;
+
+/**
+ * Ordena sem mutar. Nulo vai sempre para o fim, nos dois sentidos — "sem data"
+ * não é "mais antigo" (regra editorial: nulo não é zero).
+ */
+export function ordenarProcessos(
+  lista: ProcessoCatalogo[],
+  chave: ChaveOrdenacao,
+  sentido: "asc" | "desc" = "asc"
+): ProcessoCatalogo[] {
+  const valor = (p: ProcessoCatalogo): string | number | null => {
+    switch (chave) {
+      case "grupo":
+        return ORDEM_GRUPOS.indexOf(p.grupo);
+      case "numero":
+        return p.numero.replace(/\D/g, "");
+      case "rotulo":
+        return semAcento(p.rotulo);
+      case "tribunal":
+        return p.tribunal;
+      case "arquivos":
+        return p.arquivos.length;
+      case "paginas":
+        return totalPaginas(p);
+      case "mudou_em":
+        return p.mudou_em;
+    }
+  };
+  const fator = sentido === "asc" ? 1 : -1;
+  return [...lista].sort((a, b) => {
+    const va = valor(a);
+    const vb = valor(b);
+    if (va == null && vb == null) return 0;
+    if (va == null) return 1;
+    if (vb == null) return -1;
+    const c = typeof va === "number" && typeof vb === "number" ? va - vb : String(va).localeCompare(String(vb), "pt-BR");
+    return c * fator;
+  });
 }
 
 /** "1-100", "401-497" ou null quando o arquivo não traz intervalo. */

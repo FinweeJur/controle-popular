@@ -69,7 +69,10 @@ $py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
 - Selo "exibição suspensa pela fonte", link oficial ↗, botão "movimentação ao vivo" (rota `/api/datajud`).
 - Registros de subrota (os que `/paraopeba/processos` precisou, em 17/12/2026): `apps/web/lib/navegacao/mapa.ts` (lista `rotas` da frente), `lib/sitemap/rotas-descobertas.ts`, `lib/busca/paginas-portal.ts`, `lib/assistente/catalogo.ts` (Seu Nonô), o menu do `layout.tsx` da zona e os links do hub da zona. Para achar outros: `grep -rn "<rota irmã>" apps/web/lib apps/web/app`.
 - Allowlist do espelho público: `apps/web/data/processos/*.json` em `docs/planos/PLANO-ESPELHO-PUBLICO-V1.md`.
-- Exemplos prontos: `app/paraopeba/processos/page.tsx` (página nova, duas fontes) e `app/riodoce/processos/page.tsx` (tabela dentro de seção com `h2`: passe `nivelTitulo="h3"`). A consulta ao vivo da rota `/api/datajud` só cobre o índice do TJMG; processo federal mostra o aviso no lugar do botão.
+- Exemplos prontos: `app/paraopeba/processos/page.tsx` (página nova, duas fontes) e `app/riodoce/processos/page.tsx` (tabela dentro de seção com `h2`: passe `nivelTitulo="h3"`). A consulta ao vivo da rota `/api/datajud` cobre TJMG, TRF1, TRF2 e TRF6 (`tribunal=` na lista fechada de `lib/judiciario/tribunais-datajud.ts`); tribunal novo entra nessa lista, nunca como texto livre na URL.
+
+- **Régua de qualidade** (`docs/04-arquitetura/QUALIDADES-DA-INFORMACAO.md`, `PADRAO-PAGINA-WIKI.md`, regra dura 5.22): `ExplicadorDaPagina` (frase, o que você vai ver, glossário de `lib/processos/textos.ts`), `CartoesResumo` com número tirado de `cobertura`/`facetas` (nunca digitado), `DataColeta` sob o título, `IndiceWiki` + `SecaoWiki` + `MiniSumarioLateral`, citação ABNT (`dataAbnt`), `LinksRelacionados`, entrada no Seu Nonô (`lib/assistente/catalogo.ts`) e 390 px sem rolagem lateral. Lacuna e ressalva ficam escritas na página, coladas ao número.
+- **Número curado envelhece**: vara e tribunal mudam (as varas federais de MG foram do TRF1 para o TRF6). Confira no índice atual antes de rotular.
 
 ## Passo 6: projetos que consomem o catálogo (opcional)
 

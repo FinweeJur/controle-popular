@@ -49,7 +49,9 @@
 
 export const DATAJUD_TRIBUNAL = "tjmg";
 
-const DATAJUD_URL = `https://api-publica.datajud.cnj.jus.br/api_publica_${DATAJUD_TRIBUNAL}/_search`;
+// Lista fechada de índices: ver `tribunais-datajud.ts`.
+import { TRIBUNAIS_DATAJUD, ehTribunalDatajud, type TribunalDatajud } from "./tribunais-datajud";
+export { TRIBUNAIS_DATAJUD, ehTribunalDatajud, type TribunalDatajud };
 
 // Chave PÚBLICA do DataJud, ver o comentário de topo. Sobrescrita opcional
 // por `DATAJUD_API_KEY` caso o CNJ rotacione.
@@ -64,8 +66,8 @@ export function chaveApi(): string {
   return doAmbiente || CHAVE_PUBLICA_PADRAO;
 }
 
-export function urlDatajud(): string {
-  return DATAJUD_URL;
+export function urlDatajud(tribunal: TribunalDatajud = DATAJUD_TRIBUNAL): string {
+  return `https://api-publica.datajud.cnj.jus.br/api_publica_${tribunal}/_search`;
 }
 
 // ═══ FILTRO DE ENTRADA ═══
@@ -81,6 +83,8 @@ export interface DatajudFiltro {
   tamanho?: number;
   /** Ponteiro opaco devolvido em `DatajudResultado.searchAfter` da página anterior. */
   searchAfter?: Array<number | string>;
+  /** Índice consultado; ausente = TJMG (comportamento original). */
+  tribunal?: TribunalDatajud;
 }
 
 export const TAMANHO_PADRAO = 10;
@@ -389,6 +393,7 @@ export function chaveDeCache(filtro: DatajudFiltro): string {
     municipioIBGE: filtro.municipioIBGE ?? null,
     tamanho: filtro.tamanho ?? TAMANHO_PADRAO,
     searchAfter: filtro.searchAfter ?? null,
+    tribunal: filtro.tribunal ?? DATAJUD_TRIBUNAL,
   });
 }
 
@@ -447,7 +452,7 @@ export async function buscarDatajud(filtro: DatajudFiltro): Promise<DatajudResul
 
   let resposta: Response;
   try {
-    resposta = await fetch(DATAJUD_URL, {
+    resposta = await fetch(urlDatajud(filtro.tribunal), {
       method: "POST",
       headers: {
         Authorization: `APIKey ${chaveApi()}`,
@@ -468,7 +473,7 @@ export async function buscarDatajud(filtro: DatajudFiltro): Promise<DatajudResul
   if (!resposta.ok) {
     // Não repassa `resposta.statusText`/corpo ao cliente: em tese poderiam
     // ecoar cabeçalho enviado. Loga só o status, no servidor.
-    console.error(`DataJud respondeu HTTP ${resposta.status} para tribunal ${DATAJUD_TRIBUNAL}`);
+    console.error(`DataJud respondeu HTTP ${resposta.status} para tribunal ${filtro.tribunal ?? DATAJUD_TRIBUNAL}`);
     throw new DatajudErro("DataJud recusou a consulta", 502);
   }
 

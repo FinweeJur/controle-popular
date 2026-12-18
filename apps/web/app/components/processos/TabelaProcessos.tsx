@@ -7,19 +7,30 @@
  *
  * "Movimentação ao vivo" chama `/api/datajud` NA HORA do clique e mostra o
  * resultado sem gravar nada (Termo de Uso do DataJud, cláusulas 3.8/3.9).
- * A rota só conhece o índice do TJMG; processo federal mostra o aviso.
+ * ⟲ 17/12/2026: a rota aceita TJMG, TRF1, TRF2 e TRF6 (`indiceDatajud`),
+ * e a tabela ganhou filtro por faceta e ordenação por coluna — 2ª e 3ª das
+ * oito qualidades (`docs/04-arquitetura/QUALIDADES-DA-INFORMACAO.md`).
+ * O CSV exporta o que está filtrado e na ordem da tela.
  */
 import { useMemo, useState } from "react";
 import BotoesExportar from "@/app/components/BotoesExportar";
 import {
+  ORDENACOES,
   ROTULO_FONTE,
   ROTULO_GRUPO,
+  ROTULO_SITUACAO,
   agruparPorGrupo,
+  facetas,
+  filtrarProcessos,
+  indiceDatajud,
+  ordenarProcessos,
+  type ChaveOrdenacao,
+  type GrupoProcesso,
+  type StatusProcesso,
   dataBR,
   formatarBytes,
   intervaloPaginas,
   linhaCsv,
-  temConsultaAoVivo,
   totalPaginas,
   type ProcessoCatalogo,
 } from "@/lib/processos/catalogo";
@@ -40,8 +51,6 @@ const COLUNAS_CSV = [
   { chave: "fonte", rotulo: "Fonte" },
 ] as const;
 
-const normalizar = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-
 type EstadoConsulta =
   | { fase: "carregando" }
   | { fase: "erro"; mensagem: string }
@@ -54,13 +63,13 @@ type EstadoConsulta =
     }
   | { fase: "vazio" };
 
-function ConsultaAoVivo({ numero }: { numero: string }) {
+function ConsultaAoVivo({ numero, tribunal }: { numero: string; tribunal: string }) {
   const [estado, setEstado] = useState<EstadoConsulta | null>(null);
 
   async function consultar() {
     setEstado({ fase: "carregando" });
     try {
-      const r = await fetch(`/api/datajud?numeroProcesso=${numero.replace(/\D/g, "")}&tamanho=1`);
+      const r = await fetch(`/api/datajud?numeroProcesso=${numero.replace(/\D/g, "")}&tribunal=${tribunal}&tamanho=1`);
       const j = await r.json();
       if (!r.ok || !j.ok) {
         setEstado({ fase: "erro", mensagem: j?.erro ?? `HTTP ${r.status}` });
@@ -90,7 +99,7 @@ function ConsultaAoVivo({ numero }: { numero: string }) {
         onClick={consultar}
         className="rounded border border-border px-2 py-1 text-[.82em] font-medium text-primary hover:bg-surface"
       >
-        Movimentação ao vivo (DataJud)
+        Movimentação ao vivo (DataJud · {tribunal.toUpperCase()})
       </button>
     );
   }
@@ -98,7 +107,12 @@ function ConsultaAoVivo({ numero }: { numero: string }) {
     <div className="mt-1 rounded bg-surface/60 p-2 text-[.82em]" aria-live="polite">
       {estado.fase === "carregando" && <span>Consultando o CNJ… pode levar até 40 segundos.</span>}
       {estado.fase === "erro" && <span className="text-text-soft">Não foi possível consultar: {estado.mensagem}</span>}
-      {estado.fase === "vazio" && <span className="text-text-soft">O número não está no índice público do DataJud.</span>}
+      {estado.fase === "vazio" && (
+        <span className="text-text-soft">
+          O número não está no índice público do DataJud ({tribunal.toUpperCase()}). Não estar no índice não quer dizer
+          que o processo não existe.
+        </span>
+      )}
       {estado.fase === "ok" && (
         <span>
           {estado.classe ?? "—"} · {estado.orgao ?? "—"} · {estado.movimentos} movimentações
@@ -163,11 +177,11 @@ function LinhaProcesso({ p }: { p: ProcessoCatalogo }) {
         </details>
       )}
       <div className="mt-2">
-        {temConsultaAoVivo(p) ? (
-          <ConsultaAoVivo numero={p.numero} />
+        {indiceDatajud(p) ? (
+          <ConsultaAoVivo numero={p.numero} tribunal={indiceDatajud(p)!} />
         ) : (
           <span className="text-[.8em] text-text-soft">
-            Consulta ao vivo disponível só para processos do TJMG por enquanto.
+            Consulta ao vivo indisponível: o tribunal deste processo não foi identificado.
           </span>
         )}
       </div>
@@ -187,35 +201,133 @@ export default function TabelaProcessos({
 }) {
   const Titulo = nivelTitulo;
   const [busca, setBusca] = useState("");
-  const filtrados = useMemo(() => {
-    const q = normalizar(busca.trim());
-    if (!q) return processos;
-    return processos.filter((p) => normalizar(`${p.numero} ${p.rotulo} ${p.tribunal ?? ""}`).includes(q));
-  }, [busca, processos]);
+  const [grupo, setGrupo] = useState<GrupoProcesso | "">("");
+  const [tribunal, setTribunal] = useState("");
+  const [situacao, setSituacao] = useState<StatusProcesso | "">("");
+  const [ordem, setOrdem] = useState<ChaveOrdenacao>("grupo");
+  const [sentido, setSentido] = useState<"asc" | "desc">("asc");
+
+  const opcoes = useMemo(() => facetas(processos), [processos]);
+  const filtrados = useMemo(
+    () => ordenarProcessos(filtrarProcessos(processos, { busca, grupo, tribunal, situacao }), ordem, sentido),
+    [processos, busca, grupo, tribunal, situacao, ordem, sentido]
+  );
   const linhas = useMemo(() => filtrados.map(linhaCsv), [filtrados]);
+  const temFiltro = Boolean(busca || grupo || tribunal || situacao);
+  // Em "Grupo da fonte" a tela agrupa como a fonte; nas outras ordens, lista
+  // corrida — agrupar desfaria a ordenação que o leitor pediu.
+  const blocos: [GrupoProcesso | null, ProcessoCatalogo[]][] =
+    ordem === "grupo"
+      ? sentido === "asc"
+        ? agruparPorGrupo(filtrados)
+        : agruparPorGrupo(filtrados).reverse()
+      : [[null, filtrados]];
+
+  const rotuloCampo = "flex flex-col text-[.9em]";
+  const campo = "mt-1 rounded border border-border bg-bg px-3 py-2";
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <label className="flex flex-col text-[.9em]">
+      <div className="flex flex-wrap items-end gap-3">
+        <label className={rotuloCampo}>
           <span className="font-medium">Buscar por número ou nome do processo</span>
           <input
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="ex.: Chamada 22, Anexo I.1, 5059535"
-            className="mt-1 w-[min(28rem,90vw)] rounded border border-border bg-bg px-3 py-2"
+            className={`${campo} w-[min(28rem,90vw)]`}
           />
         </label>
+        {opcoes.grupo.length > 1 && (
+          <label className={rotuloCampo}>
+            <span className="font-medium">Grupo</span>
+            <select value={grupo} onChange={(e) => setGrupo(e.target.value as GrupoProcesso | "")} className={campo}>
+              <option value="">Todos</option>
+              {opcoes.grupo.map(([g, n]) => (
+                <option key={g} value={g}>
+                  {ROTULO_GRUPO[g]} ({n})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {opcoes.tribunal.length > 1 && (
+          <label className={rotuloCampo}>
+            <span className="font-medium">Tribunal</span>
+            <select value={tribunal} onChange={(e) => setTribunal(e.target.value)} className={campo}>
+              <option value="">Todos</option>
+              {opcoes.tribunal.map(([tr, n]) => (
+                <option key={tr} value={tr}>
+                  {tr} ({n})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        {opcoes.situacao.length > 1 && (
+          <label className={rotuloCampo}>
+            <span className="font-medium">Situação na fonte</span>
+            <select value={situacao} onChange={(e) => setSituacao(e.target.value as StatusProcesso | "")} className={campo}>
+              <option value="">Todas</option>
+              {opcoes.situacao.map(([s, n]) => (
+                <option key={s} value={s}>
+                  {ROTULO_SITUACAO[s]} ({n})
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <label className={rotuloCampo}>
+          <span className="font-medium">Ordenar por</span>
+          <select value={ordem} onChange={(e) => setOrdem(e.target.value as ChaveOrdenacao)} className={campo}>
+            {Object.entries(ORDENACOES).map(([k, r]) => (
+              <option key={k} value={k}>
+                {r}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          onClick={() => setSentido((s) => (s === "asc" ? "desc" : "asc"))}
+          className="rounded border border-border px-3 py-2 text-[.9em]"
+          aria-label={sentido === "asc" ? "Ordem crescente; clique para decrescente" : "Ordem decrescente; clique para crescente"}
+        >
+          {sentido === "asc" ? "↑ crescente" : "↓ decrescente"}
+        </button>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[.85em] text-text-soft" aria-live="polite">
+          {filtrados.length} de {processos.length} processos
+          {temFiltro && (
+            <>
+              {" "}·{" "}
+              <button
+                type="button"
+                className="text-primary underline"
+                onClick={() => {
+                  setBusca("");
+                  setGrupo("");
+                  setTribunal("");
+                  setSituacao("");
+                }}
+              >
+                limpar filtros
+              </button>
+            </>
+          )}
+        </p>
         <BotoesExportar dados={linhas} colunas={COLUNAS_CSV} nomeArquivo={nomeArquivo} />
       </div>
-      <p className="mt-2 text-[.85em] text-text-soft" aria-live="polite">
-        {filtrados.length} de {processos.length} processos
-      </p>
-      {agruparPorGrupo(filtrados).map(([grupo, lista]) => (
-        <section key={grupo} aria-labelledby={`grupo-${grupo}`} className="mt-6">
-          <Titulo id={`grupo-${grupo}`} className="font-display text-xl font-semibold">
-            {ROTULO_GRUPO[grupo]} <span className="text-[.7em] font-normal text-text-soft">({lista.length})</span>
+      {filtrados.length === 0 && (
+        <p className="mt-6 text-text-soft">Nenhum processo com esses filtros.</p>
+      )}
+      {blocos.map(([g, lista]) => (
+        <section key={g ?? "todos"} aria-labelledby={`grupo-${g ?? "todos"}`} className="mt-6">
+          <Titulo id={`grupo-${g ?? "todos"}`} className="font-display text-xl font-semibold">
+            {g ? ROTULO_GRUPO[g] : `Ordenados por ${ORDENACOES[ordem].toLowerCase()}`}{" "}
+            <span className="text-[.7em] font-normal text-text-soft">({lista.length})</span>
           </Titulo>
           <ul className="mt-2">
             {lista.map((p) => (
