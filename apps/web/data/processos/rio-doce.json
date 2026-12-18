@@ -1,0 +1,139 @@
+{
+  "caso": "rio-doce",
+  "nome": "Rompimento da Barragem de Fundão (Mariana, 2015) — bacia do Rio Doce",
+  "fontes": [
+    {
+      "tipo": "lista_curada",
+      "nome": "Números confirmados no DataJud em 12/10/2026 (docs/06-fontes/FONTES-RIO-DOCE.md)",
+      "licenca_nota": "Metadado público (número, classe, órgão). Movimentação consultada ao vivo, nunca gravada (Termo de Uso DataJud 3.8/3.9)."
+    }
+  ],
+  "verificado_em": "2026-12-17",
+  "cobertura": {
+    "processos": 8,
+    "por_grupo": {
+      "principais": 5,
+      "cumprimento": 2,
+      "outros": 1
+    },
+    "suspensos": 0,
+    "com_arquivos": 0,
+    "arquivos": 0,
+    "bytes": 0,
+    "arquivos_sem_tamanho": 0
+  },
+  "processos": [
+    {
+      "numero": "0060017-58.2015.4.01.3800",
+      "rotulo": "Ação Civil Pública — 4ª Vara Federal de BH",
+      "grupo": "principais",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TRF6",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    },
+    {
+      "numero": "0395595-67.2015.8.13.0105",
+      "rotulo": "Ação Civil Pública — 7ª Vara Cível de Governador Valadares",
+      "grupo": "principais",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud tjmg, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    },
+    {
+      "numero": "1016756-84.2019.4.01.3800",
+      "rotulo": "Ação Civil Pública — 4ª Vara Federal de BH",
+      "grupo": "principais",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TRF6",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    },
+    {
+      "numero": "1024354-89.2019.4.01.3800",
+      "rotulo": "Ação Civil Pública / Apelação — 12ª Vara Federal de BH",
+      "grupo": "principais",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TRF6",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud trf1+trf6, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    },
+    {
+      "numero": "6025194-97.2024.4.06.3800",
+      "rotulo": "Apelação (ressalva ao acordo)",
+      "grupo": "principais",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TRF6",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    },
+    {
+      "numero": "1011729-52.2021.4.01.3800",
+      "rotulo": "Execução individual (nome omitido)",
+      "grupo": "cumprimento",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TRF6",
+      "nome_omitido": true,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    },
+    {
+      "numero": "1040611-58.2020.4.01.3800",
+      "rotulo": "Execução individual (nome omitido)",
+      "grupo": "cumprimento",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TRF6",
+      "nome_omitido": true,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    },
+    {
+      "numero": "0002725-15.2016.4.01.3822",
+      "rotulo": "Ação Penal — Vara Única de Ponte Nova",
+      "grupo": "outros",
+      "status": "catalogado",
+      "pagina_url": null,
+      "arquivos": [],
+      "tribunal": "TRF1",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": "FONTES-RIO-DOCE.md, DataJud trf1, 12/10/2026",
+      "visto_em": "2026-12-17T22:21:59-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00"
+    }
+  ]
+}

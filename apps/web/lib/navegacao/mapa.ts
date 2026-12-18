@@ -98,6 +98,7 @@ export const EIXOS: Eixo[] = [
           "/paraopeba/linha-do-tempo",
           "/paraopeba/noticias",
           "/paraopeba/noticias-vale",
+          "/paraopeba/processos",
           "/paraopeba/pericia",
           "/paraopeba/quem-atua",
           "/paraopeba/vale",

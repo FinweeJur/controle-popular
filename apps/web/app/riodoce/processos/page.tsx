@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
+import TabelaProcessos from "@/app/components/processos/TabelaProcessos";
+import { CATALOGOS, dataBR } from "@/lib/processos/catalogo";
+
+const rioDoce = CATALOGOS["rio-doce"];
 import CaminhoSistema from "@/app/components/CaminhoSistema";
 import { metadataEditavel } from "@/lib/edicoes";
 
@@ -15,14 +19,16 @@ import { metadataEditavel } from "@/lib/edicoes";
  * `app/api/datajud/route.din.ts`. O papel deste portal é consultar AO VIVO,
  * catalogar as fontes oficiais e linkar.
  *
- * ═══ ESTADO DESTA PÁGINA (esqueleto da Fase 1) ═══
+ * ═══ ESTADO DESTA PÁGINA ═══
  *
- * A Fase 0 do plano (`docs/planos/PLANO-PLATAFORMA-RIO-DOCE.md`, medido
- * em 12/10/2026) ainda NÃO levantou os números CNJ dos processos-chave
- * (TTAC de 02/03/2016, Novo Acordo homologado em 06/11/2024, ACPs). Este
- * arquivo é o andaime: explica como a consulta funciona e declara a
- * lacuna. NENHUM número de processo é inventado — processo que não foi
- * checado no DataJud não entra na tela (§7: lacuna é informação).
+ * ⟲ 17/12/2026: a lista de processos-chave entrou, vinda do catálogo aberto
+ * (`lib/processos/catalogo.ts` ← `apps/web/data/processos/rio-doce.json`,
+ * plano em `docs/planos/PLANO-CATALOGO-PROCESSOS.md`). São só os 8 números
+ * confirmados no DataJud em 12/10/2026 (`docs/06-fontes/FONTES-RIO-DOCE.md`).
+ * NENHUM número é inventado — o que não foi checado (TTAC, TAC-Gov, ACP da
+ * União, ACPs do MPMG de 2015) segue declarado como lacuna na tela (§7).
+ * A consulta ao vivo da rota `/api/datajud` cobre só o índice do TJMG; os
+ * processos federais mostram o aviso em vez do botão.
  *
  * A medição de 12/10 mostrou ainda um cuidado que a Fase 1b tem de
  * respeitar: filtrar o DataJud por `orgaoJulgador.codigoMunicipioIBGE`
@@ -52,28 +58,26 @@ export default function RioDoceProcessos() {
         API veda distribuir derivado do acervo (cláusulas 3.8 e 3.9).
       </p>
 
-      {/* ═══ LACUNA DECLARADA ═══
-          A Fase 0 do plano ainda não levantou os números CNJ destes
-          processos. Em vez de publicar lista vazia como se não houvesse
-          nada, dizemos o que falta e por quê — lacuna é informação
-          (regra editorial, §7). */}
-      <section
-        aria-labelledby="lacuna"
-        className="mt-8 rounded-lg border border-dashed border-border bg-surface/50 p-5"
-      >
-        <h2 id="lacuna" className="font-display text-lg font-semibold">
-          Lista de processos-chave — em levantamento
+      {/* ═══ PROCESSOS-CHAVE (catálogo aberto) ═══
+          Os 8 números confirmados no DataJud em 12/10/2026
+          (`docs/06-fontes/FONTES-RIO-DOCE.md`), mantidos em
+          `apps/web/data/processos/casos.json` com a citação da medição.
+          Lacunas seguem declaradas: TTAC/TAC-GOV, ACP da União e as do MPMG
+          de 2015 NÃO estão no índice público — número não indexado não é
+          processo inexistente. */}
+      <section aria-labelledby="processos-chave" className="mt-8">
+        <h2 id="processos-chave" className="font-display text-xl font-semibold">
+          Processos-chave confirmados no DataJud
         </h2>
         <p className="mt-2 max-w-3xl text-[.95em] text-text-soft">
-          Os números de processo (CNJ de 20 dígitos) do caso ainda estão sendo
-          checados um a um na API pública, porque número que não foi confirmado
-          no DataJud não pode virar link na tela. Enquanto isso, a consulta ao
-          vivo já funciona: basta o número, e o portal pergunta ao CNJ na hora.
-          A primeira medição (12/10/2026) levou 38,7 segundos para uma consulta
-          por município de Mariana — a espera é do CNJ, não deste site.
+          {rioDoce.processos.length} números checados um a um na API pública em{" "}
+          {dataBR(rioDoce.fontes[0]?.medido_em ?? null)}. Faltam o TTAC, o TAC-Gov, a ACP da União e as
+          ações do MPMG de 2015, que não estão no índice público do CNJ.
         </p>
+        <div className="mt-4">
+          <TabelaProcessos processos={rioDoce.processos} nomeArquivo="processos-rio-doce" nivelTitulo="h3" />
+        </div>
       </section>
-
       <section aria-labelledby="como-consultar" className="mt-10">
         <h2 id="como-consultar" className="font-display text-xl font-semibold">
           Como a consulta funciona

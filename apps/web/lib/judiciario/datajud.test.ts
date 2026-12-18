@@ -117,7 +117,7 @@ describe("urlDatajud / chaveApi", () => {
 
   test("usa a chave padrão quando não há override no ambiente", () => {
     delete process.env.DATAJUD_API_KEY;
-    expect(chaveApi()).toBe("cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw==");
+    expect(chaveApi()).toBe("TXpyMllLSUJIOW84aDU4bldtY2M6ZnQxaTN0WkxRcENaanQzWU9aRGw2dw==");
   });
 
   test("aceita sobrescrita por DATAJUD_API_KEY (o CNJ pode rotacionar a chave)", () => {

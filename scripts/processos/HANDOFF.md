@@ -13,15 +13,22 @@
 ## Estado por etapa
 | Etapa | Estado | Onde |
 |---|---|---|
-| 0 Medir | ⚠️ parcial — volume dos PDFs sai da 1ª rodada `--simular` com HEAD; DataJud: **chave pública do CNJ mudou** (401 com a de `lib/judiciario/datajud.ts`; a atual está em datajud-wiki.cnj.jus.br/api-publica/acesso) | — |
-| 1 Coletor + testes | ✅ 24 testes verdes | `scripts/processos/` |
-| 2 Páginas públicas | ⏳ | `app/paraopeba/processos`, `app/riodoce/processos` |
-| 3 Captura assistida | ⏳ | extensão + `receber_entrada.py` |
-| 4 Ciclo agendado home-pc | ⏳ | `rodar_ciclo.py` + schtasks |
-| 5 Vaire | ⏳ | `X:\DevCoder\Vaire`, branch próprio |
-| 6 Foz Juris | ⏳ | `X:\DevCoder\foz-juris` (conferir qual das 3 cópias está em dia) |
-| 7 Receita casos novos | ⏳ | doc |
-| 8 Wiki | ⏳ | vault Obsidian |
+| 0 Medir | ✅ 1ª rodada real: 47 processos, 5 suspensos, 42 com PDFs, **229 PDFs, 1,18 GB** (só os não suspensos); 273 requisições. DataJud: chave antiga dava 401, **trocada** pela atual do CNJ | — |
+| 1 Coletor + testes | ✅ commit 4b580395 | `scripts/processos/` |
+| 2 Páginas públicas | ✅ commit desta etapa. `tsc` ok (precisa `NODE_OPTIONS=--max-old-space-size=12288`), eslint ok, 37 testes de lib, preview 390 px sem transbordo. Timeout da rota DataJud 10→45 s (o CNJ leva 8–39 s) | `app/paraopeba/processos`, `app/riodoce/processos`, `lib/processos/catalogo.ts` |
+| 3 Captura assistida | ✅ commit 658592df (extensão não testada num navegador real ainda) | `scripts/processos/extensao-acervo/`, `receber_entrada.py` |
+| 4 Ciclo agendado home-pc | ✅ código + guia (commit 658592df); **falta instalar no home-pc** (ver `AGENDAMENTO-HOME-PC.md`) | `rodar_ciclo.py` |
+| 5 Vaire | ✅ branch `catalogo-processos` (commit 5fce43f) em `X:\DevCoder\Vaire`, 168 testes. Base = `master` LOCAL (10 commits sem push, que trazem `POLITICA_FONTE`). `ativo: false`; `processos_vinculados` vazio na ADPF 1314 — dono escolhe | `X:\DevCoder\Vaire\.claude\worktrees\catalogo-processos` |
+| 6 Foz Juris | ✅ branch `catalogo-processos` (commit 8d0a1ed), 10 testes; migração 0008 `origem_catalogo`; não rodado contra banco real | `X:\DevCoder\foz-juris\.claude\worktrees\catalogo-processos` |
+| 7 Receita casos novos | ⏳ | `docs/planos/PLANO-CATALOGO-PROCESSOS.md` §Etapa 7 já tem o passo a passo |
+| 8 Wiki | ✅ commit b838c85 no vault (subguia + Brumadinho Acervo substituído) | vault Obsidian |
+
+## Pendências para o dono
+- Push dos branches (`catalogo-processos` nos 3 repos) e merge; publicação segue o fluxo de sempre.
+- Vaire: subir antes os 10 commits locais do `master`; escolher os números de `processos_vinculados` da ADPF 1314.
+- Foz Juris: Termo de Uso do DataJud é não comercial e o Foz Juris é pago (vale já para o `sincronizar_datajud`); decidir se processos do catálogo saem das listas internas de staff.
+- Índice de busca (`npm run indice:busca`) **não** foi regerado aqui: sem `DATABASE_URL` ele grava índice vazio. Regerar no build do home-pc.
+- Segunda rodada para provar idempotência (0 eventos) ainda não feita.
 
 ## Como rodar
 ```powershell
@@ -37,4 +44,4 @@ $py='C:\Users\teste\AppData\Local\Programs\Python\Python312\python.exe'   # NUNC
 - `etl/betim/dados/pericia-ufmg.json` já lista 262 PDFs da seção "processo" (coletor `etl/betim/etl/apis/pericia_ufmg.py`), sem estrutura por processo; nenhum dos 5 suspensos está nele.
 
 ## Próximo passo exato
-Etapa 2: `lib/processos/catalogo.ts` (+ teste), `app/components/processos/TabelaProcessos.tsx`, `app/paraopeba/processos/page.tsx`, preencher `app/riodoce/processos/page.tsx`; atualizar a chave do DataJud em `lib/judiciario/datajud.ts`; registros de subrota (busca, SEO, sitemap, Seu Nonô).
+Rodar `coletar_processos.py --todos --simular` de novo e conferir **0 eventos**; testar a extensão carregando-a sem empacotar no Edge com um PDF público da UFMG; depois instalar o ciclo no home-pc pelo `AGENDAMENTO-HOME-PC.md`.

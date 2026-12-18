@@ -53,7 +53,11 @@ const DATAJUD_URL = `https://api-publica.datajud.cnj.jus.br/api_publica_${DATAJU
 
 // Chave PÚBLICA do DataJud, ver o comentário de topo. Sobrescrita opcional
 // por `DATAJUD_API_KEY` caso o CNJ rotacione.
-const CHAVE_PUBLICA_PADRAO = "cDZHYzlZa0JadVREZDJCendQbXY6SkJlTzNjLV9TRENyQk1RdnFKZGRQdw==";
+// ⟲ 17/12/2026: o CNJ ROTACIONOU — a chave de 21/08 passou a devolver 401
+// (medido em 3 processos de Brumadinho). Esta é a "APIKey atual" lida na
+// página `datajud-wiki.cnj.jus.br/api-publica/acesso` pelo navegador no
+// mesmo dia, e respondeu 200 nos mesmos 3 processos.
+const CHAVE_PUBLICA_PADRAO = "TXpyMllLSUJIOW84aDU4bldtY2M6ZnQxaTN0WkxRcENaanQzWU9aRGw2dw==";
 
 export function chaveApi(): string {
   const doAmbiente = process.env.DATAJUD_API_KEY?.trim();
@@ -410,7 +414,11 @@ function gravarCache(chave: string, resultado: DatajudResultado): void {
 
 // ═══ A CHAMADA AO VIVO ═══
 
-const TIMEOUT_MS = 10_000;
+// ⟲ 17/12/2026: era 10 s e a consulta por número devolvia 504 na maioria dos
+// processos. Medido hoje no índice do TJMG: 8,0 s / 10,7 s / 23,7 s por
+// número; a medição de 12/10 (FONTES-RIO-DOCE.md) deu 38,7 s por município.
+// Esperar o `fetch` não gasta CPU do servidor, então o teto acompanha o CNJ.
+const TIMEOUT_MS = 45_000;
 
 export class DatajudErro extends Error {
   constructor(

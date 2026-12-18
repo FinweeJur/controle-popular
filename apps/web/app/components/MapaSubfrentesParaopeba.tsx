@@ -21,6 +21,7 @@ const SUBFRENTES = [
   { href: "/paraopeba/auxilio", rotulo: "Auxílio emergencial" },
   { href: "/paraopeba/pericia", rotulo: "Perícia da UFMG" },
   { href: "/paraopeba/documentos", rotulo: "Documentos do processo" },
+  { href: "/paraopeba/processos", rotulo: "Íntegra dos processos" },
   { href: "/paraopeba/biblioteca", rotulo: "Biblioteca das assessorias" },
   { href: "/paraopeba/linha-do-tempo", rotulo: "Linha do tempo" },
   { href: "/paraopeba/clipping", rotulo: "Clipping" },

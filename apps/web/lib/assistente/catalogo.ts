@@ -186,6 +186,7 @@ export const ROTAS_GERAIS: (EntradaCatalogo & { zona: ZonaId })[] = [
   { sufixo: "/paraopeba/auxilio", titulo: "Auxílio e reparação", termos: ["auxilio", "reparacao", "indenizacao"], zona: "paraopeba" },
   { sufixo: "/paraopeba/biblioteca", titulo: "Biblioteca do Paraopeba", termos: ["biblioteca"], zona: "paraopeba" },
   { sufixo: "/paraopeba/documentos", titulo: "Documentos do Paraopeba", termos: ["documento", "documentos"], zona: "paraopeba" },
+  { sufixo: "/paraopeba/processos", titulo: "Íntegra dos processos de Brumadinho", termos: ["processo", "processos", "autos", "integra"], zona: "paraopeba" },
   { sufixo: "/paraopeba/linha-do-tempo", titulo: "Linha do tempo", termos: ["linha do tempo", "cronologia"], zona: "paraopeba" },
   { sufixo: "/paraopeba/quem-atua", titulo: "Quem atua no Paraopeba", termos: ["quem atua", "atores"], zona: "paraopeba" },
   { sufixo: "/paraopeba/clipping", titulo: "Clipping do Paraopeba", termos: ["clipping"], zona: "paraopeba" },

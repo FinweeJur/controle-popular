@@ -64,6 +64,7 @@ const NAV = [
   { href: "/biblioteca", label: "Biblioteca" },
   { href: "/auditoria", label: "Auditoria" },
   { href: "/pericia", label: "Perícia" },
+  { href: "/processos", label: "Processos" },
   { href: "/analise", label: "Análise" },
 ];
 

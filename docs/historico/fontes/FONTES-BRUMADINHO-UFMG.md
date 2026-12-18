@@ -169,6 +169,14 @@ Testado em duas camadas:
   bytes**, shapefile + metadado ISO 19115/FGDC/Dublin Core completo em
   `.metadata/*.xml` e um dump JSON com a licença por extenso.
 
+⟲ **17/12/2026 — HTTPS VOLTOU em `projetobrumadinho.ufmg.br`.** O coletor do
+catálogo de processos (`scripts/processos/`) leu por `https://` a página
+"Íntegra dos Processos" e as 42 subpáginas, e fez HEAD nos 229 PDFs
+(1,18 GB). `robots.txt` (padrão Drupal) permite `/processos/` e
+`/sites/default/files/`. Os outros dois subdomínios não foram remedidos.
+A regra "só `http://`" abaixo vale para a medição de 13/08; não a
+sobrescrevo, fica a contradição registrada.
+
 ⚠️ **Todos os endpoints são `http://`, nunca `https://`** — testei e a porta
 443 recusa conexão nos três subdomínios (`projetobrumadinho`,
 `plataforma.projetobrumadinho`, `ide.projetobrumadinho`). Não é bloqueio

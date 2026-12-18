@@ -272,6 +272,7 @@ export const ROTAS_GLOBAIS: readonly string[] = [
   "/paraopeba/mab",
   "/paraopeba/panorama",
   "/paraopeba/pericia",
+  "/paraopeba/processos",
   "/paraopeba/quem-atua",
   "/paraopeba/vale",
   "/paraopeba/vale/documentos",
