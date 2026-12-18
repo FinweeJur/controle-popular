@@ -39,15 +39,13 @@ def _texto(no) -> str:
     return " ".join(unicodedata.normalize("NFC", bruto).replace("\xa0", " ").split())
 
 
+# Título da seção na página da UFMG → grupo do catálogo (primeiro que casar).
+_GRUPOS = (("principa", "principais"), ("anexo", "anexos"), ("cumprimento", "cumprimento"))
+
+
 def _grupo(titulo: str) -> str:
     t = titulo.lower()
-    if "principa" in t:
-        return "principais"
-    if "anexo" in t:
-        return "anexos"
-    if "cumprimento" in t:
-        return "cumprimento"
-    return "outros"
+    return next((grupo for trecho, grupo in _GRUPOS if trecho in t), "outros")
 
 
 def _rotulo(no, texto: str) -> str:
@@ -98,28 +96,26 @@ def ler_indice(html: str, base_url: str) -> tuple[list[Processo], list[str]]:
     return processos, avisos
 
 
+def _eh_link_de_pdf(a) -> bool:
+    return a["href"].lower().split("?")[0].endswith(".pdf") or a.get("type") == "application/pdf"
+
+
+def _arquivo(a, url: str) -> Arquivo:
+    """Arquivo com o intervalo de páginas lido do rótulo ("p. 1-100")."""
+    rotulo = _texto(a) or urllib.parse.unquote(url.rsplit("/", 1)[-1])
+    m = _RE_PAGINAS.search(rotulo)
+    inicio, fim = (int(m.group(1)), int(m.group(2))) if m else (None, None)
+    return Arquivo(rotulo=rotulo, url=url, pagina_inicial=inicio, pagina_final=fim)
+
+
 def ler_subpagina(html: str, pagina_url: str) -> list[Arquivo]:
     sopa = BeautifulSoup(html, "html.parser")
     artigo = sopa.find("article") or sopa
-    arquivos: list[Arquivo] = []
-    vistos: set[str] = set()
-    for a in artigo.find_all("a", href=True):
-        href = a["href"]
-        if not (href.lower().split("?")[0].endswith(".pdf") or a.get("type") == "application/pdf"):
-            continue
-        url = urllib.parse.urljoin(pagina_url, href)
-        if url in vistos:
-            continue
-        vistos.add(url)
-        rotulo = _texto(a) or urllib.parse.unquote(url.rsplit("/", 1)[-1])
-        m = _RE_PAGINAS.search(rotulo)
-        arquivos.append(Arquivo(
-            rotulo=rotulo,
-            url=url,
-            pagina_inicial=int(m.group(1)) if m else None,
-            pagina_final=int(m.group(2)) if m else None,
-        ))
-    return arquivos
+    links = [a for a in artigo.find_all("a", href=True) if _eh_link_de_pdf(a)]
+    por_url = {}
+    for a in links:
+        por_url.setdefault(urllib.parse.urljoin(pagina_url, a["href"]), a)  # 1ª ocorrência vence
+    return [_arquivo(a, url) for url, a in por_url.items()]
 
 
 def _ler_arquivos(p: Processo, cliente, com_tamanho: bool) -> list[str]:
