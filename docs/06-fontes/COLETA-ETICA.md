@@ -51,6 +51,26 @@ Vale para este repositório e para qualquer agente que pesquise em nome dele.
    com escopo reduzido e raciocínio escrito.
 7. **Varra dado pessoal antes de commitar.** Sempre.
 
+## Área logada de tribunal: só o humano navega
+
+Vale para PJe, eproc, e-SAJ, PROJUDI e qualquer portal que peça credencial
+ou certificado (regra de 17/12/2026, catálogo de processos;
+`scripts/processos/extensao-acervo/LEIA-ME.md`).
+
+1. **O agente não navega em área logada.** No máximo abre a página inicial
+   da consulta pública. Login, busca, abertura de autos e download dentro
+   da área autenticada são feitos pela pessoa, com a credencial dela.
+2. **Captura assistida, não raspagem.** A extensão "Acervo" só salva, num
+   clique, o documento que a pessoa já abriu. Não navega, não clica, não lê
+   outras abas, não faz requisição própria, não toca em CAPTCHA.
+3. **O que vem de área logada nunca é publicado.** Vai para o acervo
+   privado (`%ACERVO_DIR%`, fora do repo). O catálogo público só tem
+   metadado de fonte aberta e link oficial.
+4. **Item com "exibição suspensa" na fonte não é baixado**, mesmo com a URL
+   conhecida. Se voltar a ser exibido, espera revisão humana antes de baixar.
+5. **DataJud: consulta ao vivo, nada gravado** em dado público (Termo de Uso,
+   cláusulas 3.8/3.9; ver `apps/web/lib/judiciario/datajud.ts`).
+
 ## Checklist rápido antes de coletar
 
 - [ ] Li os termos de uso e o `robots.txt`.

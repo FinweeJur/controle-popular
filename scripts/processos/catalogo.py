@@ -206,7 +206,7 @@ def gravar_catalogo(caminho: Path, caso: dict, processos: list[Processo], verifi
         "caso": caso["id"],
         "nome": caso["nome"],
         "fontes": [
-            {k: f[k] for k in ("tipo", "url", "nome", "licenca_nota") if k in f}
+            {k: f[k] for k in ("tipo", "url", "nome", "medido_em", "licenca_nota") if k in f}
             for f in caso["fontes"]
         ],
         "verificado_em": verificado_em,

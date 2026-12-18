@@ -303,3 +303,6 @@ etl/betim/dados/ambiental-audiencias.json
 scripts/dados/periodicos/dados/doaj_raw.csv
 scripts/dados/periodicos/dados/periodicos.db
 
+
+# ciclo do catalogo de processos (scripts/processos/rodar_ciclo.py)
+.logs-processos/
