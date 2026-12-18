@@ -296,6 +296,17 @@ individual acontecer lá, sob a govermança de acesso que a UFMG já decidiu
 
 ---
 
+⟲ **17/12/2026 — catálogo de processos passa a ler a Plataforma, só metadado.**
+O veredito acima ("não ingerir") continua valendo para CONTEÚDO. O
+adaptador `scripts/processos/fontes/ufmg_plataforma.py` lê só a lista de
+processos (`/api/docs/process`, 41), a contagem de documentos por processo
+(faceta do Solr com `rows=0`, total 7.643) e o link do PDF completo. A
+Plataforma lista 8 processos que a página "Íntegra dos Processos" não tem,
+e expõe os documentos dos 5 que lá estão com exibição suspensa — o
+catálogo não conta nem linka esses 5.
+
+---
+
 ## 4. O que o site institucional tem, e por que também não dá pra copiar
 
 `projetobrumadinho.ufmg.br` (Drupal 8) publica os 67 subprojetos por eixo

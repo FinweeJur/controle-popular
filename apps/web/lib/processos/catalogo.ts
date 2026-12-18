@@ -44,6 +44,10 @@ export interface ProcessoCatalogo {
   citacao: string | null;
   visto_em: string | null;
   mudou_em: string | null;
+  /** Documentos indexados na Plataforma UFMG (só a contagem). null = fora dela ou suspenso. */
+  documentos_plataforma?: number | null;
+  /** Tipos de fonte em que o número aparece (`ufmg_drupal`, `ufmg_plataforma`…). */
+  fontes?: string[];
 }
 
 export interface FonteCatalogo {
@@ -62,6 +66,7 @@ export interface CoberturaCatalogo {
   arquivos: number;
   bytes: number;
   arquivos_sem_tamanho: number;
+  documentos_plataforma?: number;
 }
 
 export interface CatalogoCaso {
@@ -83,6 +88,12 @@ export const ROTULO_GRUPO: Record<GrupoProcesso, string> = {
   anexos: "Anexos",
   cumprimento: "Cumprimento do acordo",
   outros: "Outros processos",
+};
+
+export const ROTULO_FONTE: Record<string, string> = {
+  ufmg_drupal: "Íntegra dos Processos (UFMG)",
+  ufmg_plataforma: "Plataforma Brumadinho UFMG",
+  lista_curada: "lista curada (DataJud)",
 };
 
 export const ORDEM_GRUPOS: GrupoProcesso[] = ["principais", "anexos", "cumprimento", "outros"];
@@ -137,6 +148,8 @@ export function linhaCsv(p: ProcessoCatalogo) {
     tamanho: formatarBytes(p.arquivos.reduce((s, a) => s + (a.bytes ?? 0), 0) || null),
     visto_em: dataBR(p.visto_em),
     mudou_em: dataBR(p.mudou_em),
+    documentos_plataforma: p.documentos_plataforma ?? "",
+    fontes: (p.fontes ?? []).map((f) => ROTULO_FONTE[f] ?? f).join(" + "),
     fonte: p.pagina_url ?? p.citacao ?? "",
   };
 }

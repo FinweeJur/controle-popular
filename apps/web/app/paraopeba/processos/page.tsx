@@ -26,7 +26,6 @@ export const metadata: Metadata = {
 
 export default function ProcessosParaopebaPage() {
   const cob = c.cobertura;
-  const fonte = c.fontes[0];
   return (
     <main id="conteudo-principal" tabIndex={-1} className="mx-auto max-w-4xl px-4 py-10 sm:px-8">
       <nav className="mb-4 text-[.82em] text-text-soft">
@@ -40,9 +39,11 @@ export default function ProcessosParaopebaPage() {
         Íntegra dos processos de Brumadinho
       </h1>
       <p className="mt-2 max-w-2xl text-[1.02em] text-text-soft">
-        Os processos judiciais da reparação do rompimento da Barragem I, na ordem em que o Projeto
-        Brumadinho UFMG os publica. Cada arquivo leva ao PDF original na UFMG; o portal só cataloga,
-        confere toda semana o que mudou e consulta a movimentação ao vivo no CNJ.
+        Os processos judiciais da reparação do rompimento da Barragem I, juntando as duas listas que
+        o Projeto Brumadinho UFMG publica: a página &ldquo;Íntegra dos Processos&rdquo; e a
+        Plataforma Brumadinho UFMG, que não trazem os mesmos processos. Cada arquivo leva ao PDF
+        original na UFMG; o portal só cataloga, confere toda semana o que mudou e consulta a
+        movimentação ao vivo no CNJ.
       </p>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -70,8 +71,9 @@ export default function ProcessosParaopebaPage() {
       <div className="mt-4 rounded-2xl border border-dashed border-border bg-surface-2 p-5 text-sm text-text-soft">
         <p>
           <strong className="text-text">Suspensos:</strong> os {cob.suspensos} processos principais
-          estão com &ldquo;exibição suspensa temporariamente&rdquo; na UFMG. O portal mostra que eles
-          existem e consulta a movimentação no CNJ, mas não busca nem guarda os autos deles.
+          estão com &ldquo;exibição suspensa temporariamente&rdquo; na página &ldquo;Íntegra dos
+          Processos&rdquo; da UFMG. O portal mostra que eles existem e consulta a movimentação no
+          CNJ, mas não busca, não conta e não guarda os autos deles, nem pela Plataforma.
         </p>
         <p className="mt-2">
           <strong className="text-text">Privacidade:</strong> quando o título de um processo traz o
@@ -87,13 +89,17 @@ export default function ProcessosParaopebaPage() {
         <h2 id="fonte" className="font-display text-lg font-semibold text-text">
           Fonte e atualização
         </h2>
-        <p className="mt-2">
-          Fonte:{" "}
-          <a href={fonte.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-            {fonte.nome} ↗
-          </a>
-          . Conferido em {dataBR(c.verificado_em)}. {fonte.licenca_nota}
-        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          {c.fontes.map((f) => (
+            <li key={f.tipo}>
+              <a href={f.url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                {f.nome} ↗
+              </a>
+              . {f.licenca_nota}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2">Conferido em {dataBR(c.verificado_em)}.</p>
         <p className="mt-2">
           A movimentação vem da API Pública do DataJud (CNJ), consultada na hora do clique e nunca
           gravada (Termo de Uso da API, cláusulas 3.8 e 3.9). Veja também os{" "}

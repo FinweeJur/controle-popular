@@ -33,12 +33,40 @@ from catalogo import (  # noqa: E402
     anexar_mudancas, aplicar_privacidade, calcular_mudancas, cobertura,
     gravar_catalogo, ler_catalogo,
 )
-from fontes import lista_curada, ufmg_drupal  # noqa: E402
+from fontes import lista_curada, ufmg_drupal, ufmg_plataforma  # noqa: E402
 from http_educado import BloqueadoPelaFonte, ClienteEducado  # noqa: E402
 
 RAIZ_REPO = AQUI.parents[1]
 DADOS = RAIZ_REPO / "apps" / "web" / "data" / "processos"
-ADAPTADORES = {"ufmg_drupal": ufmg_drupal, "lista_curada": lista_curada}
+ADAPTADORES = {"ufmg_drupal": ufmg_drupal, "lista_curada": lista_curada, "ufmg_plataforma": ufmg_plataforma}
+
+
+def mesclar(processos: dict, novo, tipo: str) -> None:
+    """Junta o que duas fontes dizem do mesmo número.
+
+    A primeira fonte do registro manda no rótulo, grupo e página. Arquivos de
+    fontes diferentes somam (a URL distingue). SUSPENSO EM QUALQUER FONTE
+    VENCE: o processo fica sem arquivo e sem contagem — a Plataforma mostra
+    os documentos dos 5 principais que o Drupal suspendeu, e a regra do
+    catálogo não abre exceção (PLANO-CATALOGO-PROCESSOS, decisão 2)."""
+    if tipo not in novo.fontes:
+        novo.fontes.append(tipo)
+    atual = processos.get(novo.numero)
+    if atual is None:
+        processos[novo.numero] = novo
+        return
+    for f in novo.fontes:
+        if f not in atual.fontes:
+            atual.fontes.append(f)
+    if atual.status == "suspenso" or novo.status == "suspenso":
+        atual.status = "suspenso"
+        atual.arquivos = []
+        atual.documentos_plataforma = None
+        return
+    urls = {a.url for a in atual.arquivos}
+    atual.arquivos += [a for a in novo.arquivos if a.url not in urls]
+    if novo.documentos_plataforma is not None:
+        atual.documentos_plataforma = novo.documentos_plataforma
 
 
 def coletar_caso(caso: dict, cliente, com_tamanho: bool) -> tuple[list, list[str]]:
@@ -48,10 +76,16 @@ def coletar_caso(caso: dict, cliente, com_tamanho: bool) -> tuple[list, list[str
         if adaptador is None:
             avisos.append(f"tipo de fonte sem adaptador: {fonte['tipo']}")
             continue
-        lista, av = adaptador.coletar(fonte, cliente, com_tamanho=com_tamanho)
+        extra = {}
+        if fonte["tipo"] == "ufmg_plataforma":
+            extra = {
+                "suspensos": {n for n, p in processos.items() if p.status == "suspenso"},
+                "ja_com_arquivos": {n for n, p in processos.items() if p.arquivos},
+            }
+        lista, av = adaptador.coletar(fonte, cliente, com_tamanho=com_tamanho, **extra)
         avisos += av
         for p in lista:
-            processos.setdefault(p.numero, p)  # primeira fonte vence
+            mesclar(processos, p, fonte["tipo"])
     omitir = set(caso.get("omitir_nome", []))
     return [aplicar_privacidade(p, omitir) for p in processos.values()], avisos
 

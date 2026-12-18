@@ -23,12 +23,19 @@
 | 7 Receita casos novos | ⏳ | `docs/planos/PLANO-CATALOGO-PROCESSOS.md` §Etapa 7 já tem o passo a passo |
 | 8 Wiki | ✅ commit b838c85 no vault (subguia + Brumadinho Acervo substituído) | vault Obsidian |
 
+## Segunda fonte: Plataforma Brumadinho UFMG (17/12/2026, a pedido do dono)
+- A UFMG publica os processos em DOIS sites com listas diferentes: Drupal `integra-dos-processos` (47) e Plataforma `/proceedings` (41). União = **55**; 8 só na Plataforma (Chamadas 06, 12, 16, 20, 23, 43, 54, 55), 14 de cumprimento só no Drupal.
+- Adaptador `fontes/ufmg_plataforma.py`: lista em `GET /api/docs/process` (JSON), contagem de documentos por processo pela faceta `process_number` do Solr com `rows=0` (nenhum documento/resumo/autor vem), HEAD do PDF completo `/api/static/proceedings/full/<cnj>.pdf` **só** para os processos que o Drupal não tem (evita baixar os mesmos autos duas vezes).
+- Mescla (`coletar_processos.mesclar`): primeira fonte manda no rótulo/grupo/página; arquivos somam; **suspenso em qualquer fonte vence** — os 5 principais seguem sem arquivo e sem contagem, embora a Plataforma exponha ~6,3 mil documentos deles.
+- Chamada 55 (`5291022-58.2023.8.13.0024`): PDF completo dá 404 na Plataforma → entra sem arquivo.
+- `robots.txt` da Plataforma devolve o HTML da SPA: lido como "sem regras", decisão escrita no cabeçalho do adaptador.
+- Idempotência provada antes da fonte nova: 2ª rodada `--simular` = **0 eventos** nos dois casos.
+
 ## Pendências para o dono
 - Push dos branches (`catalogo-processos` nos 3 repos) e merge; publicação segue o fluxo de sempre.
 - Vaire: subir antes os 10 commits locais do `master`; escolher os números de `processos_vinculados` da ADPF 1314.
 - Foz Juris: Termo de Uso do DataJud é não comercial e o Foz Juris é pago (vale já para o `sincronizar_datajud`); decidir se processos do catálogo saem das listas internas de staff.
 - Índice de busca (`npm run indice:busca`) **não** foi regerado aqui: sem `DATABASE_URL` ele grava índice vazio. Regerar no build do home-pc.
-- Segunda rodada para provar idempotência (0 eventos) ainda não feita.
 
 ## Como rodar
 ```powershell
@@ -44,4 +51,4 @@ $py='C:\Users\teste\AppData\Local\Programs\Python\Python312\python.exe'   # NUNC
 - `etl/betim/dados/pericia-ufmg.json` já lista 262 PDFs da seção "processo" (coletor `etl/betim/etl/apis/pericia_ufmg.py`), sem estrutura por processo; nenhum dos 5 suspensos está nele.
 
 ## Próximo passo exato
-Rodar `coletar_processos.py --todos --simular` de novo e conferir **0 eventos**; testar a extensão carregando-a sem empacotar no Edge com um PDF público da UFMG; depois instalar o ciclo no home-pc pelo `AGENDAMENTO-HOME-PC.md`.
+Testar a extensão carregando-a sem empacotar no Edge com um PDF público da UFMG; depois instalar o ciclo no home-pc pelo `AGENDAMENTO-HOME-PC.md`.

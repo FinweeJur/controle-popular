@@ -30,9 +30,12 @@ const base: ProcessoCatalogo = {
 };
 
 describe("catálogo de processos", () => {
-  test("Brumadinho: 47 processos, 5 suspensos, nenhum nome de pessoa física", () => {
+  test("Brumadinho: 55 processos (Íntegra + Plataforma), 5 suspensos, nenhum nome de pessoa física", () => {
     const c = CATALOGOS.brumadinho;
-    expect(c.processos).toHaveLength(47);
+    expect(c.processos).toHaveLength(55);
+    // suspenso numa fonte fica sem arquivo E sem contagem, mesmo aberto na Plataforma
+    expect(c.processos.filter((p) => p.status === "suspenso").every((p) => p.documentos_plataforma == null)).toBe(true);
+    expect(c.processos.filter((p) => (p.fontes ?? []).length === 1 && p.fontes?.[0] === "ufmg_plataforma")).toHaveLength(8);
     expect(c.cobertura.suspensos).toBe(5);
     expect(c.processos.filter((p) => p.status === "suspenso").every((p) => p.arquivos.length === 0)).toBe(true);
     const omitidos = c.processos.filter((p) => p.nome_omitido);

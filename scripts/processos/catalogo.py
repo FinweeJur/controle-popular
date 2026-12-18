@@ -96,6 +96,11 @@ class Processo:
     citacao: str | None = None
     visto_em: str | None = None
     mudou_em: str | None = None
+    # Documentos indexados na Plataforma UFMG (contagem do Solr, nunca o
+    # conteúdo). None = processo fora da Plataforma OU suspenso numa fonte.
+    documentos_plataforma: int | None = None
+    # Tipos de fonte em que o número aparece (`ufmg_drupal`, `ufmg_plataforma`…).
+    fontes: list[str] = field(default_factory=list)
 
     @staticmethod
     def de_dict(d: dict) -> "Processo":
@@ -150,9 +155,11 @@ def calcular_mudancas(
             continue
         if numero in revisados_reexibidos:
             atual.aguardando_revisao = False
+        # 1ª medição da contagem (None → n) não é mudança da fonte, é do coletor.
+        docs_mudou = antes.documentos_plataforma is not None and antes.documentos_plataforma != atual.documentos_plataforma
         a_antes = {a.url: a.assinatura() for a in antes.arquivos}
         a_agora = {a.url: a.assinatura() for a in atual.arquivos}
-        if a_antes != a_agora or antes.rotulo != atual.rotulo:
+        if a_antes != a_agora or antes.rotulo != atual.rotulo or docs_mudou:
             atual.mudou_em = agora
             novos = sorted(set(a_agora) - set(a_antes))
             sairam = sorted(set(a_antes) - set(a_agora))
@@ -166,6 +173,8 @@ def calcular_mudancas(
                 partes.append(f"{len(alterados)} arquivo(s) alterado(s)")
             if antes.rotulo != atual.rotulo:
                 partes.append("rótulo mudou")
+            if docs_mudou:
+                partes.append(f"documentos na Plataforma: {antes.documentos_plataforma} → {atual.documentos_plataforma}")
             evento("alterado", numero, "; ".join(partes))
 
     for numero in anteriores.keys() - atuais.keys():
@@ -196,6 +205,7 @@ def cobertura(processos: list[Processo]) -> dict:
         "arquivos": len(arquivos),
         "bytes": sum(a.bytes or 0 for a in arquivos),
         "arquivos_sem_tamanho": sum(1 for a in arquivos if a.bytes is None),
+        "documentos_plataforma": sum(p.documentos_plataforma or 0 for p in processos),
     }
 
 

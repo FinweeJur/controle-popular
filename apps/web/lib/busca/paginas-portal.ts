@@ -427,14 +427,14 @@ export const PAGINAS_PORTAL: PaginaPortalIndexada[] = [
     id: "paraopeba-processos",
     titulo: "Íntegra dos processos de Brumadinho — catálogo aberto",
     descricao:
-      "Os 47 processos judiciais da reparação de Brumadinho, na ordem do Projeto Brumadinho UFMG, com link para os autos, o que mudou e quando, e a movimentação consultada ao vivo no DataJud.",
+      "Os processos judiciais da reparação de Brumadinho, juntando a Íntegra dos Processos e a Plataforma Brumadinho UFMG, com link para os autos, o que mudou e quando, e a movimentação consultada ao vivo no DataJud.",
     href: "/paraopeba/processos",
     frente: "paraopeba",
     rotulo: "Brumadinho · Processos",
     badgeCor: "var(--cp-secondary)",
     palavrasChave: [
       "processos", "integra dos processos", "autos", "brumadinho", "paraopeba",
-      "chamadas", "anexo", "cumprimento", "tjmg", "datajud", "cnj", "ufmg",
+      "chamadas", "anexo", "cumprimento", "tjmg", "datajud", "cnj", "ufmg", "plataforma brumadinho",
     ],
   },
   {

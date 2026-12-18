@@ -6,22 +6,31 @@
       "tipo": "ufmg_drupal",
       "url": "https://projetobrumadinho.ufmg.br/integra-dos-processos",
       "nome": "Projeto Brumadinho UFMG — Íntegra dos Processos",
+      "medido_em": "2026-12-17",
       "licenca_nota": "Site com \"Todos Direitos Reservados\": o catálogo publica só metadado e link; PDFs não são republicados."
+    },
+    {
+      "tipo": "ufmg_plataforma",
+      "url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "nome": "Plataforma Brumadinho UFMG — Processos",
+      "medido_em": "2026-12-17",
+      "licenca_nota": "\"Todos os direitos reservados\": só a lista de processos, a contagem de documentos por processo e o link do PDF; nenhum resumo, autor ou texto. Processo suspenso em qualquer fonte fica sem arquivo e sem contagem."
     }
   ],
   "verificado_em": "2026-12-17",
   "cobertura": {
-    "processos": 47,
+    "processos": 55,
     "por_grupo": {
       "principais": 5,
-      "anexos": 28,
+      "anexos": 36,
       "cumprimento": 14
     },
     "suspensos": 5,
-    "com_arquivos": 42,
-    "arquivos": 229,
-    "bytes": 1183103962,
-    "arquivos_sem_tamanho": 0
+    "com_arquivos": 49,
+    "arquivos": 236,
+    "bytes": 1282275570,
+    "arquivos_sem_tamanho": 0,
+    "documentos_plataforma": 1325
   },
   "processos": [
     {
@@ -35,8 +44,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5026408-67.2019.8.13.0024",
@@ -49,8 +63,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5044954-73.2019.8.13.0024",
@@ -63,8 +82,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5071521-44.2019.8.13.0024",
@@ -77,8 +101,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5087481-40.2019.8.13.0024",
@@ -91,8 +120,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5036162-96.2020.8.13.0024",
@@ -160,8 +194,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 62,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5036254-74.2020.8.13.0024",
@@ -247,8 +286,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 235,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5036296-26.2020.8.13.0024",
@@ -559,8 +603,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 246,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5036339-60.2020.8.13.0024",
@@ -619,8 +668,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 50,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5036393-26.2020.8.13.0024",
@@ -679,8 +733,41 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 40,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036446-07.2020.8.13.0024",
+      "rotulo": "Chamada 06",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5036446-07.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 19299304,
+          "modificado_fonte": "Mon, 01 Mar 2021 12:29:46 GMT",
+          "etag": "W/\"1267be8-177edc41290\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 68,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5036469-50.2020.8.13.0024",
@@ -739,8 +826,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 53,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5036492-93.2020.8.13.0024",
@@ -799,8 +891,41 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5036520-61.2020.8.13.0024",
+      "rotulo": "Chamada 16",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5036520-61.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 16227329,
+          "modificado_fonte": "Wed, 17 Nov 2021 12:21:33 GMT",
+          "etag": "W/\"f79c01-17d2dd85b75\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5067527-71.2020.8.13.0024",
@@ -868,8 +993,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 75,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5084381-43.2020.8.13.0024",
@@ -919,8 +1049,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5084461-07.2020.8.13.0024",
@@ -988,8 +1123,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 3,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095925-28.2020.8.13.0024",
@@ -1093,8 +1233,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095929-65.2020.8.13.0024",
@@ -1144,8 +1289,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 15,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095934-87.2020.8.13.0024",
@@ -1258,8 +1408,41 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 6,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5095936-57.2020.8.13.0024",
+      "rotulo": "Chamada 43",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5095936-57.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 21124133,
+          "modificado_fonte": "Mon, 01 Mar 2021 12:31:28 GMT",
+          "etag": "W/\"1425425-177edc5a100\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095938-27.2020.8.13.0024",
@@ -1327,8 +1510,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 20,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095951-26.2020.8.13.0024",
@@ -1405,8 +1593,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095952-11.2020.8.13.0024",
@@ -1456,8 +1649,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 116,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095953-93.2020.8.13.0024",
@@ -1507,8 +1705,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095954-78.2020.8.13.0024",
@@ -1567,8 +1770,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095956-48.2020.8.13.0024",
@@ -1636,8 +1844,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 5,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095958-18.2020.8.13.0024",
@@ -1696,8 +1909,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 13,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5095960-85.2020.8.13.0024",
@@ -1747,8 +1965,69 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 269,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5103682-73.2020.8.13.0024",
+      "rotulo": "Chamada 12",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5103682-73.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 13745914,
+          "modificado_fonte": "Wed, 17 Nov 2021 12:21:45 GMT",
+          "etag": "W/\"d1befa-17d2dd889bd\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 5,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5103712-11.2020.8.13.0024",
+      "rotulo": "Chamada 20",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5103712-11.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 12074051,
+          "modificado_fonte": "Wed, 17 Nov 2021 12:21:45 GMT",
+          "etag": "W/\"b83c43-17d2dd88a1d\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 3,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5103732-02.2020.8.13.0024",
@@ -1816,8 +2095,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 0,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5103738-09.2020.8.13.0024",
@@ -1885,8 +2169,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 3,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5139737-23.2020.8.13.0024",
@@ -1936,8 +2225,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 6,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5139834-23.2020.8.13.0024",
@@ -2023,8 +2317,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 12,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5140560-94.2020.8.13.0024",
@@ -2083,8 +2382,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 2,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5140612-90.2020.8.13.0024",
@@ -2134,8 +2438,13 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5140623-22.2020.8.13.0024",
@@ -2176,8 +2485,87 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": 1,
+      "fontes": [
+        "ufmg_drupal",
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5156101-70.2020.8.13.0024",
+      "rotulo": "Chamada 23",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5156101-70.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 10333587,
+          "modificado_fonte": "Mon, 01 Mar 2021 12:30:28 GMT",
+          "etag": "W/\"9dad93-177edc4b6a0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 4,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5158586-43.2020.8.13.0024",
+      "rotulo": "Chamada 54",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [
+        {
+          "rotulo": "Íntegra (Plataforma UFMG)",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/api/static/proceedings/full/5158586-43.2020.8.13.0024.pdf",
+          "pagina_inicial": null,
+          "pagina_final": null,
+          "bytes": 6367290,
+          "modificado_fonte": "Tue, 16 Mar 2021 17:44:54 GMT",
+          "etag": "W/\"61283a-1783c23f9f0\""
+        }
+      ],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 0,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
+    },
+    {
+      "numero": "5291022-58.2023.8.13.0024",
+      "rotulo": "Chamada 55",
+      "grupo": "anexos",
+      "status": "disponivel",
+      "pagina_url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+      "arquivos": [],
+      "tribunal": "TJMG",
+      "nome_omitido": false,
+      "aguardando_revisao": false,
+      "citacao": null,
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:53:09-03:00",
+      "documentos_plataforma": 4,
+      "fontes": [
+        "ufmg_plataforma"
+      ]
     },
     {
       "numero": "5012680-56.2019.8.13.0024",
@@ -2218,8 +2606,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5059321-34.2021.8.13.0024",
@@ -2269,8 +2661,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5059485-96.2021.8.13.0024",
@@ -2320,8 +2716,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5059511-94.2021.8.13.0024",
@@ -2344,8 +2744,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5059535-25.2021.8.13.0024",
@@ -2377,8 +2781,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5060575-42.2021.8.13.0024",
@@ -2401,8 +2809,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5060580-64.2021.8.13.0024",
@@ -2470,8 +2882,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5060583-19.2021.8.13.0024",
@@ -2521,8 +2937,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5060586-71.2021.8.13.0024",
@@ -2554,8 +2974,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5060592-78.2021.8.13.0024",
@@ -2596,8 +3020,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5060599-70.2021.8.13.0024",
@@ -2620,8 +3048,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5060607-47.2021.8.13.0024",
@@ -2644,8 +3076,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5091044-71.2021.8.13.0024",
@@ -2713,8 +3149,12 @@
       "nome_omitido": true,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     },
     {
       "numero": "5106013-91.2021.8.13.0024",
@@ -2782,8 +3222,12 @@
       "nome_omitido": false,
       "aguardando_revisao": false,
       "citacao": null,
-      "visto_em": "2026-12-17T22:21:59-03:00",
-      "mudou_em": "2026-12-17T22:21:59-03:00"
+      "visto_em": "2026-12-17T22:53:09-03:00",
+      "mudou_em": "2026-12-17T22:21:59-03:00",
+      "documentos_plataforma": null,
+      "fontes": [
+        "ufmg_drupal"
+      ]
     }
   ]
 }

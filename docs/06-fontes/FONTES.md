@@ -56,7 +56,7 @@ Tabela de navegação — âncora direta para cada catálogo:
 | Litígio e jurisprudência | CACOL, DataJud, JUMA | [§](#cnj-e-juma--litígio-e-jurisprudência-nacional) |
 | Paraopeba — ATIs | AEDAS, Guaicuy, ADAI, NACAB | [§](#biblioteca-das-atis-do-paraopeba) |
 | Brumadinho — auditoria | AJRI/AECOM | [§](#auditoria-ajri-brumadinho) |
-| Catálogo de processos (Brumadinho + Rio Doce) | UFMG "Íntegra dos Processos" (47 processos, 5 com exibição suspensa, 229 PDFs) + 8 CNJ curados | [PLANO-CATALOGO-PROCESSOS](../planos/PLANO-CATALOGO-PROCESSOS.md) · `scripts/processos/` |
+| Catálogo de processos (Brumadinho + Rio Doce) | UFMG "Íntegra dos Processos" (47) + Plataforma UFMG `/proceedings` (41) = 55 processos, 5 suspensos, 236 PDFs; + 8 CNJ curados (Rio Doce) | [PLANO-CATALOGO-PROCESSOS](../planos/PLANO-CATALOGO-PROCESSOS.md) · `scripts/processos/` |
 | Desastres unificados | Mariana + Brumadinho | [§](#crimes-socioambientais--biblioteca-unificada-mariana-e-brumadinho) |
 | Plataforma Rio Doce | DataJud, SEMAD WFS, Renova, CKAN MG | [`FONTES-RIO-DOCE.md`](FONTES-RIO-DOCE.md) |
 | Rouanet / SALIC | API MinC | [§](#lei-rouanet--salic--e-os-três-jeitos-que-a-api-mente) |

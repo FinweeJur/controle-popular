@@ -12,6 +12,7 @@
 import { useMemo, useState } from "react";
 import BotoesExportar from "@/app/components/BotoesExportar";
 import {
+  ROTULO_FONTE,
   ROTULO_GRUPO,
   agruparPorGrupo,
   dataBR,
@@ -34,6 +35,8 @@ const COLUNAS_CSV = [
   { chave: "tamanho", rotulo: "Tamanho" },
   { chave: "visto_em", rotulo: "Visto em" },
   { chave: "mudou_em", rotulo: "Mudou em" },
+  { chave: "documentos_plataforma", rotulo: "Documentos na Plataforma UFMG" },
+  { chave: "fontes", rotulo: "Onde aparece" },
   { chave: "fonte", rotulo: "Fonte" },
 ] as const;
 
@@ -138,12 +141,16 @@ function LinhaProcesso({ p }: { p: ProcessoCatalogo }) {
             {bytes ? ` · ${formatarBytes(bytes)}` : ""}
           </>
         )}
+        {p.documentos_plataforma ? ` · ${p.documentos_plataforma} documento(s) indexado(s) na Plataforma UFMG` : ""}
         {" "}· visto em {dataBR(p.visto_em)} · mudou em {dataBR(p.mudou_em)}
         {p.citacao && <> · {p.citacao}</>}
       </p>
       {p.arquivos.length > 0 && (
         <details className="mt-1 text-[.85em]">
           <summary className="cursor-pointer text-primary">Ver os arquivos na fonte oficial</summary>
+          {p.fontes && p.fontes.length > 1 && (
+            <p className="mt-1 text-text-soft">Aparece em: {p.fontes.map((f) => ROTULO_FONTE[f] ?? f).join(" e ")}.</p>
+          )}
           <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
             {p.arquivos.map((a) => (
               <li key={a.url}>

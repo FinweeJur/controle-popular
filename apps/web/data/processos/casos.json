@@ -12,9 +12,18 @@
           "url": "https://projetobrumadinho.ufmg.br/integra-dos-processos",
           "medido_em": "2026-12-17",
           "licenca_nota": "Site com \"Todos Direitos Reservados\": o catálogo publica só metadado e link; PDFs não são republicados."
+        },
+        {
+          "tipo": "ufmg_plataforma",
+          "nome": "Plataforma Brumadinho UFMG — Processos",
+          "url": "https://plataforma.projetobrumadinho.ufmg.br/proceedings",
+          "medido_em": "2026-12-17",
+          "licenca_nota": "\"Todos os direitos reservados\": só a lista de processos, a contagem de documentos por processo e o link do PDF; nenhum resumo, autor ou texto. Processo suspenso em qualquer fonte fica sem arquivo e sem contagem."
         }
       ],
-      "omitir_nome": ["5091044-71.2021.8.13.0024"],
+      "omitir_nome": [
+        "5091044-71.2021.8.13.0024"
+      ],
       "revisados_reexibidos": []
     },
     {
@@ -28,14 +37,62 @@
           "medido_em": "2026-10-12",
           "licenca_nota": "Metadado público (número, classe, órgão). Movimentação consultada ao vivo, nunca gravada (Termo de Uso DataJud 3.8/3.9).",
           "processos": [
-            {"numero": "0395595-67.2015.8.13.0105", "rotulo": "Ação Civil Pública — 7ª Vara Cível de Governador Valadares", "grupo": "principais", "tribunal": "TJMG", "citacao": "FONTES-RIO-DOCE.md, DataJud tjmg, 12/10/2026"},
-            {"numero": "1024354-89.2019.4.01.3800", "rotulo": "Ação Civil Pública / Apelação — 12ª Vara Federal de BH", "grupo": "principais", "tribunal": "TRF6", "citacao": "FONTES-RIO-DOCE.md, DataJud trf1+trf6, 12/10/2026"},
-            {"numero": "1016756-84.2019.4.01.3800", "rotulo": "Ação Civil Pública — 4ª Vara Federal de BH", "grupo": "principais", "tribunal": "TRF6", "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"},
-            {"numero": "0060017-58.2015.4.01.3800", "rotulo": "Ação Civil Pública — 4ª Vara Federal de BH", "grupo": "principais", "tribunal": "TRF6", "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"},
-            {"numero": "6025194-97.2024.4.06.3800", "rotulo": "Apelação (ressalva ao acordo)", "grupo": "principais", "tribunal": "TRF6", "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"},
-            {"numero": "1011729-52.2021.4.01.3800", "rotulo": "Cumprimento de sentença — 4ª Vara Federal de BH", "grupo": "cumprimento", "tribunal": "TRF6", "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"},
-            {"numero": "1040611-58.2020.4.01.3800", "rotulo": "Execução do TTAC — 4ª Vara Federal de BH", "grupo": "cumprimento", "tribunal": "TRF6", "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"},
-            {"numero": "0002725-15.2016.4.01.3822", "rotulo": "Ação Penal — Vara Única de Ponte Nova", "grupo": "outros", "tribunal": "TRF1", "citacao": "FONTES-RIO-DOCE.md, DataJud trf1, 12/10/2026"}
+            {
+              "numero": "0395595-67.2015.8.13.0105",
+              "rotulo": "Ação Civil Pública — 7ª Vara Cível de Governador Valadares",
+              "grupo": "principais",
+              "tribunal": "TJMG",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud tjmg, 12/10/2026"
+            },
+            {
+              "numero": "1024354-89.2019.4.01.3800",
+              "rotulo": "Ação Civil Pública / Apelação — 12ª Vara Federal de BH",
+              "grupo": "principais",
+              "tribunal": "TRF6",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud trf1+trf6, 12/10/2026"
+            },
+            {
+              "numero": "1016756-84.2019.4.01.3800",
+              "rotulo": "Ação Civil Pública — 4ª Vara Federal de BH",
+              "grupo": "principais",
+              "tribunal": "TRF6",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"
+            },
+            {
+              "numero": "0060017-58.2015.4.01.3800",
+              "rotulo": "Ação Civil Pública — 4ª Vara Federal de BH",
+              "grupo": "principais",
+              "tribunal": "TRF6",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"
+            },
+            {
+              "numero": "6025194-97.2024.4.06.3800",
+              "rotulo": "Apelação (ressalva ao acordo)",
+              "grupo": "principais",
+              "tribunal": "TRF6",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"
+            },
+            {
+              "numero": "1011729-52.2021.4.01.3800",
+              "rotulo": "Cumprimento de sentença — 4ª Vara Federal de BH",
+              "grupo": "cumprimento",
+              "tribunal": "TRF6",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"
+            },
+            {
+              "numero": "1040611-58.2020.4.01.3800",
+              "rotulo": "Execução do TTAC — 4ª Vara Federal de BH",
+              "grupo": "cumprimento",
+              "tribunal": "TRF6",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud trf6, 12/10/2026"
+            },
+            {
+              "numero": "0002725-15.2016.4.01.3822",
+              "rotulo": "Ação Penal — Vara Única de Ponte Nova",
+              "grupo": "outros",
+              "tribunal": "TRF1",
+              "citacao": "FONTES-RIO-DOCE.md, DataJud trf1, 12/10/2026"
+            }
           ]
         }
       ],
