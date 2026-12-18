@@ -207,8 +207,9 @@ describe("créditos por foto dos álbuns MAB", () => {
 
 describe("galerias das ATIs importadas", () => {
   it("traz 4 álbuns da Biblioteca FOTOS da Aedas e foto-reportagens das demais ATIs, todas com crédito e link", () => {
-    expect(galerias.galerias.length).toBeGreaterThanOrEqual(40);
+    expect(galerias.galerias.length).toBe(51);
     expect(galerias.galerias.filter((g) => g.tipo === "album")).toHaveLength(4);
+    expect(galerias.galerias.filter((g) => g.tipo === "foto-reportagem")).toHaveLength(47);
     const orgs = new Set(galerias.galerias.map((g) => g.org));
     expect([...orgs].sort()).toEqual(["Adai", "Aedas", "Guaicuy", "Nacab"]);
     for (const g of galerias.galerias) {

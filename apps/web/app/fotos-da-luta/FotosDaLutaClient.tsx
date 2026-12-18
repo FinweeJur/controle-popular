@@ -41,6 +41,7 @@ import type {
   OrganizacaoId,
 } from "@/lib/fotos-da-luta/tipos";
 import { criarZip } from "@/lib/fotos-da-luta/zip";
+import CartaoPublicacao from "./CartaoPublicacao";
 import styles from "./FotosDaLuta.module.css";
 
 type ModoFotos = "bloco" | "lista";
@@ -428,6 +429,15 @@ export default function FotosDaLutaClient({
         .includes(termo);
     });
   }, [galeriasAtis, orgFiltro, busca]);
+
+  const albunsAtisFiltrados = useMemo(
+    () => galeriasFiltradas.filter((g) => g.tipo === "album"),
+    [galeriasFiltradas],
+  );
+  const publicacoesAtisFiltradas = useMemo(
+    () => galeriasFiltradas.filter((g) => g.tipo === "foto-reportagem"),
+    [galeriasFiltradas],
+  );
 
   const resumoFiltro = useMemo(() => {
     if (albumFiltro !== "todos") {
@@ -1308,29 +1318,29 @@ export default function FotosDaLutaClient({
         ) : null}
       </section>
 
-      {/* GALERIAS E FOTO-REPORTAGENS DAS ATIs */}
+      {/* ÁLBUNS DE FOTOS DAS ATIs (Biblioteca FOTOS da Aedas) */}
       <section
-        id="galerias-atis"
-        aria-labelledby="titulo-galerias-atis"
+        id="albuns-atis"
+        aria-labelledby="titulo-albuns-atis"
         className="space-y-5 scroll-mt-24"
       >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2
-              id="titulo-galerias-atis"
+              id="titulo-albuns-atis"
               className="font-display text-2xl font-semibold text-text"
             >
-              Galerias e foto-reportagens das ATIs ({galeriasFiltradas.length})
+              Álbuns de fotos das ATIs ({albunsAtisFiltrados.length})
             </h2>
             <p className="max-w-3xl text-sm text-text-soft">
-              Álbuns da Biblioteca FOTOS da Aedas e matérias com fotos e crédito nos sites
-              oficiais de Aedas, Adai, Guaicuy e Nacab. Cada card leva à publicação original;
-              galerias sem crédito verificável ficaram de fora.
+              Álbuns da Biblioteca FOTOS da Aedas no Flickr oficial, com capa, crédito e links
+              para o álbum e para a página original. As matérias e notas com fotos ficam na seção
+              de publicações, separada dos álbuns.
             </p>
           </div>
         </div>
 
-        {galeriasFiltradas.length === 0 ? (
+        {albunsAtisFiltrados.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-text-soft">
             Nenhuma galeria encontrada para “{busca}”.{" "}
             <button
@@ -1343,7 +1353,7 @@ export default function FotosDaLutaClient({
           </p>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {galeriasFiltradas.map((g, i) => (
+            {albunsAtisFiltrados.map((g, i) => (
               <article
                 key={g.id}
                 className={`${styles.cardReveal} group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg motion-reduce:transform-none`}
@@ -1375,7 +1385,7 @@ export default function FotosDaLutaClient({
                   <span className="absolute bottom-2 right-2 rounded-full bg-black/75 px-2.5 py-1 text-xs font-semibold text-white">
                     {g.tipo === "album"
                       ? `${g.total} fotos`
-                      : `foto-reportagem · ${g.total} ${g.total === 1 ? "foto" : "fotos"}`}
+                      : `publicação · ${g.total} ${g.total === 1 ? "foto" : "fotos"}`}
                   </span>
                 </a>
                 <div className="flex flex-1 flex-col gap-1.5 p-4">
@@ -1452,6 +1462,49 @@ export default function FotosDaLutaClient({
             </ul>
           </div>
         ) : null}
+      </section>
+
+      {/* PUBLICAÇÕES DAS ATIs (matérias e notas com fotos) — separadas dos álbuns */}
+      <section
+        id="publicacoes-atis"
+        aria-labelledby="titulo-publicacoes-atis"
+        className="space-y-5 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2
+              id="titulo-publicacoes-atis"
+              className="font-display text-2xl font-semibold text-text"
+            >
+              Publicações das ATIs ({publicacoesAtisFiltradas.length})
+            </h2>
+            <p className="max-w-3xl text-sm text-text-soft">
+              Matérias e notas com fotos publicadas nos sites oficiais de Aedas, Adai, Guaicuy e
+              Nacab — seção separada dos álbuns de fotos. Cada card traz o crédito identificado na
+              publicação e o link para a matéria original; publicações sem crédito verificável
+              ficaram de fora.
+            </p>
+          </div>
+        </div>
+
+        {publicacoesAtisFiltradas.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-text-soft">
+            Nenhuma publicação encontrada para “{busca}”.{" "}
+            <button
+              type="button"
+              onClick={limparFiltros}
+              className="font-semibold text-primary underline"
+            >
+              Limpar filtros
+            </button>
+          </p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {publicacoesAtisFiltradas.map((g, i) => (
+              <CartaoPublicacao key={g.id} g={g} i={i} />
+            ))}
+          </div>
+        )}
       </section>
 
       {indiceLightbox !== null && fotosFiltradas.length > 0 ? (
