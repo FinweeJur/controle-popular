@@ -9,10 +9,20 @@ que foi desligada em 01/12/2026. Nenhum dos dois olha o domínio principal.
 O QUE ELE MEDE (a cada 15 min, cron do `.github/workflows/vigia-site.yml`):
   - https://www.controlepopular.com.br/        (crítico: HTTP 200 e HTML real)
   - https://www.controlepopular.com.br/api/saude (crítico: HTTP 200 e ok=true)
-  - serviço `web-img-b1fb5b` no Guara via CLI  (crítico: status running)
+  - serviço `web-img-b1fb5b` no Guara via CLI  (crítico: servindo)
   - apex .com.br -> 301/308 para o www         (aviso)
   - Worker workers.dev/betim                   (aviso)
   - https://www.controlepopular.tech/          (aviso; home-pc pode estar off)
+
+O STATUS DO GUARA MENTE (medido em 18/12/2026): depois de `services start`,
+`services info` seguiu devolvendo `status=stopped` com `health=healthy` e o pod
+`Running 1/1`. Por isso a sonda confirma pelo `services metrics` (`pods.ready`)
+antes de gritar; só é crítico quando não há pod pronto.
+
+AUTO-START: quando www e/ou /api/saude caem E o Guara não tem pod pronto, o
+script dispara `services start` (uma tentativa a cada 30 min). É recuperação,
+não deploy: não builda imagem nem gasta cota de build. `VIGIA_AUTO_START=0`
+desliga.
 
 ALERTA: Telegram na TRANSIÇÃO (caiu / voltou) e de hora em hora enquanto
 continuar crítico. Avisos não paginam: o home-pc está desligado de propósito
@@ -41,6 +51,7 @@ import requests
 UA = "finweejur/github artur colito"
 TIMEOUT = 30
 ALERTA_REPETIR_MIN = 60
+AUTO_START_COOLDOWN_MIN = 30
 ESTADO = Path(".vigia-site-state.json")
 
 
@@ -118,15 +129,9 @@ def sonda(p: Sonda) -> dict[str, Any]:
     return _resultado(p, ok, detalhe)
 
 
-def _cli_guara() -> subprocess.CompletedProcess[str]:
+def _cli_guara(argumentos: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [
-            "npx", "--yes", "@guaracloud/cli@0.3.9",
-            "services", "info",
-            "-p", "meu-projeto-f177",
-            "-s", "web-img-b1fb5b",
-            "--json",
-        ],
+        ["npx", "--yes", "@guaracloud/cli@0.3.9", *argumentos],
         capture_output=True,
         text=True,
         timeout=120,
@@ -134,25 +139,102 @@ def _cli_guara() -> subprocess.CompletedProcess[str]:
     )
 
 
+def _pods_guara() -> tuple[int, int] | None:
+    """(pods prontos, total) pelo `metrics`; None quando não deu para medir."""
+    try:
+        r = _cli_guara([
+            "services", "metrics",
+            "-p", "meu-projeto-f177",
+            "-s", "web-img-b1fb5b",
+            "--json", "--no-history",
+        ])
+        if r.returncode != 0:
+            return None
+        pods = (json.loads(r.stdout).get("current") or {}).get("pods") or {}
+        return int(pods.get("ready") or 0), int(pods.get("total") or 0)
+    except Exception:
+        return None
+
+
 def _guara_indisponivel(detalhe: str) -> dict[str, Any]:
     return _resultado(GUARA, False, detalhe)
+
+
+def _info_guara() -> tuple[dict[str, Any] | None, str | None]:
+    """Lê `services info`. Devolve (data, erro) — erro curto quando falha."""
+    try:
+        r = _cli_guara([
+            "services", "info",
+            "-p", "meu-projeto-f177",
+            "-s", "web-img-b1fb5b",
+            "--json",
+        ])
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}"
+    if r.returncode != 0:
+        erro = (r.stderr or r.stdout or "").strip()[:140]
+        return None, f"cli saiu {r.returncode}: {erro}"
+    try:
+        return json.loads(r.stdout).get("data", {}), None
+    except ValueError:
+        return None, "resposta do CLI não é JSON"
+
+
+def _pods_texto(pods: tuple[int, int] | None) -> str:
+    return f" · pods {pods[0]}/{pods[1]}" if pods is not None else ""
 
 
 def checar_guara() -> dict[str, Any]:
     """Estado do serviço no Guara. Sem chave, marca 'indisponivel' (não finge ok)."""
     if not os.environ.get("GUARA_API_KEY"):
         return _guara_indisponivel("GUARA_API_KEY ausente")
+    data, erro = _info_guara()
+    if data is None:
+        return _guara_indisponivel(erro or "services info falhou")
+    status = data.get("status")
+    health = data.get("health_status")
+    if status == "running":
+        return _resultado(GUARA, True, f"status=running · health={health}")
+    # `status` da API pode ficar defasado em `stopped` mesmo com o pod novo
+    # servindo (medido 18/12/2026). Confirma pelo pod real antes de acusar.
+    pods = _pods_guara()
+    if pods and pods[0] >= 1:
+        return _resultado(
+            GUARA,
+            True,
+            f"status={status} (API defasada) · pods {pods[0]}/{pods[1]} prontos · health={health}",
+        )
+    return _resultado(GUARA, False, f"status={status} · health={health}{_pods_texto(pods)}")
+
+
+def _tentar_start_guara() -> tuple[bool, str]:
+    """Dispara `services start`. Devolve (ok, detalhe curto)."""
     try:
-        r = _cli_guara()
+        r = _cli_guara([
+            "services", "start",
+            "-p", "meu-projeto-f177",
+            "-s", "web-img-b1fb5b",
+            "-y",
+        ])
     except Exception as e:
-        return _guara_indisponivel(f"{type(e).__name__}: {e}")
+        return False, f"{type(e).__name__}: {e}"
     if r.returncode != 0:
         erro = (r.stderr or r.stdout or "").strip()[:140]
-        return _guara_indisponivel(f"cli saiu {r.returncode}: {erro}")
-    data = json.loads(r.stdout).get("data", {})
-    status = data.get("status")
-    detalhe = f"status={status} · health={data.get('health_status')}"
-    return _resultado(GUARA, status == "running", detalhe)
+        return False, erro or f"cli saiu {r.returncode}"
+    return True, "start disparado"
+
+
+def _pode_auto_start(anterior: dict[str, Any]) -> bool:
+    if os.environ.get("VIGIA_AUTO_START", "1").lower() in ("0", "false", "nao", "não"):
+        return False
+    ultima = anterior.get("ultima_tentativa_start")
+    if not ultima:
+        return True
+    try:
+        desde = datetime.fromisoformat(ultima)
+    except (TypeError, ValueError):
+        return True
+    return (agora() - desde).total_seconds() >= AUTO_START_COOLDOWN_MIN * 60
 
 
 def enviar_telegram(texto: str) -> bool:
@@ -228,13 +310,18 @@ def decidir_mensagem(
     return None
 
 
-def _novo_estado(resultados: list[dict[str, Any]], ultimo_aviso: str | None) -> dict[str, Any]:
+def _novo_estado(
+    resultados: list[dict[str, Any]],
+    ultimo_aviso: str | None,
+    ultima_tentativa_start: str | None = None,
+) -> dict[str, Any]:
     return {
         "down": any(r["criticidade"] == "critico" and not r["ok"] for r in resultados),
         "criticos": [r["nome"] for r in resultados if r["criticidade"] == "critico" and not r["ok"]],
         "avisos": [r["nome"] for r in resultados if r["criticidade"] != "critico" and not r["ok"]],
         "ultimo_aviso": ultimo_aviso,
         "ultima_medicao": agora().isoformat(),
+        "ultima_tentativa_start": ultima_tentativa_start,
         "detalhes": {r["nome"]: r["detalhe"] for r in resultados},
     }
 
@@ -254,22 +341,60 @@ def _executar_alerta(resultados: list[dict[str, Any]], anterior: dict[str, Any],
     return True, enviar_telegram(mensagem)
 
 
-def main() -> int:
-    _configurar_saida()
-    resumo = "--resumo" in sys.argv[1:]
-    resultados = [sonda(p) for p in PROBES]
-    resultados.append(checar_guara())
-    print(formatar_linhas(resultados))
+def _site_fora(resultados: list[dict[str, Any]]) -> bool:
+    return any(
+        r["criticidade"] == "critico" and not r["ok"] and r["nome"] != GUARA.nome
+        for r in resultados
+    )
 
-    anterior = ler_estado()
+
+def _auto_start_se_preciso(
+    resultados: list[dict[str, Any]],
+    guara: dict[str, Any],
+    anterior: dict[str, Any],
+) -> bool:
+    """Site fora + sem pod pronto = tenta subir (recuperação, não deploy)."""
+    if not _site_fora(resultados):
+        return False
+    if guara["ok"] or not _pode_auto_start(anterior):
+        return False
+    _, detalhe = _tentar_start_guara()
+    guara["detalhe"] += f" · auto-start: {detalhe}"
+    print(f"[vigia-site] auto-start do Guara: {detalhe}", file=sys.stderr)
+    return True
+
+
+def _processar_alerta(
+    resultados: list[dict[str, Any]],
+    anterior: dict[str, Any],
+    resumo: bool,
+) -> tuple[bool, str | None]:
+    """Envia o alerta. Devolve (entrega falhou, ultimo_aviso para o estado)."""
     tinha_mensagem, entregue = _executar_alerta(resultados, anterior, resumo)
     down = any(r["criticidade"] == "critico" and not r["ok"] for r in resultados)
     ultimo_aviso = anterior.get("ultimo_aviso")
     if tinha_mensagem and entregue:
         ultimo_aviso = agora().isoformat() if down else None
+    return tinha_mensagem and not entregue, ultimo_aviso if down else None
 
-    salvar_estado(_novo_estado(resultados, ultimo_aviso if down else None))
-    if tinha_mensagem and not entregue:
+
+def main() -> int:
+    _configurar_saida()
+    resumo = "--resumo" in sys.argv[1:]
+    resultados = [sonda(p) for p in PROBES]
+    guara = checar_guara()
+    resultados.append(guara)
+    anterior = ler_estado()
+
+    tentou_start = _auto_start_se_preciso(resultados, guara, anterior)
+    print(formatar_linhas(resultados))
+
+    falhou_entrega, ultimo_aviso = _processar_alerta(resultados, anterior, resumo)
+    ultima_tentativa = (
+        agora().isoformat() if tentou_start else anterior.get("ultima_tentativa_start")
+    )
+    salvar_estado(_novo_estado(resultados, ultimo_aviso, ultima_tentativa))
+    if falhou_entrega:
         print(
             "\n[vigia-site] alerta NÃO entregue (Telegram ausente ou falhou) — "
             "saindo 1 para o e-mail de falha do GitHub ser o último recurso.",

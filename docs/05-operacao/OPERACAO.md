@@ -123,13 +123,27 @@ Cloudflare continua com o padrão (`true`). Imagem nova via `imagem-guara.yml` +
 
 **Voltar no ar sem build.** `guara services start --project meu-projeto-f177
 --service web-img-b1fb5b`. A API de `services info/list` pode seguir dizendo
-`stopped evicted_storage` por alguns minutos enquanto `services metrics` já
-mostra `Pods 1/1 ready`; valide por `curl` (200) antes de acreditar no status.
+`stopped` (até com `evicted_storage` antigo) mesmo depois do pod novo estar
+`Running 1/1`; `status` e `health_status` são campos separados e o
+`desired_state: running` já basta. Valide por `guara services metrics`
+(`Pods 1/1 ready`) e `curl` (200) antes de acreditar no status.
 
-**Pendências ligadas.** O log de `[banco:congresso]` falha em massa
-(`Failed query`, parâmetros gigantes) — verificar schema `congresso` no
-Postgres do Guara. `/tmp/perf-1.map` (~3 MB) aparece após restart (diagnóstico
-da plataforma, não cresce sozinho).
+**Vigia com auto-start.** `.github/workflows/vigia-site.yml` agora confirma o
+Guara por `services metrics` (`pods.ready`) em vez de confiar no `status` e,
+se `www` e/ou `/api/saude` caírem sem pod pronto, dispara `services start`
+(uma tentativa a cada 30 min; `VIGIA_AUTO_START: "0"` desliga). É recuperação,
+não deploy — não builda imagem nem gasta cota de build.
+
+**Armadilha de DNS (1014).** O `www` do `.com.br` precisa ficar **DNS only**
+(nuvem cinza) no Cloudflare: com proxy laranja o erro é 1014 (CNAME para outro
+destino Cloudflare) e o Guara não valida o domínio. Se a borda devolver 403,
+refaça o vínculo: `guara domains remove` + `guara domains add` e aguarde
+`pending_dns` → `active` (~6 min).
+
+**Pendências ligadas.** O log de `[banco:congresso]` falhou em massa
+(`Failed query`, parâmetros gigantes) antes do restart; não reapareceu depois
+— se voltar, verificar schema `congresso` no Postgres do Guara. `/tmp/perf-1.map`
+(~3 MB) aparece após restart (diagnóstico da plataforma, não cresce sozinho).
 
 ## 01/12/2026 — Azure fora, Guara novo e domínio no túnel
 

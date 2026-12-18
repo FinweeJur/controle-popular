@@ -11,6 +11,11 @@
 # enquanto o crítico durar. Avisos (.tech/home-pc, apex, Worker) aparecem na
 # mensagem mas não paginam.
 #
+# AUTO-START: se www e/ou /api/saude caírem e o Guara não tiver pod pronto
+# (confirmado por `services metrics`, porque `services info` pode mentir
+# `stopped` com o pod Running), dispara `services start` uma vez a cada
+# 30 min. É recuperação, não deploy. `VIGIA_AUTO_START: "0"` desliga.
+#
 # ESTADO: o cache `.vigia-site-state.json` guarda a última medição para
 # detectar a transição entre execuções.
 
@@ -40,6 +45,7 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GUARA_API_KEY: ${{ secrets.GUARA_API_KEY }}
+      VIGIA_AUTO_START: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
