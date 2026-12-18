@@ -2,7 +2,7 @@
 
 > **Tipo:** OPERACAO
 > **Domínio:** global
-> **Última medição:** 2026-12-07 (site no Guara por imagem do GHCR, banco do catálogo em SP; `.tech` no túnel do `home-pc`)
+> **Última medição:** 2026-12-18 (site no Guara por imagem do GHCR, banco do catálogo em SP; `.tech` no túnel do `home-pc`)
 > **Leitura estimada:** longa (> 15 min)
 > **Relacionados:** [ARQUITETURA.md](../04-arquitetura/ARQUITETURA.md), [GATILHO-REMOTO.md](GATILHO-REMOTO.md), [AGENTS.md](/AGENTS.md)
 > **Palavras-chave:** operacao, coleta, build, deploy, credenciais, rotina, home-pc, guara, docker, duplo deploy
@@ -11,6 +11,7 @@
 
 - [Propósito](#propósito)
 - [Quem publica, e de onde](#quem-publica-e-de-onde)
+- [18/12/2026 — 503 por `evicted_storage` (cache ISR no disco)](#18122026--503-por-evicted_storage-cache-isr-enchendo-o-disco)
 - [07/12/2026 — site no Guara por imagem; `.tech` no home-pc](#07122026--site-no-guara-por-imagem-tech-no-home-pc)
 - [01/12/2026 — Azure fora, Guara novo e domínio no túnel](#01122026--azure-fora-guara-novo-e-domínio-no-túnel)
 - [Deploy na Guara Cloud (PaaS Brasil)](#deploy-na-guara-cloud-paas-brasil)
@@ -31,7 +32,7 @@ Este arquivo é o procedimento de operação do portal: quem publica, como colet
 | | |
 |---|---|
 | Publica | **Guara Cloud** (`www.controlepopular.com.br`) e **home-pc** pelo túnel (`www.controlepopular.tech`) |
-| Servidor de produção | Container `web-img-b1fb5b` (imagem `ghcr.io/finweejur/controle-popular:latest`, 500m / 1 GiB) e `next start -p 3000` no home-pc (túnel `e0d8ef85-…`) |
+| Servidor de produção | Container `web-img-b1fb5b` (imagem `ghcr.io/finweejur/controle-popular:latest`, 500m / 1,5 GiB) e `next start -p 3000` no home-pc (túnel `e0d8ef85-…`) |
 | Domínio | `.com.br` → CNAME `web-img-b1fb5b-meu-projeto-f177.guaracloud.com` (**DNS only** no Cloudflare: o proxy esconde o CNAME e o Guara não valida); `.tech` → CNAME `e0d8ef85-e1c2-4958-b503-d7cc71556876.cfargotunnel.com` (proxied); os dois apex fazem 301 para o `www` |
 | Worker Cloudflare | continua deployado como **fallback técnico** internacional |
 | Guara Cloud | conta `colito2023` (FinweeJur, Starter pago), projeto `meu-projeto-f177`: `web-img-b1fb5b` (imagem) e `postgres-cb61f5` (catálogo). CLI 0.3.9 |
@@ -97,6 +98,38 @@ como reserva.
 `scale --cpu/--memory/--replicas`, `services update/move/public`,
 `dns zones/records`, `crons`, `traces` e `projects observatory`. A 0.3.0 só
 tinha autoscaling em `scale`.
+
+## 18/12/2026 — 503 por `evicted_storage` (cache ISR enchendo o disco)
+
+**Sintoma.** Em 17/12 às 22:11 (horário de SP) o Guara parou `web-img-b1fb5b`;
+`www.controlepopular.com.br` e `/api/saude` passaram a **503** por ~10 h.
+`guara services list` mostrava `stopped` + `evicted_storage` (o 503 é a borda do
+Guara, não a Cloudflare). Suspeita inicial de OOM foi descartada: a memória
+estava em 1,5 GiB e o motivo era **disco efêmero**.
+
+**Causa medida.** O serviço não tem volume persistente (`storage.enabled:
+false`). As rotas `/congresso/proposicoes/[id]` e `/oficio` (5.500+ itens)
+são renderizadas sob demanda e gravavam no cache ISR em `.next/server/app/`:
+7 arquivos (~40 KB) por página. Em 15 min de tráfego normal o pod somou
+**7,7 MB / 182 arquivos** (30 MB/h ≈ 720 MB/dia) sobre uma imagem de 1,3 GB.
+Em ~10 dias o layer efêmero estourou e o kubelet expulsou o pod.
+
+**Correção.** `apps/web/next.config.ts` → `experimental.isrFlushToDisk` passa
+a `false` quando `standaloneBuild` (Docker/Guara). O cache ISR fica em memória
+(`cacheMaxMemorySize` 50 MB) e os arquivos pré-renderizados do build continuam
+servidos do disco; o Next só não grava mais páginas novas no layer. O Worker da
+Cloudflare continua com o padrão (`true`). Imagem nova via `imagem-guara.yml` +
+`guara services restart`.
+
+**Voltar no ar sem build.** `guara services start --project meu-projeto-f177
+--service web-img-b1fb5b`. A API de `services info/list` pode seguir dizendo
+`stopped evicted_storage` por alguns minutos enquanto `services metrics` já
+mostra `Pods 1/1 ready`; valide por `curl` (200) antes de acreditar no status.
+
+**Pendências ligadas.** O log de `[banco:congresso]` falha em massa
+(`Failed query`, parâmetros gigantes) — verificar schema `congresso` no
+Postgres do Guara. `/tmp/perf-1.map` (~3 MB) aparece após restart (diagnóstico
+da plataforma, não cresce sozinho).
 
 ## 01/12/2026 — Azure fora, Guara novo e domínio no túnel
 

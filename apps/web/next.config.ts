@@ -520,6 +520,21 @@ const nextConfig: NextConfig = {
      * compilação (não muda o HTML). Medido 03/10/2026: build abaixo de 10 min.
      */
     optimizePackageImports: ["lucide-react"],
+    /**
+     * No `standalone` (Docker/Guara), NÃO gravar o cache ISR em disco.
+     *
+     * Medido em 18/12/2026: `/congresso/proposicoes/[id]` e `/oficio` são
+     * renderizadas sob demanda e o Next gravava cada uma em
+     * `.next/server/app/` (7 arquivos, ~40 KB por página). Em 15 min o pod
+     * somou 7,7 MB; o container não tem volume persistente e o Guara expulsou
+     * o serviço com `evicted_storage` (503 por horas) em 17/12 às 22:11.
+     *
+     * `false` mantém o cache na memória (`cacheMaxMemorySize`, 50 MB) e serve
+     * os arquivos pré-renderizados do build normalmente; só não escreve mais
+     * no disco efêmero. No Worker da Cloudflare o cache precisa do disco
+     * somente-leitura + revalidação, então lá a opção segue o padrão (`true`).
+     */
+    isrFlushToDisk: standaloneBuild ? false : undefined,
   },
   // `redirects()` consta da lista de recursos NÃO suportados por
   // `output: 'export'` — e o modo de falha é silencioso, porque não há
