@@ -33,8 +33,10 @@ import {
 } from "@/lib/fotos-da-luta/ordem";
 import type {
   AlbumFotos,
+  AvisoGaleria,
   CatalogoFotos,
   FotoLinha,
+  GaleriaAti,
   MetaCatalogo,
   OrganizacaoId,
 } from "@/lib/fotos-da-luta/tipos";
@@ -51,6 +53,8 @@ interface Props {
   creditos: string[];
   albunsSemPreview: string[];
   catalogoUrl: string;
+  galeriasAtis: GaleriaAti[];
+  avisosGalerias: AvisoGaleria[];
 }
 
 const POR_PAGINA = 48;
@@ -95,6 +99,8 @@ export default function FotosDaLutaClient({
   creditos,
   albunsSemPreview,
   catalogoUrl,
+  galeriasAtis,
+  avisosGalerias,
 }: Props) {
   const semPreview = useMemo(() => new Set(albunsSemPreview), [albunsSemPreview]);
   const [busca, setBusca] = useState("");
@@ -411,6 +417,17 @@ export default function FotosDaLutaClient({
     }
     return mapa;
   }, [albuns]);
+
+  const galeriasFiltradas = useMemo(() => {
+    const termo = busca.trim().toLowerCase();
+    return galeriasAtis.filter((g) => {
+      if (orgFiltro !== "todas" && g.org !== orgFiltro) return false;
+      if (!termo) return true;
+      return `${g.titulo} ${g.credito} ${g.org} ${NOME_ORGANIZACAO[g.org]} ${g.data} ${g.local} ${g.tags.join(" ")} ${g.tipo}`
+        .toLowerCase()
+        .includes(termo);
+    });
+  }, [galeriasAtis, orgFiltro, busca]);
 
   const resumoFiltro = useMemo(() => {
     if (albumFiltro !== "todos") {
@@ -1287,6 +1304,152 @@ export default function FotosDaLutaClient({
               Mostrando {fotosVisiveis.length.toLocaleString("pt-BR")} de{" "}
               {fotosFiltradas.length.toLocaleString("pt-BR")} fotos
             </p>
+          </div>
+        ) : null}
+      </section>
+
+      {/* GALERIAS E FOTO-REPORTAGENS DAS ATIs */}
+      <section
+        id="galerias-atis"
+        aria-labelledby="titulo-galerias-atis"
+        className="space-y-5 scroll-mt-24"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2
+              id="titulo-galerias-atis"
+              className="font-display text-2xl font-semibold text-text"
+            >
+              Galerias e foto-reportagens das ATIs ({galeriasFiltradas.length})
+            </h2>
+            <p className="max-w-3xl text-sm text-text-soft">
+              Álbuns da Biblioteca FOTOS da Aedas e matérias com fotos e crédito nos sites
+              oficiais de Aedas, Adai, Guaicuy e Nacab. Cada card leva à publicação original;
+              galerias sem crédito verificável ficaram de fora.
+            </p>
+          </div>
+        </div>
+
+        {galeriasFiltradas.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-border bg-surface p-8 text-center text-sm text-text-soft">
+            Nenhuma galeria encontrada para “{busca}”.{" "}
+            <button
+              type="button"
+              onClick={limparFiltros}
+              className="font-semibold text-primary underline"
+            >
+              Limpar filtros
+            </button>
+          </p>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {galeriasFiltradas.map((g, i) => (
+              <article
+                key={g.id}
+                className={`${styles.cardReveal} group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg motion-reduce:transform-none`}
+                style={{ "--i": Math.min(i, 14) } as CSSProperties}
+              >
+                <a
+                  href={g.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative block aspect-[16/10] overflow-hidden bg-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  aria-label={`Abrir publicação original de ${g.titulo} (nova aba)`}
+                >
+                  <img
+                    src={g.capa}
+                    alt={`${g.tipo === "album" ? "Capa do álbum" : "Foto de destaque da matéria"}: ${g.titulo} — crédito ${g.credito}`}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                    className={`${styles.zoomImg} h-full w-full object-cover`}
+                  />
+                  <span
+                    className={`absolute left-2 top-2 rounded-md px-2 py-0.5 text-xs font-bold uppercase shadow-sm ${badgeOrg(g.org)}`}
+                  >
+                    {g.org}
+                  </span>
+                  <span className="absolute bottom-2 right-2 rounded-full bg-black/75 px-2.5 py-1 text-xs font-semibold text-white">
+                    {g.tipo === "album"
+                      ? `${g.total} fotos`
+                      : `foto-reportagem · ${g.total} ${g.total === 1 ? "foto" : "fotos"}`}
+                  </span>
+                </a>
+                <div className="flex flex-1 flex-col gap-1.5 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-soft">
+                    {g.data}
+                    {g.local ? ` · ${g.local}` : ""}
+                  </p>
+                  <h3 className="font-display text-base font-semibold leading-snug text-text [overflow-wrap:anywhere]">
+                    {g.titulo}
+                  </h3>
+                  <p className="break-words text-xs leading-relaxed text-text-soft">
+                    Crédito: {g.credito}
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
+                    {g.tags.slice(0, 4).map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-border bg-surface-2 px-2 py-0.5 text-xs text-text-soft"
+                      >
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <a
+                      href={g.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                      Publicação original
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      <span className="sr-only">(abre em nova aba)</span>
+                    </a>
+                    {g.pagina ? (
+                      <a
+                        href={g.pagina}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-border px-2.5 py-1.5 text-xs font-semibold text-text transition hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      >
+                        Página da biblioteca
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        <span className="sr-only">(abre em nova aba)</span>
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {avisosGalerias.length > 0 ? (
+          <div className="rounded-2xl border border-dashed border-border bg-surface p-4 text-xs leading-relaxed text-text-soft">
+            <p className="font-semibold text-text">
+              Não importadas por falta de crédito verificável
+            </p>
+            <ul className="mt-1.5 list-disc space-y-1 pl-5">
+              {avisosGalerias.map((a) => (
+                <li key={a.url}>
+                  <strong className="text-text">{a.org}</strong> —{" "}
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-primary underline-offset-2 hover:underline"
+                  >
+                    {a.titulo}
+                  </a>
+                  : {a.texto}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
       </section>

@@ -9,7 +9,7 @@ import {
   urlImagem,
   urlOriginal,
 } from "./ordem";
-import type { AlbumFotos, CatalogoFotos, FotoLinha } from "./tipos";
+import type { AlbumFotos, CatalogoFotos, CatalogoGaleriasAtis, FotoLinha } from "./tipos";
 
 const catalogo = JSON.parse(
   readFileSync(
@@ -17,6 +17,13 @@ const catalogo = JSON.parse(
     "utf8",
   ),
 ) as CatalogoFotos;
+
+const galerias = JSON.parse(
+  readFileSync(
+    new URL("../../public/data/fotos-da-luta/galerias-atis.json", import.meta.url),
+    "utf8",
+  ),
+) as CatalogoGaleriasAtis;
 
 function album(org: AlbumFotos["org"], id: string, dataIso: string, titulo = id): AlbumFotos {
   return {
@@ -137,6 +144,28 @@ describe("catalogo de fotos da luta", () => {
     // a janela de mistura (14º item) traz alguem de organizacao posterior
     expect(orgDa(ordenadas[0])).toBe("MAB");
     expect(["Adai", "Guaicuy", "Nacab", "Aedas"]).toContain(orgDa(ordenadas[13]));
+  });
+});
+
+describe("galerias das ATIs importadas", () => {
+  it("traz 4 álbuns da Biblioteca FOTOS da Aedas e foto-reportagens das demais ATIs, todas com crédito e link", () => {
+    expect(galerias.galerias.length).toBeGreaterThanOrEqual(40);
+    expect(galerias.galerias.filter((g) => g.tipo === "album")).toHaveLength(4);
+    const orgs = new Set(galerias.galerias.map((g) => g.org));
+    expect([...orgs].sort()).toEqual(["Adai", "Aedas", "Guaicuy", "Nacab"]);
+    for (const g of galerias.galerias) {
+      expect(g.credito.trim().length).toBeGreaterThan(2);
+      const c = g.credito.toLowerCase();
+      expect(c).not.toContain("não subir");
+      expect(c).not.toContain("sem crédito");
+      expect(g.link).toMatch(/^https:\/\//);
+      expect(g.capa).toMatch(/^https:\/\//);
+      expect(g.total).toBeGreaterThan(0);
+      expect(g.titulo.trim().length).toBeGreaterThan(5);
+      expect(g.data).toMatch(/^\d{2}\/\d{2}\/\d{4}$/);
+    }
+    expect(galerias.avisos.length).toBe(3);
+    expect(galerias.avisos.map((a) => a.org).sort()).toEqual(["Adai", "IBGP ATI", "Nacab"]);
   });
 });
 

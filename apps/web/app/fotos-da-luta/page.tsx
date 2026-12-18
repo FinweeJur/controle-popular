@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FooterGlobal from "@/app/components/FooterGlobal";
-import type { CatalogoFotos } from "@/lib/fotos-da-luta/tipos";
+import type { CatalogoFotos, CatalogoGaleriasAtis } from "@/lib/fotos-da-luta/tipos";
 import catalogo from "../../public/data/fotos-da-luta/catalogo.json";
+import galeriasAtisJson from "../../public/data/fotos-da-luta/galerias-atis.json";
 import FotosDaLutaClient from "./FotosDaLutaClient";
 
 /**
@@ -21,6 +22,7 @@ import FotosDaLutaClient from "./FotosDaLutaClient";
  */
 
 const dados = catalogo as unknown as CatalogoFotos;
+const dadosGalerias = galeriasAtisJson as unknown as CatalogoGaleriasAtis;
 const idsComPreview = new Set(
   dados.fotos.map((linha) => dados.albuns[linha[0]]?.id).filter((id): id is string => Boolean(id)),
 );
@@ -29,7 +31,7 @@ const albunsSemPreview = dados.albuns.filter((a) => !idsComPreview.has(a.id)).ma
 export const metadata: Metadata = {
   title: "Fotos da Luta dos Atingidos por Barragens",
   description:
-    "Acervo de fotos de manifestações, atos, marchas, jornadas e romarias dos atingidos por barragens em Minas Gerais: 51 álbuns de MAB, Aedas, Adai, Instituto Guaicuy e Nacab, com crédito e link original em cada foto.",
+    "Acervo de fotos de manifestações, atos, marchas, jornadas e romarias dos atingidos por barragens em Minas Gerais: 51 álbuns de MAB, Aedas, Adai, Instituto Guaicuy e Nacab, mais galerias e foto-reportagens das ATIs, com crédito e link original em cada item.",
   alternates: { canonical: "/fotos-da-luta" },
   keywords: [
     "fotos da luta",
@@ -71,6 +73,8 @@ export default function FotosDaLutaPage() {
         creditos={dados.creditos}
         albunsSemPreview={albunsSemPreview}
         catalogoUrl="/data/fotos-da-luta/catalogo.json"
+        galeriasAtis={dadosGalerias.galerias}
+        avisosGalerias={dadosGalerias.avisos}
       />
 
       <section
@@ -89,7 +93,9 @@ export default function FotosDaLutaPage() {
               {dados.meta.totalFotos.toLocaleString("pt-BR")} imagens publicadas nos perfis oficiais
               do MAB, Aedas, Adai, Instituto Guaicuy e Nacab no Flickr, organizadas em visão de
               bloco, de lista ou de lista compacta com metadados (fotógrafx, data, local e tags),
-              com busca, filtros e carrossel.
+              com busca, filtros e carrossel. A seção de galerias reúne ainda os 4 álbuns da
+              Biblioteca FOTOS da Aedas e foto-reportagens com crédito publicadas nos sites
+              oficiais das ATIs.
             </p>
             <p>
               As pré-visualizações são carregadas diretamente do Flickr. Ao clicar em uma foto, o
@@ -105,8 +111,9 @@ export default function FotosDaLutaPage() {
               <strong className="text-text">Toda foto exibe o crédito</strong> de quem fotografou,
               individual ou coletivo (por exemplo: &ldquo;Foto: Nívea Magno / MAB&rdquo; ou
               &ldquo;Foto: Instituto Guaicuy&rdquo;). Imagens sem crédito identificável não foram
-              incluídas no acervo. Ao reutilizar qualquer imagem, cite o crédito exibido na foto e
-              link para a publicação original.
+              incluídas no acervo — inclusive galerias de sites das ATIs sem crédito verificável
+              ficaram de fora e estão listadas nas observações da seção de galerias. Ao reutilizar
+              qualquer imagem, cite o crédito exibido na foto e link para a publicação original.
             </p>
             <p>
               A lista compacta exibe título, link original, data, fotógrafx, local e tags — e pode

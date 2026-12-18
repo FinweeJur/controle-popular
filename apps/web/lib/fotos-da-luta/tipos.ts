@@ -63,3 +63,44 @@ export interface CatalogoFotos {
   albuns: AlbumFotos[];
   fotos: FotoLinha[];
 }
+
+/** Galerias dos sites oficiais das ATIs e foto-reportagens com crédito. */
+export type GaleriaTipo = "album" | "foto-reportagem";
+
+export interface GaleriaAti {
+  id: string;
+  org: OrganizacaoId;
+  tipo: GaleriaTipo;
+  titulo: string;
+  data: string;
+  dataIso: string;
+  credito: string;
+  /** link original do álbum no Flickr ou da matéria/publicação */
+  link: string;
+  /** página da biblioteca ou documento na origem, quando houver */
+  pagina?: string;
+  capa: string;
+  total: number;
+  local: string;
+  tags: string[];
+}
+
+export interface AvisoGaleria {
+  org: string;
+  titulo: string;
+  url: string;
+  texto: string;
+}
+
+export interface CatalogoGaleriasAtis {
+  meta: {
+    titulo: string;
+    subtitulo: string;
+    geradoEm: string;
+    total: number;
+    porOrg: Record<string, number>;
+    notaCreditos: string;
+  };
+  galerias: GaleriaAti[];
+  avisos: AvisoGaleria[];
+}

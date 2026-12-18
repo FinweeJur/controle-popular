@@ -359,6 +359,7 @@ def _varrer_valor(valor: object, caminho: str,
 # digitos e alguns passam no mod-11 por coincidencia (falso positivo estrutural).
 ARQUIVOS_ISENTOS = (
     "fotos-da-luta/catalogo.json",
+    "fotos-da-luta/galerias-atis.json",
 )
 
 
