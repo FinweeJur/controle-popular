@@ -65,38 +65,67 @@ def _recusar(arquivo: Path, entrada: Path, motivo: str, simular: bool) -> None:
     destino.with_suffix(destino.suffix + ".motivo.txt").write_text(motivo + "\n", encoding="utf-8")
 
 
+def _ignorar(arquivo: Path) -> bool:
+    """Pasta de recusados e download em andamento não são entrada."""
+    if not arquivo.is_file() or "_recusados" in arquivo.parts:
+        return True
+    return arquivo.suffix.lower() in (".crdownload", ".part", ".tmp")
+
+
+def _numero_cnj(bruto: str) -> str:
+    """Número formatado e com DV conferido, ou "" se não for número CNJ."""
+    try:
+        numero = cnj.formatar(bruto)
+    except ValueError:
+        return ""
+    return numero if cnj.valido(numero) else ""
+
+
+def _eh_pdf(arquivo: Path) -> bool:
+    with arquivo.open("rb") as f:
+        return f.read(5) == b"%PDF-"
+
+
+def _classificar(arquivo: Path, entrada: Path, casos_validos: set[str]) -> tuple[str, str, str]:
+    """(motivo de recusa ou "", caso, número). Lê o arquivo só depois de
+    validar o caminho, e fecha antes de qualquer move (Windows)."""
+    partes = arquivo.relative_to(entrada).parts
+    if len(partes) != 3:
+        return "fora da estrutura <caso>/<numero>/<arquivo>", "", ""
+    caso, numero_bruto, _ = partes
+    if caso not in casos_validos:
+        return f"caso desconhecido: {caso}", caso, ""
+    numero = _numero_cnj(numero_bruto)
+    if not numero:
+        return f"número CNJ inválido: {numero_bruto}", caso, ""
+    if not _eh_pdf(arquivo):
+        return "não é PDF (cabeçalho %PDF- ausente)", caso, numero
+    return "", caso, numero
+
+
+def _guardar(arquivo: Path, raiz: Path, manifesto: dict, meta: dict) -> None:
+    destino = raiz / meta["caso"] / meta["numero"] / "capturado" / f"{meta['sha256']}.pdf"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(arquivo), destino)
+    manifesto[f"captura:{meta['sha256']}"] = {
+        **meta,
+        "bytes": destino.stat().st_size,
+        "origem": "captura-assistida",
+        "nome_original": arquivo.name,
+        "caminho": str(destino.relative_to(raiz)),
+    }
+    acervo.gravar_manifesto(raiz, manifesto)
+
+
 def receber(entrada: Path, raiz: Path, casos_validos: set[str], simular: bool = False) -> dict:
     manifesto = acervo.ler_manifesto(raiz) if raiz.exists() else {}
     hashes = {v.get("sha256") for v in manifesto.values()}
     resumo = {"recebidos": 0, "duplicados": 0, "recusados": 0}
     agora = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    for arquivo in sorted(entrada.rglob("*")):
-        if not arquivo.is_file() or "_recusados" in arquivo.parts:
-            continue
-        if arquivo.suffix.lower() in (".crdownload", ".part", ".tmp"):
-            continue  # download em andamento
-        partes = arquivo.relative_to(entrada).parts
-        if len(partes) != 3:
-            _recusar(arquivo, entrada, "fora da estrutura <caso>/<numero>/<arquivo>", simular)
-            resumo["recusados"] += 1
-            continue
-        caso, numero_bruto, _ = partes
-        if caso not in casos_validos:
-            _recusar(arquivo, entrada, f"caso desconhecido: {caso}", simular)
-            resumo["recusados"] += 1
-            continue
-        try:
-            numero = cnj.formatar(numero_bruto)
-        except ValueError:
-            numero = ""
-        if not numero or not cnj.valido(numero):
-            _recusar(arquivo, entrada, f"número CNJ inválido: {numero_bruto}", simular)
-            resumo["recusados"] += 1
-            continue
-        with arquivo.open("rb") as f:
-            eh_pdf = f.read(5) == b"%PDF-"
-        if not eh_pdf:  # fora do `with`: no Windows não se move arquivo aberto
-            _recusar(arquivo, entrada, "não é PDF (cabeçalho %PDF- ausente)", simular)
+    for arquivo in (a for a in sorted(entrada.rglob("*")) if not _ignorar(a)):
+        motivo, caso, numero = _classificar(arquivo, entrada, casos_validos)
+        if motivo:
+            _recusar(arquivo, entrada, motivo, simular)
             resumo["recusados"] += 1
             continue
         sha = _sha256(arquivo)
@@ -106,25 +135,11 @@ def receber(entrada: Path, raiz: Path, casos_validos: set[str], simular: bool = 
             if not simular:
                 arquivo.unlink()
             continue
-        destino = raiz / caso / numero / "capturado" / f"{sha}.pdf"
-        print(f"  recebido {caso}/{numero}: {arquivo.name} → {destino.name}")
+        print(f"  recebido {caso}/{numero}: {arquivo.name} → {sha}.pdf")
         resumo["recebidos"] += 1
         hashes.add(sha)
-        if simular:
-            continue
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(arquivo), destino)
-        manifesto[f"captura:{sha}"] = {
-            "caso": caso,
-            "numero": numero,
-            "sha256": sha,
-            "bytes": destino.stat().st_size,
-            "origem": "captura-assistida",
-            "nome_original": arquivo.name,
-            "recebido_em": agora,
-            "caminho": str(destino.relative_to(raiz)),
-        }
-        acervo.gravar_manifesto(raiz, manifesto)
+        if not simular:
+            _guardar(arquivo, raiz, manifesto, {"caso": caso, "numero": numero, "sha256": sha, "recebido_em": agora})
     return resumo
 
 

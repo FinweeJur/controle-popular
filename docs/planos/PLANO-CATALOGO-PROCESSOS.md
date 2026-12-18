@@ -1,5 +1,22 @@
 # Plano — Catálogo aberto de processos (Brumadinho, Rio Doce e outros casos)
 
+> **Tipo:** PLANO
+> **Domínio:** paraopeba, riodoce (catálogo aberto de processos judiciais)
+> **Última medição:** 2026-12-18
+> **Leitura estimada:** longa (> 15 min)
+> **Relacionados:** [HANDOFF](/scripts/processos/HANDOFF.md), [COLETA-ETICA.md](../06-fontes/COLETA-ETICA.md), [FONTES-RIO-DOCE.md](../06-fontes/FONTES-RIO-DOCE.md), [QUALIDADES-DA-INFORMACAO.md](../04-arquitetura/QUALIDADES-DA-INFORMACAO.md)
+> **Palavras-chave:** processos, catalogo, brumadinho, rio-doce, ufmg, datajud, coleta-etica, captura-assistida
+
+## Sumário
+
+- [Contexto](#contexto)
+- [Decisões tomadas com o dono (17/12/2026)](#decisões-tomadas-com-o-dono-17122026)
+- [Arquitetura](#arquitetura)
+- [Etapas](#etapas)
+- [Arquivos críticos](#arquivos-críticos)
+- [Verificação](#verificação)
+- [Riscos e pendências](#riscos-e-pendências)
+
 ## Contexto
 
 O pedido: ter uma cópia open source da página **Íntegra dos Processos** do Projeto

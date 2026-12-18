@@ -6,6 +6,7 @@ import {
   ehTribunalDatajud,
   filtroTemCriterio,
   TRIBUNAIS_DATAJUD,
+  type TribunalDatajud,
   TAMANHO_MAXIMO,
   type DatajudFiltro,
 } from "@/lib/judiciario/datajud";
@@ -71,12 +72,25 @@ function parseSearchAfter(valor: string | null): Array<number | string> | undefi
   return valido ? (parsed as Array<number | string>) : undefined;
 }
 
+/** Só dígitos; `undefined` se ausente, `null` se não tiver os 20 do número CNJ. */
+function lerNumeroProcesso(params: URLSearchParams): string | undefined | null {
+  const bruto = params.get("numeroProcesso");
+  if (!bruto) return undefined;
+  const digitos = bruto.replace(/\D/g, "");
+  return digitos.length === 20 ? digitos : null;
+}
+
+/** Índice do CNJ: lista fechada (`TRIBUNAIS_DATAJUD`); ausente = TJMG; fora da lista = `null`. */
+function lerTribunal(params: URLSearchParams): TribunalDatajud | null {
+  const bruto = (params.get("tribunal") ?? DATAJUD_TRIBUNAL).toLowerCase();
+  return ehTribunalDatajud(bruto) ? bruto : null;
+}
+
 export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams;
 
-  const numeroProcessoBruto = params.get("numeroProcesso");
-  const numeroProcesso = numeroProcessoBruto ? numeroProcessoBruto.replace(/\D/g, "") : undefined;
-  if (numeroProcessoBruto && numeroProcesso?.length !== 20) {
+  const numeroProcesso = lerNumeroProcesso(params);
+  if (numeroProcesso === null) {
     return respostaDeErro("numeroProcesso precisa ter 20 dígitos (número único CNJ)", 400);
   }
 
@@ -85,9 +99,8 @@ export async function GET(request: NextRequest) {
   const orgaoJulgadorCodigo = paraNumero(params.get("orgaoJulgador"));
   const municipioIBGE = paraNumero(params.get("municipioIbge"));
   const tamanhoBruto = paraNumero(params.get("tamanho"));
-  // Índice do CNJ: lista fechada (`TRIBUNAIS_DATAJUD`); ausente = TJMG.
-  const tribunalBruto = params.get("tribunal")?.toLowerCase() ?? DATAJUD_TRIBUNAL;
-  if (!ehTribunalDatajud(tribunalBruto)) {
+  const tribunalBruto = lerTribunal(params);
+  if (tribunalBruto === null) {
     return respostaDeErro(`tribunal precisa ser um de: ${TRIBUNAIS_DATAJUD.join(", ")}`, 400);
   }
 

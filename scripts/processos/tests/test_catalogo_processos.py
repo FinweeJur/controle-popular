@@ -21,7 +21,7 @@ import acervo  # noqa: E402
 import cnj  # noqa: E402
 from catalogo import (  # noqa: E402
     ROTULO_NOME_OMITIDO, Arquivo, Processo, aplicar_privacidade,
-    calcular_mudancas, gravar_catalogo, ler_catalogo, nomeia_pessoa_fisica,
+    Rodada, calcular_mudancas, gravar_catalogo, ler_catalogo, nomeia_pessoa_fisica,
 )
 from fontes import lista_curada, ufmg_drupal  # noqa: E402
 
@@ -139,55 +139,55 @@ def _com_arquivos():
 
 def test_primeira_rodada_tudo_novo_segunda_rodada_zero_eventos():
     primeira = _com_arquivos()
-    ev1 = calcular_mudancas({}, primeira, "t1", "brumadinho")
+    ev1 = calcular_mudancas({}, primeira, Rodada("t1", "brumadinho"))
     assert len(ev1) == 47 and {e["evento"] for e in ev1} == {"novo"}
     segunda = _com_arquivos()
-    assert calcular_mudancas(copy.deepcopy(primeira), segunda, "t2", "brumadinho") == []
+    assert calcular_mudancas(copy.deepcopy(primeira), segunda, Rodada("t2", "brumadinho")) == []
     assert all(p.mudou_em == "t1" and p.visto_em == "t2" for p in segunda.values())
 
 
 def test_pdf_a_mais_vira_alterado():
     antes = _com_arquivos()
-    calcular_mudancas({}, antes, "t1", "b")
+    calcular_mudancas({}, antes, Rodada("t1", "b"))
     depois = _com_arquivos()
     p = depois["5059535-25.2021.8.13.0024"]
     p.arquivos.append(Arquivo("p. 101-106", "https://x/novo.pdf", 101, 106, 50, "d2", None))
-    ev = calcular_mudancas(antes, depois, "t2", "b")
+    ev = calcular_mudancas(antes, depois, Rodada("t2", "b"))
     assert [(e["evento"], e["numero"]) for e in ev] == [("alterado", p.numero)]
     assert "1 arquivo(s) novo(s)" in ev[0]["detalhe"] and p.mudou_em == "t2"
 
 
 def test_suspensao_reexibicao_e_remocao():
     antes = _com_arquivos()
-    calcular_mudancas({}, antes, "t1", "b")
+    calcular_mudancas({}, antes, Rodada("t1", "b"))
     depois = _com_arquivos()
     alvo = "5059535-25.2021.8.13.0024"
     depois[alvo].status, depois[alvo].arquivos = "suspenso", []
     principal = "5010709-36.2019.8.13.0024"
     depois[principal].status = "disponivel"
     del depois["5106013-91.2021.8.13.0024"]
-    ev = {e["numero"]: e["evento"] for e in calcular_mudancas(antes, depois, "t2", "b")}
+    ev = {e["numero"]: e["evento"] for e in calcular_mudancas(antes, depois, Rodada("t2", "b"))}
     assert ev == {alvo: "suspenso", principal: "reexibido", "5106013-91.2021.8.13.0024": "removido"}
     assert depois[principal].aguardando_revisao is True
 
 
 def test_reexibido_liberado_em_casos_json_nao_aguarda_revisao():
     antes = _com_arquivos()
-    calcular_mudancas({}, antes, "t1", "b")
+    calcular_mudancas({}, antes, Rodada("t1", "b"))
     depois = _com_arquivos()
     principal = "5010709-36.2019.8.13.0024"
     depois[principal].status = "disponivel"
-    calcular_mudancas(antes, depois, "t2", "b", revisados_reexibidos={principal})
+    calcular_mudancas(antes, depois, Rodada("t2", "b", frozenset({principal})))
     assert depois[principal].aguardando_revisao is False
 
 
 def test_ida_e_volta_pelo_json(tmp_path):
     atuais = _com_arquivos()
-    calcular_mudancas({}, atuais, "t1", "brumadinho")
+    calcular_mudancas({}, atuais, Rodada("t1", "brumadinho"))
     caso = json.loads(REGISTRO.read_text(encoding="utf-8"))["casos"][0]
     gravar_catalogo(tmp_path / "b.json", caso, list(atuais.values()), "2026-12-17")
     lidos = ler_catalogo(tmp_path / "b.json")
-    assert calcular_mudancas(lidos, _com_arquivos(), "t2", "brumadinho") == []
+    assert calcular_mudancas(lidos, _com_arquivos(), Rodada("t2", "brumadinho")) == []
 
 
 # ── acervo privado ───────────────────────────────────────────────────────

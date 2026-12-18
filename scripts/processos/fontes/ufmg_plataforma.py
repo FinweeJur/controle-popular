@@ -42,6 +42,7 @@ segue com UA honesto e 2 s de pausa — decisão registrada aqui.
 from __future__ import annotations
 
 import json
+from dataclasses import dataclass
 import re
 import sys
 import unicodedata
@@ -123,42 +124,66 @@ def url_contagem(base: str) -> str:
     return f"{base}/solr/platform/select?{q}"
 
 
+@dataclass(frozen=True)
+class JaVistos:
+    """O que as fontes anteriores do caso já disseram: suspenso não ganha
+    contagem nem HEAD; quem já tem autos pelo Drupal não ganha PDF duplicado."""
+
+    suspensos: frozenset = frozenset()
+    com_arquivos: frozenset = frozenset()
+
+
+def _cabecalho(h, nome: str) -> str | None:
+    return h.cabecalhos.get(nome) or h.cabecalhos.get(nome.lower())
+
+
+def _medir(cliente, a: Arquivo) -> int:
+    """HEAD no PDF; devolve o status. Só preenche tamanho e datas em 200."""
+    h = cliente.head(a.url)
+    if h.status == 200:
+        tam = _cabecalho(h, "Content-Length")
+        a.bytes = int(tam) if tam and tam.isdigit() else None
+        a.modificado_fonte = _cabecalho(h, "Last-Modified")
+        a.etag = _cabecalho(h, "ETag")
+    return h.status
+
+
+def _contagem(cliente, base: str, avisos: list[str]) -> dict[str, int]:
+    sol = cliente.get_html(url_contagem(base))
+    if sol.status != 200:
+        avisos.append(f"plataforma: contagem do Solr respondeu HTTP {sol.status}")
+        return {}
+    return ler_contagem(json.loads(sol.texto))
+
+
+def _anexar_pdf(p: Processo, base: str, cliente, com_tamanho: bool) -> str | None:
+    """Liga o PDF da íntegra ao processo; devolve aviso se a fonte recusar."""
+    a = Arquivo(rotulo="Íntegra (Plataforma UFMG)", url=f"{base}/api/static/proceedings/full/{p.numero}.pdf")
+    if com_tamanho:
+        status = _medir(cliente, a)
+        if status != 200:
+            return f"{p.numero}: HEAD {status} no PDF da Plataforma"
+    p.arquivos = [a]
+    return None
+
+
 def coletar(
-    fonte: dict,
-    cliente,
-    com_tamanho: bool = True,
-    log=print,
-    suspensos: set[str] = frozenset(),
-    ja_com_arquivos: set[str] = frozenset(),
+    fonte: dict, cliente, com_tamanho: bool = True, ja_vistos: JaVistos = JaVistos()
 ) -> tuple[list[Processo], list[str]]:
     base = (fonte.get("url") or BASE_PADRAO).rstrip("/").removesuffix("/proceedings")
     resp = cliente.get_html(f"{base}/api/docs/process")
     if resp.status != 200:
         raise RuntimeError(f"lista de processos da Plataforma respondeu HTTP {resp.status}")
     processos, avisos = ler_processos(json.loads(resp.texto), base)
-
-    sol = cliente.get_html(url_contagem(base))
-    contagem = ler_contagem(json.loads(sol.texto)) if sol.status == 200 else {}
-    if sol.status != 200:
-        avisos.append(f"plataforma: contagem do Solr respondeu HTTP {sol.status}")
-
+    contagem = _contagem(cliente, base, avisos)
     for p in processos:
-        if p.numero in suspensos:
+        if p.numero in ja_vistos.suspensos:
             continue  # nem contagem, nem PDF, nem HEAD
         p.documentos_plataforma = contagem.get(p.numero, 0)
-        if p.numero in ja_com_arquivos:
+        if p.numero in ja_vistos.com_arquivos:
             continue  # o Drupal já dá os autos fatiados; não duplicar o download
-        a = Arquivo(rotulo="Íntegra (Plataforma UFMG)", url=f"{base}/api/static/proceedings/full/{p.numero}.pdf")
-        if com_tamanho:
-            h = cliente.head(a.url)
-            if h.status == 200:
-                tam = h.cabecalhos.get("Content-Length") or h.cabecalhos.get("content-length")
-                a.bytes = int(tam) if tam and tam.isdigit() else None
-                a.modificado_fonte = h.cabecalhos.get("Last-Modified") or h.cabecalhos.get("last-modified")
-                a.etag = h.cabecalhos.get("ETag") or h.cabecalhos.get("etag")
-            else:
-                avisos.append(f"{p.numero}: HEAD {h.status} no PDF da Plataforma")
-                continue
-        p.arquivos = [a]
-    log(f"  plataforma: {len(processos)} processos, {sum(contagem.values())} documentos indexados")
+        aviso = _anexar_pdf(p, base, cliente, com_tamanho)
+        if aviso:
+            avisos.append(aviso)
+    print(f"  plataforma: {len(processos)} processos, {sum(contagem.values())} documentos indexados")
     return processos, avisos

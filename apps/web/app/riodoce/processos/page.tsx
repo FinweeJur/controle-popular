@@ -5,7 +5,13 @@ import DataColeta from "@/app/components/DataColeta";
 import ExplicadorDaPagina from "@/app/components/ExplicadorDaPagina";
 import ResumoExpandivel from "@/app/components/ResumoExpandivel";
 import TabelaProcessos from "@/app/components/processos/TabelaProcessos";
-import { IndiceWiki, LinksRelacionados, MiniSumarioLateral, SecaoWiki, type LinkRelacionado } from "@/app/components/wiki";
+import {
+  IndiceWiki,
+  LinksRelacionados,
+  MiniSumarioLateral,
+  SecaoWiki,
+  type LinkRelacionado,
+} from "@/app/components/wiki";
 import { metadataEditavel } from "@/lib/edicoes";
 import { CATALOGOS, ROTULO_GRUPO, dataBR, facetas } from "@/lib/processos/catalogo";
 import { GLOSSARIO_PROCESSOS, dataAbnt } from "@/lib/processos/textos";
@@ -56,17 +62,112 @@ export const metadata: Metadata = metadataEditavel("/riodoce/processos", {
 
 const SECOES = [
   { id: "resumo", titulo: "1. Resumo medido" },
-  { id: "processos-chave", titulo: "2. Processos-chave confirmados no DataJud" },
+  {
+    id: "processos-chave",
+    titulo: "2. Processos-chave confirmados no DataJud",
+  },
   { id: "como-consultar", titulo: "3. Como a consulta funciona" },
   { id: "fontes", titulo: "4. Fontes oficiais" },
 ];
 
 const LINKS_RELACIONADOS: LinkRelacionado[] = [
-  { href: "/riodoce", titulo: "Plataforma Rio Doce", descricao: "O hub do caso, com as demais frentes." },
-  { href: "/ambiental/mariana", titulo: "Execução do Acordo em MG", descricao: "O lado orçamentário da reparação, empenho por empenho." },
-  { href: "/riodoce/linha-do-tempo", titulo: "Linha do tempo", descricao: "Do rompimento de Fundão em 2015 ao Novo Acordo de 2024." },
-  { href: "/paraopeba/processos", titulo: "Processos de Brumadinho", descricao: "O mesmo catálogo para o rompimento da Barragem I." },
+  {
+    href: "/riodoce",
+    titulo: "Plataforma Rio Doce",
+    descricao: "O hub do caso, com as demais frentes.",
+  },
+  {
+    href: "/ambiental/mariana",
+    titulo: "Execução do Acordo em MG",
+    descricao: "O lado orçamentário da reparação, empenho por empenho.",
+  },
+  {
+    href: "/riodoce/linha-do-tempo",
+    titulo: "Linha do tempo",
+    descricao: "Do rompimento de Fundão em 2015 ao Novo Acordo de 2024.",
+  },
+  {
+    href: "/paraopeba/processos",
+    titulo: "Processos de Brumadinho",
+    descricao: "O mesmo catálogo para o rompimento da Barragem I.",
+  },
 ];
+
+function SecaoComoConsultar() {
+  return (
+    <SecaoWiki id="como-consultar" titulo="3. Como a consulta funciona">
+      <ol className="max-w-3xl list-decimal space-y-2 pl-5 text-sm text-text-soft">
+        <li>
+          A página pede ao servidor do portal (rota <code>/api/datajud</code>) o número do processo e o tribunal.
+        </li>
+        <li>O servidor consulta a API Pública do DataJud do CNJ em nome do portal, com a chave pública do CNJ.</li>
+        <li>
+          O resultado volta para a tela <strong>sem ser gravado</strong> em arquivo, tabela ou cache em disco — nem o
+          servidor guarda cópia.
+        </li>
+        <li>
+          A tela mostra classe, órgão, total de movimentações e a data da última que o CNJ devolveu, com o aviso de que
+          a fonte é o DataJud e não este portal.
+        </li>
+      </ol>
+      <p className="mt-4 max-w-3xl text-sm text-text-soft">
+        O CNJ exige sempre um critério de busca (nunca varredura geral) e a API devolve no máximo 20 resultados por
+        página. É consulta pontual, não exportação em massa — e é assim de propósito.
+      </p>
+    </SecaoWiki>
+  );
+}
+
+function SecaoFontes({ acesso }: { acesso: string | null | undefined }) {
+  return (
+    <SecaoWiki id="fontes" titulo="4. Fontes oficiais">
+      <ul className="max-w-3xl list-disc space-y-2 pl-5 text-sm text-text-soft">
+        <li>
+          <a
+            href="https://datajud-wiki.cnj.jus.br/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-accent hover:underline"
+          >
+            API Pública do DataJud — documentação e Termo de Uso (CNJ) ↗
+          </a>
+        </li>
+        <li>
+          <a
+            href="https://www.mpf.mp.br/atuacao/como-e-a-atuacao-do-mpf/casos-de-destaque/caso-samarco/atuacao-do-mpf/atuacao-na-1a-instancia/acoes"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-accent hover:underline"
+          >
+            Ministério Público Federal — caso Samarco, ações de 1ª instância ↗
+          </a>{" "}
+          e{" "}
+          <a
+            href="https://www.mpf.mp.br/atuacao/como-e-a-atuacao-do-mpf/casos-de-destaque/caso-samarco/atuacao-do-mpf/atuacao-na-2a-instancia/civel"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-accent hover:underline"
+          >
+            recursos de 2ª instância ↗
+          </a>
+        </li>
+      </ul>
+      <p className="mt-3 max-w-3xl text-sm text-text-soft">
+        <strong className="text-text">Fonte (ABNT):</strong> CONSELHO NACIONAL DE JUSTIÇA.{" "}
+        <em>API Pública do DataJud</em>. Brasília: CNJ, [s.d.]. Disponível em:{" "}
+        <a
+          href="https://datajud-wiki.cnj.jus.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent hover:underline"
+        >
+          https://datajud-wiki.cnj.jus.br/
+        </a>
+        . Acesso em: {dataAbnt(acesso)}.
+      </p>
+    </SecaoWiki>
+  );
+}
 
 export default function RioDoceProcessos() {
   const f = facetas(rioDoce.processos);
@@ -112,7 +213,11 @@ export default function RioDoceProcessos() {
               detalhe: `números conferidos no DataJud · caso Rio Doce · última conferência em ${visto}`,
               destaque: true,
             },
-            { rotulo: "Tribunais", valor: f.tribunal.length, detalhe: porTribunal },
+            {
+              rotulo: "Tribunais",
+              valor: f.tribunal.length,
+              detalhe: porTribunal,
+            },
             { rotulo: "Grupos", valor: f.grupo.length, detalhe: porGrupo },
           ]}
         />
@@ -132,9 +237,9 @@ export default function RioDoceProcessos() {
         <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-sm text-text-soft">
           <li>o TTAC, o TAC-Gov, a ACP da União e as ações do MPMG de 2015, que não estão no índice público do CNJ;</li>
           <li>
-            dois números levantados nas páginas do MPF em 17/12/2026: um não pôde ser conferido (o CNJ recusou a consulta
-            por excesso de pedidos) e outro não está no índice do TRF2. Não estar no índice não quer dizer que o processo
-            não existe.
+            dois números levantados nas páginas do MPF em 17/12/2026: um não pôde ser conferido (o CNJ recusou a
+            consulta por excesso de pedidos) e outro não está no índice do TRF2. Não estar no índice não quer dizer que
+            o processo não existe.
           </li>
         </ul>
         <div className="mt-4">
@@ -142,63 +247,9 @@ export default function RioDoceProcessos() {
         </div>
       </SecaoWiki>
 
-      <SecaoWiki id="como-consultar" titulo="3. Como a consulta funciona">
-        <ol className="max-w-3xl list-decimal space-y-2 pl-5 text-sm text-text-soft">
-          <li>
-            A página pede ao servidor do portal (rota <code>/api/datajud</code>) o número do processo e o tribunal.
-          </li>
-          <li>O servidor consulta a API Pública do DataJud do CNJ em nome do portal, com a chave pública do CNJ.</li>
-          <li>
-            O resultado volta para a tela <strong>sem ser gravado</strong> em arquivo, tabela ou cache em disco — nem o
-            servidor guarda cópia.
-          </li>
-          <li>
-            A tela mostra classe, órgão, total de movimentações e a data da última que o CNJ devolveu, com o aviso de
-            que a fonte é o DataJud e não este portal.
-          </li>
-        </ol>
-        <p className="mt-4 max-w-3xl text-sm text-text-soft">
-          O CNJ exige sempre um critério de busca (nunca varredura geral) e a API devolve no máximo 20 resultados por
-          página. É consulta pontual, não exportação em massa — e é assim de propósito.
-        </p>
-      </SecaoWiki>
+      <SecaoComoConsultar />
 
-      <SecaoWiki id="fontes" titulo="4. Fontes oficiais">
-        <ul className="max-w-3xl list-disc space-y-2 pl-5 text-sm text-text-soft">
-          <li>
-            <a href="https://datajud-wiki.cnj.jus.br/" target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">
-              API Pública do DataJud — documentação e Termo de Uso (CNJ) ↗
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.mpf.mp.br/atuacao/como-e-a-atuacao-do-mpf/casos-de-destaque/caso-samarco/atuacao-do-mpf/atuacao-na-1a-instancia/acoes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-accent hover:underline"
-            >
-              Ministério Público Federal — caso Samarco, ações de 1ª instância ↗
-            </a>{" "}
-            e{" "}
-            <a
-              href="https://www.mpf.mp.br/atuacao/como-e-a-atuacao-do-mpf/casos-de-destaque/caso-samarco/atuacao-do-mpf/atuacao-na-2a-instancia/civel"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-accent hover:underline"
-            >
-              recursos de 2ª instância ↗
-            </a>
-          </li>
-        </ul>
-        <p className="mt-3 max-w-3xl text-sm text-text-soft">
-          <strong className="text-text">Fonte (ABNT):</strong> CONSELHO NACIONAL DE JUSTIÇA. <em>API Pública do DataJud</em>.
-          Brasília: CNJ, [s.d.]. Disponível em:{" "}
-          <a href="https://datajud-wiki.cnj.jus.br/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-            https://datajud-wiki.cnj.jus.br/
-          </a>
-          . Acesso em: {dataAbnt(rioDoce.fontes[0]?.medido_em ?? rioDoce.verificado_em)}.
-        </p>
-      </SecaoWiki>
+      <SecaoFontes acesso={rioDoce.fontes[0]?.medido_em ?? rioDoce.verificado_em} />
 
       <LinksRelacionados links={LINKS_RELACIONADOS} />
     </div>

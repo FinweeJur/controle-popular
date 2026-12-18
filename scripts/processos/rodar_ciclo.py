@@ -103,36 +103,39 @@ def avisar(texto: str) -> None:
         print(f"[aviso] Telegram falhou: {e}")
 
 
-def ciclo(sem_push: bool, so_receber: bool, log: Path) -> str:
-    acervo = os.environ.get("ACERVO_DIR")
-    if so_receber:
-        if not acervo:
-            return "ACERVO_DIR ausente: nada a receber"
-        _rodar([PY, "-u", str(AQUI / "receber_entrada.py")], log)
-        return "receptor rodou"
+def _so_receber(log: Path) -> str:
+    if not os.environ.get("ACERVO_DIR"):
+        return "ACERVO_DIR ausente: nada a receber"
+    _rodar([PY, "-u", str(AQUI / "receber_entrada.py")], log)
+    return "receptor rodou"
 
+
+def _conferir_clone(log: Path) -> None:
+    """O clone dedicado tem de estar limpo e no branch de dados."""
     if _git_saida("rev-parse", "--abbrev-ref", "HEAD").strip() != BRANCH:
         raise CicloAbortado(f"o clone não está no branch {BRANCH}")
     if _git_saida("status", "--porcelain").strip():
         raise CicloAbortado("o clone tem mudança local não commitada — conferir à mão")
     _rodar(["git", "pull", "--ff-only"], log)
 
-    inicio = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    coletar = [PY, "-u", str(AQUI / "coletar_processos.py"), "--todos"]
-    if acervo:
-        coletar.append("--baixar")
-    _rodar(coletar, log)
+
+def _coletar(log: Path) -> None:
+    acervo = os.environ.get("ACERVO_DIR")
+    _rodar([PY, "-u", str(AQUI / "coletar_processos.py"), "--todos"] + (["--baixar"] if acervo else []), log)
     if acervo:
         _rodar([PY, "-u", str(AQUI / "receber_entrada.py")], log)
 
+
+def _guardas(log: Path) -> None:
+    """CPF e segredo barram o commit — nada sai do clone se algo for achado."""
     if _rodar([PY, "-u", str(RAIZ / "scripts" / "checar-dado-pessoal-em-dado.py")], log, checar=False) != 0:
         raise CicloAbortado("guarda de CPF barrou — nada commitado (ver log)")
     segredos = achar_segredo(sorted(DADOS.glob("*.json*")))
     if segredos:
         raise CicloAbortado(f"padrão de segredo em {segredos} — nada commitado")
 
-    if not _git_saida("status", "--porcelain", "--", str(DADOS)).strip():
-        return "sem mudanças no catálogo"
+
+def _commitar(inicio: str, sem_push: bool, log: Path) -> str:
     resumo = resumo_mudancas(inicio)
     _rodar(["git", "add", "--", str(DADOS)], log)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as msg:
@@ -144,6 +147,18 @@ def ciclo(sem_push: bool, so_receber: bool, log: Path) -> str:
     if not sem_push:
         _rodar(["git", "push", "origin", f"HEAD:refs/heads/{BRANCH}"], log)
     return resumo
+
+
+def ciclo(sem_push: bool, so_receber: bool, log: Path) -> str:
+    if so_receber:
+        return _so_receber(log)
+    _conferir_clone(log)
+    inicio = dt.datetime.now().astimezone().isoformat(timespec="seconds")
+    _coletar(log)
+    _guardas(log)
+    if not _git_saida("status", "--porcelain", "--", str(DADOS)).strip():
+        return "sem mudanças no catálogo"
+    return _commitar(inicio, sem_push, log)
 
 
 def main(argv: list[str] | None = None) -> int:

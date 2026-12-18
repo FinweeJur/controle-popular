@@ -6,7 +6,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
 
-from catalogo import Arquivo, Processo, calcular_mudancas  # noqa: E402
+from catalogo import Arquivo, Processo, calcular_mudancas, Rodada  # noqa: E402
 from coletar_processos import mesclar  # noqa: E402
 from fontes import ufmg_plataforma as up  # noqa: E402
 from http_educado import Resposta  # noqa: E402
@@ -62,9 +62,10 @@ def test_suspenso_nao_ganha_contagem_nem_head_e_drupal_nao_duplica_pdf():
     cli = ClienteFalso()
     processos, _ = up.coletar(
         {"url": f"{BASE}/proceedings"}, cli,
-        suspensos={"5010709-36.2019.8.13.0024"},
-        ja_com_arquivos={"5095934-87.2020.8.13.0024"},
-        log=lambda *_: None,
+        ja_vistos=up.JaVistos(
+            suspensos=frozenset({"5010709-36.2019.8.13.0024"}),
+            com_arquivos=frozenset({"5095934-87.2020.8.13.0024"}),
+        ),
     )
     por = {p.numero: p for p in processos}
     susp = por["5010709-36.2019.8.13.0024"]
@@ -100,7 +101,7 @@ def test_mesclar_suspenso_vence_e_arquivos_somam():
 def test_contagem_primeira_vez_nao_e_evento_mas_mudanca_depois_e():
     antes = {"n": Processo("n", "Chamada 06", "anexos", "disponivel")}
     agora = {"n": Processo("n", "Chamada 06", "anexos", "disponivel", documentos_plataforma=68)}
-    assert calcular_mudancas(antes, agora, "t1", "brumadinho") == []
+    assert calcular_mudancas(antes, agora, Rodada("t1", "brumadinho")) == []
     depois = {"n": Processo("n", "Chamada 06", "anexos", "disponivel", documentos_plataforma=70)}
-    ev = calcular_mudancas(agora, depois, "t2", "brumadinho")
+    ev = calcular_mudancas(agora, depois, Rodada("t2", "brumadinho"))
     assert ev[0]["evento"] == "alterado" and "68 → 70" in ev[0]["detalhe"]

@@ -126,65 +126,87 @@ def aplicar_privacidade(p: Processo, omitir_explicito: set[str]) -> Processo:
 # ── mudanças ─────────────────────────────────────────────────────────────
 
 
-def calcular_mudancas(
-    anteriores: dict[str, Processo],
-    atuais: dict[str, Processo],
-    agora: str,
-    caso: str,
-    revisados_reexibidos: set[str] = frozenset(),
-) -> list[dict]:
+@dataclass(frozen=True)
+class Rodada:
+    """Contexto de uma rodada de coleta: quando, de qual caso e quais
+    reexibidos o humano já revisou. Junta o que antes eram três argumentos
+    soltos de `calcular_mudancas` (régua do CodeScene: no máximo 4)."""
+
+    agora: str
+    caso: str
+    revisados_reexibidos: frozenset = frozenset()
+
+    def evento(self, tipo: str, numero: str, detalhe: str = "") -> dict:
+        return {"em": self.agora, "caso": self.caso, "evento": tipo, "numero": numero, "detalhe": detalhe}
+
+
+def _diferencas_arquivos(antes: Processo, atual: Processo) -> list[str]:
+    a_antes = {a.url: a.assinatura() for a in antes.arquivos}
+    a_agora = {a.url: a.assinatura() for a in atual.arquivos}
+    comuns = set(a_agora) & set(a_antes)
+    grupos = (
+        ("novo(s)", set(a_agora) - set(a_antes)),
+        ("retirado(s)", set(a_antes) - set(a_agora)),
+        ("alterado(s)", {u for u in comuns if a_agora[u] != a_antes[u]}),
+    )
+    return [f"{len(urls)} arquivo(s) {nome}" for nome, urls in grupos if urls]
+
+
+def _contagem_mudou(antes: Processo, atual: Processo) -> bool:
+    # 1ª medição da contagem (None → n) não é mudança da fonte, é do coletor.
+    return antes.documentos_plataforma is not None and antes.documentos_plataforma != atual.documentos_plataforma
+
+
+def _detalhe_alteracao(antes: Processo, atual: Processo) -> str:
+    """Texto do evento `alterado`; vazio quando nada mudou."""
+    partes = _diferencas_arquivos(antes, atual)
+    if antes.rotulo != atual.rotulo:
+        partes.append("rótulo mudou")
+    if _contagem_mudou(antes, atual):
+        partes.append(f"documentos na Plataforma: {antes.documentos_plataforma} → {atual.documentos_plataforma}")
+    return "; ".join(partes)
+
+
+def _evento_de_status(numero: str, antes: Processo, atual: Processo, rodada: Rodada) -> dict | None:
+    """Suspensão e reexibição pela fonte, que têm evento próprio."""
+    if antes.status == "suspenso" and atual.status == "disponivel":
+        atual.aguardando_revisao = numero not in rodada.revisados_reexibidos
+        return rodada.evento("reexibido", numero, "voltou a ser exibido na fonte; download só após revisão")
+    if antes.status != "suspenso" and atual.status == "suspenso":
+        return rodada.evento("suspenso", numero, "exibição suspensa na fonte")
+    return None
+
+
+def _comparar(numero: str, antes: Processo, atual: Processo, rodada: Rodada) -> dict | None:
+    atual.mudou_em = antes.mudou_em
+    atual.aguardando_revisao = antes.aguardando_revisao
+    ev = _evento_de_status(numero, antes, atual, rodada)
+    if ev is None:
+        if numero in rodada.revisados_reexibidos:
+            atual.aguardando_revisao = False
+        detalhe = _detalhe_alteracao(antes, atual)
+        ev = rodada.evento("alterado", numero, detalhe) if detalhe else None
+    if ev is not None:
+        atual.mudou_em = rodada.agora
+    return ev
+
+
+def calcular_mudancas(anteriores: dict[str, Processo], atuais: dict[str, Processo], rodada: Rodada) -> list[dict]:
     """Compara o catálogo anterior com o atual, marca `mudou_em`/`visto_em`
     nos atuais e devolve os eventos. Rodar duas vezes sobre a mesma fonte
     devolve lista vazia na segunda."""
     eventos: list[dict] = []
-
-    def evento(tipo: str, numero: str, detalhe: str = "") -> None:
-        eventos.append({"em": agora, "caso": caso, "evento": tipo, "numero": numero, "detalhe": detalhe})
-
     for numero, atual in atuais.items():
-        atual.visto_em = agora
+        atual.visto_em = rodada.agora
         antes = anteriores.get(numero)
         if antes is None:
-            atual.mudou_em = agora
-            evento("novo", numero, atual.rotulo)
+            atual.mudou_em = rodada.agora
+            eventos.append(rodada.evento("novo", numero, atual.rotulo))
             continue
-        atual.mudou_em = antes.mudou_em
-        atual.aguardando_revisao = antes.aguardando_revisao
-        if antes.status == "suspenso" and atual.status == "disponivel":
-            atual.mudou_em = agora
-            atual.aguardando_revisao = numero not in revisados_reexibidos
-            evento("reexibido", numero, "voltou a ser exibido na fonte; download só após revisão")
-            continue
-        if antes.status != "suspenso" and atual.status == "suspenso":
-            atual.mudou_em = agora
-            evento("suspenso", numero, "exibição suspensa na fonte")
-            continue
-        if numero in revisados_reexibidos:
-            atual.aguardando_revisao = False
-        # 1ª medição da contagem (None → n) não é mudança da fonte, é do coletor.
-        docs_mudou = antes.documentos_plataforma is not None and antes.documentos_plataforma != atual.documentos_plataforma
-        a_antes = {a.url: a.assinatura() for a in antes.arquivos}
-        a_agora = {a.url: a.assinatura() for a in atual.arquivos}
-        if a_antes != a_agora or antes.rotulo != atual.rotulo or docs_mudou:
-            atual.mudou_em = agora
-            novos = sorted(set(a_agora) - set(a_antes))
-            sairam = sorted(set(a_antes) - set(a_agora))
-            alterados = sorted(u for u in set(a_agora) & set(a_antes) if a_agora[u] != a_antes[u])
-            partes = []
-            if novos:
-                partes.append(f"{len(novos)} arquivo(s) novo(s)")
-            if sairam:
-                partes.append(f"{len(sairam)} arquivo(s) retirado(s)")
-            if alterados:
-                partes.append(f"{len(alterados)} arquivo(s) alterado(s)")
-            if antes.rotulo != atual.rotulo:
-                partes.append("rótulo mudou")
-            if docs_mudou:
-                partes.append(f"documentos na Plataforma: {antes.documentos_plataforma} → {atual.documentos_plataforma}")
-            evento("alterado", numero, "; ".join(partes))
-
-    for numero in anteriores.keys() - atuais.keys():
-        evento("removido", numero, "não aparece mais na fonte")
+        ev = _comparar(numero, antes, atual, rodada)
+        if ev is not None:
+            eventos.append(ev)
+    eventos += [rodada.evento("removido", n, "não aparece mais na fonte") for n in sorted(anteriores.keys() - atuais.keys())]
     return eventos
 
 
@@ -198,20 +220,28 @@ def ler_catalogo(caminho: Path) -> dict[str, Processo]:
     return {p["numero"]: Processo.de_dict(p) for p in dados.get("processos", [])}
 
 
-def cobertura(processos: list[Processo]) -> dict:
+def _conta(itens, criterio) -> int:
+    return sum(1 for x in itens if criterio(x))
+
+
+def _por_grupo(processos: list[Processo]) -> dict[str, int]:
     por_grupo = {g: 0 for g in GRUPOS_ORDEM}
     for p in processos:
         por_grupo[p.grupo] = por_grupo.get(p.grupo, 0) + 1
+    return {g: n for g, n in por_grupo.items() if n}
+
+
+def cobertura(processos: list[Processo]) -> dict:
     arquivos = [a for p in processos for a in p.arquivos]
     return {
         "processos": len(processos),
-        "por_grupo": {g: n for g, n in por_grupo.items() if n},
-        "suspensos": sum(1 for p in processos if p.status == "suspenso"),
-        "com_arquivos": sum(1 for p in processos if p.arquivos),
+        "por_grupo": _por_grupo(processos),
+        "suspensos": _conta(processos, lambda p: p.status == "suspenso"),
+        "com_arquivos": _conta(processos, lambda p: bool(p.arquivos)),
         "arquivos": len(arquivos),
-        "bytes": sum(a.bytes or 0 for a in arquivos),
-        "arquivos_sem_tamanho": sum(1 for a in arquivos if a.bytes is None),
-        "documentos_plataforma": sum(p.documentos_plataforma or 0 for p in processos),
+        "bytes": sum(a.bytes for a in arquivos if a.bytes),
+        "arquivos_sem_tamanho": _conta(arquivos, lambda a: a.bytes is None),
+        "documentos_plataforma": sum(p.documentos_plataforma for p in processos if p.documentos_plataforma),
     }
 
 
