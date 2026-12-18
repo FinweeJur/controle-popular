@@ -355,8 +355,18 @@ def _varrer_valor(valor: object, caminho: str,
     return []
 
 
+# Catalogos de IDs publicos de fonte externa: IDs de foto do Flickr tem 11
+# digitos e alguns passam no mod-11 por coincidencia (falso positivo estrutural).
+ARQUIVOS_ISENTOS = (
+    "fotos-da-luta/catalogo.json",
+)
+
+
 def _em_escopo(caminho: str) -> bool:
     if not caminho.endswith(".json"):
+        return False
+    normalizado = caminho.replace("\\", "/")
+    if any(normalizado.endswith(s) for s in ARQUIVOS_ISENTOS):
         return False
     for pasta in DIRETORIOS_DADO:
         if caminho == pasta or caminho.startswith(pasta + os.sep):
@@ -381,7 +391,7 @@ def _arquivos_em_escopo(staged: bool) -> list[str]:
     arquivos = []
     for pasta in DIRETORIOS_DADO:
         arquivos += glob.glob(os.path.join(pasta, "**", "*.json"), recursive=True)
-    return sorted(set(arquivos))
+    return sorted({a for a in arquivos if _em_escopo(a)})
 
 
 def _escanear_arquivo(caminho: str,
