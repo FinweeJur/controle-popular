@@ -147,6 +147,55 @@ describe("catalogo de fotos da luta", () => {
   });
 });
 
+describe("créditos por foto dos álbuns MAB", () => {
+  function contagem(albumId: string): Map<string, number> {
+    const idx = catalogo.albuns.findIndex((a) => a.id === albumId);
+    expect(idx).toBeGreaterThanOrEqual(0);
+    const mapa = new Map<string, number>();
+    for (const f of catalogo.fotos) {
+      if (f[0] !== idx) continue;
+      const c = catalogo.creditos[f[2]] ?? "";
+      mapa.set(c, (mapa.get(c) ?? 0) + 1);
+    }
+    return mapa;
+  }
+
+  it("separa fotógrafx por foto e respeita as afiliações (Patrícia Sousa/Aedas, Joyce Silva/MAB)", () => {
+    // VII Romaria 7 anos (107): Felipe/Aedas 48, Nívea/MAB 34, Patrícia/Aedas 25
+    const romaria = contagem("72177720332696826");
+    expect(romaria.get("Felipe Cunha / Aedas")).toBe(48);
+    expect(romaria.get("Nívea Magno / MAB")).toBe(34);
+    expect(romaria.get("Patrícia Sousa / Aedas")).toBe(25);
+
+    // Ato 7 anos Brumadinho - ALMG (216): Patrícia/Aedas 111, Nívea/MAB 105
+    const almg = contagem("72177720332694597");
+    expect(almg.get("Patrícia Sousa / Aedas")).toBe(111);
+    expect(almg.get("Nívea Magno / MAB")).toBe(105);
+
+    // 1ª Marcha Barra Longa (52): Nicolas/Stephanne MAB + Emílio Pio/Aedas
+    const marcha = contagem("72177720332697426");
+    expect(marcha.get("Nicolas Xipu e Stephanne Biondo / MAB; Emílio Pio / Aedas")).toBe(52);
+
+    // Jornada Mariana/Brumadinho (278): Patrícia/Aedas 87, Joyce/MAB 82,
+    // Stephanne/MAB 45 (títulos truncados "Step"/"Stepha"), Felipe/Aedas 28,
+    // Nívea/MAB 24 e coletivo 12
+    const jornada = contagem("72177720331563279");
+    expect(jornada.get("Patrícia Sousa / Aedas")).toBe(87);
+    expect(jornada.get("Joyce Silva / MAB")).toBe(82);
+    expect(jornada.get("Stephanne Biondo / MAB")).toBe(45);
+    expect(jornada.get("Felipe Cunha / Aedas")).toBe(28);
+    expect(jornada.get("Nívea Magno / MAB")).toBe(24);
+    expect(jornada.get("Stephanne Biondo, Alex Bezerra e Emílio Pio / MAB")).toBe(12);
+
+    // nenhuma foto de Patrícia sem Aedas, nem de Joyce sem MAB; sem o typo "Souza"
+    for (const c of catalogo.creditos) {
+      if (/Patr[íi]cia/i.test(c)) expect(c).toContain("Aedas");
+      if (/Joyce/i.test(c)) expect(c).toContain("MAB");
+      expect(c).not.toMatch(/Patrícia Souza/i);
+    }
+  });
+});
+
 describe("galerias das ATIs importadas", () => {
   it("traz 4 álbuns da Biblioteca FOTOS da Aedas e foto-reportagens das demais ATIs, todas com crédito e link", () => {
     expect(galerias.galerias.length).toBeGreaterThanOrEqual(40);
