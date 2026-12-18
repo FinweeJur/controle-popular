@@ -35,8 +35,12 @@ import TopicoUniversidadesExtensao from "./componentes/TopicoUniversidadesExtens
 import TopicoPeriodicosCientificos from "./componentes/TopicoPeriodicosCientificos";
 import TopicoIntercambioCalendario from "./componentes/TopicoIntercambioCalendario";
 import TopicoDireitosComparados from "./componentes/TopicoDireitosComparados";
+import TopicoPosGraduacaoPesquisa from "./componentes/TopicoPosGraduacaoPesquisa";
 import BotaoPerguntarNono from "@/app/components/BotaoPerguntarNono";
 import type { PeriodicoItem } from "./PainelEducacaoPeriodicos";
+import type { PanoramaAcademico } from "@/lib/educacao/academico-tipos";
+import { calcularMetricasGrupos, calcularMetricasIntercambio, montarMapaUf } from "./calculos-panorama";
+import { montarCsvEducacao } from "./exportar-csv-educacao";
 import type {
   GrupoPesquisa,
   Instituicao,
@@ -76,6 +80,7 @@ interface PainelEducacaoPowerBIProps {
   cursos: CursoCoordenador[];
   eventosCalendario: EventoCalendarioAcademico[];
   resumoIntercambio: ResumoIntercambio;
+  panorama: PanoramaAcademico;
 }
 
 export default function PainelEducacaoPowerBI({
@@ -93,6 +98,7 @@ export default function PainelEducacaoPowerBI({
   cursos,
   eventosCalendario,
   resumoIntercambio,
+  panorama,
 }: PainelEducacaoPowerBIProps) {
   const [topicoAtivo, setTopicoAtivo] = useState<TopicoEducacao>("todos");
   const [nivelEnsino, setNivelEnsino] = useState<NivelEnsino>("todos");
@@ -106,9 +112,15 @@ export default function PainelEducacaoPowerBI({
       const topicoUrl = sp.get("topico");
       if (
         topicoUrl &&
-        ["todos", "basica", "universidades", "periodicos", "intercambio", "comparados"].includes(
-          topicoUrl
-        )
+        [
+          "todos",
+          "basica",
+          "universidades",
+          "pos",
+          "periodicos",
+          "intercambio",
+          "comparados",
+        ].includes(topicoUrl)
       ) {
         // eslint-disable-next-line react-hooks/set-state-in-effect -- leitura pos-hidratacao de window.location: useSearchParams quebra o output:'export' (padrao documentado em TabelaEstatica.tsx)
         setTopicoAtivo(topicoUrl as TopicoEducacao);
@@ -156,140 +168,49 @@ export default function PainelEducacaoPowerBI({
       gruposCnpq: grupos.length,
       projetosExtensao: projetos.length,
       instituicoesEnsino: instituicoes.length,
+      programasCapes: panorama.capes.total,
+      registrosExpansao: panorama.totalExpansao,
       periodicosMundiais: metricasPeriodicos.total_periodicos,
       periodicosDiamante: metricasPeriodicos.gratuitos_diamond,
       programasIntercambio: programas.length,
       diretoriasRI: departamentos.length,
       ufsComparadas: 27,
     };
-  }, [grupos, projetos, instituicoes, metricasPeriodicos, programas, departamentos]);
+  }, [grupos, projetos, instituicoes, metricasPeriodicos, programas, departamentos, panorama]);
 
   // Metadados para o gráfico executivo de grupos de pesquisa
-  const metricasGruposPanorama = useMemo(() => {
-    const contagemAreas: Record<string, number> = {};
-    for (const g of grupos) {
-      const area = g.areaConhecimento || g.area || "Não Informada";
-      contagemAreas[area] = (contagemAreas[area] || 0) + 1;
-    }
-
-    const total = grupos.length || 1;
-    const areas = Object.entries(contagemAreas)
-      .map(([nome, quantidade]) => ({
-        nome,
-        quantidade,
-        pct: Math.round((quantidade / total) * 100),
-      }))
-      .sort((a, b) => b.quantidade - a.quantidade);
-
-    return {
-      totalGrupos: grupos.length,
-      totalProjetos: projetos.length,
-      totalInstituicoes: instituicoes.length,
-      areas,
-    };
-  }, [grupos, projetos, instituicoes]);
+  const metricasGruposPanorama = useMemo(
+    () => calcularMetricasGrupos({ grupos, projetos, instituicoes }),
+    [grupos, projetos, instituicoes]
+  );
 
   // Metadados para o gráfico executivo de mobilidade
-  const metricasIntercambioPanorama = useMemo(() => {
-    const contagemRegioes: Record<string, number> = {};
-    for (const d of departamentos) {
-      const reg = d.regiao || "Outros";
-      contagemRegioes[reg] = (contagemRegioes[reg] || 0) + 1;
-    }
-
-    const regioes = Object.entries(contagemRegioes).map(([regiao, count]) => ({
-      regiao,
-      count,
-    }));
-
-    return {
-      totalProgramas: programas.length,
-      totalDepartamentos: departamentos.length,
-      totalCursos: cursos.length,
-      regioes,
-    };
-  }, [departamentos, programas, cursos]);
+  const metricasIntercambioPanorama = useMemo(
+    () => calcularMetricasIntercambio({ departamentos, programas, cursos }),
+    [departamentos, programas, cursos]
+  );
 
   // Mapa rápido de sigla -> instituição para pegar UF
-  const mapaUfInstituicao = useMemo(() => {
-    const map = new Map<string, string>();
-    for (const inst of instituicoes) {
-      map.set(inst.sigla.toUpperCase(), inst.uf);
-    }
-    return map;
-  }, [instituicoes]);
+  const mapaUfInstituicao = useMemo(() => montarMapaUf(instituicoes), [instituicoes]);
 
   // Exportação CSV unificada baseada no tópico ativo
   const exportarCsvAtivo = useCallback(() => {
-    let cabecalhos: string[] = [];
-    let linhas: (string | number)[][] = [];
-    let nomeArquivo = "educacao-controle-popular";
-
-    if (topicoAtivo === "basica") {
-      nomeArquivo = "educacao-basica-censo-ideb";
-      cabecalhos = ["Código IBGE", "Município", "População", "Escolas Públicas", "IDEB Inicial", "Meta 2025"];
-      linhas = municipiosInep.map((m) => [
-        `"${m.codigo_ibge}"`,
-        `"${m.municipio}"`,
-        m.populacao_estimada,
-        m.escolas_publicas,
-        m.ideb_anos_iniciais,
-        m.ideb_projetado_2025,
-      ]);
-    } else if (topicoAtivo === "universidades") {
-      nomeArquivo = "universidades-grupos-pesquisa-cnpq";
-      cabecalhos = ["Nome do Grupo", "Líder", "Instituição", "UF", "Grande Área", "Link CNPq"];
-      linhas = grupos.map((g) => [
-        `"${g.nome}"`,
-        `"${g.lider || ""}"`,
-        `"${g.instituicao}"`,
-        `"${mapaUfInstituicao.get(g.instituicao.toUpperCase()) || ""}"`,
-        `"${g.areaConhecimento || g.area || ""}"`,
-        `"${g.fonteUrl || ""}"`,
-      ]);
-    } else if (topicoAtivo === "periodicos") {
-      nomeArquivo = "periodicos-cientificos-abertos";
-      cabecalhos = ["Título", "País", "Instituição", "Periodicidade", "Modelo", "Sem APC (Diamante)", "ISSN"];
-      linhas = amostraEducacao.map((p) => [
-        `"${p.titulo}"`,
-        `"${p.pais}"`,
-        `"${p.instituicao}"`,
-        `"${p.periodicidade}"`,
-        `"${p.tipo_modelo}"`,
-        p.gratuito_diamond ? "Sim" : "Não",
-        `"${p.issn_eletronico || ""}"`,
-      ]);
-    } else if (topicoAtivo === "intercambio") {
-      nomeArquivo = "intercambio-programas-mobilidade";
-      cabecalhos = ["Programa", "Sigla", "Órgão Financiador", "Destino", "Benefícios", "URL Oficial"];
-      linhas = programas.map((p) => [
-        `"${p.nome}"`,
-        `"${p.sigla}"`,
-        `"${p.orgaoFinanciador}"`,
-        `"${p.regiaoDestino}"`,
-        `"${p.beneficios || ""}"`,
-        `"${p.urlOficial || ""}"`,
-      ]);
-    } else {
-      nomeArquivo = "educacao-panorama-executivo";
-      cabecalhos = ["Dimensão", "Métrica Chave", "Valor Medido", "Fonte Oficial"];
-      linhas = [
-        ["Educação Básica", "Escolas Catalogadas", 178416, "Censo Escolar / INEP"],
-        ["Educação Básica", "Matrículas Totais", "47,3 milhões", "INEP / MEC"],
-        ["Educação Básica", "IDEB Médio Anos Iniciais", 5.8, "INEP"],
-        ["Universidades", "Grupos de Pesquisa CNPq", grupos.length, "DGP / CNPq"],
-        ["Universidades", "Projetos de Extensão", projetos.length, "Universidades"],
-        ["Periódicos", "Títulos Abertos no Mundo", metricasPeriodicos.total_periodicos, "DOAJ / SciELO"],
-        ["Periódicos", "Títulos Sem Taxa APC (Diamante)", metricasPeriodicos.gratuitos_diamond, "DOAJ"],
-        ["Mobilidade", "Programas de Bolsas Internacionais", programas.length, "Editais DRI"],
-        ["Mobilidade", "Diretorias DRI Mapeadas", departamentos.length, "Relações Internacionais"],
-      ];
-    }
-
+    const { nomeArquivo, cabecalhos, linhas } = montarCsvEducacao({
+      topicoAtivo,
+      municipiosInep,
+      grupos,
+      projetos,
+      instituicoes,
+      programas,
+      departamentos,
+      amostraEducacao,
+      metricasPeriodicos,
+      mapaUfInstituicao,
+      panorama,
+    });
     const csvContent =
       "\uFEFF" +
       [cabecalhos.join(";"), ...linhas.map((l) => l.join(";"))].join("\r\n");
-
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -297,7 +218,7 @@ export default function PainelEducacaoPowerBI({
     link.download = `${nomeArquivo}-${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-  }, [topicoAtivo, municipiosInep, grupos, amostraEducacao, programas, projetos, metricasPeriodicos, departamentos, mapaUfInstituicao]);
+  }, [topicoAtivo, municipiosInep, grupos, projetos, instituicoes, amostraEducacao, programas, metricasPeriodicos, departamentos, mapaUfInstituicao, panorama]);
 
   const textoRecorte = useMemo(() => {
     const partes: string[] = [];
@@ -305,6 +226,7 @@ export default function PainelEducacaoPowerBI({
       const nomes = {
         basica: "Educação Básica & IDEB",
         universidades: "Universidades & CNPq",
+        pos: "Pós-Graduação & Pesquisa",
         periodicos: "Periódicos Abertos",
         intercambio: "Mobilidade & Calendário",
         comparados: "Direitos Comparados",
@@ -362,6 +284,12 @@ export default function PainelEducacaoPowerBI({
             }}
             metricasGrupos={metricasGruposPanorama}
             metricasIntercambio={metricasIntercambioPanorama}
+            metricasAcademicas={{
+              programasCapes: panorama.capes.total,
+              instituicoesCapes: panorama.capes.instituicoes,
+              registrosExpansao: panorama.totalExpansao,
+              paisesExpansao: panorama.cobertura.paises,
+            }}
           />
         )}
 
@@ -377,6 +305,10 @@ export default function PainelEducacaoPowerBI({
             projetos={projetos}
             verificadoEm={resumoUniversidades.verificadoEm}
           />
+        )}
+
+        {topicoAtivo === "pos" && (
+          <TopicoPosGraduacaoPesquisa panorama={panorama} />
         )}
 
         {topicoAtivo === "periodicos" && (

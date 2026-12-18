@@ -21,7 +21,7 @@ desaparecidas", que não têm CPF e passariam batidos aqui).
 
 ═══ O QUE ELE VARRE, E POR QUÊ ═══
 
-Só JSON de acervo/dataset em caminhos de DADO, por padrão:
+Só JSON de acervo/dataset em caminhos de DADO, por padrão: .json e .json.gz
 
     DIRETORIOS_DADO = [
         "apps/web/data", "apps/web/public/data",
@@ -114,6 +114,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import gzip
 import io
 import json
 import os
@@ -363,8 +364,13 @@ ARQUIVOS_ISENTOS = (
 )
 
 
+def _eh_arquivo_json(caminho: str) -> bool:
+    """JSON puro ou JSON comprimido (o acervo academico usa `.json.gz`)."""
+    return caminho.endswith(".json") or caminho.endswith(".json.gz")
+
+
 def _em_escopo(caminho: str) -> bool:
-    if not caminho.endswith(".json"):
+    if not _eh_arquivo_json(caminho):
         return False
     normalizado = caminho.replace("\\", "/")
     if any(normalizado.endswith(s) for s in ARQUIVOS_ISENTOS):
@@ -392,15 +398,20 @@ def _arquivos_em_escopo(staged: bool) -> list[str]:
     arquivos = []
     for pasta in DIRETORIOS_DADO:
         arquivos += glob.glob(os.path.join(pasta, "**", "*.json"), recursive=True)
+        arquivos += glob.glob(os.path.join(pasta, "**", "*.json.gz"), recursive=True)
     return sorted({a for a in arquivos if _em_escopo(a)})
 
 
 def _escanear_arquivo(caminho: str,
                       alta_confianca: bool = False) -> list[tuple[str, str]]:
     try:
-        with open(caminho, encoding="utf-8") as f:
-            dados = json.load(f)
-    except (OSError, json.JSONDecodeError) as e:
+        if caminho.endswith(".gz"):
+            with gzip.open(caminho, "rt", encoding="utf-8") as f:
+                dados = json.load(f)
+        else:
+            with open(caminho, encoding="utf-8") as f:
+                dados = json.load(f)
+    except (OSError, json.JSONDecodeError, EOFError) as e:
         print(f"⚠️  não consegui ler {caminho}: {e}", file=sys.stderr)
         return []
     return _varrer_valor(dados, "$", alta_confianca)
@@ -481,7 +492,7 @@ def self_test() -> int:
     verifica("scanner respeita SINTETICOS",
              _procurar_em_texto("12345678909 e 123.456.789-09", "$") == [])
 
-    # 4. Dado que NÃO é CPF não dispara — sintético, IBGE e CNPJ.
+    # 4. Dado que NAO e CPF nao dispara - sintetico, IBGE e CNPJ.
     tmp = tempfile.mkdtemp(prefix="dado-pessoal-")
     caminho = os.path.join(tmp, "aceita.json")
     with open(caminho, "w", encoding="utf-8") as f:
@@ -525,6 +536,7 @@ def main() -> int:
     for extra in opts.extra:
         if os.path.isdir(extra):
             arquivos += glob.glob(os.path.join(extra, "**", "*.json"), recursive=True)
+            arquivos += glob.glob(os.path.join(extra, "**", "*.json.gz"), recursive=True)
         elif os.path.isfile(extra):
             arquivos.append(extra)
     arquivos = sorted(set(arquivos))

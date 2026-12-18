@@ -23,6 +23,7 @@ import {
   resumirUniversidades
 } from "@/lib/universidades";
 import { metadataEditavel } from "@/lib/edicoes";
+import { PANORAMA_ACADEMICO } from "@/lib/educacao/panorama-academico";
 
 /**
  * /educacao — Hub Unificado de Educação Básica, Superior, Pesquisa e Mobilidade (PowerBI Cívico)
@@ -31,9 +32,11 @@ import { metadataEditavel } from "@/lib/edicoes";
  *   Centralizar, auditar e correlacionar todo o ecossistema educacional do país:
  *   1. Educação Básica & IDEB: 178.416 escolas, 47,3 mi de matrículas, série 2015-2023 e cruzamentos municipais.
  *   2. Universidades & Extensão: 1.414 grupos CNPq, 170 projetos de extensão e 39 instituições de ensino superior.
- *   3. Periódicos Científicos: 23.577 títulos do DOAJ e SciELO, 14.729 Diamante (100% sem APC).
- *   4. Mobilidade Internacional: 10 programas de intercâmbio, 31 diretorias de R.I. e calendário 12 meses.
- *   5. Direitos Comparados: matriz federativa de 27 UFs e marcos legais (CF/88, LDB, Fundeb, PNE).
+ *   3. Pós-Graduação & Pesquisa: 4.683 programas CAPES/Sucupira e 228.192 registros de pesquisa,
+ *      extensão, grupos de estudo e ligas acadêmicas no Brasil e em 24 países da América Latina.
+ *   4. Periódicos Científicos: 23.577 títulos do DOAJ e SciELO, 14.729 Diamante (100% sem APC).
+ *   5. Mobilidade Internacional: 10 programas de intercâmbio, 31 diretorias de R.I. e calendário 12 meses.
+ *   6. Direitos Comparados: matriz federativa de 27 UFs e marcos legais (CF/88, LDB, Fundeb, PNE).
  *
  * As Oito Qualidades da Informação atendidas (QUALIDADES-DA-INFORMACAO.md):
  *   1. Linkável e Verificado à Fonte Oficial Direta (INEP, MEC, CNPq, DOAJ, Planalto e DRIs).
@@ -49,7 +52,7 @@ import { metadataEditavel } from "@/lib/edicoes";
 export const metadata: Metadata = metadataEditavel("/educacao", {
   title: "Educação, Pesquisa e Mobilidade Acadêmica (PowerBI Cívico) — Controle Popular",
   description:
-    "Hub unificado de educação básica (Censo Escolar e IDEB), 1.414 grupos de pesquisa CNPq, 23.577 periódicos científicos abertos, editais de intercâmbio e direitos comparados.",
+    "Hub unificado de educação básica (Censo Escolar e IDEB), pós-graduação CAPES (4.683 programas), 228 mil registros de pesquisa, extensão, grupos e ligas no Brasil e América Latina, periódicos abertos, intercâmbio e direitos comparados.",
 });
 
 export default function PaginaEducacao() {
@@ -112,6 +115,8 @@ export default function PaginaEducacao() {
         <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed max-w-4xl">
           Central canônica que unifica os indicadores da <strong>Educação Básica</strong> (178.416 escolas e série histórica do IDEB),
           o diretório de <strong>Universidades & CNPq</strong> (1.414 grupos de pesquisa e 170 projetos de extensão),
+          a <strong>Pós-Graduação & Pesquisa</strong> ({PANORAMA_ACADEMICO.capes.total.toLocaleString("pt-BR")} programas CAPES/Sucupira e {" "}
+          {PANORAMA_ACADEMICO.totalExpansao.toLocaleString("pt-BR")} registros de pesquisa, extensão, grupos e ligas no Brasil e América Latina),
           a sistematização mundial de <strong>Periódicos Científicos Abertos</strong> (23.577 títulos, 62,5% Diamante sem taxas),
           o catálogo de <strong>Mobilidade e Intercâmbio</strong> (10 programas de bolsas e 31 diretorias de R.I.) e a matriz de <strong>Direitos Comparados</strong>.
         </p>
@@ -133,6 +138,7 @@ export default function PaginaEducacao() {
         cursos={cursos}
         eventosCalendario={eventosCalendario}
         resumoIntercambio={resumoIntercambio}
+        panorama={PANORAMA_ACADEMICO}
       />
 
       {/* Rodapé institucional e soberania do dado */}
@@ -156,6 +162,12 @@ export default function PaginaEducacao() {
               className="px-3.5 py-2 rounded-xl bg-surface border border-border text-xs font-semibold text-foreground hover:bg-surface-hover hover:border-primary/40 transition-colors shadow-2xs"
             >
               Índice de Universidades →
+            </Link>
+            <Link
+              href="/educacao?topico=pos"
+              className="px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors shadow-2xs"
+            >
+              Pós-Graduação & Pesquisa →
             </Link>
             <Link
               href="/periodicos"

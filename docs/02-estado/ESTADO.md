@@ -2,7 +2,7 @@
 
 > **Tipo:** ESTADO
 > **Domínio:** global
-> **Última medição:** 2026-12-17
+> **Última medição:** 2026-12-18
 > **Leitura estimada:** media (5-15 min)
 > **Relacionados:** [RADAR-HOTSPOTS.md](RADAR-HOTSPOTS.md), [RELATORIOS-AGENTES.md](RELATORIOS-AGENTES.md), [PRODUTO.md](../01-produto/PRODUTO.md), [OPERACAO.md](../05-operacao/OPERACAO.md), [AGENTS.md](/AGENTS.md), [ARQUITETURA.md](../04-arquitetura/ARQUITETURA.md), [HANDOFF-22-09-COLETA-GUARA.md](/docs/historico/entregas/HANDOFF-22-09-COLETA-GUARA.md)
 > **Palavras-chave:** estado, fila, bloqueios, divida, decisões, guara, azure, neon, heroku, codescene, tunnel, deploy, tts, shield, postgres, etl, coleta, dominio
@@ -330,6 +330,33 @@ O resto dos planos foi arquivado em [`historico/planos/`](../historico/planos/).
   para "Porto Coris"; falta a tabela de apelidos para religar os polígonos.
 
 ## Entregas recentes
+
+**18/12/2026 — Pós-Graduação & Pesquisa: CAPES e expansão acadêmica Brasil/América Latina no hub `/educacao`:**
+
+- **Acervo revisado e integrado:** 4.683 programas de pós-graduação
+  CAPES/Sucupira (2026) e 228.192 registros de pesquisa (197.647), extensão
+  (20.426), grupos de estudo e pesquisa (8.282) e ligas acadêmicas (1.837),
+  em 24 países e 59 fontes. Arquivos compactados em
+  `apps/web/data/academico/*.json.gz` (~10 MB no total) por
+  `scripts/importar-academico-antigravity.py`.
+- **Revisão do dado:** 0 CPFs reais na varredura mod-11 (códigos CAPES com
+  sufixo `P` excluídos pela fronteira); 331 status desalinhados de Extensão
+  viraram `Não informado na fonte`; 40 códigos externos repetidos em 84 linhas
+  de categorias diferentes (não são duplicatas); 38 títulos+instituição
+  repetidos em 76 linhas mantidos. Nenhuma linha apagada.
+- **Portal:** tópico **Pós-Graduação & Pesquisa** no hub `/educacao`
+  (`?topico=pos`) com cartões medidos, gráficos SVG, busca paginada no
+  servidor via `/api/academico` e CSV do filtro com BOM UTF-8; ponte em
+  `/universidades`; entrada no índice de busca e dicas do menu; textos do hub
+  atualizados. Rota dinâmica `route.din.ts` lê os `.json.gz` do disco (fora do
+  bundle do cliente, AGENTS §5.1) e o standalone copia `data/academico/**`.
+- **Testes:** `lib/educacao/academico.test.ts` (13 testes; CAPES + ligas +
+  CSV/BOM + filtros/ordenação). Documento:
+  [FONTES-ACADEMICO-BR-LATAM.md](../06-fontes/FONTES-ACADEMICO-BR-LATAM.md).
+- **Pendência registrada no pipeline Antigravity:** conectores usam UA de
+  navegador e não leem `robots.txt`/termos — alinhar à COLETA-ETICA antes de
+  nova coleta. O scanner de dado pessoal foi estendido para `.json.gz` e
+  varreu os 5 arquivos novos (614 arquivos no total; nenhum CPF real).
 
 **18/12/2026 — Tema Manguebeat (nono tema) no portal, no globo e no design system:**
 

@@ -411,6 +411,10 @@ const nextConfig: NextConfig = {
             // do Azure. O `newrelic` ja e externo por padrao no Next, entao
             // basta o COPY aqui.
             "../../node_modules/newrelic/**/*",
+            // Acervo academico (CAPES + Brasil/America Latina): a rota
+            // `/api/academico` le os `.json.gz` do disco em runtime, entao o
+            // trace precisa copiar a pasta inteira para o standalone.
+            "data/academico/**/*",
             // Inteiro teor do TJES (2.492 .txt.gz): a rota
             // `/api/inteiro-teor` le do disco em runtime, então o trace tem
             // que copiar a pasta para o standalone.

@@ -28,7 +28,8 @@ import {
   LayoutGrid,
   Globe2,
   BadgeCheck,
-  Filter
+  Filter,
+  FlaskConical,
 } from "lucide-react";
 import type { TopicoEducacao } from "./KpisExecutivos";
 
@@ -65,6 +66,20 @@ interface SlicersBarProps {
   totalFiltradoTexto?: string;
 }
 
+const TOPICOS_BARRA: Array<{
+  id: TopicoEducacao;
+  label: string;
+  icone: typeof LayoutGrid;
+}> = [
+  { id: "todos", label: "Panorama Geral", icone: LayoutGrid },
+  { id: "basica", label: "Educação Básica & IDEB", icone: School },
+  { id: "universidades", label: "Universidades & CNPq", icone: GraduationCap },
+  { id: "pos", label: "Pós-Graduação & Pesquisa", icone: FlaskConical },
+  { id: "periodicos", label: "Periódicos Abertos", icone: BookOpen },
+  { id: "intercambio", label: "Mobilidade & Calendário", icone: Plane },
+  { id: "comparados", label: "Direitos Comparados", icone: Scale },
+];
+
 export default function SlicersBar({
   topicoAtivo,
   onSelecionarTopico,
@@ -83,15 +98,6 @@ export default function SlicersBar({
     nivelEnsino !== "todos" ||
     territorio !== "todos" ||
     gratuidade !== "todos";
-
-  const topicos = [
-    { id: "todos" as TopicoEducacao, label: "Panorama Geral", icone: LayoutGrid },
-    { id: "basica" as TopicoEducacao, label: "Educação Básica & IDEB", icone: School },
-    { id: "universidades" as TopicoEducacao, label: "Universidades & CNPq", icone: GraduationCap },
-    { id: "periodicos" as TopicoEducacao, label: "Periódicos Abertos", icone: BookOpen },
-    { id: "intercambio" as TopicoEducacao, label: "Mobilidade & Calendário", icone: Plane },
-    { id: "comparados" as TopicoEducacao, label: "Direitos Comparados", icone: Scale },
-  ];
 
   return (
     <section
@@ -134,7 +140,7 @@ export default function SlicersBar({
 
         {/* Abas com scroll horizontal em telas pequenas */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-0.5 no-scrollbar">
-          {topicos.map((t) => {
+          {TOPICOS_BARRA.map((t) => {
             const Icone = t.icone;
             const ativo = topicoAtivo === t.id;
 

@@ -13,6 +13,7 @@ import {
 import PainelUniversidades from "./PainelUniversidades";
 import ContatosInstituicoes from "./ContatosInstituicoes";
 import { metadataEditavel } from "@/lib/edicoes";
+import { PANORAMA_ACADEMICO } from "@/lib/educacao/panorama-academico";
 
 /**
  * `/universidades` — índice de pesquisa e extensão universitária.
@@ -107,6 +108,9 @@ export default function PaginaUniversidades() {
         </Link>
       </div>
 
+      {/* Catálogo ampliado: pós-graduação CAPES + expansão Brasil/América Latina */}
+      <PonteCatalogoAcademico />
+
       <nav
         aria-label="Atalhos do índice"
         className="mb-6 flex flex-wrap gap-2 text-sm"
@@ -164,5 +168,34 @@ export default function PaginaUniversidades() {
 
       <FooterGlobal />
     </main>
+  );
+}
+
+/**
+ * Ponte para o catálogo acadêmico ampliado no hub `/educacao` (CAPES 4.683
+ * programas + 228.192 registros de pesquisa, extensão, grupos e ligas).
+ * Extraída para não aumentar a função da página acima do limite de saúde.
+ */
+function PonteCatalogoAcademico() {
+  return (
+    <div className="mb-6 rounded-2xl border border-teal-500/30 bg-teal-500/5 p-4 flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
+        <p className="font-bold text-text">
+          🎓 Catálogo acadêmico ampliado: pós-graduação, pesquisa, extensão, grupos e ligas
+        </p>
+        <p className="mt-1 text-text-soft">
+          {fmt(PANORAMA_ACADEMICO.capes.total)} programas de pós-graduação da CAPES/Sucupira e{" "}
+          {fmt(PANORAMA_ACADEMICO.totalExpansao)} registros de pesquisa, extensão, grupos de
+          estudo e ligas acadêmicas no Brasil e em {PANORAMA_ACADEMICO.cobertura.paises} países,
+          com busca paginada e CSV.
+        </p>
+      </div>
+      <Link
+        href="/educacao?topico=pos"
+        className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+      >
+        Abrir catálogo acadêmico →
+      </Link>
+    </div>
   );
 }

@@ -156,6 +156,24 @@ export const PAGINAS_PORTAL: PaginaPortalIndexada[] = [
     ],
   },
   {
+    id: "pos-graduacao-pesquisa",
+    titulo: "Pós-Graduação, Pesquisa e Extensão (CAPES + América Latina)",
+    descricao:
+      "4.683 programas de pós-graduação da CAPES/Sucupira e 228.192 registros de pesquisa, extensão, grupos de estudo e ligas acadêmicas no Brasil e em 24 países, com busca e CSV.",
+    href: "/educacao?topico=pos",
+    frente: "geral",
+    rotulo: "Pós-Graduação · CAPES",
+    badgeCor: "#0d9488",
+    palavrasChave: [
+      "pos-graduacao", "pos graduacao", "capes", "sucupira", "mestrado", "doutorado",
+      "mestrado profissional", "doutorado profissional", "programa de pos-graduacao",
+      "ppg", "coordenador", "conceito capes", "pesquisa", "extensao", "extensao universitaria",
+      "grupo de estudo", "grupo de pesquisa", "liga academica", "ligas academicas",
+      "america latina", "latam", "clacso", "minciencias", "anid", "concytec", "conicet",
+      "universidades", "instituicoes de ensino superior", "ies", "area do conhecimento",
+    ],
+  },
+  {
     id: "direitos-trabalho",
     titulo: "Trabalho & Emprego (CAGED)",
     descricao: "Evolução do emprego formal, admissões e demissões no mercado de trabalho municipal e estadual.",

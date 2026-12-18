@@ -74,6 +74,7 @@ automáticamente pelos agentes de código.
 | Energia: contratos, outorgas, leilões e impostos | ENERGIA-CONTRATOS | [`06-fontes/ENERGIA-CONTRATOS.md`](06-fontes/ENERGIA-CONTRATOS.md) |
 | Transparência pública: índice PNTP por ente | PNTP-ATRICON | [`06-fontes/PNTP-ATRICON.md`](06-fontes/PNTP-ATRICON.md) |
 | Protocolos de LAI | LAI-PROTOCOLOS | [`06-fontes/LAI-PROTOCOLOS.json`](06-fontes/LAI-PROTOCOLOS.json) |
+| Pós-graduação CAPES e expansão acadêmica Brasil/América Latina | FONTES-ACADEMICO-BR-LATAM | [`06-fontes/FONTES-ACADEMICO-BR-LATAM.md`](06-fontes/FONTES-ACADEMICO-BR-LATAM.md) |
 | Edição de conteúdo sem código | EDICAO | [`07-edicao/EDICAO.md`](07-edicao/EDICAO.md) |
 | Créditos de mídia | CREDITOS-MIDIA | [`07-edicao/CREDITOS-MIDIA.md`](07-edicao/CREDITOS-MIDIA.md) |
 | Laboratório de dados | LABORATORIO | [`dominios/LABORATORIO.md`](dominios/LABORATORIO.md) |

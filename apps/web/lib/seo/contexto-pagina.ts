@@ -999,6 +999,32 @@ export const CONTEXTOS: ContextoPagina[] = [
       },
     ],
   },
+  {
+    padrao: "^/educacao",
+    sugestoes: [
+      {
+        pergunta: "Onde encontro grupos de pesquisa e projetos de extensão das universidades?",
+        resposta:
+          "O índice de universidades reúne grupos CNPq e projetos de extensão com líder, área, contato e link oficial.",
+        link: "/universidades",
+        linkTexto: "Índice de universidades",
+      },
+      {
+        pergunta: "Há concursos abertos para professor e pesquisador?",
+        resposta:
+          "O radar de concursos lista certames docentes de universidades federais, estaduais e institutos de pesquisa.",
+        link: "/concursos",
+        linkTexto: "Concursos públicos",
+      },
+      {
+        pergunta: "Como comparar indicadores de educação entre os estados?",
+        resposta:
+          "O painel de indicadores compara educação básica, saúde e desenvolvimento humano nos 27 estados.",
+        link: "/indicadores",
+        linkTexto: "Indicadores do Brasil",
+      },
+    ],
+  },
 ];
 
 /**

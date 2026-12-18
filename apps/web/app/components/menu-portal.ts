@@ -52,7 +52,7 @@ export const SECOES_MENU: SecaoMenu[] = [
     links: [
       { label: 'Visão Geral do Eixo', href: '/direitos-em-movimento', icone: HeartHandshake, dica: 'Porta do Eixo 1: saúde, educação, trabalho, conselhos, LAI, denúncia e assistência jurídica.' },
       { label: 'Indicadores do Brasil', href: '/indicadores', icone: BarChart3, destaque: true, dica: 'Dashboard cívico dos 27 estados e municípios: saúde SUS, educação básica, IDH e comparador global.' },
-      { label: 'Escolas e universidades', href: '/educacao', icone: GraduationCap, destaque: true, dica: 'Hub unificado com 2.600+ IES, cursos, periódicos, intercâmbio e 1.414 grupos CNPq.' },
+      { label: 'Escolas e universidades', href: '/educacao', icone: GraduationCap, destaque: true, dica: 'Hub unificado: educação básica, 4.683 programas CAPES, 228 mil registros de pesquisa e extensão, periódicos e intercâmbio.' },
       { label: 'Linha do Tempo das Lutas', href: '/memoria', icone: BookOpen, destaque: true, dica: 'Seis décadas de lutas populares no campo e na cidade, com marcos, datas e fontes.' },
       { label: 'Que Lei Protege Isso', href: '/ambiental/legislacao', icone: ShieldCheck, destaque: true, dica: 'Biblioteca de leis ambientais e de direitos: o que cada norma garante e como acioná-la.' },
       { label: 'Direitos Globais', href: '/direitos-globais', icone: Globe, destaque: true, dica: 'Compare direitos entre países: América Latina, África, Ásia, Europa, América do Norte e Oceania.' },
@@ -151,7 +151,7 @@ export const SECOES_MENU: SecaoMenu[] = [
       { label: 'Página do Eixo Central', href: '/central', icone: Compass, dica: 'Porta do Eixo 4: ferramentas, assistente, busca, acervo e laboratório do portal.' },
       { label: 'Radar Diário de Editais', href: '/editais', icone: ShoppingBag, destaque: true, dica: 'Editais e chamamentos do Diário Oficial de MG, atualizados com radar diário.' },
       { label: 'Biblioteca Geral & Pesquisa', href: '/biblioteca', icone: BookOpen, destaque: true, dica: 'Acervo com milhares de documentos, relatórios periciais, estudos e decisões.' },
-      { label: 'Educação, Pesquisa e Universidades', href: '/educacao', icone: GraduationCap, destaque: true, dica: 'Hub unificado de educação: 2.600+ IES, 40.000+ cursos, periódicos abertos e grupos CNPq.' },
+      { label: 'Educação, Pesquisa e Universidades', href: '/educacao', icone: GraduationCap, destaque: true, dica: 'Hub unificado de educação: pós-graduação CAPES, 228 mil registros de pesquisa e extensão, periódicos abertos e grupos CNPq.' },
       { label: 'Mapa de Conexões do Site', href: '/laboratorio/arvore', icone: Layers, destaque: true, dica: 'Grafo 3D que liga os eixos, temas e páginas do portal numa teia navegável.' },
       { label: 'Assistente Cívico Seu Nonô', href: '/assistente', icone: Sparkles, destaque: true, dica: 'Seu Nonô responde sobre os dados do portal e indica onde conferir na fonte.' },
       { label: 'Índice Geral do Portal', href: '/indice', icone: List, dica: 'Índice completo do portal, com busca por tema, situação e eixo.' },
