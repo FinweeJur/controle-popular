@@ -25,6 +25,7 @@ import {
   DESCRICAO_ORGANIZACAO,
   NOME_ORGANIZACAO,
   ORDEM_ORGANIZACOES,
+  chaveDataAlbum,
   misturarLevemente,
   ordenarAlbuns,
   ordenarFotos,
@@ -42,6 +43,7 @@ import type {
 } from "@/lib/fotos-da-luta/tipos";
 import { criarZip } from "@/lib/fotos-da-luta/zip";
 import CartaoPublicacao from "./CartaoPublicacao";
+import LinhaDoTempoAlbuns, { type ItemLinhaTempo } from "./LinhaDoTempoAlbuns";
 import styles from "./FotosDaLuta.module.css";
 
 type ModoFotos = "bloco" | "lista";
@@ -439,6 +441,69 @@ export default function FotosDaLutaClient({
     [galeriasFiltradas],
   );
 
+  const itensLinhaTempo = useMemo<ItemLinhaTempo[]>(() => {
+    const termo = busca.trim().toLowerCase();
+    const lista: ItemLinhaTempo[] = [];
+    albuns.forEach((a) => {
+      if (orgFiltro !== "todas" && a.org !== orgFiltro) return;
+      const texto = `${a.titulo} ${a.credito} ${a.capaCredito} ${a.org} ${NOME_ORGANIZACAO[a.org]} ${a.data} ${a.local} ${a.tags.join(" ")}`.toLowerCase();
+      if (termo && !texto.includes(termo)) return;
+      lista.push({
+        id: `album-${a.id}`,
+        org: a.org,
+        titulo: a.titulo,
+        data: a.data,
+        dataIso: a.dataIso,
+        local: a.local,
+        capa: urlImagem(a.capa),
+        capaCredito: a.capaCredito || a.credito,
+        credito: a.credito,
+        total: a.total,
+        link: a.link,
+        temPreview: !semPreview.has(a.id),
+        albumId: a.id,
+        origem: "album",
+      });
+    });
+    galeriasAtis
+      .filter((g) => g.tipo === "album")
+      .forEach((g) => {
+        if (orgFiltro !== "todas" && g.org !== orgFiltro) return;
+        const texto = `${g.titulo} ${g.credito} ${g.org} ${NOME_ORGANIZACAO[g.org]} ${g.data} ${g.local} ${g.tags.join(" ")}`.toLowerCase();
+        if (termo && !texto.includes(termo)) return;
+        lista.push({
+          id: `ati-${g.id}`,
+          org: g.org,
+          titulo: g.titulo,
+          data: g.data,
+          dataIso: g.dataIso,
+          local: g.local,
+          capa: g.capa,
+          capaCredito: g.credito,
+          credito: g.credito,
+          total: g.total,
+          link: g.link,
+          pagina: g.pagina,
+          temPreview: false,
+          origem: "ati",
+        });
+      });
+    lista.sort(
+      (a, b) =>
+        chaveDataAlbum(a.dataIso, a.data).localeCompare(chaveDataAlbum(b.dataIso, b.data)) ||
+        a.id.localeCompare(b.id),
+    );
+    return lista;
+  }, [albuns, galeriasAtis, semPreview, orgFiltro, busca]);
+
+  const verFotosDoAlbum = useCallback(
+    (albumId: string) => {
+      const a = albuns.find((x) => x.id === albumId);
+      if (a) selecionarAlbum(a);
+    },
+    [albuns, selecionarAlbum],
+  );
+
   const resumoFiltro = useMemo(() => {
     if (albumFiltro !== "todos") {
       const a = albuns.find((x) => x.id === albumFiltro);
@@ -754,6 +819,8 @@ export default function FotosDaLutaClient({
           })}
         </div>
       </section>
+
+      <LinhaDoTempoAlbuns itens={itensLinhaTempo} onVerFotos={verFotosDoAlbum} />
 
       {/* ÁLBUNS */}
       <section id="albuns" aria-labelledby="titulo-albuns" className="space-y-5 scroll-mt-24">

@@ -51,6 +51,45 @@ function compararTexto(a: string, b: string): number {
   return a.localeCompare(b, "pt-BR", { sensitivity: "base" });
 }
 
+const MESES_PT: Record<string, string> = {
+  jan: "01",
+  fev: "02",
+  mar: "03",
+  abr: "04",
+  mai: "05",
+  jun: "06",
+  jul: "07",
+  ago: "08",
+  set: "09",
+  out: "10",
+  nov: "11",
+  dez: "12",
+};
+
+/**
+ * Converte a data do álbum em chave ordenável YYYY-MM-DD.
+ * Aceita ISO (dataIso), dd/mm/aaaa (inclusive faixas "29–30/10/2025")
+ * e mês abreviado/ano ("out/2012", "set/2025"). Sem data vai para o fim.
+ */
+export function chaveDataAlbum(dataIso?: string, data?: string): string {
+  if (dataIso && /^\d{4}-\d{2}-\d{2}/.test(dataIso)) return dataIso.slice(0, 10);
+  const texto = (data || "").trim();
+  const completo = texto.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (completo) {
+    const [, d, m, y] = completo;
+    return `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+  }
+  const mesAno = texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .match(/([a-z]{3})[a-z]*\s*\/\s*(\d{4})/);
+  if (mesAno && MESES_PT[mesAno[1]]) return `${mesAno[2]}-${MESES_PT[mesAno[1]]}-01`;
+  const soAno = texto.match(/\b(19|20)\d{2}\b/);
+  if (soAno) return `${soAno[0]}-01-01`;
+  return "9999-99-99";
+}
+
 /**
  * Ordena albuns por prioridade de organizacao (MAB, Aedas, Adai, Guaicuy,
  * Nacab) e, dentro de cada organizacao, do mais recente para o mais antigo.

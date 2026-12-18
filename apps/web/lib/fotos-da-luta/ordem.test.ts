@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ORDEM_ORGANIZACOES,
+  chaveDataAlbum,
   misturarLevemente,
   ordenarAlbuns,
   ordenarFotos,
@@ -34,6 +35,7 @@ function album(org: AlbumFotos["org"], id: string, dataIso: string, titulo = id)
     data: dataIso,
     dataIso,
     credito: "Credito de teste",
+    capaCredito: "Credito de teste",
     total: 1,
     conta: "conta",
     local: "Belo Horizonte",
@@ -120,6 +122,7 @@ describe("catalogo de fotos da luta", () => {
     for (const a of catalogo.albuns) {
       expect(a.titulo.trim().length).toBeGreaterThan(2);
       expect(a.credito.trim().length).toBeGreaterThan(1);
+      expect(a.capaCredito.trim().length).toBeGreaterThan(1);
       expect(a.link).toMatch(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\/albums\/\d+$/);
       expect(a.capaOriginal).toMatch(/^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+\/in\/album-\d+$/);
       expect(a.capa.length).toBeGreaterThan(0);
@@ -202,6 +205,40 @@ describe("créditos por foto dos álbuns MAB", () => {
     expect(alb("72177720332696826")).toContain("Patrícia Sousa / MAB");
     expect(alb("72177720332694597")).toContain("Patrícia Sousa / MAB");
     expect(alb("72177720331563279")).toContain("Patrícia Sousa / Aedas");
+  });
+});
+
+describe("linha do tempo dos álbuns", () => {
+  it("converte datas ISO, dd/mm/aaaa, faixas e mês/ano em chave ordenável", () => {
+    expect(chaveDataAlbum("2026-01-23", "23/01/2026")).toBe("2026-01-23");
+    expect(chaveDataAlbum("", "25/01/2025")).toBe("2025-01-25");
+    expect(chaveDataAlbum("", "29–30/10/2025")).toBe("2025-10-30");
+    expect(chaveDataAlbum("", "out/2012")).toBe("2012-10-01");
+    expect(chaveDataAlbum("", "set/2025")).toBe("2025-09-01");
+    expect(chaveDataAlbum("", "")).toBe("9999-99-99");
+  });
+
+  it("tem capa e crédito de capa em todos os álbuns, inclusive os 4 das ATIs", () => {
+    for (const a of catalogo.albuns) {
+      expect(a.capa.length).toBeGreaterThan(3);
+      expect(a.capaCredito.trim().length).toBeGreaterThan(1);
+    }
+    const atis = galerias.galerias.filter((g) => g.tipo === "album");
+    expect(atis).toHaveLength(4);
+    for (const g of atis) {
+      expect(g.capa).toMatch(/^https:\/\//);
+      expect(g.credito.trim().length).toBeGreaterThan(2);
+      expect(g.local.trim().length).toBeGreaterThan(1);
+    }
+    // linha do tempo completa: 51 álbuns + 4 álbuns das ATIs = 55 entradas
+    const total = catalogo.albuns.length + atis.length;
+    expect(total).toBe(55);
+    const ordenados = [
+      ...catalogo.albuns.map((a) => chaveDataAlbum(a.dataIso, a.data)),
+      ...atis.map((g) => chaveDataAlbum(g.dataIso, g.data)),
+    ].sort();
+    expect(ordenados[0]).toMatch(/^2012-/);
+    expect(ordenados[ordenados.length - 1]).toMatch(/^2026-/);
   });
 });
 

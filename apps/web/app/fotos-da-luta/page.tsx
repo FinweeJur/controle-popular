@@ -31,7 +31,7 @@ const albunsSemPreview = dados.albuns.filter((a) => !idsComPreview.has(a.id)).ma
 export const metadata: Metadata = {
   title: "Fotos da Luta dos Atingidos por Barragens",
   description:
-    "Acervo de fotos de manifestações, atos, marchas, jornadas e romarias dos atingidos por barragens em Minas Gerais: 51 álbuns de MAB, Aedas, Adai, Instituto Guaicuy e Nacab, mais álbuns das ATIs e publicações com fotos em seção separada, com crédito e link original em cada item.",
+    "Acervo de fotos de manifestações, atos, marchas, jornadas e romarias dos atingidos por barragens em Minas Gerais: 51 álbuns de MAB, Aedas, Adai, Instituto Guaicuy e Nacab, mais álbuns das ATIs, publicações com fotos em seção separada e linha do tempo com uma foto de cada álbum, com crédito e link original.",
   alternates: { canonical: "/fotos-da-luta" },
   keywords: [
     "fotos da luta",
@@ -95,7 +95,8 @@ export default function FotosDaLutaPage() {
               bloco, de lista ou de lista compacta com metadados (fotógrafx, data, local e tags),
               com busca, filtros e carrossel. Em seções próprias ficam os 4 álbuns de fotos da
               Biblioteca FOTOS da Aedas e, separadas deles, as publicações (matérias e notas com
-              fotos e crédito) dos sites oficiais das ATIs.
+              fotos e crédito) dos sites oficiais das ATIs. A linha do tempo mostra uma foto de
+              cada álbum, em ordem cronológica, com data, local e botão para o álbum original.
             </p>
             <p>
               As pré-visualizações são carregadas diretamente do Flickr. Ao clicar em uma foto, o

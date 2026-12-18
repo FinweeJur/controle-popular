@@ -28,6 +28,8 @@ export interface AlbumFotos {
   data: string;
   dataIso: string;
   credito: string;
+  /** crédito específico da foto de capa (usado na linha do tempo) */
+  capaCredito: string;
   total: number;
   conta: string;
   /** local(is) do ato/evento, ex.: "Belo Horizonte · Brumadinho" */
