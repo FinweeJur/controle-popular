@@ -39,7 +39,7 @@
 
 ## Como rodar
 ```powershell
-$py='C:\Users\teste\AppData\Local\Programs\Python\Python312\python.exe'   # NUNCA o `python` do shell (venv do Hermes)
+$py="$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"   # NUNCA o `python` do shell (venv do Hermes)
 & $py -I -m pytest scripts/processos/tests -q -p no:cacheprovider
 & $py scripts/processos/coletar_processos.py --caso brumadinho --simular            # ~9 min (HEAD de ~260 PDFs a 2 s)
 & $py scripts/processos/coletar_processos.py --caso brumadinho --simular --sem-tamanho   # rápido, só parser

@@ -7,7 +7,7 @@ Rode, a partir da raiz do repo, com o Python do sistema (nunca o `python` do
 venv do hermes-agent):
 
 ```
-C:\Users\teste\AppData\Local\Programs\Python\Python312\python.exe -u scripts/processos/coletar_processos.py --todos --simular
+& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -u scripts/processos/coletar_processos.py --todos --simular
 ```
 
 Depois mostre `git diff --stat -- apps/web/data/processos` e resuma em
