@@ -223,5 +223,14 @@ def test_registro_valido_e_lista_curada_do_rio_doce_fecha_dv():
     assert ids == ["brumadinho", "rio-doce"]
     rio = registro["casos"][1]
     processos, avisos = lista_curada.coletar(rio["fontes"][0], log=lambda *_: None)
-    assert avisos == [] and len(processos) == 8
+    assert avisos == [] and len(processos) == 12
     assert all(p.status == "catalogado" for p in processos)
+
+
+def test_orgao_judicial_e_acordo_nao_sao_pessoa():
+    from catalogo import nomeia_pessoa_fisica
+    assert not nomeia_pessoa_fisica("Cumprimento de sentença — 12ª Vara Federal de BH")
+    assert not nomeia_pessoa_fisica("Execução do TTAC — 4ª Vara Federal de BH")
+    assert not nomeia_pessoa_fisica("Cumprimento de sentença — eixo 2")
+    assert nomeia_pessoa_fisica("EXECUÇÃO FULANA DE TAL DA SILVA")
+    assert nomeia_pessoa_fisica("Cumprimento de sentença Fulana de Tal")

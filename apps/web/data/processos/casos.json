@@ -33,8 +33,8 @@
       "fontes": [
         {
           "tipo": "lista_curada",
-          "nome": "Números confirmados no DataJud em 12/10/2026 (docs/06-fontes/FONTES-RIO-DOCE.md)",
-          "medido_em": "2026-10-12",
+          "nome": "Números confirmados no DataJud (docs/06-fontes/FONTES-RIO-DOCE.md; levantamento de 17/12/2026)",
+          "medido_em": "2026-12-17",
           "licenca_nota": "Metadado público (número, classe, órgão). Movimentação consultada ao vivo, nunca gravada (Termo de Uso DataJud 3.8/3.9).",
           "processos": [
             {
@@ -92,6 +92,34 @@
               "grupo": "outros",
               "tribunal": "TRF1",
               "citacao": "FONTES-RIO-DOCE.md, DataJud trf1, 12/10/2026"
+            },
+            {
+              "numero": "1013613-24.2018.4.01.3800",
+              "rotulo": "Procedimento Comum / Apelação (dano ambiental) — 12ª Vara Federal de BH",
+              "grupo": "outros",
+              "tribunal": "TRF1",
+              "citacao": "MPF, caso Samarco, 2ª instância cível (texto); DataJud trf1 G1+G2, 17/12/2026 — última movimentação no índice trf1 em 2022, compatível com a migração das varas federais de MG ao TRF6; não conferido no índice trf6"
+            },
+            {
+              "numero": "1000260-43.2020.4.01.3800",
+              "rotulo": "Cumprimento de sentença — 12ª Vara Federal de BH",
+              "grupo": "cumprimento",
+              "tribunal": "TRF1",
+              "citacao": "MPF, caso Samarco (nome de PDF, eixo 2); DataJud trf1, 17/12/2026 — última movimentação no índice trf1 em 2022, compatível com a migração das varas federais de MG ao TRF6; não conferido no índice trf6"
+            },
+            {
+              "numero": "1000462-20.2020.4.01.3800",
+              "rotulo": "Cumprimento de sentença — 12ª Vara Federal de BH",
+              "grupo": "cumprimento",
+              "tribunal": "TRF1",
+              "citacao": "Resultado de busca (eixo 9, abastecimento de água — não lido na fonte); existência confirmada no DataJud trf1, 17/12/2026 — última movimentação no índice trf1 em 2022, compatível com a migração das varas federais de MG ao TRF6; não conferido no índice trf6"
+            },
+            {
+              "numero": "1000415-46.2020.4.01.3800",
+              "rotulo": "Cumprimento de sentença — 12ª Vara Federal de BH",
+              "grupo": "cumprimento",
+              "tribunal": "TRF1",
+              "citacao": "Resultado de busca (eixo 7 — não lido na fonte); existência confirmada no DataJud trf1, 17/12/2026 — última movimentação no índice trf1 em 2022, compatível com a migração das varas federais de MG ao TRF6; não conferido no índice trf6"
             }
           ]
         }

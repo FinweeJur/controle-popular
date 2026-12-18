@@ -41,3 +41,7 @@ Excluído: 1063985-69.2021.4.01.3800 aparece em PDF do MPF, mas é do caso Bruma
 3. Não vale adaptador de HTML/JSON agora: não há listagem estruturada em nenhum portal lido. Antes de qualquer coleta em escala, reabrir a fonte 7 e a CIF (fonte 6), e conferir o robots dos PDFs do MPF.
 
 Pendências: número 1000462-20.2020.4.01.3800 e 1000415-46.2020.4.01.3800 precisam de confirmação na página ou no DataJud antes de entrar em casos.json. Nenhum nome de pessoa física ou CPF foi incluído.
+
+## ⟲ Conferência no DataJud (17/12/2026)
+Entraram em `casos.json`: 1013613-24.2018.4.01.3800, 1000260-43.2020.4.01.3800, 1000462-20.2020.4.01.3800, 1000415-46.2020.4.01.3800.
+Pendente: 1042844-16.2019.4.01.0000 (HTTP 429). Fora: 0132641-52.2015.4.02.5005 (não indexado no trf2). Detalhe em `docs/06-fontes/FONTES-RIO-DOCE.md`.

@@ -140,3 +140,22 @@ da SEPLAG (organização que publica os acordos) sem nenhum "repactu". O
    GeoJSON bruto como props; licença PAE fechada antes de publicar.
 4. **Renova:** ArcGIS REST é coletável com escopo decidido (87 tables,
    tema transparência financeira e monitoramento); TLS pendente de decisão.
+
+## ⟲ 17/12/2026 — 6 números novos levantados no MPF, 4 confirmados no DataJud
+
+Levantamento em `scripts/processos/levantamento-rio-doce.md` (páginas do
+caso Samarco no MPF, 1ª e 2ª instância). Consulta ao vivo no DataJud,
+nada gravado:
+
+| Número | Índice | Resultado |
+|---|---|---|
+| 1013613-24.2018.4.01.3800 | trf1 | indexado (G1 Procedimento Comum, 12ª VF BH; G2 Apelação), entrou |
+| 1000260-43.2020.4.01.3800 | trf1 | indexado (Cumprimento de sentença, 12ª VF BH), entrou |
+| 1000462-20.2020.4.01.3800 | trf1 | indexado (Cumprimento de sentença, 12ª VF BH), entrou |
+| 1000415-46.2020.4.01.3800 | trf1 | indexado (Cumprimento de sentença, 12ª VF BH), entrou |
+| 1042844-16.2019.4.01.0000 | trf1 | HTTP 429 — não retentado (COLETA-ETICA); pendente |
+| 0132641-52.2015.4.02.5005 | trf2 | não indexado; fica fora (lacuna, não inexistência) |
+
+Os quatro têm a última movimentação no índice trf1 em 2022, compatível com
+a migração das varas federais de MG para o TRF6; **não** foram conferidos
+no índice trf6, por isso ficam marcados como TRF1 na lista curada.

@@ -45,7 +45,13 @@ ROTULO_NOME_OMITIDO = "Execução individual (nome omitido)"
 _ORGANIZACAO = re.compile(
     r"\b(ASSOCIA\w*|INSTITUT\w*|FUNDA[ÇC][ÃA]O|MINIST[ÉE]RIO|MUNIC[ÍI]PIO|ESTADO|"
     r"UNI[ÃA]O|DEFENSORIA|LTDA|EIRELI|COOPERATIVA|SINDICATO|CONS[ÓO]RCIO|"
-    r"AUTARQUIA|PREFEITURA)\b|\bS\.\s?A\.?(?!\w)|\bS/A\b",
+    r"AUTARQUIA|PREFEITURA|"
+    # ⟲ 17/12/2026: órgão judicial e instrumento do acordo também não são
+    # pessoa. Sem isto, "Cumprimento de sentença — 4ª Vara Federal de BH" e
+    # "Execução do TTAC — …" (rótulos escritos à mão na lista curada do Rio
+    # Doce) viravam "nome omitido" — rótulo errado na tela, publicado.
+    r"VARA|JU[ÍI]ZO|COMARCA|TRIBUNAL|TTAC|TAC|ACORDO|EIXO|CL[ÁA]USULA|ANEXO)\b"
+    r"|\bS\.\s?A\.?(?!\w)|\bS/A\b",
     re.I,
 )
 # "EXECUÇÃO <NOME>", "CUMPRIMENTO DE SENTENÇA <NOME>" etc.

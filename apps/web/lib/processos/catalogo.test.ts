@@ -43,9 +43,10 @@ describe("catálogo de processos", () => {
     expect(omitidos[0].pagina_url).toBeNull();
   });
 
-  test("Rio Doce: 8 processos da lista curada, todos com citação", () => {
+  test("Rio Doce: 12 processos da lista curada, todos com citação, nenhum omitido", () => {
     const c = CATALOGOS["rio-doce"];
-    expect(c.processos).toHaveLength(8);
+    expect(c.processos).toHaveLength(12);
+    expect(c.processos.some((p) => p.nome_omitido)).toBe(false);
     expect(c.processos.every((p) => p.status === "catalogado" && p.citacao)).toBe(true);
   });
 
