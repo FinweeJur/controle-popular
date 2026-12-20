@@ -92,3 +92,5 @@ Criterio: OK = 2xx/3xx; AVISO = 403/405/429/503 em host que bloqueia robot
 - 16/12/2026 16:14 BRT - 30 links; 0 criticos; 29 avisos.
 - 17/12/2026 12:34 BRT - 30 links; 0 criticos; 29 avisos.
 - 18/12/2026 12:33 BRT - 30 links; 0 criticos; 29 avisos.
+- 19/12/2026 11:50 BRT - 30 links; 0 criticos; 29 avisos.
+- 20/12/2026 12:00 BRT - 30 links; 0 criticos; 29 avisos.
