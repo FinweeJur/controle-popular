@@ -1,52 +1,391 @@
 {
-  "geradoEm": "2026-12-18T16:20:16.296Z",
-  "totalPecas": 5774,
-  "baselineSha": "d88fb56ce7a48acb",
+  "geradoEm": "2026-12-26T00:09:35.925Z",
+  "totalPecas": 5776,
+  "baselineSha": "71f4e1598dbb0820",
   "rebuild": false,
   "novos": [
     {
-      "id": "contexto:39:0",
-      "frente": "geral",
-      "rota": "/universidades",
-      "titulo": "Onde encontro grupos de pesquisa e projetos de extensão das universidades?",
-      "fonteUrl": "/universidades",
-      "texto": "O índice de universidades reúne grupos CNPq e projetos de extensão com líder, área, contato e link oficial.",
+      "id": "base:sisre-reunioes",
+      "frente": "ambiental",
+      "rota": "/ambiental/sisre",
+      "titulo": "Base de dados: Reuniões dos Conselhos do SISEMA (SISRE)",
+      "fonteUrl": "https://ecosistemas.meioambiente.mg.gov.br/sisre-ui/conselhos-transparencia",
+      "texto": "O portal publica a base \"Reuniões dos Conselhos do SISEMA (SISRE)\" (3253 registros, JSON), com origem em SISEMA (Semad, Igam e Ief). Aparece em: /ambiental/sisre. Fonte: https://ecosistemas.meioambiente.mg.gov.br/sisre-ui/conselhos-transparencia.",
       "links": [
         {
-          "href": "/universidades",
-          "texto": "Índice de universidades"
+          "href": "/ambiental/sisre",
+          "texto": "Ver no portal"
+        },
+        {
+          "href": "https://ecosistemas.meioambiente.mg.gov.br/sisre-ui/conselhos-transparencia",
+          "texto": "Fonte oficial"
         }
       ]
     },
     {
-      "id": "contexto:39:1",
-      "frente": "geral",
-      "rota": "/concursos",
-      "titulo": "Há concursos abertos para professor e pesquisador?",
-      "fonteUrl": "/concursos",
-      "texto": "O radar de concursos lista certames docentes de universidades federais, estaduais e institutos de pesquisa.",
+      "id": "bases:tema:ambiental-sisre",
+      "frente": "ambiental",
+      "rota": "/ambiental/sisre",
+      "titulo": "Bases de Reuniões dos conselhos do SISEMA (SISRE)",
+      "fonteUrl": "/ambiental/sisre",
+      "texto": "Tema \"Reuniões dos conselhos do SISEMA (SISRE)\": 1 arquivo(s), 18.2 MB (contagem parcial: arquivos grandes não abertos). Exemplos: sisre-reunioes.json. Página do tema: /ambiental/sisre. Inventário medido em 25/12/2026.",
       "links": [
         {
-          "href": "/concursos",
-          "texto": "Concursos públicos"
-        }
-      ]
-    },
-    {
-      "id": "contexto:39:2",
-      "frente": "geral",
-      "rota": "/indicadores",
-      "titulo": "Como comparar indicadores de educação entre os estados?",
-      "fonteUrl": "/indicadores",
-      "texto": "O painel de indicadores compara educação básica, saúde e desenvolvimento humano nos 27 estados.",
-      "links": [
-        {
-          "href": "/indicadores",
-          "texto": "Indicadores do Brasil"
+          "href": "/ambiental/sisre",
+          "texto": "Reuniões dos conselhos do SISEMA (SISRE)"
         }
       ]
     }
   ],
-  "modificados": [],
+  "modificados": [
+    {
+      "id": "macro:soma-251-bi",
+      "frente": "geral",
+      "rota": "/",
+      "titulo": "Soma dos R$ 251 bilhões monitorados no painel do portal",
+      "fonteUrl": "/",
+      "texto": "O portal Controle Popular monitora R$ 251 bilhões no painel geral de impacto popular. A soma pública oficial é composta por: Acordo de Repactuação do Rio Doce / Mariana (R$ 171 bilhões) + Acordo Judicial de Reparação de Brumadinho / Paraopeba (R$ 37,7 bilhões) + Orçamento anual do Sistema de Justiça de Minas Gerais (R$ 20,1 bilhões somando TJMG, MPMG e DPMG) + Orçamentos e contratos das cidades monitoradas no radar municipal (R$ 22,7 bilhões). O radar acompanha as 199 cidades estratégicas com dados auditados (27 capitais e 172 polos regionais) e 1.389 proposições legislativas. O acervo reunido tem 2966 bases com 59206 registros medidos em 23 temas, cada um com link para a fonte oficial.",
+      "links": [
+        {
+          "href": "/",
+          "texto": "Painel Geral do Portal"
+        },
+        {
+          "href": "/ambiental/mariana",
+          "texto": "Acordo de Mariana"
+        },
+        {
+          "href": "/paraopeba/execucao",
+          "texto": "Acordo de Brumadinho"
+        },
+        {
+          "href": "/judiciario/instituicoes",
+          "texto": "Orçamento da Justiça MG"
+        }
+      ]
+    },
+    {
+      "id": "bases:total",
+      "frente": "geral",
+      "rota": "/api/v1/bases",
+      "titulo": "Quantas bases de dados o portal publica",
+      "fonteUrl": "/api/v1/bases",
+      "texto": "O portal publica 2966 arquivos de dados, somando 467.7 MB, organizados em 23 temas. O catálogo curado, com fonte oficial de cada base, está na API pública /api/v1/bases. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/api/v1/bases",
+          "texto": "Catálogo de bases (API)"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:outros",
+      "frente": "geral",
+      "rota": "/busca",
+      "titulo": "Bases de Outras bases do portal",
+      "fonteUrl": "/busca",
+      "texto": "Tema \"Outras bases do portal\": 2605 arquivo(s), 178 MB, 12630 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: catalogo-extensao.json.gz, catalogo-grupos.json.gz, catalogo-ligas.json.gz, catalogo-pesquisa.json.gz, panorama.json, pos-capes.json.gz. Página do tema: /busca. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/busca",
+          "texto": "Outras bases do portal"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:ambiental-licencas",
+      "frente": "ambiental",
+      "rota": "/ambiental/licencas",
+      "titulo": "Bases de Licenças ambientais estaduais e federais",
+      "fonteUrl": "/ambiental/licencas",
+      "texto": "Tema \"Licenças ambientais estaduais e federais\": 31 arquivo(s), 92.6 MB, 234 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: pautas-e-licencas-recentes.json, cetesb-sp-licencas.json, fepam-rs-licencas.json, iat-pr-licencas.json, ibama-licencas.json, ibram-df-licencas.json. Página do tema: /ambiental/licencas. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/ambiental/licencas",
+          "texto": "Licenças ambientais estaduais e federais"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:empresas",
+      "frente": "geral",
+      "rota": "/empresas",
+      "titulo": "Bases de Empresas, ESG e incentivos culturais",
+      "fonteUrl": "/empresas",
+      "texto": "Tema \"Empresas, ESG e incentivos culturais\": 39 arquivo(s), 74.1 MB, 370 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: cvm-vale.json, sec-form-20f-guidelines.pdf, vale-cdp-mudancas-climaticas-2025.pdf, vale-politica-mudancas-climaticas.pdf, vale-relatorio-natureza-biodiversidade-2024.pdf, fornecedores-campanha-2022-mg.json. Página do tema: /empresas. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/empresas",
+          "texto": "Empresas, ESG e incentivos culturais"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:ambiental-outorgas",
+      "frente": "ambiental",
+      "rota": "/ambiental/nossos-rios",
+      "titulo": "Bases de Outorgas de água (ANA/IGAM)",
+      "fonteUrl": "/ambiental/nossos-rios",
+      "texto": "Tema \"Outorgas de água (ANA/IGAM)\": 4 arquivo(s), 21.3 MB, 21 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: ana-outorgas.json, igam-outorgas.json, ana-outorgas.json, igam-outorgas.json. Página do tema: /ambiental/nossos-rios. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/ambiental/nossos-rios",
+          "texto": "Outorgas de água (ANA/IGAM)"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:judiciario",
+      "frente": "judiciario",
+      "rota": "/judiciario",
+      "titulo": "Bases de Judiciário",
+      "fonteUrl": "/judiciario",
+      "texto": "Tema \"Judiciário\": 23 arquivo(s), 19.7 MB, 1232 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: cnj-inspecoes-defensoria.json, dpu-comite-tematico.json, instituicoes-todas-esferas.json, recomendacoes-cnj-cnmp.json, sisdepen-2025-2.json, judiciario-contatos-stats.json. Página do tema: /judiciario. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/judiciario",
+          "texto": "Judiciário"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:ambiental",
+      "frente": "ambiental",
+      "rota": "/ambiental",
+      "titulo": "Bases de Meio ambiente e territórios",
+      "fonteUrl": "/ambiental",
+      "texto": "Tema \"Meio ambiente e territórios\": 36 arquivo(s), 17.6 MB, 1183 registros contados. Exemplos: ibama-autos-infracao.json, rio-doce.json, bases-clima-risco.json, car-mg.json, crise-climatica-global.compact.json, destinacoes-uniao-mg.json. Página do tema: /ambiental. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/ambiental",
+          "texto": "Meio ambiente e territórios"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:mineracao",
+      "frente": "geral",
+      "rota": "/mineracao/cavas",
+      "titulo": "Bases de Mineração e cavas",
+      "fonteUrl": "/mineracao/cavas",
+      "texto": "Tema \"Mineração e cavas\": 10 arquivo(s), 14 MB, 94 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: anm-cfem.json, cavas-calibracao-manifesto.json, cavas-estados-mg.json, cavas-evidencias-mg.json, cavas-serie-mineracao-mg.json, comunidades-tradicionais-mineracao-mg.json. Página do tema: /mineracao/cavas. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/mineracao/cavas",
+          "texto": "Mineração e cavas"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:cidades",
+      "frente": "geral",
+      "rota": "/cidades",
+      "titulo": "Bases de Municípios, contratos e indicadores locais",
+      "fonteUrl": "/cidades",
+      "texto": "Tema \"Municípios, contratos e indicadores locais\": 88 arquivo(s), 10.2 MB, 40053 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: ibama-autos-municipio.json, cidades-dados-completos.json, cidades-estrategicas.json, cnes-estabelecimentos-3106705.json, cnes-mg.json, comunicabr-31.json. Página do tema: /cidades. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/cidades",
+          "texto": "Municípios, contratos e indicadores locais"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:paraopeba",
+      "frente": "paraopeba",
+      "rota": "/paraopeba",
+      "titulo": "Bases de Reparação do Rio Doce e do Paraopeba",
+      "fonteUrl": "/paraopeba",
+      "texto": "Tema \"Reparação do Rio Doce e do Paraopeba\": 21 arquivo(s), 6 MB, 1385 registros contados. Exemplos: acordos-reparacao-mg.json, biblioteca-desastres-unificada.json, evidencias-cientificas-brumadinho.json, gestao-brumadinho.json, noticias-desastres.json, noticias-paraopeba.json. Página do tema: /paraopeba. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/paraopeba",
+          "texto": "Reparação do Rio Doce e do Paraopeba"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:direitos",
+      "frente": "direitos-em-movimento",
+      "rota": "/direitos-em-movimento",
+      "titulo": "Bases de Direitos humanos",
+      "fonteUrl": "/direitos-em-movimento",
+      "texto": "Tema \"Direitos humanos\": 6 arquivo(s), 4.6 MB, 18 registros contados (contagem parcial: arquivos grandes não abertos). Exemplos: cndh-relatorio-bacias-doce-paraopeba.pdf, onu-direitos-humanos-agua-saneamento-brasil.pdf, redesca-empresas-direitos-humanos-padroes-interamericanos.pdf, relatorios-direitos-humanos.json, comissao-direitos-humanos.json, cndh-midia.json. Página do tema: /direitos-em-movimento. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/direitos-em-movimento",
+          "texto": "Direitos humanos"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:terras",
+      "frente": "funcaosocialterra",
+      "rota": "/funcaosocialterra",
+      "titulo": "Bases de Terras, territórios, patrimônio e povos",
+      "fonteUrl": "/funcaosocialterra",
+      "texto": "Tema \"Terras, territórios, patrimônio e povos\": 7 arquivo(s), 4.5 MB, 209 registros contados. Exemplos: apm-terras-publicas-indice.json, estudos-rurais-curados.json, estudos-rurais.json, funai-terras-indigenas.json, incra-assentamentos.json, patrimonio-tombado-iepha.json. Página do tema: /funcaosocialterra. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/funcaosocialterra",
+          "texto": "Terras, territórios, patrimônio e povos"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:congresso",
+      "frente": "congresso",
+      "rota": "/congresso",
+      "titulo": "Bases de Congresso Nacional",
+      "fonteUrl": "/congresso",
+      "texto": "Tema \"Congresso Nacional\": 4 arquivo(s), 2.4 MB, 23 registros contados. Exemplos: congresso-ceap-mg.json, congresso-ceap-nacional.json, congresso-mg.json, parlamentares-estaduais.json. Página do tema: /congresso. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/congresso",
+          "texto": "Congresso Nacional"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:governo",
+      "frente": "geral",
+      "rota": "/governo",
+      "titulo": "Bases de Gestão e governo",
+      "fonteUrl": "/governo",
+      "texto": "Tema \"Gestão e governo\": 37 arquivo(s), 1.2 MB, 711 registros contados. Exemplos: editais-consolidado.json, gestao-aracuai.json, gestao-betim.json, gestao-bh.json, gestao-capitais.json, gestao-polos.json. Página do tema: /governo. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/governo",
+          "texto": "Gestão e governo"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:conselhos",
+      "frente": "direitos-em-movimento",
+      "rota": "/direitos-em-movimento/conselhos",
+      "titulo": "Bases de Conselhos de direitos e colegiados",
+      "fonteUrl": "/direitos-em-movimento/conselhos",
+      "texto": "Tema \"Conselhos de direitos e colegiados\": 5 arquivo(s), 0.8 MB, 737 registros contados. Exemplos: conselhos-analise.json, conselhos-direitos.json, executivos-conselhos.compact.json, ambiental-conselhos.json, direitos-em-movimento-conselhos.json. Página do tema: /direitos-em-movimento/conselhos. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/direitos-em-movimento/conselhos",
+          "texto": "Conselhos de direitos e colegiados"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:lai",
+      "frente": "direitos-em-movimento",
+      "rota": "/direitos-em-movimento/informacao",
+      "titulo": "Bases de Canais de acesso à informação (LAI)",
+      "fonteUrl": "/direitos-em-movimento/informacao",
+      "texto": "Tema \"Canais de acesso à informação (LAI)\": 3 arquivo(s), 0.6 MB, 15 registros contados. Exemplos: canais-informacao-lai.json, decisoes-cge-lai.json, decisoes-cge.json. Página do tema: /direitos-em-movimento/informacao. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/direitos-em-movimento/informacao",
+          "texto": "Canais de acesso à informação (LAI)"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:noticias",
+      "frente": "geral",
+      "rota": "/noticias",
+      "titulo": "Bases de Notícias e clipping do portal",
+      "fonteUrl": "/noticias",
+      "texto": "Tema \"Notícias e clipping do portal\": 8 arquivo(s), 0.5 MB, 102 registros contados. Exemplos: noticias-portal.json, dados.compact.json, noticias-tribunais.json, noticias-vale.json, noticias.json, clipping-ati.json. Página do tema: /noticias. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/noticias",
+          "texto": "Notícias e clipping do portal"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:ambiental-barragens",
+      "frente": "ambiental",
+      "rota": "/ambiental/barragens",
+      "titulo": "Bases de Barragens de mineração (SIGBM/ANM)",
+      "fonteUrl": "/ambiental/barragens",
+      "texto": "Tema \"Barragens de mineração (SIGBM/ANM)\": 4 arquivo(s), 0.3 MB, 24 registros contados. Exemplos: barragens-mundiais.compact.json, barragens-sigbm.json, ambiental-barragens-globais.json, ambiental-barragens.json. Página do tema: /ambiental/barragens. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/ambiental/barragens",
+          "texto": "Barragens de mineração (SIGBM/ANM)"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:internacional",
+      "frente": "ambiental",
+      "rota": "/internacional",
+      "titulo": "Bases de Organismos multilaterais",
+      "fonteUrl": "/internacional",
+      "texto": "Tema \"Organismos multilaterais\": 11 arquivo(s), 0.3 MB, 33 registros contados. Exemplos: europa-transnacional.compact.json, canada-geo.compact.json, comercio-commodities.compact.json, desclassificados-g20.compact.json, eua-geo.compact.json, europa-geo.compact.json. Página do tema: /internacional. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/internacional",
+          "texto": "Organismos multilaterais"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:estado-e-economia",
+      "frente": "geral",
+      "rota": "/estado-e-economia",
+      "titulo": "Bases de Estado e economia",
+      "fonteUrl": "/estado-e-economia",
+      "texto": "Tema \"Estado e economia\": 5 arquivo(s), 0.3 MB, 48 registros contados. Exemplos: fontes-27-estados.json, indicadores-regionais.json, internacional-orcamentos.json, series-economicas-bcb.json, sgml-cotacoes.json. Página do tema: /estado-e-economia. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/estado-e-economia",
+          "texto": "Estado e economia"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:assembleias",
+      "frente": "congresso",
+      "rota": "/assembleias",
+      "titulo": "Bases de Assembleias legislativas estaduais",
+      "fonteUrl": "/assembleias",
+      "texto": "Tema \"Assembleias legislativas estaduais\": 3 arquivo(s), 0.2 MB, 39 registros contados. Exemplos: assembleias-estaduais.json, matriz-tramitacao-27-assembleias.json, assembleias.json. Página do tema: /assembleias. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/assembleias",
+          "texto": "Assembleias legislativas estaduais"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:canada",
+      "frente": "geral",
+      "rota": "/canada",
+      "titulo": "Bases de Mineradoras canadenses e emissões",
+      "fonteUrl": "/canada",
+      "texto": "Tema \"Mineradoras canadenses e emissões\": 8 arquivo(s), 0.1 MB, 24 registros contados. Exemplos: ambiental-ciencia.compact.json, ambiental-natureza-ciencia.compact.json, contratos-financas.compact.json, contratos-open-canada.compact.json, institucional-canada.compact.json, institucional.compact.json. Página do tema: /canada. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/canada",
+          "texto": "Mineradoras canadenses e emissões"
+        }
+      ]
+    },
+    {
+      "id": "bases:tema:eua",
+      "frente": "geral",
+      "rota": "/eua",
+      "titulo": "Bases de Transparência dos Estados Unidos",
+      "fonteUrl": "/eua",
+      "texto": "Tema \"Transparência dos Estados Unidos\": 7 arquivo(s), 0 MB, 21 registros contados. Exemplos: ambiental-clima.compact.json, ambiental-natureza-eua.compact.json, contratos-comercio.compact.json, contratos-usaspending.compact.json, empresas-sec.compact.json, institucional-corte.compact.json. Página do tema: /eua. Inventário medido em 25/12/2026.",
+      "links": [
+        {
+          "href": "/eua",
+          "texto": "Transparência dos Estados Unidos"
+        }
+      ]
+    }
+  ],
   "removidos": []
 }
