@@ -9,8 +9,14 @@ const LINKS: { href: string; label: string; icon: React.ElementType; color: stri
     color: "var(--color-primary)",
   },
   {
+    href: "/ambiental/sisre",
+    label: "Reuniões dos conselhos do SISEMA (SISRE) - CBHs, UCs, CA/IEF, CERH e COPAM",
+    icon: Users,
+    color: "var(--color-primary)",
+  },
+  {
     href: "/ambiental/licenciamento",
-    label: "Licenciamento ambiental — copias, deferimentos e pendências",
+    label: "Licenciamento ambiental - copias, deferimentos e pendências",
     icon: Package,
     color: "var(--color-info)",
   },

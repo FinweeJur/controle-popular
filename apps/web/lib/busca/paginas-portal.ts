@@ -1246,6 +1246,23 @@ export const PAGINAS_PORTAL: PaginaPortalIndexada[] = [
       "radio favela", "brasil de fato", "cumbia", "reggae", "afrobeat", "musica",
     ],
   },
+  {
+    id: "sisre-reunioes",
+    titulo: "Reuniões dos Conselhos do SISEMA (SISRE) — CBHs, UCs, CA/IEF, CERH e COPAM",
+    descricao:
+      "Reuniões públicas dos conselhos ambientais de Minas Gerais: data, órgão, município, resumo, tags e links diretos para pauta, ata e deliberações no Portal Ecosistemas.",
+    href: "/ambiental/sisre",
+    frente: "ambiental",
+    rotulo: "Ambiental · Reuniões",
+    badgeCor: "var(--cp-eixo-ambiente)",
+    palavrasChave: [
+      "sisre", "sisema", "reunioes", "reunioes conselhos", "conselhos",
+      "conselhos ambientais", "sistema de reunioes", "cbh", "cbhs",
+      "comites de bacias", "bacia hidrografica", "uc", "ucs",
+      "unidades de conservacao", "caief", "ca ief", "cerh",
+      "recursos hidricos", "copam", "ecosistemas", "semad", "igam", "ief",
+    ],
+  },
 ];
 
 /**

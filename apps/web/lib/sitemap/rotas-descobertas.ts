@@ -90,6 +90,7 @@ export const ROTAS_GLOBAIS: readonly string[] = [
   "/ambiental/patrimonio-cultural",
   "/ambiental/ppp",
   "/ambiental/rio-doce/analise",
+  "/ambiental/sisre",
   "/ambiental/tac",
   "/america-latina",
   "/aprender",

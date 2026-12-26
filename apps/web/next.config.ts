@@ -419,6 +419,9 @@ const nextConfig: NextConfig = {
             // `/api/inteiro-teor` le do disco em runtime, então o trace tem
             // que copiar a pasta para o standalone.
             "data/inteiro-teor/**/*",
+            // Reuniões dos conselhos do SISEMA (SISRE): lido do disco em
+            // runtime por `/ambiental/sisre` e `/api/sisre/reunioes`.
+            "data/ambiental/sisre-reunioes.json",
           ],
         },
       }

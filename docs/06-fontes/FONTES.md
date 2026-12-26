@@ -2,10 +2,10 @@
 
 > **Tipo:** FONTE
 > **Domínio:** global
-> **Última medição:** 2026-10-04 (DOU federal: busca sem chave em `/consulta/` e coletor `scripts/coletar-dou.py`). Base anterior — 2026-09-30, Fase B do mapeamento de mineração: IBAMA, ICMBio, FEAM, IDE-MG, ANM/DOU, FUNAI e INCRA
+> **Última medição:** 2026-12-25 (SISRE — Sistema de Reuniões do SISEMA, Portal Ecosistemas: 3.253 reuniões e 40.827 documentos referenciados; coletor `scripts/coletar-sisre-reunioes.py`). Base anterior — 2026-10-04, DOU federal; antes 2026-09-30, Fase B do mapeamento de mineração
 > **Leitura estimada:** longa (> 15 min)
 > **Relacionados:** [COLETA-ETICA.md](COLETA-ETICA.md), [OPERACAO.md](../05-operacao/OPERACAO.md), [AGENTS.md](/AGENTS.md), [ESTADO.md](../02-estado/ESTADO.md), [PLANO-GLOBO-CAVAS-MINERACAO.md](/docs/historico/planos/PLANO-GLOBO-CAVAS-MINERACAO.md)
-> **Palavras-chave:** fontes, coleta, CNJ, DataJud, PNCP, IBAMA, LAI, dado pessoal, Rouanet, SIGMINE, GTAC, SIRENEJud, R2, geneexus, dados-abertos-betim, mapbiomas, monitor-mineracao, wfs, cbers, sentinel-2, planetary-computer, esri, cavas, mineração
+> **Palavras-chave:** fontes, coleta, CNJ, DataJud, PNCP, IBAMA, LAI, dado pessoal, Rouanet, SIGMINE, GTAC, SIRENEJud, R2, geneexus, dados-abertos-betim, mapbiomas, monitor-mineracao, wfs, cbers, sentinel-2, planetary-computer, esri, cavas, mineração, SISRE, reuniões, conselhos, SISEMA
 
 ## Sumário
 
@@ -93,6 +93,7 @@ Tabela de navegação — âncora direta para cada catálogo:
 | Condicionantes (piloto) | COPAM/SEMAD Irapé + Setúbal | [§](#condicionantes--piloto-irapé-e-setubal--descoberta-2309--downloads) |
 | Cavas de mineração (Fase 1) | Monitor MapBiomas (WFS), SIGMINE, CBERS, Sentinel-2, Esri | [§](#cavas-de-mineração--monitor-mapbiomas-sigmine-e-imagens-de-satélite-fase-1-2509) |
 | Mineração ilegal (Fase B) | IBAMA embargos, ICMBio, FEAM, ANM/DOU, IDE-MG, FUNAI, INCRA | [§](#embargos-do-ibama-georreferenciados-feam-e-ide-mg--fase-b-3009) |
+| Reuniões dos conselhos do SISEMA | SISRE (Portal Ecosistemas): CBHs, UCs, CA/IEF, CERH e COPAM | [§](#sisre--sistema-de-reuniões-do-sisema-portal-ecossistemas-25122026) |
 
 ## CNJ e JUMA — litígio e jurisprudência nacional
 
@@ -1695,8 +1696,74 @@ Para a Fase H do [PLANO-HISTORIA-CAMADAS-GLOBO-3D.md](/docs/historico/planos/PLA
   documental da mineração escravizada (o dado por município, para geolocalizar,
   é o recenseamento de 1872 — **a medir**).
 
+## SISRE — Sistema de Reuniões do SISEMA (Portal Ecosistemas, 25/12/2026)
+
+**Fonte:** `https://ecosistemas.meioambiente.mg.gov.br/sisre-ui/conselhos-transparencia`
+(Transparência → Sistema de Reuniões), API pública em
+`https://ecosistemas.meioambiente.mg.gov.br/sisre-api/api/publico`. Medido em
+25/12/2026: 3.253 reuniões e 40.827 documentos referenciados dos cinco
+conselhos do SISEMA, **sem login**. Catálogo versionado em
+`apps/web/data/ambiental/sisre-reunioes.json` (16,97 MB, uma reunião por
+linha), coletor `scripts/coletar-sisre-reunioes.py`, teste offline
+`scripts/coletar-sisre-reunioes_test.py`.
+
+| Conselho (id) | Reuniões | Documentos | Datas medidas |
+|---|---:|---:|---|
+| CBHs (1) | 1.081 | 4.735 | 2006-11-27 a 2026-12-22 (sem reunião na lista pública em 2007–2019) |
+| UCs (2) | 134 | 415 | 2022-05-02 a 2026-12-08 |
+| CA/IEF (3) | **0** | 0 | o endpoint público devolve `data: []` e `meta.total: 0` |
+| CERH (4) | 135 | 2.242 | 2016-06-21 a 2026-12-14 |
+| COPAM (5) | 1.903 | 33.435 | 2004-03-25 a 2026-12-23 |
+| **Total** | **3.253** | **40.827** | 3.227 reuniões têm ao menos um documento; 26 não têm |
+
+- **Rota pública, sem token:** `/conselhos` exige token (`{"error": "Token não
+  fornecido"}`) e não é usada. A via é `/publico/conselho/{id}/contexto` e
+  `/publico/conselho/{id}/reunioes?page=1&per_page=9999` (a UI pede
+  `per_page=9999`); o detalhe `/publico/conselho/{id}/reunioes/{rid}` é a única
+  forma pública de obter os anexos. Download direto:
+  `/publico/arquivo/{id_arquivo_reuniao}/download` (conferido 200,
+  `application/pdf`, `Content-Disposition`). O portal não tem deep link por
+  reunião: `links.pagina` abre a lista do conselho (`?conselho=<slug>`) e
+  `links.api_detalhe` é o registro oficial da reunião na API.
+- **Privacidade na origem:** a listagem e o detalhe públicos devolvem `cpf` e
+  `usuario` (de quem cadastrou) e campos de auditoria. O coletor projeta por
+  lista branca antes de gravar cache ou saída; `cpf`, `usuario`, `caminho`,
+  `data_insercao`, `created_at`, `updated_at` e `deleted_at` nunca saem do
+  processo. A saída ainda é validada por mod-11 e chave proibida antes de ser
+  gravada.
+- **Rótulos de documento:** `id_tipo_campo` é traduzido pelo mapa do bundle
+  público `/sisre-ui` (CBHs 1–4, UCs 5–10, CA/IEF 11–20, CERH 21–30, COPAM
+  31–40). Apareceram 26 combinações conselho × tipo; nenhuma ficou como
+  "Tipo N".
+- **Ritmo e limite:** `robots.txt` do host responde 404 (sem declaração) e não
+  há termo de uso adicional; a coleta usa UA `finweejur/github artur colito`.
+  O servidor (openresty) limita a **30 req/min** (`X-RateLimit-Limit: 30`,
+  `X-RateLimit-Remaining`, `X-RateLimit-Reset` epoch e `Retry-After`); a
+  primeira tentativa com pausa de 1 s tomou 429. O coletor usa pausa de **2 s**,
+  respeita reset/`Retry-After` e retoma por cache local
+  (`scripts/.cache/sisre-reunioes/`, ignorado pelo git); a varredura completa
+  levou cerca de 2 h. 429/503 persistente param a coleta.
+- **Saída:** metadados por reunião (título, data, data de postagem, horário,
+  endereço, status, conselho, unidade/subunidade colegiada, municípios,
+  `id_municipio`) e por documento (tipo, extensão, nome, descrição, município,
+  `id_arquivo_reuniao` e URL de download). 724 municípios distintos aparecem
+  em reunião ou documento; 802 reuniões têm município próprio. Extensões
+  declaradas: 39.802 `pdf`, 505 `docx`, 234 `zip`, entre outras (a fonte tem
+  extensões sujas, como `crdownload` e `2025`; preservadas como publicadas).
+- **Lacunas declaradas:** CA/IEF não tem reunião pública (zero na API, medido
+  em 25/12/2026); CBHs não lista 2007–2019. O coletor antigo
+  `etl/betim/etl/apis/copam_reunioes.py` e a migration `0062_copam_reunioes.sql`
+  não são afetados — esta coleta é um catálogo JSON separado, sem integração de
+  banco ou UI nesta etapa.
+
 ## Decisões registradas
 
+- **2026-12-25:** SISRE (Portal Ecosistemas) coletado nos cinco conselhos do
+  SISEMA — 3.253 reuniões e 40.827 documentos referenciados, só metadados e
+  links diretos (nenhum arquivo baixado). A API pública devolve `cpf`/`usuario`;
+  projeção por lista branca e varredura mod-11 antes de gravar. Limite de
+  30 req/min respeitado via `X-RateLimit`/`Retry-After` e pausa de 2 s;
+  CA/IEF ficou em zero (lacuna da fonte, não do coletor).
 - **2026-11-18:** FUNAI (`tis_poligonais_portarias`) e INCRA (CSV do SIPRA)
   coletados para o país inteiro, um coletor cada. FUNAI: 1 requisição nacional
   só com `propertyname` (sem `the_geom`), UA `finweejur/github artur colito`,

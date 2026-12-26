@@ -206,5 +206,18 @@
   "frequencia": "Semanal",
   "paginasConsumidoras": ["/noticias", "/noticias/[slug]", "/", "/indice"],
   "endpointApi": "/api/v1/noticias"
+ },
+ {
+  "id": "sisre-reunioes",
+  "nome": "Reuniões dos Conselhos do SISEMA (SISRE)",
+  "orgaoFonte": "SISEMA (Semad, Igam e Ief)",
+  "urlFonte": "https://ecosistemas.meioambiente.mg.gov.br/sisre-ui/conselhos-transparencia",
+  "arquivoLocal": "apps/web/data/ambiental/sisre-reunioes.json",
+  "formato": "JSON",
+  "registros": 3253,
+  "tamanhoKb": 19106.6,
+  "frequencia": "Sob demanda",
+  "paginasConsumidoras": ["/ambiental/sisre"],
+  "endpointApi": "/api/sisre/reunioes"
  }
 ]

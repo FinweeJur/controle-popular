@@ -721,6 +721,21 @@ export const REGISTRY_FONTES: Record<string, FonteDef> = {
     rotaPortal: "/ambiental/crimes-socioambientais",
     ressalvaEditorial: "Fonte federal via SINESP/MJSP. O portal ingere atualmente o recorte municipal de Minas Gerais; a base bruta nacional completa com todos os 27 estados é mantida no acervo bruto em etl/ e data/.",
   },
+  "sisre-reunioes": {
+    slug: "sisre-reunioes",
+    nome: "SISRE — Reuniões dos Conselhos do SISEMA",
+    orgao: "Secretaria de Estado de Meio Ambiente e Desenvolvimento Sustentável (SISEMA/SEMAD-MG)",
+    esfera: "estadual",
+    frente: "ambiental",
+    descricao: "Reuniões públicas dos conselhos do SISEMA em Minas Gerais (CBHs, UCs, CA/IEF, CERH e COPAM): data, título, órgão, município, resumo, tags e links diretos para pauta, ata, deliberação e demais documentos.",
+    urlOficial: "https://ecosistemas.meioambiente.mg.gov.br/sisre-ui/conselhos-transparencia",
+    licenca: "dados-abertos-gov",
+    frequenciaAtualizacao: "estatica",
+    camada: "data-json",
+    caminhoArquivo: "apps/web/data/ambiental/sisre-reunioes.json",
+    rotaPortal: "/ambiental/sisre",
+    ressalvaEditorial: "CA/IEF consta com 0 reunião porque a API pública devolve lista vazia. CPF, usuário e auditoria descartados na origem. Reunião publicada não é decisão cumprida.",
+  },
 };
 
 /** Retorna a definição de uma fonte por seu slug único. */
