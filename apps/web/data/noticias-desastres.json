@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-28T00:37:58.913414+00:00",
+ "gerado_em": "2026-12-29T02:23:30.376549+00:00",
  "janela_dias": 45,
  "buscas": [
   {
@@ -54,13 +54,58 @@
  "lacuna_conhecida": "Noticia diz que algo foi noticiado, na data em que foi - nao e fato oficial. O vinculo de uma noticia ao caso Mariana ou Brumadinho e inferido por termo de lugar no titulo; item sem vinculo claro fica sem rotulo de desastre em vez de chutar.",
  "itens": [
   {
-   "titulo": "Museu a céu aberto mistura jardim botânico e obras gigantes a 60 quilômetros de Belo Horizonte e pede pelo menos dois dias em Brumadinho - O Antagonista",
-   "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOWTgxUFVLLXB2Q2FYbXlRWmlacWVfR3dnWUpSTlJNaFNuZXZ1OUx2ZWhUbmZLeWFnbnNJQnRITXZXRHdvS0VCa2hjeVNKbm5tOTFxM05VQXF5SFNTZ0VMcElkMVdILV9XSEhzNUpQWTllTVBFRUdxZ0RFZUt4a05SWEc2UWRuVXdSNFZPcFQ4MUdqVHdqUDNNb3B2djRPZVZ1eU8yaTZYOXpGRVdJanFUTWQ4SjBqNnI2cW1MNlltOWFxVy14WmF4RDkwM1lzcjR1aEx3Tk5fSVhIRnJGSXhWNFJLQVZVNjZObEsyRmdTTWJyc0YtM3B3Z1NhSFlnTGJNWEpaU0c5d0VRTHVsMW9QS3ZqSjIzdw?oc=5",
-   "veiculo": "O Antagonista",
-   "resumo": "Museu a céu aberto mistura jardim botânico e obras gigantes a 60 quilômetros de Belo Horizonte e pede pelo menos dois dias em Brumadinho O Antagonista",
+   "titulo": "STF marca audiência de contextualização sobre a reparação de danos em Brumadinho, incluindo auxílio emergencial - Portal Agita",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZVllUmVYX0hPckk2V1ZiVk1wTjhla0NoWjJJcTJxYmdQdXJJZEJnS1NpT21ycWRhZ2hPaUtjRWthQnE2RE1sUGVESDMyaFFnV05RamlIeHJFTzVNYjZkZFRKMmZORFpRNVRVY096VHU4NmQwdlJMelBaS0l4U3E4MEdWUlBwalBhLU81eUxnVE0tRHM5MVJObEdLcnhWOC1LbEppWlFXU2JTOTBORmp0dEdiZXdTZTFPZDl0X0MtRmNGQlR0YUtQc0staUc0NExJcjg3Xw?oc=5",
+   "veiculo": "Portal Agita",
+   "resumo": "STF marca audiência de contextualização sobre a reparação de danos em Brumadinho, incluindo auxílio emergencial Portal Agita",
    "tema": "Brumadinho — caso Vale",
    "desastre": "brumadinho",
-   "data": "2026-12-26T13:43:00+00:00"
+   "data": "2026-12-28T17:42:18+00:00"
+  },
+  {
+   "titulo": "Samarco projeta 100% da capacidade e 13 mil empregos até 2031, enquanto atingidos cobram reparação em Mariana - Jornal Voz Ativa",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbXBkaXNyNXpFUFZCV3NEb2k2TWo1M3c3eG5LRU9tTDVtV0kxX2V5WHhNVnhPbkt0U05MOExHYTNpQ1JObXRZYjJBRXJySl9vTFdFTzRjejN0c1htWFQtY1p1YVhLZTFqelQ4OFpuN3NQQjQxLUpBNHNTV1ZhVW1xQ1JqVGxtaHlJeVhMckNUZ1FkQ3NWeXd1eHBlUGtxbUlrVlE?oc=5",
+   "veiculo": "Jornal Voz Ativa",
+   "resumo": "Samarco projeta 100% da capacidade e 13 mil empregos até 2031, enquanto atingidos cobram reparação em Mariana Jornal Voz Ativa",
+   "tema": "Samarco — caso Mariana",
+   "desastre": "mariana",
+   "data": "2026-12-28T15:51:02+00:00"
+  },
+  {
+   "titulo": "NOTA | Cuba não está só! O MAB condena o ataque militar dos Estados Unidos contra Cuba",
+   "link": "https://mab.org.br/2026/12/28/nota-cuba-nao-esta-so-o-mab-condena-o-ataque-militar-dos-estados-unidos-contra-cuba/?utm_source=rss&utm_medium=rss&utm_campaign=nota-cuba-nao-esta-so-o-mab-condena-o-ataque-militar-dos-estados-unidos-contra-cuba",
+   "veiculo": "MAB — Movimento dos Atingidos por Barragens",
+   "resumo": "Movimento repudia o bombardeio a Havana, exige o fim do bloqueio e reafirma solidariedade irrestrita ao povo cubano e à sua Revolução O post NOTA | Cuba não está só! O MAB condena o ataque militar dos Estados Unidos contra Cuba apareceu primeiro em MAB - Movimento dos Atingidos por Barragens.",
+   "tema": "MAB — notas e notícias",
+   "desastre": null,
+   "data": "2026-12-28T13:48:48+00:00"
+  },
+  {
+   "titulo": "Rendimentos do acordo de Brumadinho chegam a R$3,92 bilhões e reforçam investimentos em MG - Portal da Cidade - Brumadinho / MG",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQdW9QUGZTN3lnelJURU0yd1dRV2FMWl9IQVlTMnczSnlpb2RrXzFMS3FhV0g3QkJKcEhQRXVoOVJBMnUwc3c1TzNzOXk2RXJsM3NNNDhNemg1RXNYYjc4ZEdZeVdwdU5SSGFMbWRDckp2enhfSnZjbkdkWms2NkZuZHNjcktTTUxUVUxpVElPaTlSNDdZR0VHUG5uR0RudkFWZjFLODYzQ3dqeFpGaTJTTkpGTVhYMzYzLU44SER2aG94cWZrbE9YUnNOZ0F6Z2FndElPVTRYMHNjUWNVZlJYTg?oc=5",
+   "veiculo": "Portal da Cidade - Brumadinho / MG",
+   "resumo": "Rendimentos do acordo de Brumadinho chegam a R$3,92 bilhões e reforçam investimentos em MG Portal da Cidade - Brumadinho / MG",
+   "tema": "Brumadinho — caso Vale",
+   "desastre": "brumadinho",
+   "data": "2026-12-28T12:00:00+00:00"
+  },
+  {
+   "titulo": "Rendimentos do acordo de Brumadinho somam quase R$ 4 bilhões e ampliam recursos para obras em Minas - Diário do Comércio",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUXlfbmFYbkFiNFJ3ajNCdUZNMmNqcE5JX2JZbEhuSjNIQ3FBQXNmMnJkTDNXQUd5RXNQbGJpYW9nX0FBeXpkUWZzNEY0OTB2RFNGUDR5ckR4Yjlxa3RscEtoNkNOS2YzelhIdm01TEFTa0U2RVpDdmxZS3hwQUVDajBMUjF6V0hDWjFF?oc=5",
+   "veiculo": "Diário do Comércio",
+   "resumo": "Rendimentos do acordo de Brumadinho somam quase R$ 4 bilhões e ampliam recursos para obras em Minas Diário do Comércio",
+   "tema": "Brumadinho — caso Vale",
+   "desastre": "brumadinho",
+   "data": "2026-12-28T08:01:00+00:00"
+  },
+  {
+   "titulo": "Após 11 anos da tragédia de Mariana, Samarco mira retomada total até 2028 - Metrópoles",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUjFlRFlzZjAtc0hyOGtWNnVlcVctTWhYOWt3Q0JrMzBiRjNGYnVhcDk1U1pYbjhMcUU1b0wxUVh3X09wWmZOc3VpUWdVVlVZSTR5dHo5YnJ3Vm1CUFZlUDRka1BybTJoSG1WMWhNZmhNQXd5Y1NrZWpacTZza3l2TjN3RW4tS0tCel9YVWJCalU5QXlEV1FwTHEyQm05eTZwTkstYnZhcGgyQ2E2MVhFMWJ3?oc=5",
+   "veiculo": "Metrópoles",
+   "resumo": "Após 11 anos da tragédia de Mariana, Samarco mira retomada total até 2028 Metrópoles",
+   "tema": "Samarco — caso Mariana",
+   "desastre": "mariana",
+   "data": "2026-12-28T05:02:00+00:00"
   },
   {
    "titulo": "Restaura Rio Doce terá até R$ 618,75 milhões em reflorestamento - ES Brasil",
@@ -85,9 +130,9 @@
    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQU1xbGE3bEU1c3M1VFZFVXRZUjgxcS14WlREX0JEdmZ4dVdjTVJGVG01eHE0QVRxZ1dQaUppZmVrWW93V3AyTWtfWmkzbWVDcWlkdGROVk5fMzBpU004M3I3NTQtbmVNNjllOWhLbHB3LUR4VVJJUWgtM2F1b0RxaTFJOFFzdEZEZjdVUl96NXV6T1J6czUwdl9mN2lQVk5pSFBVMEgwdzdiYlBDaUM1SnkxZWI?oc=5",
    "veiculo": "drd.com.br",
    "resumo": "MPF cobra indenização de R$ 5 bilhões por uso de coagulante acima do limite na água do Rio Doce drd.com.br",
-   "tema": "Samarco — caso Mariana",
+   "tema": "Rio Doce — indenização",
    "desastre": "mariana",
-   "data": "2026-12-23T21:18:18+00:00"
+   "data": "2026-12-23T21:19:59+00:00"
   },
   {
    "titulo": "FGV confirma recebimento dos recursos referentes ao mês de janeiro do Auxílio Emergencial - Portal da Cidade - Brumadinho / MG",
@@ -108,15 +153,6 @@
    "data": "2026-12-23T16:15:00+00:00"
   },
   {
-   "titulo": "Julgamento sobre o Auxílio será retomado em janeiro; saiba como está o caso - Portal da Cidade - Brumadinho / MG",
-   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdFFBbHBEUkZWUEVxdWd6eV80Q1hJYW44OHpFU2hrTl9VbUktSm8zMVp1UDdTcHpxTVFmNjVzNkF1THh0R3NIdF8xZk13Vkx2Yk1YenhqX19QUmd0a2t0ak9RbFozQnl1ZlBmSjJ0RkVtVkFURlZScHZQZDFIdzlCNi1Qc2hDYV9GRXhoVjduMjI5RDJjTzRtNHBpcnhNc1I3czkwZjVHUHZja25SdHlsZFNPYnA5NXYzdW9KVm1yTVdzb09JR2dKYWlmMl9tZw?oc=5",
-   "veiculo": "Portal da Cidade - Brumadinho / MG",
-   "resumo": "Julgamento sobre o Auxílio será retomado em janeiro; saiba como está o caso Portal da Cidade - Brumadinho / MG",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-12-23T12:00:00+00:00"
-  },
-  {
    "titulo": "Desastre de Mariana: MPF processa Samarco por uso de coagulante acima do limite na água - Alma Preta Jornalismo",
    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQNGRwWGU0bFgtRk85Z1VzeENrUzhNZ0o4N3JsaVBzTjR4ZFpVZ1RuQ3NUY3UyT2RCbVh4d1VUcEk1c2Y4LV80ZHBPWmJtYmJoNlZrUnpacDdNZzlPbjhDTUZKcGFMWUUxbm5uanBCVlhuMEF3elllcUJvRUlpdy1zbHZENjg?oc=5",
    "veiculo": "Alma Preta Jornalismo",
@@ -135,11 +171,20 @@
    "data": "2026-12-22T08:12:00+00:00"
   },
   {
+   "titulo": "Governo de MG reserva R$ 74 milhões do acordo de Brumadinho para monitorar concessões do metrô de BH e do Rodoanel - O Fator",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOOXZPQnRjN0ZnVGlQUHN3QTN5N01IT0VBT1RKMHNwVDYxSXhoX2I4UEs5YlNmVkFmeTlBZElPVV9WRnJGVHk5UkVpb0RXZFlRVmxGZ0ZwZUxSVkRxa2xqQ0hNQ1ZDU2F2UGIxckFBbWNiV19aeHpiODdyZlJHVTRkVHRzc0JIa0ktYXJYblJkN0hnWDNJYTFtVl9sdFBqTEpzSGJXeVdlVmpsRFNfUndMcUJDT0cxb3BFYTFJWnhOaTlabXJWVFk1N3BiNnBUandPUHNrMkg1Ql9qSTBv?oc=5",
+   "veiculo": "O Fator",
+   "resumo": "Governo de MG reserva R$ 74 milhões do acordo de Brumadinho para monitorar concessões do metrô de BH e do Rodoanel O Fator",
+   "tema": "Brumadinho — caso Vale",
+   "desastre": "brumadinho",
+   "data": "2026-12-21T20:57:00+00:00"
+  },
+  {
    "titulo": "Vítimas de Brumadinho lutam por continuidade de auxílio emergencial e STF marca sessão - TVT News",
    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBFN09vMlR2c2lkbjU3dlJ3UUlhS3E3YXNoVEhSRTZ3M183T3p3SXVkc1AyT05IQmNmbFN5eVdpN3JMVXFOWmp4clF4Uktmdlp5TS1QRDU5cnhEMU91cU1jaU1KTmZWNmNVa2tWZ2Y1MWY5TGU1RE4xQw?oc=5",
    "veiculo": "TVT News",
    "resumo": "Vítimas de Brumadinho lutam por continuidade de auxílio emergencial e STF marca sessão TVT News",
-   "tema": "Auxílio emergencial",
+   "tema": "Brumadinho — caso Vale",
    "desastre": "brumadinho",
    "data": "2026-12-21T19:33:08+00:00"
   },
@@ -166,18 +211,9 @@
    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbzhjYWh2aXZUZWZMOFQ4THA2VGNQXzJYYkhfNU5FTW4wSHpTWjVpRzBfQS1CVzl1bi1EOW9uSk52NHZxODAwbzhfTG1XQ3dwRzZEbERzdjRrbTFqd2JWZ29DMzN2UHJBWEhaUEhMQ1pIWWJ2aUdxZHNPVzZDcnlvWm9RSDJOd1dLN0E?oc=5",
    "veiculo": "ND Mais",
    "resumo": "O que diz a Vale sobre o auxílio emergencial de Brumadinho contestado no Supremo Tribunal Federal ND Mais",
-   "tema": "Brumadinho — caso Vale",
+   "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
    "data": "2026-12-21T16:02:20+00:00"
-  },
-  {
-   "titulo": "STF marca audiência de contextualização sobre reparação de danos em Brumadinho - STF",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxON0k0SG50bUo4RVZhLXl3UHB6SElmY2tISUh1ZE5yWDdUSmYtblNMQ2IzaUVVNmh4Uzh0X0thc2QxMnJkR1FlQjJJVWpUN0lRQUw0cmZNcGoyZjJQamhoRDRRWTltZE9ZcG9pNWJWaXRyZkJIT0FwZ1MwemoxVTEyYXJmWUVXTVFYcUtxMVBaeUFUdTdNUWJF?oc=5",
-   "veiculo": "STF",
-   "resumo": "STF marca audiência de contextualização sobre reparação de danos em Brumadinho STF",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-12-21T12:54:00+00:00"
   },
   {
    "titulo": "STF: Gilmar marca audiência para discutir auxílio a vítimas de Brumadinho - Migalhas",
@@ -189,22 +225,13 @@
    "data": "2026-12-20T14:05:39+00:00"
   },
   {
-   "titulo": "STF fará audiência para discutir auxílio da Vale a vítimas de Brumadinho - UOL Notícias",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQeG15a0E5TVFxdFVXcWw3Qjl2R2ZORVRNb1ZncTY1Q3YxWXNuaERJcExJU0YtZVIyM1NGNjFza09lZ0I4VjlYQWNDU2VIRVFOUVMtWm9iekpQeUo4c0hERFRFdWxjMDdkUXk4V1pVSm1FYjFDQlZpNzFDT29NaFRfMG5NNkU2eHc3d25kRTZmYjlSTXpOYUM4UDhOTTZFN08wRGhobHFFeGhFekt3UmNPbWJ2djUzUG9OUnVBR1JWU2M3Yl9GcHJreTdWZVZQMW8z?oc=5",
-   "veiculo": "UOL Notícias",
-   "resumo": "STF fará audiência para discutir auxílio da Vale a vítimas de Brumadinho UOL Notícias",
-   "tema": "Brumadinho — caso Vale",
+   "titulo": "Gilmar abre negociação sobre auxílio a vítimas de Brumadinho - Correio Braziliense",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWVNpUmxidV82R2RWdjJKcXF0UjRzekk3UGxoQlQyMmxlRzctWHhjZ01WSzNHUVFtbTR2bkVzRlZVajBsU0RkS0hGNy1MWkg5NWp6LUZLMEkwU055TkVUbUc0ZngxTWRyX0puUE1Jc2tpbXk2MDdVWVF1VUdadlhZYlhrOG5wbHktWHlMemk3Z0RadnJVdUtsLUFZeFg0VzM0SXYxN1NSNjk1aXlJV0hzVFpLLUVYd3ZjaEdJODU2MEZjOGdGOTdn0gHMAUFVX3lxTFBPd19zenhFY3VfWFl3T0tOTFhtUnJ3ZXdQd3RwcGFCZkxSVjBaZFFxWjFPZXY3b192Vy1yRmxRLWJ2VGE5MGowcGVoekVqVkN0TDlqaWdSR1FkR29peHVvd3RrYU51Nk5YMHZ0VHc4QzkzUGdSeDVEZ1A2TEdUNmxwTnZ5UmJDQnVSMTNZbC1JbkdiUUZzSzdvSGUtOHcyZE95RjFyempIOUx2TUt4MWdYMjl2VkNoNElneHVGT0U3VWpOTUs1TTd4Z0Vzcg?oc=5",
+   "veiculo": "Correio Braziliense",
+   "resumo": "Gilmar abre negociação sobre auxílio a vítimas de Brumadinho Correio Braziliense",
+   "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
-   "data": "2026-12-19T18:46:26+00:00"
-  },
-  {
-   "titulo": "Gilmar Mendes convoca audiência para discutir indenizações para vítimas de Brumadinho - O GLOBO",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPY3ZXYWJSTnNyN3dGX3hvV1ZJU0pmcG9VRWNiTlUyWVlGVVFILXNLR05nQlB3dUhhakFaUjFUb0R4ckgwcnRWcGZFSFVTTXB2V2ItY1p5VjE4MFZYZk01YTFCcGlSTnJNV0FnRDBBSEJqQnhMNjdfcEp6RWxsV3VtUVNZVVdOTWl3UVQxTUNWbGhGUHUtNVFscS1xaXdqUy1aaHJLWWtDejFNOVYtakVsMlpkVklwU0dkcGRSYkh3SElaa2ZGakU4aXZrZ1BjcUNQaXE0cmF0N2FFUdIB6AFBVV95cUxPNXJkYzRVeEtDZ0ZEZFlBUUpqR19yWVJrYVkzYUs4d0tWLXlKSjJLQXNmVkttY1VrZEN6VVZPVFcxM2lQRFVtQTFaa3VrMDhmaG5IV1Z6Y1JWSDdtdlJyb3pRMm1uSGFxSVR6eWpVcHoxQ0UyaENHaVZvY19QTXJoOWFSX1ZTQnVWVzFxOXc1YUZ2dzNuSmdZQWpNU3BTU2VxZVpvUzl4WTNSUzBOTHh0Z1l6R2poZVFhb0IwWS1LdURwZGpac0xndk5BZkI3MGRRTWxFNEFvSXp4RFZxbUNZdG1teHA4Y0It?oc=5",
-   "veiculo": "O GLOBO",
-   "resumo": "Gilmar Mendes convoca audiência para discutir indenizações para vítimas de Brumadinho O GLOBO",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-12-19T18:19:15+00:00"
+   "data": "2026-12-19T13:03:00+00:00"
   },
   {
    "titulo": "STF fará audiência para discutir reparação a vítimas de Brumadinho - Agência Brasil",
@@ -213,25 +240,7 @@
    "resumo": "STF fará audiência para discutir reparação a vítimas de Brumadinho Agência Brasil",
    "tema": "Brumadinho — caso Vale",
    "desastre": "brumadinho",
-   "data": "2026-12-19T16:16:00+00:00"
-  },
-  {
-   "titulo": "Gilmar marca audiência sobre reparação de danos da tragédia de Brumadinho - SBT News",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQS1paUUc3QkUxQ3FLblpRVWNZM0RUQ25Haml1dXdLVHdCU3JEVS12X2J0LW95d3pLWkI1SzJob0czOXU4bUlRY19IUGxyOFNVNUpRWW56UTl6azl1SmNHSDVPRGJaYTlVSkNaNktWZjZ5cExKZGg4dGZJUC1oODUtVUVZMU9DdFRMNnEyYk1oOHExYVRqVGNYRnRBNDlaQkREZ1FQWTdvTEk0YTE2M3Y1MG1XNUZqbFRRM2hpTkM1bw?oc=5",
-   "veiculo": "SBT News",
-   "resumo": "Gilmar marca audiência sobre reparação de danos da tragédia de Brumadinho SBT News",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-12-19T13:33:24+00:00"
-  },
-  {
-   "titulo": "Gilmar abre negociação sobre auxílio a vítimas de Brumadinho - Correio Braziliense",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWVNpUmxidV82R2RWdjJKcXF0UjRzekk3UGxoQlQyMmxlRzctWHhjZ01WSzNHUVFtbTR2bkVzRlZVajBsU0RkS0hGNy1MWkg5NWp6LUZLMEkwU055TkVUbUc0ZngxTWRyX0puUE1Jc2tpbXk2MDdVWVF1VUdadlhZYlhrOG5wbHktWHlMemk3Z0RadnJVdUtsLUFZeFg0VzM0SXYxN1NSNjk1aXlJV0hzVFpLLUVYd3ZjaEdJODU2MEZjOGdGOTdn0gHMAUFVX3lxTFBPd19zenhFY3VfWFl3T0tOTFhtUnJ3ZXdQd3RwcGFCZkxSVjBaZFFxWjFPZXY3b192Vy1yRmxRLWJ2VGE5MGowcGVoekVqVkN0TDlqaWdSR1FkR29peHVvd3RrYU51Nk5YMHZ0VHc4QzkzUGdSeDVEZ1A2TEdUNmxwTnZ5UmJDQnVSMTNZbC1JbkdiUUZzSzdvSGUtOHcyZE95RjFyempIOUx2TUt4MWdYMjl2VkNoNElneHVGT0U3VWpOTUs1TTd4Z0Vzcg?oc=5",
-   "veiculo": "Correio Braziliense",
-   "resumo": "Gilmar abre negociação sobre auxílio a vítimas de Brumadinho Correio Braziliense",
-   "tema": "Auxílio emergencial",
-   "desastre": "brumadinho",
-   "data": "2026-12-19T13:03:00+00:00"
+   "data": "2026-12-19T08:00:00+00:00"
   },
   {
    "titulo": "Compromitentes do Acordo de Brumadinho concluem rodada de visitas às regiões atingidas na Bacia do Rio Paraopeba - Ministério Público Federal",
@@ -351,6 +360,15 @@
    "data": "2026-12-16T11:41:53+00:00"
   },
   {
+   "titulo": "STJ acolhe recurso da Vale e veta execução individual de acordo de indenização de Brumadinho - O Fator",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNLW9faWgyZWVQZTZoNXFDT0o0aFlGNHVNamwyUGtRRmJsbWdjbDV1TDV0SHpxS0FqRDh0Q1VzeGJXajlQQmxYaHFEMHZ3a2I3blF2YmwyMnVwSEJCck9hVnNiRDBReW9qaEQ3R2FHTjRvZHVxVG1iTWZiMDZiZ1F2WlRwWkQySXp4Y0otbzNidjJJci0yeUk3VmNuM2FUaktiQloyZjBmWEUtVmxRWnpxbkZtdUZDZkJfb0VVNTZrLV9YVnc0?oc=5",
+   "veiculo": "O Fator",
+   "resumo": "STJ acolhe recurso da Vale e veta execução individual de acordo de indenização de Brumadinho O Fator",
+   "tema": "Vale — acordo de Brumadinho",
+   "desastre": "brumadinho",
+   "data": "2026-12-16T08:00:00+00:00"
+  },
+  {
    "titulo": "Governo de Minas e compromitentes do Acordo de Brumadinho concluem rodada de visitas às regiões atingidas na Bacia do Rio Paraopeba - Agência Minas",
    "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOMVhLRVpaMTFiUGdNbE1vczhVeG55ZGUzblJaQkNseFRPeDZvZ255YnlOaWJwNFhWYVhGTUJGWkZ3UzFCb0ZXN2VpaldEV1RBRFFpZUFXN0E4bEV5Skt4WVFUZS1nMVE1OEVhcUhRTk5zOFJ0aE9PUG03ZDc4Vmk0YmlwZUgtSHMwQUY5TFJHMmtBOHk1OTZoVU5pYU92bEJ1LU1La3JaMzhkeVBVdnRtYlBBUGwxZjR1Mml6NElSd1Y0ZmZuVktKOVJNODQ1RUZxdVVLYWFCQ211NnRHUzhLRVRCYkJidGdxQ25OdGFJNC0wbjJscWt0NXl5R2pjdXZLTi10VQ?oc=5",
    "veiculo": "Agência Minas",
@@ -364,18 +382,9 @@
    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNblRNbDFFR2xpYmo3akxSZXFqVjg5WFhNeWh0UFdWUEs2OGZvNVFwSHN3dDlIZm9IdU9pb3J2NkFCMHhqdnM2dFpwX3QwMGhYOEcxbml5Um82eHBsTW0tNV9fLVdWSnA4MEszUW51U3JHMW5ISGU3dHBIMjhhU01ETUl2MjZLdl9YbUVkY1RJZnNfZkxkbWVSV2c1WjZuQjNTRUlhejZWVUFCMXl5b3FrdDYyR1Ezd0xQTUhtQXozYklNeWRTRDc2SWhn?oc=5",
    "veiculo": "Agência Brasil",
    "resumo": "Saúde de atingidos por crime da Samarco será monitorada por 15 anos Agência Brasil",
-   "tema": "Samarco — caso Mariana",
+   "tema": "Novo Acordo do Rio Doce",
    "desastre": "mariana",
    "data": "2026-12-15T08:00:00+00:00"
-  },
-  {
-   "titulo": "Nota | Raoni ancestralizou. Sua luta pela vida é um legado para toda a humanidade",
-   "link": "https://mab.org.br/2026/12/14/nota-raoni-ancestralizou-sua-luta-pela-vida-e-um-legado-para-toda-a-humanidade/?utm_source=rss&utm_medium=rss&utm_campaign=nota-raoni-ancestralizou-sua-luta-pela-vida-e-um-legado-para-toda-a-humanidade",
-   "veiculo": "MAB — Movimento dos Atingidos por Barragens",
-   "resumo": "O MAB manifesta solidariedade ao povo Mẽbêngôkre e aos povos indígenas pela partida de Raoni Metuktire e reafirma seu compromisso com a continuidade da luta que marcou sua trajetória O post Nota | Raoni ancestralizou. Sua luta pela vida é um legado para toda a humanidade apareceu primeiro em MAB - Movimento dos Atingidos por Barragens.",
-   "tema": "MAB — notas e notícias",
-   "desastre": null,
-   "data": "2026-12-14T20:58:44+00:00"
   },
   {
    "titulo": "Reparação Brumadinho: Prestação de contas das iniciativas realizadas e concluídas pelo Governo do Estado de Minas Gerais - Portal MG",
@@ -402,15 +411,6 @@
    "resumo": "Sétimo episódio do podcast Horizontes do Rio Doce destaca autonomia de comunidades no processo de reparação www.gov.br",
    "tema": "Novo Acordo do Rio Doce",
    "desastre": "mariana",
-   "data": "2026-12-11T08:00:00+00:00"
-  },
-  {
-   "titulo": "Paraopeba busca ampliar economia com projeto de implantação de usina fotovoltaica - Sete Dias",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbG8xYWFZM3gxWU5VMUdRcklqRkxhaFFkZUQzdE5NX0xOMTVnTWNocU5jQ1M3bVl3cEdScjdaSnF1c1dVQWFaM3lPZEdaeXNTUkN6VWZWWUN4MzB3Y29LRU1ZMlZEdXdIT200NUs0SXVkZHk4YUpHUFhaZUNLRlBFMTd5V0pGMkMxUXFpTGxhVlNFUmtWSkN3LVlCX21XMDNQMEZjY0pUaC1maG1LcGdkV0x1aWZKMHlBYTdMdDJ1cGdtcDg?oc=5",
-   "veiculo": "Sete Dias",
-   "resumo": "Paraopeba busca ampliar economia com projeto de implantação de usina fotovoltaica Sete Dias",
-   "tema": "Bacia do Paraopeba",
-   "desastre": "brumadinho",
    "data": "2026-12-11T08:00:00+00:00"
   },
   {
@@ -693,19 +693,19 @@
    "data": "2026-11-25T08:00:00+00:00"
   },
   {
-   "titulo": "Tragédia de Brumadinho: auxílio emergencial tem data para voltar a ser pago - O Tempo",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTlpSWG9LU3lpQ0MxZWRvUkhSbG9QNHkzMkJZMzdIdUNvdUVqbFJJY19wSVZFRVdZZFFmUkZiX1ZxOC1RSGEtd3dyVDE5MnQwYkFJVk5xVE5vSWo3X0F0VzNieUdwV0JMRW8yLTBQcG9XSXpZV0pGS1IwZW9DZmpoODhiREdRcEZtVGgxd0U5SnQ1Wm5GZnZQN2FfdTJ4akZuaGt4YmlndXk0UU1fZDlGLTNXQW1jd2JSQURj?oc=5",
-   "veiculo": "O Tempo",
-   "resumo": "Tragédia de Brumadinho: auxílio emergencial tem data para voltar a ser pago O Tempo",
+   "titulo": "FGV anuncia data do pagamento do Novo Auxílio Emergencial de Brumadinho referente a novembro - Portal Agita",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPbXdGRUFSaUNEekZzOFdoZ2tqeG5ScXkydEdDZ1Q4QmVqLTVNQ010NGdqeHNUekgtSGdhMHJYdUwyZ3FlS2h0ZU5xNUo3NlZSVlZZVHRuWnVMNUtZU1Z5dVVKMGQ2enFPaDdzWnQ5dnBXQnVsZnZoOEpkcGU2aURDSWNtUTBWRk1VYXU4TzhkdHJzRHpHbVdqTU1aMEx1cDJic0VVbDZ6dDhsbk1aOERKMVJsVzlDQXU5LWpwNQ?oc=5",
+   "veiculo": "Portal Agita",
+   "resumo": "FGV anuncia data do pagamento do Novo Auxílio Emergencial de Brumadinho referente a novembro Portal Agita",
    "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
    "data": "2026-11-25T08:00:00+00:00"
   },
   {
-   "titulo": "FGV anuncia data do pagamento do Novo Auxílio Emergencial de Brumadinho referente a novembro - Portal Agita",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPbXdGRUFSaUNEekZzOFdoZ2tqeG5ScXkydEdDZ1Q4QmVqLTVNQ010NGdqeHNUekgtSGdhMHJYdUwyZ3FlS2h0ZU5xNUo3NlZSVlZZVHRuWnVMNUtZU1Z5dVVKMGQ2enFPaDdzWnQ5dnBXQnVsZnZoOEpkcGU2aURDSWNtUTBWRk1VYXU4TzhkdHJzRHpHbVdqTU1aMEx1cDJic0VVbDZ6dDhsbk1aOERKMVJsVzlDQXU5LWpwNQ?oc=5",
-   "veiculo": "Portal Agita",
-   "resumo": "FGV anuncia data do pagamento do Novo Auxílio Emergencial de Brumadinho referente a novembro Portal Agita",
+   "titulo": "Tragédia de Brumadinho: auxílio emergencial tem data para voltar a ser pago - O Tempo",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTlpSWG9LU3lpQ0MxZWRvUkhSbG9QNHkzMkJZMzdIdUNvdUVqbFJJY19wSVZFRVdZZFFmUkZiX1ZxOC1RSGEtd3dyVDE5MnQwYkFJVk5xVE5vSWo3X0F0VzNieUdwV0JMRW8yLTBQcG9XSXpZV0pGS1IwZW9DZmpoODhiREdRcEZtVGgxd0U5SnQ1Wm5GZnZQN2FfdTJ4akZuaGt4YmlndXk0UU1fZDlGLTNXQW1jd2JSQURj?oc=5",
+   "veiculo": "O Tempo",
+   "resumo": "Tragédia de Brumadinho: auxílio emergencial tem data para voltar a ser pago O Tempo",
    "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
    "data": "2026-11-25T08:00:00+00:00"
@@ -828,6 +828,15 @@
    "data": "2026-11-23T08:00:00+00:00"
   },
   {
+   "titulo": "STF autoriza retomada de auxílio emergencial a vítimas de Brumadinho (MG) - Jurinews",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVWZzQVRCdWFadXM5NUdITVV4M2VMR2swd2dENGpiUFlqMlJJR2dHODdMWkpoT2pFV0NGUVM3ODA1MVp3TlBaYmd4dHJUYWh0bGZXay1PQ1J0a3UwZUx6X1pwTk85T1d6Rk10VV9uNWIyYVNZbXpQS3dyczczMmtPZHlUMW9iN2VMQlRLdjRhWVR5a1BSeW5NWENNN2dKQ1kxaUt1cGV3clFseWRsUjZydFBvQzBnbXZKc3hZUHVn?oc=5",
+   "veiculo": "Jurinews",
+   "resumo": "STF autoriza retomada de auxílio emergencial a vítimas de Brumadinho (MG) Jurinews",
+   "tema": "Auxílio emergencial",
+   "desastre": "brumadinho",
+   "data": "2026-11-23T08:00:00+00:00"
+  },
+  {
    "titulo": "FGV ainda não definiu quando serão retomados os pagamentos do Novo Auxílio Emergencial - Portal da Cidade - Brumadinho / MG",
    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPckJDQlhpOVVrWVBTWUctQ3U5d0pUaG1ZTGJfdjMyV2h3bmJxcmdGZDFWVjJuZG5UZER0U29YTFJPc2dHSUhoYlo0bGlOdXpndlBMNEVYN1hlcVFwS3FUYlVjNGtzTFV3QWN5VF95TjJ6eTJPcUJoU3B0Mk9wMnh4VVFnTzF1c2RveVRLZ1Z6WnZCRU52NldPWHh4RXFRUlJNZmJHVTJLQXo3eml0eGpsdVdIMmE1UW9lUXpVLTNRNkVuWHN6LUpGYUljbkxVbFlhSnpSc3JDUFZFZk0ycWc?oc=5",
    "veiculo": "Portal da Cidade - Brumadinho / MG",
@@ -909,6 +918,15 @@
    "data": "2026-11-19T15:18:51+00:00"
   },
   {
+   "titulo": "STF libera retomada de auxílio emergencial a atingidos por tragédia de Brumadinho - G1",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdzNQSjRHSkVpOEUxTVYwR1RUX0ZwcE94THEzSlhxVHBnbnVzckdwVTR0ZFBvWDBKeXpMZHFVR0RpNGhzMkt6T18yQ0hVYW5zaFVNcXFLcGtwaGNIa0JtSTJSSWF2Z0VEMG50WHN4ZEJ4OHB6QXdWOE4yNnRxanNxWVdBZnNHMkx0YnA2a1I4MXc5V2Ewc09DcHJEaVBhWHhzbktYSEVnbDV2dGxEeVFpQ1FfU1Bxd1MxWWVxcU5MMTNhM1JWbUZhQkRyMm1sSGw4Nk0yVWpxNEZGT03SAeoBQVVfeXFMTnFWTTNVbHJiLXV0bFc5Vml4M0szWU91TWlzUk8wWDhoam5VWlJsX09WTlFTWDZYbURwaVR5a191NnpSaUxJbEY1RjZDUGVfZ2xkN0prWk11ME9MbGJwYkVJd2R1SFAwcGw0TnRCZ2lWbW1Ccy0zRFJycFcxTlZxQUVZZFJTanNqbUtNVXJzTVZPOGNkVTM1RVRlZXBxRlZ2dHVMY19XTzU5aUk0RnJEMG1YNXNUeHlGb2JlYTk4RDVLUUUyOG5vNWlmM25ycGt6Z2dJWmQ0bmpISnY3NmRUVG8wQWhwTlRMWUt3?oc=5",
+   "veiculo": "G1",
+   "resumo": "STF libera retomada de auxílio emergencial a atingidos por tragédia de Brumadinho G1",
+   "tema": "Brumadinho — caso Vale",
+   "desastre": "brumadinho",
+   "data": "2026-11-19T08:00:00+00:00"
+  },
+  {
    "titulo": "Acordo de Brumadinho: Governo de Minas e Instituições de Justiça realizam mais uma visita à região atingida na Bacia do Paraopeba - Portal MG",
    "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNX0F1eTJoSEExNVAzMm9VQ1drb1Z2eHJITUw4SVBxUkxEMElFbHV3ekw4M1BncnhzU1FobTMyRWh6NHhPVmVFajJDX2RCWElwX2xVcVRDcEtQY29sQ1ItcGdWalhJVG02dXpyQjhjMW1CNGNIYXRtcExwMnBYS29yZ2I4RnFlbXA4LTlBak9oM3FzWGxteHVUNUxlM2VnVmJjQzY5WUJ0dmg1UmpaRURoSXBhbk04MlNUNkxlRTJYbnhjM011MTFDSlBqQXRnX194bV9zSHhrdDZCLTZsaG11Zk9lRFc3Mi1kYlhTSmtSdmZvaUdlSjFnWDRiMjI5cEU?oc=5",
    "veiculo": "Portal MG",
@@ -922,15 +940,6 @@
    "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNYlRYZ0JKeUNFTmZlRUFxYndqc0huN2ZoZVFkX1pJTi1fMXlycHlZVnhHa2piU2hRUVlJUGV0bHVldE41M0xuenJsSWd5Y0VVakgyT05HdzR4LWJ4WDZ3VHpqZWJ5bGJUNmhYVVRVRkxBMGUyakdHYTJpVVZmS3dRa3RqYjhHbl9ZSTg3amZtUWRBeFpzUUdHS1doeC0yeDNvN21QLUpITjZjQlFza0Z0Y0J3MTc5cUF6Xy1odzlweXBadVhBUVkyWHNXa1A5MDM3aHRjWkxwaFk4S3p3eG90bi02TkRUbjMydmpDZnNPUnoxSWw5TFB1cTkwZTFGenRYWG1V?oc=5",
    "veiculo": "Agência Minas",
    "resumo": "Conclusão de novos projetos com recursos do Acordo de Reparação de Brumadinho beneficiaram 16 municípios da Bacia do Rio Paraopeba Agência Minas",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-11-19T08:00:00+00:00"
-  },
-  {
-   "titulo": "STF libera retomada de auxílio emergencial a atingidos por tragédia de Brumadinho - G1",
-   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdzNQSjRHSkVpOEUxTVYwR1RUX0ZwcE94THEzSlhxVHBnbnVzckdwVTR0ZFBvWDBKeXpMZHFVR0RpNGhzMkt6T18yQ0hVYW5zaFVNcXFLcGtwaGNIa0JtSTJSSWF2Z0VEMG50WHN4ZEJ4OHB6QXdWOE4yNnRxanNxWVdBZnNHMkx0YnA2a1I4MXc5V2Ewc09DcHJEaVBhWHhzbktYSEVnbDV2dGxEeVFpQ1FfU1Bxd1MxWWVxcU5MMTNhM1JWbUZhQkRyMm1sSGw4Nk0yVWpxNEZGT03SAeoBQVVfeXFMTnFWTTNVbHJiLXV0bFc5Vml4M0szWU91TWlzUk8wWDhoam5VWlJsX09WTlFTWDZYbURwaVR5a191NnpSaUxJbEY1RjZDUGVfZ2xkN0prWk11ME9MbGJwYkVJd2R1SFAwcGw0TnRCZ2lWbW1Ccy0zRFJycFcxTlZxQUVZZFJTanNqbUtNVXJzTVZPOGNkVTM1RVRlZXBxRlZ2dHVMY19XTzU5aUk0RnJEMG1YNXNUeHlGb2JlYTk4RDVLUUUyOG5vNWlmM25ycGt6Z2dJWmQ0bmpISnY3NmRUVG8wQWhwTlRMWUt3?oc=5",
-   "veiculo": "G1",
-   "resumo": "STF libera retomada de auxílio emergencial a atingidos por tragédia de Brumadinho G1",
    "tema": "Brumadinho — caso Vale",
    "desastre": "brumadinho",
    "data": "2026-11-19T08:00:00+00:00"
@@ -963,19 +972,19 @@
    "data": "2026-11-19T08:00:00+00:00"
   },
   {
-   "titulo": "STF libera retomada do auxílio emergencial de Brumadinho - TV Sim Brasil",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPekdWUWNPdThLSjh5UndXUzBWb0pQWVhRd2xidThRV2NhbkZJMDhpYVhVaFQwbDdRN3dUcDVLRFF6SWYyME1wX2JGbHM5SDM1YjU3ZGVXWURaTlpqemlZZkZRbzlGWndJTURLblFkSnVYOGRvRjNRb2ZsQUN0d0RqNFpQRUF0Zl9TSDVFeW0tRVNLNllLMkI3WTUwWVVSZUc3QXBPZlc3YnRHWEpfd2pLTnN4ZXBZX0FncTlz?oc=5",
-   "veiculo": "TV Sim Brasil",
-   "resumo": "STF libera retomada do auxílio emergencial de Brumadinho TV Sim Brasil",
+   "titulo": "Brumadinho mobiliza lideranças em Brasília pela continuidade do Auxílio Emergencial - Portal da Cidade - Brumadinho / MG",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPaElLNnhiMlFPZ3dJbnNjeWNBbTktQXFYSldpSGVKdFBmZENRWTB2ZDE2eXh3azZxMVUzLURLWjkzdkc1UmZ3ZmJFX3oydEQ5SDJfUkgydzVOMGhRYlctN1N1THQ1UEthSWt3NjVXT3NHR0g3dUxFYXN0bndIZ2pDSTVuZ2RvRVBfdFp0Vjlod1lfcWxoYzJiSk1WSXJOcWF0VzI3SXI0ckNWUy1oSnRwT19MWHRzSjZ6Wm9GdS1ORjNPV2V0NV9ldklpQ0ljLVFEOFhRZ3UzZzVBZw?oc=5",
+   "veiculo": "Portal da Cidade - Brumadinho / MG",
+   "resumo": "Brumadinho mobiliza lideranças em Brasília pela continuidade do Auxílio Emergencial Portal da Cidade - Brumadinho / MG",
    "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
    "data": "2026-11-19T08:00:00+00:00"
   },
   {
-   "titulo": "Brumadinho mobiliza lideranças em Brasília pela continuidade do Auxílio Emergencial - Portal da Cidade - Brumadinho / MG",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPaElLNnhiMlFPZ3dJbnNjeWNBbTktQXFYSldpSGVKdFBmZENRWTB2ZDE2eXh3azZxMVUzLURLWjkzdkc1UmZ3ZmJFX3oydEQ5SDJfUkgydzVOMGhRYlctN1N1THQ1UEthSWt3NjVXT3NHR0g3dUxFYXN0bndIZ2pDSTVuZ2RvRVBfdFp0Vjlod1lfcWxoYzJiSk1WSXJOcWF0VzI3SXI0ckNWUy1oSnRwT19MWHRzSjZ6Wm9GdS1ORjNPV2V0NV9ldklpQ0ljLVFEOFhRZ3UzZzVBZw?oc=5",
-   "veiculo": "Portal da Cidade - Brumadinho / MG",
-   "resumo": "Brumadinho mobiliza lideranças em Brasília pela continuidade do Auxílio Emergencial Portal da Cidade - Brumadinho / MG",
+   "titulo": "STF libera retomada do auxílio emergencial de Brumadinho - TV Sim Brasil",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPekdWUWNPdThLSjh5UndXUzBWb0pQWVhRd2xidThRV2NhbkZJMDhpYVhVaFQwbDdRN3dUcDVLRFF6SWYyME1wX2JGbHM5SDM1YjU3ZGVXWURaTlpqemlZZkZRbzlGWndJTURLblFkSnVYOGRvRjNRb2ZsQUN0d0RqNFpQRUF0Zl9TSDVFeW0tRVNLNllLMkI3WTUwWVVSZUc3QXBPZlc3YnRHWEpfd2pLTnN4ZXBZX0FncTlz?oc=5",
+   "veiculo": "TV Sim Brasil",
+   "resumo": "STF libera retomada do auxílio emergencial de Brumadinho TV Sim Brasil",
    "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
    "data": "2026-11-19T08:00:00+00:00"
@@ -988,15 +997,6 @@
    "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
    "data": "2026-11-19T08:00:00+00:00"
-  },
-  {
-   "titulo": "Comissão da Câmara apresenta relatório sobre desastre de Mariana (MG) - UOL Notícias",
-   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVUxrMXRDeWZCRlNMVmVJTy1JTUl0RVBjdUlka2lxc1NNalFGODlaSG91b2JIc3JrdVBZX19QVGU3N1k5X0JuV2NuRGtkclk2VGxwQjMwenBvZzBjU1l0eExUQ3lOTk95VTJacU1TOUkwOFI4REpXZjVkak9oc2ZVWkU3NDRtM0x3TFlTNVA4NVR6VmphM0MwU0NhWklJTmt6UDk1TWoyRktzbmdtQllTRjBMZEs5NkFlbWhLNXVzZDhHNUF5dTJGT1FtTTZUNTNVN1A0?oc=5",
-   "veiculo": "UOL Notícias",
-   "resumo": "Comissão da Câmara apresenta relatório sobre desastre de Mariana (MG) UOL Notícias",
-   "tema": "Samarco — caso Mariana",
-   "desastre": "mariana",
-   "data": "2026-11-18T08:00:00+00:00"
   },
   {
    "titulo": "Vale vai ao STJ para frear depósito de R$ 133 milhões do auxílio emergencial a atingidos de Brumadinho - O Fator",
@@ -1071,15 +1071,6 @@
    "data": "2026-11-16T08:00:00+00:00"
   },
   {
-   "titulo": "Brumadinho aponta ‘via transversa’ do Ibram no STF para suspender pagamentos da Vale aos atingidos - O Fator",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZ2t4TVR6MkpzdzRkbDBoSUtWSENQOUcyX1RwZlRTcXk4ZVdkV1FHWEhyV3k0SmF1M0ROai0zeHMzN0E2cHBNV0c4SXZVaU9xeE5LclA1dlZjcUEzRFl2WjBHaXRlQUxZalIxRm1zVHRnWHFuWS1hTHA1ckFfelEtSzBvMHB6U0NKY3g1eQ?oc=5",
-   "veiculo": "O Fator",
-   "resumo": "Brumadinho aponta ‘via transversa’ do Ibram no STF para suspender pagamentos da Vale aos atingidos O Fator",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-11-16T08:00:00+00:00"
-  },
-  {
    "titulo": "BR-040 tem avanço nas obras em Paraopeba e novas frentes de trabalho noturnas na região metropolitana de BH - Blog do Amarildo",
    "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNV2NKcFFoMXZ2VE12NGhfVWYtdktqdlF0NGFsS2V2ckRxaTBSVFlsWmpuUmdiRnhZdFZXNjE1QldIOHl3VnRtMUtKNVBJb3JVWl91SkVIY1VVSGNiUDQxek81aE9sY0VrdGo1N2JENnpSWjdkVVk0ZzlLUEVNcUJzY0F0T1BTRTIyQk5KSVRhUXBqXzFqV3lwUGVCTkgzS2JCeGE2eURfaDhUOGIyTzg1SDJEWGp0SWx6eUJnV3E1a2EwZEtoNC1wWVNObTE1STZHREV2eA?oc=5",
    "veiculo": "Blog do Amarildo",
@@ -1096,24 +1087,6 @@
    "tema": "Auxílio emergencial",
    "desastre": "brumadinho",
    "data": "2026-11-16T08:00:00+00:00"
-  },
-  {
-   "titulo": "Projeto de Empregabilidade de Brumadinho forma primeiras turmas com apoio do MPMG - MPMG",
-   "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPZGIyR2dfUWctSjZVd0lrV3VqR0RfdVA4a19VZm1iRHFsX0QyXzFJQTRHenNFbnpVVkd2UzdfYThfdnRvLTBNcWpwM2IxQ2FiNHE3R1dKaFRYNnVkY19uZnVtOWJwbUdnZXh6MG1vbUFhWlVNc2JnS3hYREJYZjBLaHVPbVdSNlNBemhDRmthaWZFRmY2QTBKQ2t3TGVOUGN1NVJrTzhpbEpEOVYzMkFwR0FYcmFiNDFXQ09yQWZCZERFUmZmYXBkTGhNS2xiN0t3NEtGT0hZc25DWWlvTW1IY2xKend4X0tXNWxodlQtMk9TV3h6aFI5OEFCWkw0Z0FGUGNWREQyaEdPbkE?oc=5",
-   "veiculo": "MPMG",
-   "resumo": "Projeto de Empregabilidade de Brumadinho forma primeiras turmas com apoio do MPMG MPMG",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-11-13T08:00:00+00:00"
-  },
-  {
-   "titulo": "Pela volta do Auxílio Emergencial: quase 8 anos após Brumadinho, reparação segue incompleta - MAB - Movimento dos Atingidos por Barragens",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNakVjVlRfanJuNzhqTE4wUF9qeDFrVDRReTNrallBc3ViQlZYT2doQzcwNEZJTTFSa29hQVE4aTRxRnF3Qk1lVHBWRGV2R21fSzh2TEd3UUxCcjJldkNYaF9wZjlEUjRQLWZJWHNTSVRvY1Q1b1lHMndWTnkyUVJNa3hvR3cxY0JXSUxkdjVGWTNQNUhZdkY5QUZ3RHZ5c0ZEOTR3VUpXOE0wbk1uY3IxQk55RF9EbVM5MVBtMQ?oc=5",
-   "veiculo": "MAB - Movimento dos Atingidos por Barragens",
-   "resumo": "Pela volta do Auxílio Emergencial: quase 8 anos após Brumadinho, reparação segue incompleta MAB - Movimento dos Atingidos por Barragens",
-   "tema": "Brumadinho — caso Vale",
-   "desastre": "brumadinho",
-   "data": "2026-11-13T08:00:00+00:00"
   }
  ]
 }
