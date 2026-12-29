@@ -235,10 +235,11 @@ export function auditarLimitesCloudflare(): ItemAuditoria[] {
   const itens: ItemAuditoria[] = [];
   const LIMITE_ARQUIVO_BYTES = 25 * 1024 * 1024; // 25 MiB
 
-  const pastasDados = [
-    path.join(RAIZ, "apps", "web", "data"),
-    path.join(RAIZ, "apps", "web", "public", "data"),
-  ];
+  // Só public/data/ vira asset estático servido como está. apps/web/data/ é
+  // fonte de build (ex.: jurisprudencia-casos.json, 57 MiB, entra compilado
+  // no bundle do servidor e não como asset com esse nome); o teto real dos
+  // assets emitidos é medido no portão de deploy (`medirAssets`).
+  const pastasDados = [path.join(RAIZ, "apps", "web", "public", "data")];
 
   let totalVerificados = 0;
   let arquivoAcimaLimite = false;
@@ -269,7 +270,7 @@ export function auditarLimitesCloudflare(): ItemAuditoria[] {
       categoria: "cloudflare",
       item: "Teto de 25 MiB do Cloudflare Workers",
       status: "APROVADO",
-      detalhes: `Todos os ${totalVerificados} arquivos de dados em data/ e public/data/ estão dentro do limite.`,
+      detalhes: `Todos os ${totalVerificados} arquivos estáticos de public/data/ estão dentro do limite.`,
     });
   }
 
@@ -335,7 +336,7 @@ export function auditarQualidadePaginas(): ItemAuditoria[] {
   const itens: ItemAuditoria[] = [];
 
   const paginasVerificar = [
-    "apps/web/app/ambiental/barragens/sigbm/page.tsx",
+    "apps/web/app/ambiental/barragens/page.tsx",
     "apps/web/app/ambiental/ibama/page.tsx",
     "apps/web/app/ambiental/decisoes-lai/page.tsx",
   ];

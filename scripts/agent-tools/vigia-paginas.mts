@@ -73,6 +73,15 @@ const PAUSA_MS = 1200;
  */
 const TIMEOUT_MS = 6000;
 
+/**
+ * Rotas mais pesadas ganham mais fôlego: `/ambiental/legislacao` mediu TTFB
+ * de até 8 s em 29/12/2026 e virava "sem resposta" com o teto global de 6 s.
+ * O pior caso da varredura inteira continua abaixo de 15 min (~12,2 min).
+ */
+const TIMEOUT_POR_ROTA_MS: Record<string, number> = {
+  "/ambiental/legislacao": 15000,
+};
+
 /** Redirects seguidos antes de considerar a rota quebrada (apex → www é 1). */
 const MAX_REDIRECTS = 5;
 
@@ -257,11 +266,21 @@ export function montarAlvos(base: string): Alvo[] {
  * Faz UMA requisição seguindo redirect, com timeout e usuário-agente honesto.
  * status 0 significa "sem resposta" (erro de rede ou timeout) — quebrada também.
  */
-function requisitar(url: string, restantes = MAX_REDIRECTS): Promise<{ status: number; urlFinal: string; erro?: string }> {
+function requisitar(
+  url: string,
+  restantes = MAX_REDIRECTS,
+  timeoutMs = TIMEOUT_MS,
+): Promise<{ status: number; urlFinal: string; erro?: string }> {
   return new Promise((resolve) => {
     const opcoes = {
-      timeout: TIMEOUT_MS,
-      headers: { "User-Agent": USER_AGENT, Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
+      timeout: timeoutMs,
+      // Só interessa o status; pedir gzip evita baixar o HTML inteiro de rotas
+      // como /ambiental/legislacao (3,6 MB crus, ~720 KB comprimidos).
+      headers: {
+        "User-Agent": USER_AGENT,
+        Accept: "text/html,application/xhtml+xml,*/*;q=0.8",
+        "Accept-Encoding": "gzip",
+      },
     };
     const aoResponder = (res: http.IncomingMessage): void => {
       const status = res.statusCode ?? 0;
@@ -276,7 +295,7 @@ function requisitar(url: string, restantes = MAX_REDIRECTS): Promise<{ status: n
           resolve({ status, urlFinal: url });
           return;
         }
-        requisitar(proxima, restantes - 1).then(resolve);
+        requisitar(proxima, restantes - 1, timeoutMs).then(resolve);
         return;
       }
       resolve({ status, urlFinal: url });
@@ -289,7 +308,7 @@ function requisitar(url: string, restantes = MAX_REDIRECTS): Promise<{ status: n
     req.on("error", (err: Error) => resolve({ status: 0, urlFinal: url, erro: err.message }));
     req.on("timeout", () => {
       req.destroy();
-      resolve({ status: 0, urlFinal: url, erro: "timeout" });
+      resolve({ status: 0, urlFinal: url, erro: `timeout ${timeoutMs}ms` });
     });
   });
 }
@@ -309,7 +328,7 @@ export async function varrerPaginas(
     if (i > 0) await dormir(PAUSA_MS);
     const alvo = alvos[i];
     const inicio = Date.now();
-    const r = await requisitar(alvo.url);
+    const r = await requisitar(alvo.url, MAX_REDIRECTS, TIMEOUT_POR_ROTA_MS[alvo.rota] ?? TIMEOUT_MS);
     const resultado: ResultadoAlvo = {
       rota: alvo.rota,
       url: alvo.url,

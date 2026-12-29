@@ -69,7 +69,9 @@ export function auditarSupplyChain(): RelatorioSupplyChain {
 
     const entradas = fs.readdirSync(caminhoDir, { withFileTypes: true });
     for (const ent of entradas) {
-      if (ent.name === "node_modules" || ent.name === ".git" || ent.name === ".next") continue;
+      // Pastas ocultas são caches/config locais ignorados pelo git (ex.:
+      // scripts/.cache/_head.bin): não vão para o repositório nem para o site.
+      if (ent.name === "node_modules" || ent.name.startsWith(".")) continue;
 
       const completo = path.join(caminhoDir, ent.name);
       if (ent.isDirectory()) {

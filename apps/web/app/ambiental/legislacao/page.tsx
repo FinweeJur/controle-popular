@@ -96,18 +96,43 @@ export const metadata: Metadata = metadataEditavel("/ambiental/legislacao", {
  * desenho. "Por órgão" recorta aos 8 órgãos com mais normas, mesmo
  * raciocínio, com "outros órgãos" no lugar de "antes de".
  */
-export default async function LegislacaoAmbientalIndex() {
-  // Leitura viva no alvo com runtime; ver a nota em
-  // `app/ambiental/licenciamento/page.tsx`. No export segue pré-renderizada.
-  if (!exportandoEstatico) noStore();
+/**
+ * Cache em memória por 1 h: as consultas ao banco são a parte lenta
+ * (TTFB de até 8 s medido em 29/12/2026) e o acervo muda uma vez por dia.
+ * Mantém `noStore()` para não assar página vazia no build.
+ */
+const TTL_DADOS_MS = 60 * 60 * 1000;
 
-  const [estaduais, criticas, precedentes, contagemEstadual, coberturaEstadual] = await Promise.all([
+function carregarDadosDoBanco() {
+  return Promise.all([
     listarLegislacaoAmbiental(),
     listarNormasDireitoCritico(),
     listarPrecedentesDireitoCritico(),
     contarLegislacaoAmbiental(),
     contarCoberturaTemasLegislacaoAmbiental(),
   ]);
+}
+
+type DadosLegislacao = Awaited<ReturnType<typeof carregarDadosDoBanco>>;
+let cacheDados: { em: number; promessa: Promise<DadosLegislacao> } | null = null;
+
+function carregarDados(): Promise<DadosLegislacao> {
+  const agora = Date.now();
+  if (cacheDados && agora - cacheDados.em < TTL_DADOS_MS) return cacheDados.promessa;
+  const promessa = carregarDadosDoBanco();
+  cacheDados = { em: agora, promessa };
+  promessa.catch(() => {
+    if (cacheDados?.promessa === promessa) cacheDados = null;
+  });
+  return promessa;
+}
+
+export default async function LegislacaoAmbientalIndex() {
+  // Leitura viva no alvo com runtime; ver a nota em
+  // `app/ambiental/licenciamento/page.tsx`. No export segue pré-renderizada.
+  if (!exportandoEstatico) noStore();
+
+  const [estaduais, criticas, precedentes, contagemEstadual, coberturaEstadual] = await carregarDados();
 
   const totalGeral = estaduais.length + criticas.length + precedentes.length;
 
