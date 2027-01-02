@@ -1,5 +1,5 @@
 {
- "geradoEm": "2027-01-01T20:41:12.886Z",
+ "geradoEm": "2027-01-02T18:52:31.559Z",
  "regra": {
   "tempo-real": 2,
   "diaria": 3,
@@ -36,7 +36,7 @@
    "frequencia": "mensal",
    "tetoDias": 40,
    "carimbo": "2026-08-15",
-   "lagDias": 139,
+   "lagDias": 140,
    "veredito": "atrasada"
   },
   {
@@ -46,7 +46,7 @@
    "frequencia": "mensal",
    "tetoDias": 40,
    "carimbo": "2026-08-31T21:00:32.820992+00:00",
-   "lagDias": 122,
+   "lagDias": 123,
    "veredito": "atrasada"
   },
   {
@@ -56,7 +56,7 @@
    "frequencia": "mensal",
    "tetoDias": 40,
    "carimbo": "2026-08-30",
-   "lagDias": 124,
+   "lagDias": 125,
    "veredito": "atrasada"
   },
   {
@@ -116,7 +116,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-08-15T21:51:45.965Z",
-   "lagDias": 138,
+   "lagDias": 139,
    "veredito": "isenta"
   },
   {
@@ -136,7 +136,7 @@
    "frequencia": "semanal",
    "tetoDias": 10,
    "carimbo": "2026-08-26T17:39:14.994Z",
-   "lagDias": 128,
+   "lagDias": 129,
    "veredito": "atrasada"
   },
   {
@@ -146,7 +146,7 @@
    "frequencia": "diaria",
    "tetoDias": 3,
    "carimbo": "2026-12-30",
-   "lagDias": 2,
+   "lagDias": 3,
    "veredito": "ok"
   },
   {
@@ -156,7 +156,7 @@
    "frequencia": "semanal",
    "tetoDias": 10,
    "carimbo": "2026-12-17",
-   "lagDias": 15,
+   "lagDias": 16,
    "veredito": "atrasada"
   },
   {
@@ -166,7 +166,7 @@
    "frequencia": "mensal",
    "tetoDias": 40,
    "carimbo": "2026-08-31",
-   "lagDias": 123,
+   "lagDias": 124,
    "veredito": "atrasada"
   },
   {
@@ -186,7 +186,7 @@
    "frequencia": "semanal",
    "tetoDias": 10,
    "carimbo": "2026-12-17T01:48:36.169Z",
-   "lagDias": 15,
+   "lagDias": 16,
    "veredito": "atrasada"
   },
   {
@@ -195,8 +195,8 @@
    "arquivo": "apps/web/data/noticias-desastres.json",
    "frequencia": "diaria",
    "tetoDias": 3,
-   "carimbo": "2026-12-31T09:10:43.418545+00:00",
-   "lagDias": 1,
+   "carimbo": "2027-01-02T02:13:55.823627+00:00",
+   "lagDias": 0,
    "veredito": "ok"
   },
   {
@@ -206,7 +206,7 @@
    "frequencia": "diaria",
    "tetoDias": 3,
    "carimbo": "2026-08-30",
-   "lagDias": 124,
+   "lagDias": 125,
    "veredito": "atrasada"
   },
   {
@@ -216,7 +216,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-01T14:39:35.119Z",
-   "lagDias": 122,
+   "lagDias": 123,
    "veredito": "isenta"
   },
   {
@@ -226,7 +226,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T03:04:42.238458+00:00",
-   "lagDias": 117,
+   "lagDias": 118,
    "veredito": "isenta"
   },
   {
@@ -236,7 +236,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T14:23:57.413749+00:00",
-   "lagDias": 117,
+   "lagDias": 118,
    "veredito": "isenta"
   },
   {
@@ -246,7 +246,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T03:04:42.242456+00:00",
-   "lagDias": 117,
+   "lagDias": 118,
    "veredito": "isenta"
   },
   {
@@ -256,7 +256,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T03:01:25.201481+00:00",
-   "lagDias": 117,
+   "lagDias": 118,
    "veredito": "isenta"
   },
   {
@@ -266,7 +266,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-11-03",
-   "lagDias": 59,
+   "lagDias": 60,
    "veredito": "isenta"
   },
   {
@@ -276,7 +276,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T16:00:48.074119+00:00",
-   "lagDias": 117,
+   "lagDias": 118,
    "veredito": "isenta"
   },
   {
@@ -286,7 +286,7 @@
    "frequencia": "estatica",
    "tetoDias": null,
    "carimbo": "2026-09-06T15:01:13.024220+00:00",
-   "lagDias": 117,
+   "lagDias": 118,
    "veredito": "isenta"
   },
   {
