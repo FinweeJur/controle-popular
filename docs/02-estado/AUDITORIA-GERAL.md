@@ -2,7 +2,7 @@
 
 > **Tipo:** RELATÓRIO
 > **Domínio:** operação (monitoramento do portal)
-> **Última medição:** 2026-12-31
+> **Última medição:** 2027-01-01
 > **Leitura estimada:** curta (até 5 min)
 > **Relacionados:** [AGENTS.md](/AGENTS.md), [ESTADO.md](ESTADO.md)
 > **Palavras-chave:** auditoria, monitoramento, rotas, dados versionados, seo, componentes, portal
@@ -19,7 +19,7 @@ Fase 7 - Monitoramento. Rotina: scripts/monitoramento/verificar-geral.py.
 
 <!-- ULTIMA RODADA -->
 
-| 31/12/2026 14:36 BRT |
+| 01/01/2027 14:49 BRT |
 
 ## Rotas
 | Rota | Status | HTTP |
@@ -280,6 +280,7 @@ Regra: CRITICO bloqueia merge (rotas fora do ar, JSON corrompido, robots/sitemap
 
 ## Historico de resumos
 
+- 01/01/2027 14:49 BRT - 0 criticos; 0 avisos.
 - 31/12/2026 14:36 BRT - 0 criticos; 0 avisos.
 - 29/12/2026 14:37 BRT - 0 criticos; 0 avisos.
 - 28/12/2026 17:27 BRT - 0 criticos; 0 avisos.
